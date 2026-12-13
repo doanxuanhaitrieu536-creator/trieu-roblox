@@ -1,664 +1,809 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TRIỀU ROBLOX - Shop Cày Thuê Uy Tín</title>
-    <style>
-        :root {
-            --primary: #e60023;
-            --primary-dark: #b3001b;
-            --bg-dark: #0d0d0d;
-            --card-bg: #18181b;
-            --border-color: #27272a;
-            --text-main: #ffffff;
-            --text-muted: #a1a1aa;
-            --success: #10b981;
-            --warning: #f59e0b;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIỀU ROBLOX — Shop Cày Thuê Blox Fruits</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #e60023;
+      --primary-dark: #b3001b;
+      --bg-dark: #0d0d0d;
+      --card-bg: #18181b;
+      --border-color: #27272a;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.5;
-            padding-bottom: 80px;
-        }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #1a0005 0%, #0d0d0d 100%);
-            border-bottom: 2px solid var(--primary);
-            padding: 16px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 13, 13, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        .logo {
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            color: var(--text-main);
-            text-transform: uppercase;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
 
-        .logo span {
-            color: var(--primary);
-        }
+    .badge-safe {
+      background: rgba(230, 0, 35, 0.16);
+      border: 1px solid var(--primary);
+      color: #ff6b81;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
 
-        .badge-safe {
-            background: rgba(230, 0, 35, 0.15);
-            border: 1px solid var(--primary);
-            color: #ff4d67;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 6px;
-        }
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
 
-        /* Banner */
-        .hero {
-            padding: 24px 16px;
-            text-align: center;
-            background: radial-gradient(circle at top, rgba(230,0,35,0.2) 0%, transparent 70%);
-            border-bottom: 1px solid var(--border-color);
-        }
+    .balance-pill {
+      background: #1f2937;
+      border: 1px solid #374151;
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: #34d399;
+      font-weight: 700;
+    }
 
-        .hero h1 {
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
 
-        .hero p {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 16px;
-        }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
 
-        .security-note {
-            background: #1f1214;
-            border-left: 4px solid var(--primary);
-            padding: 10px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            text-align: left;
-            color: #fca5a5;
-            max-width: 500px;
-            margin: 0 auto;
-        }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
 
-        /* Navigation Tabs */
-        .nav-tabs {
-            display: flex;
-            background: var(--card-bg);
-            padding: 6px;
-            margin: 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            gap: 6px;
-        }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--border-color);
+    }
 
-        .tab-btn {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
 
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-        }
+    .hero {
+      text-align: center;
+      padding: 24px 14px;
+      background: linear-gradient(180deg, rgba(230, 0, 35, 0.16) 0%, rgba(24, 24, 27, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
 
-        /* Container */
-        .container {
-            padding: 0 16px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
 
-        .section-view {
-            display: none;
-        }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
 
-        .section-view.active {
-            display: block;
-        }
+    .notice {
+      background: rgba(230, 0, 35, 0.12);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
 
-        /* Service Categories */
-        .category-title {
-            font-size: 17px;
-            font-weight: 800;
-            margin: 20px 0 12px;
-            padding-left: 10px;
-            border-left: 4px solid var(--primary);
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
 
-        .service-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 11px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
 
-        .service-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: border-color 0.2s;
-        }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-        .service-card:active {
-            border-color: var(--primary);
-        }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin: 18px 0 12px;
+      text-transform: uppercase;
+    }
 
-        .service-info h3 {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
 
-        .service-info p {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        .service-action {
-            text-align: right;
-            min-width: 95px;
-        }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
 
-        .price {
-            display: block;
-            font-size: 17px;
-            font-weight: 800;
-            color: #ff4d67;
-            margin-bottom: 6px;
-        }
+    .card-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
 
-        .btn-order {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            width: 100%;
-        }
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 4px;
+    }
 
-        .btn-order:active {
-            background: var(--primary-dark);
-            transform: scale(0.97);
-        }
+    .price {
+      color: #ff4d67;
+      font-weight: 800;
+      font-size: 16px;
+      white-space: nowrap;
+    }
 
-        /* Guide & Contact Box */
-        .info-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            margin-top: 20px;
-        }
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
 
-        .info-box h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
+    .form-group {
+      margin-bottom: 12px;
+    }
 
-        .info-box ol {
-            padding-left: 20px;
-            color: var(--text-muted);
-            font-size: 14px;
-        }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
 
-        .info-box li {
-            margin-bottom: 6px;
-        }
+    input, select, textarea {
+      width: 100%;
+      background: #111113;
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
 
-        .contact-btn {
-            display: block;
-            width: 100%;
-            text-align: center;
-            background: #ffffff;
-            color: #0d0d0d;
-            text-decoration: none;
-            font-weight: 800;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 12px;
-            font-size: 14px;
-        }
+    .order-item {
+      border: 1px solid var(--border-color);
+      background: #121215;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
 
-        /* Order Lookup Section */
-        .lookup-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-        }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
 
-        .form-group {
-            margin-bottom: 14px;
-        }
+    .modal-backdrop.show {
+      display: flex;
+    }
 
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--text-muted);
-        }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+    }
 
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            background: #0d0d0d;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: white;
-            font-size: 15px;
-        }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
 
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
 
-        .order-result-card {
-            margin-top: 16px;
-            background: #121215;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 14px;
-        }
+    .msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
 
-        .status-badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--warning);
-            border: 1px solid var(--warning);
-        }
+    .msg.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+    }
 
-        /* Modal */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-overlay.show {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--card-bg);
-            border: 1px solid var(--primary);
-            border-radius: 14px;
-            width: 100%;
-            max-width: 420px;
-            padding: 20px;
-            position: relative;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 24px;
-            cursor: pointer;
-        }
-
-        .code-display {
-            background: #0d0d0d;
-            border: 1px dashed var(--primary);
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-            margin: 12px 0;
-        }
-
-        .code-display strong {
-            font-size: 20px;
-            color: #ff4d67;
-            letter-spacing: 1px;
-        }
-    </style>
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="brand">
+      <span>TRIỀU ROBLOX</span>
+      <span class="badge-safe">KHÔNG CẦN MẬT KHẨU</span>
+    </div>
+    <div class="user-bar" id="userBar">
+      <button class="btn btn-outline" onclick="openAuthModal('login')">Đăng nhập</button>
+      <button class="btn btn-primary" onclick="openAuthModal('register')">Đăng ký</button>
+    </div>
+  </header>
 
-    <header>
-        <div class="logo">TRIỀU <span>ROBLOX</span></div>
-        <div class="badge-safe">KHÔNG CẦN MẬT KHẨU</div>
-    </header>
+  <main class="container">
+    <section class="hero">
+      <h1 id="bannerTitle">DỊCH VỤ CÀY THUÊ BLOX FRUITS</h1>
+      <p id="bannerSubtitle">Nhanh chóng • An toàn tuyệt đối • Hỗ trợ 24/7</p>
+    </section>
 
-    <div class="hero">
-        <h1>DỊCH VỤ CÀY THUÊ BLOX FRUITS</h1>
-        <p>Nhanh chóng • An toàn tuyệt đối • Hỗ trợ 24/7</p>
-        <div class="security-note">
-            <strong>Lưu ý bảo mật:</strong> Shop chỉ cần <b>Tên hiển thị / Username Roblox</b> để kết bạn hoặc kéo cày chung. Tuyệt đối <b>KHÔNG</b> yêu cầu mật khẩu tài khoản!
-        </div>
+    <div class="notice">
+      <strong>Lưu ý bảo mật:</strong> Shop chỉ cần <strong>Tên hiển thị / Username Roblox</strong> để kết bạn hoặc kéo cày chung. Tuyệt đối <strong>KHÔNG</strong> yêu cầu mật khẩu tài khoản!
     </div>
 
-    <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('services', this)">BẢNG GIÁ DỊCH VỤ</button>
-        <button class="tab-btn" onclick="switchTab('lookup', this)">TRA CỨU ĐƠN HÀNG</button>
+    <div id="globalAlert" class="msg"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-services" onclick="switchTab('services')">BẢNG GIÁ DỊCH VỤ</button>
+      <button class="tab-btn" id="tab-orders" onclick="switchTab('orders')">TRA CỨU ĐƠN HÀNG</button>
+      <button class="tab-btn" id="tab-wallet" onclick="switchTab('wallet')">NẠP TIỀN &amp; VÍ</button>
     </div>
 
-    <div class="container">
-        <!-- TAB 1: DỊCH VỤ -->
-        <div id="services" class="section-view active">
-            
-            <div class="category-title">Cày Item Hiếm</div>
-            <div class="service-grid">
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày CDK (Cursed Dual Katana)</h3>
-                        <p>Hoàn thành full nhiệm vụ lấy song kiếm</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">35.000đ</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày CDK', '35.000đ')">Đặt đơn</button>
-                    </div>
-                </div>
+    <!-- TAB 1: DỊCH VỤ -->
+    <section id="view-services">
+      <div id="servicesContainer">Đang tải bảng giá dịch vụ...</div>
+    </section>
 
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày Tam Kiếm (TTK)</h3>
-                        <p>Săn đủ 3 thanh kiếm huyền thoại</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">35.000đ</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày Tam Kiếm', '35.000đ')">Đặt đơn</button>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày SGT (Soul Guitar)</h3>
-                        <p>Giải đố & nguyên liệu lấy đàn Soul Guitar</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">15.000đ</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày SGT (Soul Guitar)', '15.000đ')">Đặt đơn</button>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày Kiếm Yama</h3>
-                        <p>Đủ điều kiện săn Elite & rút kiếm Yama</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">15.000đ</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày Kiếm Yama', '15.000đ')">Đặt đơn</button>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày Kiếm Tushita</h3>
-                        <p>Thắp đuốc giải đố & hạ boss lấy Tushita</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">20.000đ</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày Kiếm Tushita', '20.000đ')">Đặt đơn</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-title">Cày Mastery (Thông Thạo)</div>
-            <div class="service-grid">
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày Mastery 1 – Full Skill</h3>
-                        <p>Mở khóa toàn bộ chiêu thức vũ khí/trái</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">20.000đ</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày Mastery 1 - Full Skill', '20.000đ')">Đặt đơn</button>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày Mastery 1 – 600</h3>
-                        <p>Đạt mốc thông thạo tối đa 600</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">30.000đ</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày Mastery 1 - 600', '30.000đ')">Đặt đơn</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="category-title">Cày Level & Yêu Cầu Riêng</div>
-            <div class="service-grid">
-                <div class="service-card">
-                    <div class="service-info">
-                        <h3>Cày Level / Combo Theo Yêu Cầu</h3>
-                        <p>Nhắn tin trực tiếp để báo giá theo mốc level</p>
-                    </div>
-                    <div class="service-action">
-                        <span class="price">Thỏa thuận</span>
-                        <button class="btn-order" onclick="openOrderModal('Cày Level / Combo Riêng', 'Báo giá sau')">Đặt đơn</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hướng dẫn & Liên hệ -->
-            <div class="info-box">
-                <h3>HƯỚNG DẪN ĐẶT ĐƠN</h3>
-                <ol>
-                    <li>Chọn gói dịch vụ bạn muốn cày và bấm <b>Đặt đơn</b>.</li>
-                    <li>Nhập chính xác <b>Tên nhân vật Roblox</b> (không nhập mật khẩu).</li>
-                    <li>Sao chép <b>Mã đơn hàng</b> hệ thống vừa tạo.</li>
-                    <li>Gửi mã đơn cho chủ shop để xác nhận thanh toán và bắt đầu cày.</li>
-                </ol>
-                <a href="https://github.com/doanxuanhaitrieu536-creator" target="_blank" class="contact-btn">LIÊN HỆ CHỦ SHOP TRIỀU ROBLOX</a>
-            </div>
+    <!-- TAB 2: TRA CỨU / ĐƠN CỦA TÔI -->
+    <section id="view-orders" class="hidden">
+      <div class="panel">
+        <h3 style="margin-bottom: 10px;">Tra cứu nhanh theo mã đơn</h3>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="lookupCodeInput" placeholder="Nhập mã đơn (VD: TR-A1B2C3)" />
+          <button class="btn btn-primary" onclick="lookupOrderByCode()">Tra cứu</button>
         </div>
+        <div id="lookupResult" style="margin-top: 12px;"></div>
+      </div>
 
-        <!-- TAB 2: TRA CỨU ĐƠN HÀNG -->
-        <div id="lookup" class="section-view">
-            <div class="lookup-box">
-                <h3 style="margin-bottom: 12px;">KIỂM TRA TRẠNG THÁI ĐƠN</h3>
-                <div class="form-group">
-                    <label>Nhập Mã đơn hàng hoặc Tên Roblox của bạn:</label>
-                    <input type="text" id="searchInput" class="form-control" placeholder="Ví dụ: TR-8492 hoặc TenRoblox">
-                </div>
-                <button class="btn-order" style="padding: 12px; font-size: 15px;" onclick="searchOrder()">TRA CỨU NGAY</button>
+      <div class="panel">
+        <h3 style="margin-bottom: 10px;">Đơn hàng của tài khoản</h3>
+        <div id="myOrdersList">Đăng nhập để xem lịch sử đơn hàng của bạn.</div>
+      </div>
+    </section>
 
-                <div id="lookupResults"></div>
-            </div>
+    <!-- TAB 3: NẠP TIỀN & VÍ -->
+    <section id="view-wallet" class="hidden">
+      <div class="panel">
+        <h3 style="margin-bottom: 10px;">Gửi yêu cầu nạp tiền</h3>
+        <div class="form-group">
+          <label>Số tiền muốn nạp (VNĐ)</label>
+          <input type="number" id="depositAmount" min="5000" step="1000" placeholder="Ví dụ: 20000" />
         </div>
+        <div class="form-group">
+          <label>Nội dung / Mã chuyển khoản</label>
+          <input type="text" id="depositNote" placeholder="VD: Nap tien nick trieu123" />
+        </div>
+        <button class="btn btn-primary" onclick="submitDepositRequest()">Gửi yêu cầu nạp</button>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom: 10px;">Lịch sử giao dịch</h3>
+        <div id="transactionsList">Đăng nhập để xem lịch sử nạp/trừ tiền.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ĐẶT ĐƠN -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Đặt dịch vụ</h3>
+        <button class="btn btn-outline" onclick="closeModal('orderModal')">Đóng</button>
+      </div>
+      <div id="orderServiceInfo" style="margin-bottom: 12px; font-weight: 700; color: #ff6b81;"></div>
+      <div id="orderModalMsg" class="msg"></div>
+      <div class="form-group">
+        <label>Tên hiển thị / Username Roblox *</label>
+        <input type="text" id="orderRobloxUser" placeholder="Nhập tên Roblox của bạn" />
+      </div>
+      <div class="form-group">
+        <label>Thông tin liên hệ (Zalo / Facebook / Discord) *</label>
+        <input type="text" id="orderContact" placeholder="Nhập link hoặc số liên hệ" />
+      </div>
+      <div class="form-group">
+        <label>Số lượng</label>
+        <input type="number" id="orderQty" value="1" min="1" />
+      </div>
+      <div class="form-group">
+        <label>Ghi chú thêm</label>
+        <textarea id="orderNote" rows="2" placeholder="VD: Đang ở Sea 2, cần kéo gấp..."></textarea>
+      </div>
+      <div class="form-group">
+        <label style="display: flex; align-items: center; gap: 8px; color: #fff; cursor: pointer;">
+          <input type="checkbox" id="payWithBalance" style="width: auto;" checked />
+          Thanh toán trực tiếp bằng số dư ví tài khoản
+        </label>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" id="btnConfirmOrder" onclick="submitOrder()">Xác nhận đặt đơn</button>
     </div>
+  </div>
 
-    <!-- MODAL ĐẶT ĐƠN -->
-    <div id="orderModal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle">ĐẶT DỊCH VỤ</h3>
-                <button class="close-btn" onclick="closeOrderModal()">&times;</button>
-            </div>
-
-            <div id="orderFormStep">
-                <p style="font-size: 14px; margin-bottom: 12px; color: var(--text-muted);">
-                    Gói đã chọn: <strong id="selectedServiceText" style="color: white;"></strong> (<span id="selectedPriceText" style="color: #ff4d67;"></span>)
-                </p>
-                <div class="form-group">
-                    <label>Tên tài khoản Roblox (Username):</label>
-                    <input type="text" id="robloxUsername" class="form-control" placeholder="Nhập chính xác tên nhân vật...">
-                </div>
-                <div class="form-group">
-                    <label>Ghi chú thêm (Link Zalo/FB liên hệ):</label>
-                    <input type="text" id="orderNote" class="form-control" placeholder="SĐT Zalo hoặc tên Facebook của bạn">
-                </div>
-                <button class="btn-order" style="padding: 12px; font-size: 15px;" onclick="submitOrder()">XÁC NHẬN TẠO ĐƠN</button>
-            </div>
-
-            <div id="orderSuccessStep" style="display: none; text-align: center;">
-                <p style="color: var(--success); font-weight: 700; font-size: 16px;">TẠO ĐƠN HÀNG THÀNH CÔNG!</p>
-                <div class="code-display">
-                    <div style="font-size: 12px; color: var(--text-muted);">MÃ ĐƠN HÀNG CỦA BẠN</div>
-                    <strong id="generatedCode">TR-0000</strong>
-                </div>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-                    Hãy chụp màn hình hoặc sao chép mã đơn này gửi cho <b>TRIỀU ROBLOX</b> để được xử lý ngay.
-                </p>
-                <button class="btn-order" style="padding: 12px;" onclick="copyOrderCode()">SAO CHÉP MÃ ĐƠN</button>
-            </div>
-        </div>
+  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Đăng nhập</h3>
+        <button class="btn btn-outline" onclick="closeModal('authModal')">Đóng</button>
+      </div>
+      <div id="authModalMsg" class="msg"></div>
+      <div class="form-group hidden" id="authUsernameGroup">
+        <label>Tên tài khoản hiển thị</label>
+        <input type="text" id="authUsername" placeholder="VD: trieu_roblox" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="nhapemail@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <input type="password" id="authPassword" placeholder="Tối thiểu 6 ký tự" />
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" id="authSubmitBtn" onclick="submitAuth()">Tiếp tục</button>
     </div>
+  </div>
 
-    <script>
-        let currentService = '';
-        let currentPrice = '';
+  <script>
+    // ==========================================
+    // 1. THAY 2 DÒNG DƯỚI ĐÂY BẰNG THÔNG TIN SUPABASE CỦA BẠN
+    // ==========================================
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-        // Chuyển Tab
-        function switchTab(tabId, btnElement) {
-            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btnElement.classList.add('active');
-            if (tabId === 'lookup') {
-                renderSavedOrders();
-            }
-        }
+    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // Mở bảng đặt đơn
-        function openOrderModal(service, price) {
-            currentService = service;
-            currentPrice = price;
-            document.getElementById('selectedServiceText').innerText = service;
-            document.getElementById('selectedPriceText').innerText = price;
-            document.getElementById('robloxUsername').value = '';
-            document.getElementById('orderNote').value = '';
-            document.getElementById('orderFormStep').style.display = 'block';
-            document.getElementById('orderSuccessStep').style.display = 'none';
-            document.getElementById('orderModal').classList.add('show');
-        }
+    let currentUser = null;
+    let currentProfile = null;
+    let selectedService = null;
+    let authMode = "login";
 
-        function closeOrderModal() {
-            document.getElementById('orderModal').classList.remove('show');
-        }
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString("vi-VN") + "đ";
+    }
 
-        // Tạo mã đơn & lưu vào trình duyệt
-        function submitOrder() {
-            const username = document.getElementById('robloxUsername').value.trim();
-            const note = document.getElementById('orderNote').value.trim();
+    function showMsg(elId, text, type = "error") {
+      const el = document.getElementById(elId);
+      el.textContent = text;
+      el.className = `msg ${type}`;
+    }
 
-            if (!username) {
-                alert('Vui lòng nhập Tên tài khoản Roblox của bạn!');
-                return;
-            }
+    function hideMsg(elId) {
+      const el = document.getElementById(elId);
+      el.className = "msg";
+      el.textContent = "";
+    }
 
-            const randomNum = Math.floor(1000 + Math.random() * 9000);
-            const orderCode = 'TR-' + randomNum;
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
 
-            const newOrder = {
-                code: orderCode,
-                username: username,
-                service: currentService,
-                price: currentPrice,
-                note: note || 'Không có',
-                status: 'Đang chờ xác nhận',
-                time: new Date().toLocaleString('vi-VN')
-            };
+    function switchTab(tab) {
+      ["services", "orders", "wallet"].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
+      });
 
-            let orders = JSON.parse(localStorage.getItem('trieu_roblox_orders') || '[]');
-            orders.unshift(newOrder);
-            localStorage.setItem('trieu_roblox_orders', JSON.stringify(orders));
+      if (tab === "orders") loadMyOrders();
+      if (tab === "wallet") loadTransactions();
+    }
 
-            document.getElementById('generatedCode').innerText = orderCode;
-            document.getElementById('orderFormStep').style.display = 'none';
-            document.getElementById('orderSuccessStep').style.display = 'block';
-        }
+    async function initApp() {
+      if (SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
+        showMsg("globalAlert", "Bạn chưa điền SUPABASE_URL và SUPABASE_ANON_KEY trong file index.html!", "error");
+      }
 
-        function copyOrderCode() {
-            const code = document.getElementById('generatedCode').innerText;
-            navigator.clipboard.writeText(code).then(() => {
-                alert('Đã sao chép mã đơn: ' + code);
-            });
-        }
+      const { data: { session } } = await sbClient.auth.getSession();
+      currentUser = session?.user || null;
+      await refreshUserUI();
+      await loadBanner();
+      await loadServices();
 
-        // Tra cứu đơn hàng
-        function searchOrder() {
-            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-            renderSavedOrders(keyword);
-        }
+      sbClient.auth.onAuthStateChange(async (_event, session) => {
+        currentUser = session?.user || null;
+        await refreshUserUI();
+        await loadMyOrders();
+        await loadTransactions();
+      });
+    }
 
-        function renderSavedOrders(keyword = '') {
-            const container = document.getElementById('lookupResults');
-            const orders = JSON.parse(localStorage.getItem('trieu_roblox_orders') || '[]');
+    async function refreshUserUI() {
+      const bar = document.getElementById("userBar");
+      if (!currentUser) {
+        currentProfile = null;
+        bar.innerHTML = `
+          <button class="btn btn-outline" onclick="openAuthModal('login')">Đăng nhập</button>
+          <button class="btn btn-primary" onclick="openAuthModal('register')">Đăng ký</button>
+        `;
+        return;
+      }
 
-            const filtered = keyword 
-                ? orders.filter(o => o.code.toLowerCase().includes(keyword) || o.username.toLowerCase().includes(keyword))
-                : orders;
+      const { data: profile } = await sbClient
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .single();
 
-            if (filtered.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-muted); font-size: 13px; margin-top: 14px; text-align: center;">Chưa tìm thấy đơn hàng nào khớp thông tin.</p>';
-                return;
-            }
+      currentProfile = profile;
 
-            container.innerHTML = filtered.map(order => `
-                <div class="order-result-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <strong style="color: #ff4d67; font-size: 16px;">${order.code}</strong>
-                        <span class="status-badge">${order.status}</span>
-                    </div>
-                    <p style="font-size: 13px; margin-bottom: 4px;"><b>Khách hàng:</b> ${order.username}</p>
-                    <p style="font-size: 13px; margin-bottom: 4px;"><b>Dịch vụ:</b> ${order.service} (${order.price})</p>
-                    <p style="font-size: 12px; color: var(--text-muted);">Thời gian: ${order.time}</p>
+      bar.innerHTML = `
+        <span>Xin chào, <strong>${profile?.username || currentUser.email}</strong></span>
+        <span class="balance-pill">Ví: ${formatMoney(profile?.balance || 0)}</span>
+        <button class="btn btn-outline" onclick="logoutUser()">Đăng xuất</button>
+      `;
+    }
+
+    function openAuthModal(mode) {
+      authMode = mode;
+      hideMsg("authModalMsg");
+      document.getElementById("authModalTitle").textContent = mode === "login" ? "Đăng nhập" : "Đăng ký tài khoản";
+      document.getElementById("authUsernameGroup").classList.toggle("hidden", mode === "login");
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Đăng nhập" : "Tạo tài khoản";
+      document.getElementById("authModal").classList.add("show");
+    }
+
+    async function submitAuth() {
+      hideMsg("authModalMsg");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const username = document.getElementById("authUsername").value.trim();
+
+      if (!email || !password) {
+        return showMsg("authModalMsg", "Vui lòng nhập đầy đủ email và mật khẩu.");
+      }
+
+      if (authMode === "login") {
+        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) return showMsg("authModalMsg", error.message);
+        closeModal("authModal");
+        showMsg("globalAlert", "Đăng nhập thành công!", "success");
+      } else {
+        const { error } = await sbClient.auth.signUp({
+          email,
+          password,
+          options: { data: { username: username || email.split("@")[0] } }
+        });
+        if (error) return showMsg("authModalMsg", error.message);
+        closeModal("authModal");
+        showMsg("globalAlert", "Đăng ký thành công! Hãy kiểm tra email (nếu có bật xác nhận) hoặc đăng nhập ngay.", "success");
+      }
+    }
+
+    async function logoutUser() {
+      await sbClient.auth.signOut();
+      showMsg("globalAlert", "Đã đăng xuất.", "success");
+    }
+
+    async function loadBanner() {
+      const { data } = await sbClient
+        .from("announcements")
+        .select("banner_title, banner_subtitle")
+        .eq("is_active", true)
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+      if (data && data.length > 0) {
+        if (data[0].banner_title) document.getElementById("bannerTitle").textContent = data[0].banner_title;
+        if (data[0].banner_subtitle) document.getElementById("bannerSubtitle").textContent = data[0].banner_subtitle;
+      }
+    }
+
+    async function loadServices() {
+      const container = document.getElementById("servicesContainer");
+      const { data, error } = await sbClient
+        .from("services")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        container.innerHTML = `<div class="panel">Chưa tải được dịch vụ: ${error.message}</div>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = `<div class="panel">Hiện chưa có dịch vụ nào trên hệ thống. Hãy thêm dịch vụ trong bảng <strong>services</strong> trên Supabase.</div>`;
+        return;
+      }
+
+      const categories = ["CÀY LEVEL", "CÀY MASTERY", "CÀY ITEM"];
+      let html = "";
+
+      categories.forEach((cat) => {
+        const items = data.filter((s) => s.category === cat);
+        if (items.length === 0) return;
+
+        html += `<h2 class="section-title">${cat}</h2><div class="grid">`;
+        items.forEach((srv) => {
+          html += `
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <div class="card-title">${srv.name}</div>
+                  <div class="card-desc">${srv.description || ""}</div>
                 </div>
-            `).join('');
-        }
-    </script>
+                <div class="price">${formatMoney(srv.price)}</div>
+              </div>
+              <button class="btn btn-primary" onclick='openOrderModal(${JSON.stringify(srv).replace(/'/g, "&#39;")})'>Đặt đơn</button>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openOrderModal(service) {
+      if (!currentUser) {
+        openAuthModal("login");
+        showMsg("authModalMsg", "Bạn cần đăng nhập để đặt đơn hàng.");
+        return;
+      }
+      selectedService = service;
+      hideMsg("orderModalMsg");
+      document.getElementById("orderServiceInfo").textContent = `${service.name} — ${formatMoney(service.price)}`;
+      document.getElementById("orderModal").classList.add("show");
+    }
+
+    async function submitOrder() {
+      if (!selectedService) return;
+      hideMsg("orderModalMsg");
+
+      const robloxUser = document.getElementById("orderRobloxUser").value.trim();
+      const contact = document.getElementById("orderContact").value.trim();
+      const qty = parseInt(document.getElementById("orderQty").value, 10) || 1;
+      const note = document.getElementById("orderNote").value.trim();
+      const payWithBalance = document.getElementById("payWithBalance").checked;
+
+      if (!robloxUser || !contact) {
+        return showMsg("orderModalMsg", "Vui lòng nhập tên Roblox và thông tin liên hệ.");
+      }
+
+      const btn = document.getElementById("btnConfirmOrder");
+      btn.disabled = true;
+      btn.textContent = "Đang xử lý...";
+
+      const { data, error } = await sbClient.rpc("create_secure_order", {
+        p_roblox_username: robloxUser,
+        p_contact_info: contact,
+        p_note: note,
+        p_items: [{ service_id: selectedService.id, quantity: qty }],
+        p_pay_with_balance: payWithBalance
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Xác nhận đặt đơn";
+
+      if (error) {
+        return showMsg("orderModalMsg", error.message);
+      }
+
+      closeModal("orderModal");
+      await refreshUserUI();
+      await loadMyOrders();
+      showMsg("globalAlert", `Đặt đơn thành công! Mã đơn của bạn: ${data.order_code} (${formatMoney(data.total_price)})`, "success");
+    }
+
+    async function lookupOrderByCode() {
+      const code = document.getElementById("lookupCodeInput").value.trim().toUpperCase();
+      const box = document.getElementById("lookupResult");
+      if (!code) return;
+
+      const { data, error } = await sbClient
+        .from("orders")
+        .select("order_code, roblox_username, total_price, status, admin_note, created_at")
+        .eq("order_code", code)
+        .single();
+
+      if (error || !data) {
+        box.innerHTML = `<div class="order-item">Không tìm thấy đơn hàng với mã <strong>${code}</strong> (hoặc đơn thuộc tài khoản khác).</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="order-item">
+          <div><strong>Mã đơn:</strong> ${data.order_code} — <strong>Trạng thái:</strong> ${data.status}</div>
+          <div><strong>Roblox:</strong> ${data.roblox_username} | <strong>Tổng tiền:</strong> ${formatMoney(data.total_price)}</div>
+          ${data.admin_note ? `<div><strong>Ghi chú từ shop:</strong> ${data.admin_note}</div>` : ""}
+        </div>
+      `;
+    }
+
+    async function loadMyOrders() {
+      const el = document.getElementById("myOrdersList");
+      if (!currentUser) {
+        el.innerHTML = "Đăng nhập để xem lịch sử đơn hàng của bạn.";
+        return;
+      }
+
+      const { data, error } = await sbClient
+        .from("orders")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        el.innerHTML = `Lỗi tải đơn hàng: ${error.message}`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        el.innerHTML = "Bạn chưa có đơn hàng nào.";
+        return;
+      }
+
+      el.innerHTML = data.map((o) => `
+        <div class="order-item">
+          <div><strong>${o.order_code}</strong> • Trạng thái: <strong>${o.status}</strong></div>
+          <div>Roblox: ${o.roblox_username} • Tổng tiền: <strong>${formatMoney(o.total_price)}</strong></div>
+          ${o.admin_note ? `<div style="color:#f59e0b;">Phản hồi shop: ${o.admin_note}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    async function submitDepositRequest() {
+      if (!currentUser) {
+        openAuthModal("login");
+        showMsg("authModalMsg", "Vui lòng đăng nhập để gửi yêu cầu nạp tiền.");
+        return;
+      }
+
+      const amount = parseInt(document.getElementById("depositAmount").value, 10);
+      const note = document.getElementById("depositNote").value.trim();
+
+      if (!amount || amount <= 0) {
+        return showMsg("globalAlert", "Vui lòng nhập số tiền nạp hợp lệ.", "error");
+      }
+
+      const { error } = await sbClient.from("transactions").insert({
+        user_id: currentUser.id,
+        amount,
+        transaction_type: "Nạp tiền",
+        note: note || "Yêu cầu nạp tiền",
+        status: "Chờ duyệt"
+      });
+
+      if (error) {
+        return showMsg("globalAlert", `Lỗi gửi yêu cầu: ${error.message}`, "error");
+      }
+
+      document.getElementById("depositAmount").value = "";
+      document.getElementById("depositNote").value = "";
+      await loadTransactions();
+      showMsg("globalAlert", "Đã gửi yêu cầu nạp tiền! Vui lòng chờ duyệt.", "success");
+    }
+
+    async function loadTransactions() {
+      const el = document.getElementById("transactionsList");
+      if (!currentUser) {
+        el.innerHTML = "Đăng nhập để xem lịch sử nạp/trừ tiền.";
+        return;
+      }
+
+      const { data, error } = await sbClient
+        .from("transactions")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        el.innerHTML = "Chưa có giao dịch nào.";
+        return;
+      }
+
+      el.innerHTML = data.map((t) => `
+        <div class="order-item">
+          <div><strong>${t.transaction_type}</strong>: <strong>${formatMoney(Math.abs(t.amount))}</strong> (${t.status})</div>
+          ${t.note ? `<div style="color:#a1a1aa;">${t.note}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    initApp();
+  </script>
 </body>
 </html>
