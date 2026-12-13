@@ -807,3 +807,659 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TRIỀU ROBLOX - Shop Cày Thuê Game Roblox Chuyên Nghiệp</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Thông báo shop -->
+  <div class="announcement-bar" id="shopAnnouncement">
+    <strong>THÔNG BÁO:</strong> Hệ thống cày thuê Blox Fruits an toàn 100% — Tuyệt đối KHÔNG yêu cầu mật khẩu Roblox!
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo">TRIỀU <span>ROBLOX</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Trang chủ</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#pricing">Bảng giá</a>
+        <a href="#guide">Hướng dẫn</a>
+        <a href="#contact">Liên hệ</a>
+        <a href="admin.html" id="adminNavLink" style="display:none; color:#ff4d67;">QUẢN TRỊ ADMIN</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="btnOpenCart">
+          Giỏ hàng (<span id="cartCount">0</span>)
+        </button>
+
+        <!-- Khi chưa đăng nhập -->
+        <div id="guestActions" style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="openAuthModal('login')">ĐĂNG NHẬP</button>
+          <button class="btn btn-red btn-sm" onclick="openAuthModal('register')">ĐĂNG KÝ</button>
+        </div>
+
+        <!-- Khi đã đăng nhập -->
+        <div id="userActions" style="display:none; align-items:center; gap:6px;">
+          <button class="btn btn-red btn-sm" id="btnOpenProfile">Hồ sơ (<span id="navBalance">0đ</span>)</button>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner lớn -->
+  <section class="hero" id="home">
+    <div class="hero-tag">UY TÍN • TỐC ĐỘ • KHÔNG CẦN MẬT KHẨU</div>
+    <h1 id="heroTitle">TRIỀU ROBLOX • CÀY THUÊ CHUYÊN NGHIỆP</h1>
+    <p id="heroSubtitle">
+      Cung cấp dịch vụ cày Level, Mastery và săn Item hiếm Blox Fruits giá rẻ, minh bạch tiến độ và bảo mật tài khoản tuyệt đối.
+    </p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <a href="#services" class="btn btn-red">ĐẶT DỊCH VỤ NGAY</a>
+      <button class="btn btn-outline" onclick="openLookupModal()">TRA CỨU MÃ ĐƠN HÀNG</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-pill"><strong>100%</strong> An toàn tài khoản</div>
+      <div class="stat-pill"><strong>24/7</strong> Cập nhật trạng thái</div>
+      <div class="stat-pill"><strong>0đ</strong> Phí ẩn phát sinh</div>
+    </div>
+  </section>
+
+  <!-- Danh sách dịch vụ -->
+  <section class="container" id="services">
+    <div class="section-header">
+      <h2>Dịch Vụ Nổi Bật & Danh Mục</h2>
+    </div>
+
+    <!-- Tìm kiếm & Bộ lọc -->
+    <div class="filter-bar">
+      <input type="text" id="serviceSearch" class="search-input" placeholder="Tìm dịch vụ (ví dụ: CDK, Level 1-MAX, Mastery...)">
+      <div class="category-pills" id="categoryFilters">
+        <button class="cat-pill active" data-cat="ALL">Tất cả</button>
+        <button class="cat-pill" data-cat="CÀY LEVEL">Cày Level</button>
+        <button class="cat-pill" data-cat="CÀY MASTERY">Cày Mastery</button>
+        <button class="cat-pill" data-cat="CÀY ITEM">Cày Item</button>
+      </div>
+    </div>
+
+    <div id="servicesContainer">
+      <p style="color:var(--text-gray);">Đang tải danh sách dịch vụ từ máy chủ...</p>
+    </div>
+  </section>
+
+  <!-- Bảng giá tổng hợp -->
+  <section class="container" id="pricing">
+    <div class="section-header">
+      <h2>Bảng Giá Niêm Yết Chính Thức</h2>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Danh mục</th>
+            <th>Tên dịch vụ</th>
+            <th>Giá (VNĐ)</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="pricingTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Hướng dẫn & Liên hệ -->
+  <section class="container" id="guide">
+    <div class="grid-2">
+      <div class="panel-card">
+        <h3>HƯỚNG DẪN ĐẶT ĐƠN AN TOÀN</h3>
+        <ol>
+          <li><strong>Đăng ký / Đăng nhập</strong> tài khoản trên TRIỀU ROBLOX để quản lý đơn và số dư.</li>
+          <li>Chọn dịch vụ cày thuê mong muốn và thêm vào <strong>Giỏ hàng</strong>.</li>
+          <li>Nhập chính xác <strong>Tên nhân vật Roblox (Username)</strong> và thông tin liên hệ (Zalo/Facebook).</li>
+          <li><strong>Tuyệt đối không cung cấp mật khẩu Roblox</strong> ở bất kỳ ô nhập liệu nào.</li>
+          <li>Theo dõi trạng thái đơn trực tiếp trong mục <strong>Hồ sơ cá nhân</strong> hoặc <strong>Tra cứu đơn</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="panel-card" id="contact">
+        <h3>THÔNG TIN LIÊN HỆ & HỖ TRỢ</h3>
+        <p style="color:var(--text-gray); font-size:14px; margin-bottom:14px;">
+          Cần hỗ trợ xác nhận đơn hàng, nạp số dư hoặc tư vấn combo cày thuê, vui lòng liên hệ trực tiếp quản trị viên:
+        </p>
+        <ul>
+          <li>Thương hiệu: <strong>TRIỀU ROBLOX</strong></li>
+          <li>Thời gian hỗ trợ: <strong>08:00 – 23:30 hằng ngày</strong></li>
+          <li>Bảo mật: Chỉ giao dịch qua kênh chính thức của shop.</li>
+        </ul>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="https://m.me/" target="_blank" id="contactMessengerBtn" class="btn btn-red">Nhắn Messenger Hỗ Trợ</a>
+          <button class="btn btn-outline" onclick="openLookupModal()">Kiểm tra đơn hàng</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>TRIỀU ROBLOX</strong> — Hệ thống dịch vụ game Roblox chuyên nghiệp.</p>
+    <p style="margin-top:6px;">Website hoạt động độc lập, không liên kết trực tiếp với Roblox Corporation.</p>
+  </footer>
+
+  <!-- Nút nổi Messenger & Lên đầu trang -->
+  <div class="floating-actions">
+    <a href="https://m.me/" target="_blank" id="floatMessenger" class="float-btn messenger" title="Chat Messenger">💬</a>
+    <button class="float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Lên đầu trang">↑</button>
+  </div>
+
+  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ / QUÊN MẬT KHẨU -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="authModalTitle">ĐĂNG NHẬP TÀI KHOẢN</h3>
+        <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      </div>
+
+      <!-- Form Đăng Nhập -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" class="form-control" required placeholder="nhapemail@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input type="password" id="loginPassword" class="form-control" required placeholder="Nhập mật khẩu">
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:13px;">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text-gray);">
+            <input type="checkbox" id="rememberMe" checked> Ghi nhớ đăng nhập
+          </label>
+          <a href="#" onclick="switchAuthView('reset')" style="color:#ff4d67; text-decoration:none;">Quên mật khẩu?</a>
+        </div>
+        <button type="submit" class="btn btn-red" style="width:100%;">ĐĂNG NHẬP</button>
+        <p style="text-align:center; font-size:13px; color:var(--text-gray); margin-top:12px;">
+          Chưa có tài khoản? <a href="#" onclick="switchAuthView('register')" style="color:white; font-weight:700;">Đăng ký ngay</a>
+        </p>
+      </form>
+
+      <!-- Form Đăng Ký -->
+      <form id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label>Tên hiển thị</label>
+          <input type="text" id="regUsername" class="form-control" required placeholder="Ví dụ: TrieuGamer">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" class="form-control" required placeholder="nhapemail@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input type="password" id="regPassword" class="form-control" required minlength="6" placeholder="Tạo mật khẩu">
+        </div>
+        <div class="form-group">
+          <label>Nhập lại mật khẩu</label>
+          <input type="password" id="regPasswordConfirm" class="form-control" required minlength="6" placeholder="Nhập lại mật khẩu">
+        </div>
+        <button type="submit" class="btn btn-red" style="width:100%;">TẠO TÀI KHOẢN</button>
+        <p style="text-align:center; font-size:13px; color:var(--text-gray); margin-top:12px;">
+          Đã có tài khoản? <a href="#" onclick="switchAuthView('login')" style="color:white; font-weight:700;">Đăng nhập</a>
+        </p>
+      </form>
+
+      <!-- Form Quên Mật Khẩu -->
+      <form id="resetForm" style="display:none;">
+        <div class="form-group">
+          <label>Nhập Email đã đăng ký để nhận liên kết đặt lại mật khẩu</label>
+          <input type="email" id="resetEmail" class="form-control" required placeholder="nhapemail@gmail.com">
+        </div>
+        <button type="submit" class="btn btn-red" style="width:100%;">GỬI EMAIL KHÔI PHỤC</button>
+        <p style="text-align:center; font-size:13px; margin-top:12px;">
+          <a href="#" onclick="switchAuthView('login')" style="color:var(--text-gray);">Quay lại đăng nhập</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL GIỎ HÀNG & ĐẶT HÀNG -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-header">
+        <h3>GIỎ HÀNG & ĐẶT DỊCH VỤ</h3>
+        <button class="modal-close" onclick="closeModal('cartModal')">&times;</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:16px 0; padding:12px; background:var(--bg-black); border-radius:8px;">
+        <span>Tổng thanh toán:</span>
+        <strong id="cartTotalPrice" style="font-size:20px; color:#ff3352;">0đ</strong>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label>Tên nhân vật Roblox (Username) * — KHÔNG nhập mật khẩu</label>
+          <input type="text" id="orderRobloxUser" class="form-control" required placeholder="Nhập chính xác tên tài khoản Roblox">
+        </div>
+        <div class="form-group">
+          <label>Email hoặc SĐT Zalo / Facebook liên hệ *</label>
+          <input type="text" id="orderContact" class="form-control" required placeholder="Zalo / Link Facebook để shop báo tiến độ">
+        </div>
+        <div class="form-group">
+          <label>Ghi chú đơn hàng (tùy chọn)</label>
+          <input type="text" id="orderNote" class="form-control" placeholder="Yêu cầu thêm nếu có...">
+        </div>
+        <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="payWithBalance">
+          <label for="payWithBalance" style="margin:0; color:white;">Thanh toán ngay bằng số dư tài khoản</label>
+        </div>
+        <button type="submit" class="btn btn-red" style="width:100%; padding:12px;">XÁC NHẬN ĐẶT HÀNG</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL HỒ SƠ KHÁCH HÀNG -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-header">
+        <h3>HỒ SƠ KHÁCH HÀNG</h3>
+        <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:var(--bg-black); padding:14px; border-radius:10px; margin-bottom:16px;">
+        <div>
+          <div style="font-size:16px; font-weight:800;" id="profUsername">---</div>
+          <div style="font-size:13px; color:var(--text-gray);" id="profEmail">---</div>
+          <div style="font-size:14px; margin-top:4px;">Số dư hiện tại: <strong style="color:#34d399;" id="profBalance">0đ</strong></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-red btn-sm" onclick="switchProfileTab('deposit')">Nạp tiền</button>
+          <button class="btn btn-outline btn-sm" id="btnLogout">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <button class="cat-pill active" onclick="switchProfileTab('orders', this)">Đơn hàng</button>
+        <button class="cat-pill" onclick="switchProfileTab('deposit', this)">Nạp tiền</button>
+        <button class="cat-pill" onclick="switchProfileTab('transactions', this)">Lịch sử giao dịch</button>
+        <button class="cat-pill" onclick="switchProfileTab('edit', this)">Sửa thông tin</button>
+      </div>
+
+      <!-- Tab Đơn hàng -->
+      <div id="profTab-orders" class="prof-tab">
+        <div id="userOrdersList"><p style="color:var(--text-gray);">Đang tải đơn hàng...</p></div>
+      </div>
+
+      <!-- Tab Nạp tiền (Không tạo QR/STK giả) -->
+      <div id="profTab-deposit" class="prof-tab" style="display:none;">
+        <div style="background:#1c1415; border:1px solid var(--red-primary); padding:12px; border-radius:8px; font-size:13px; margin-bottom:14px;">
+          <strong>Lưu ý nạp tiền:</strong> Hệ thống chưa cấu hình cổng thanh toán tự động. Sau khi gửi yêu cầu nạp tiền bên dưới, vui lòng liên hệ trực tiếp Admin để xác minh giao dịch thực tế trước khi cộng số dư.
+        </div>
+        <form id="depositRequestForm">
+          <div class="form-group">
+            <label>Số tiền muốn nạp (VNĐ)</label>
+            <input type="number" id="depositAmount" class="form-control" min="10000" step="5000" required placeholder="Ví dụ: 50000">
+          </div>
+          <div class="form-group">
+            <label>Nội dung / Phương thức thanh toán đã trao đổi với Admin</label>
+            <input type="text" id="depositNote" class="form-control" required placeholder="Ghi rõ thông tin để Admin đối soát">
+          </div>
+          <button type="submit" class="btn btn-red" style="width:100%;">GỬI YÊU CẦU XÁC NHẬN NẠP TIỀN</button>
+        </form>
+      </div>
+
+      <!-- Tab Lịch sử giao dịch -->
+      <div id="profTab-transactions" class="prof-tab" style="display:none;">
+        <div id="userTxList"><p style="color:var(--text-gray);">Đang tải giao dịch...</p></div>
+      </div>
+
+      <!-- Tab Chỉnh sửa thông tin -->
+      <div id="profTab-edit" class="prof-tab" style="display:none;">
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label>Tên hiển thị mới</label>
+            <input type="text" id="editUsernameInput" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-red">LƯU THAY ĐỔI</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TRA CỨU ĐƠN HÀNG -->
+  <div class="modal-backdrop" id="lookupModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>TRA CỨU ĐƠN HÀNG</h3>
+        <button class="modal-close" onclick="closeModal('lookupModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>Nhập mã đơn hàng (Ví dụ: TR-A1B2C3)</label>
+        <input type="text" id="lookupCodeInput" class="form-control" placeholder="TR-XXXXXX">
+      </div>
+      <button class="btn btn-red" style="width:100%;" onclick="lookupOrderByCode()">KIỂM TRA TRẠNG THÁI</button>
+      <div id="lookupResultBox" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
+import { supabase, formatVND } from './config.js';
+
+let allServices = [];
+let currentCategory = 'ALL';
+let cart = []; // Quản lý giỏ hàng trong bộ nhớ phiên làm việc
+let currentUser = null;
+let currentProfile = null;
+
+// Khởi chạy ứng dụng
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadSiteSettings();
+  await loadServices();
+  await checkAuthState();
+  bindEvents();
+});
+
+// 1. Tải thông báo & cấu hình trang chủ từ Supabase
+async function loadSiteSettings() {
+  const { data } = await supabase
+    .from('announcements')
+    .select('*')
+    .eq('is_active', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (data) {
+    document.getElementById('shopAnnouncement').innerHTML = `<strong>${escapeHtml(data.title)}:</strong> ${escapeHtml(data.content)}`;
+    if (data.banner_title) document.getElementById('heroTitle').innerText = data.banner_title;
+    if (data.banner_subtitle) document.getElementById('heroSubtitle').innerText = data.banner_subtitle;
+    if (data.contact_link) {
+      document.getElementById('contactMessengerBtn').href = data.contact_link;
+      document.getElementById('floatMessenger').href = data.contact_link;
+    }
+  }
+}
+
+// 2. Tải danh sách dịch vụ từ Supabase
+async function loadServices() {
+  const { data, error } = await supabase
+    .from('services')
+    .select('*')
+    .eq('is_active', true)
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    document.getElementById('servicesContainer').innerHTML = `<p style="color:#f87171;">Lỗi tải dữ liệu. Vui lòng kiểm tra cấu hình Supabase trong js/config.js.</p>`;
+    return;
+  }
+
+  allServices = data || [];
+  renderServices();
+  renderPricingTable();
+}
+
+function renderServices() {
+  const container = document.getElementById('servicesContainer');
+  const keyword = document.getElementById('serviceSearch').value.trim().toLowerCase();
+
+  const filtered = allServices.filter(s => {
+    const matchCat = currentCategory === 'ALL' || s.category === currentCategory;
+    const matchKey = s.name.toLowerCase().includes(keyword) || (s.description && s.description.toLowerCase().includes(keyword));
+    return matchCat && matchKey;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<p style="color:var(--text-gray);">Không tìm thấy dịch vụ phù hợp.</p>`;
+    return;
+  }
+
+  const categories = ['CÀY LEVEL', 'CÀY MASTERY', 'CÀY ITEM'];
+  let html = '';
+
+  categories.forEach(cat => {
+    const items = filtered.filter(s => s.category === cat);
+    if (items.length > 0) {
+      html += `
+        <div class="category-block">
+          <div class="category-heading">${cat}</div>
+          <div class="service-grid">
+            ${items.map(item => `
+              <div class="service-card">
+                <div>
+                  <span class="service-cat-badge">${escapeHtml(item.category)}</span>
+                  <h3>${escapeHtml(item.name)}</h3>
+                  <p>${escapeHtml(item.description || 'Dịch vụ cày thuê an toàn, không cần mật khẩu Roblox.')}</p>
+                </div>
+                <div class="service-footer">
+                  <span class="service-price">${formatVND(item.price)}</span>
+                  <button class="btn btn-red btn-sm" onclick="window.addToCart('${item.id}')">+ Thêm giỏ</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+  });
+
+  container.innerHTML = html;
+}
+
+function renderPricingTable() {
+  const tbody = document.getElementById('pricingTableBody');
+  tbody.innerHTML = allServices.map(s => `
+    <tr>
+      <td><span class="service-cat-badge" style="margin:0;">${escapeHtml(s.category)}</span></td>
+      <td><strong>${escapeHtml(s.name)}</strong></td>
+      <td style="color:#ff3352; font-weight:800;">${formatVND(s.price)}</td>
+      <td><button class="btn btn-red btn-sm" onclick="window.addToCart('${s.id}')">Đặt ngay</button></td>
+    </tr>
+  `).join('');
+}
+
+// 3. Hệ thống Auth thực tế với Supabase
+async function checkAuthState() {
+  const { data: { session } } = await supabase.auth.getSession();
+  handleSessionChange(session);
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    handleSessionChange(session);
+  });
+}
+
+async function handleSessionChange(session) {
+  currentUser = session?.user || null;
+  if (currentUser) {
+    document.getElementById('guestActions').style.display = 'none';
+    document.getElementById('userActions').style.display = 'flex';
+    await fetchUserProfile();
+  } else {
+    currentProfile = null;
+    document.getElementById('guestActions').style.display = 'flex';
+    document.getElementById('userActions').style.display = 'none';
+    document.getElementById('adminNavLink').style.display = 'none';
+  }
+}
+
+async function fetchUserProfile() {
+  if (!currentUser) return;
+  const { data } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', currentUser.id)
+    .single();
+
+  if (data) {
+    currentProfile = data;
+    document.getElementById('navBalance').innerText = formatVND(data.balance);
+    document.getElementById('profUsername').innerText = data.username;
+    document.getElementById('profEmail').innerText = data.email;
+    document.getElementById('profBalance').innerText = formatVND(data.balance);
+    document.getElementById('editUsernameInput').value = data.username;
+
+    if (data.role === 'ADMIN') {
+      document.getElementById('adminNavLink').style.display = 'inline-block';
+    }
+  }
+}
+
+// 4. Giỏ hàng & Đặt hàng an toàn qua RPC
+window.addToCart = (serviceId) => {
+  const service = allServices.find(s => s.id === serviceId);
+  if (!service) return;
+
+  const existing = cart.find(c => c.service_id === serviceId);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      service_id: service.id,
+      name: service.name,
+      price: service.price,
+      quantity: 1
+    });
+  }
+  updateCartUI();
+  openModal('cartModal');
+};
+
+window.updateCartQty = (serviceId, delta) => {
+  const idx = cart.findIndex(c => c.service_id === serviceId);
+  if (idx === -1) return;
+  cart[idx].quantity += delta;
+  if (cart[idx].quantity <= 0) {
+    cart.splice(idx, 1);
+  }
+  updateCartUI();
+};
+
+function updateCartUI() {
+  const totalCount = cart.reduce((sum, i) => sum + i.quantity, 0);
+  const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+
+  document.getElementById('cartCount').innerText = totalCount;
+  document.getElementById('cartTotalPrice').innerText = formatVND(totalPrice);
+
+  const listEl = document.getElementById('cartItemsList');
+  if (cart.length === 0) {
+    listEl.innerHTML = `<p style="color:var(--text-gray); text-align:center; padding:16px 0;">Giỏ hàng đang trống.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <div style="font-weight:700; font-size:14px;">${escapeHtml(item.name)}</div>
+        <div style="color:#ff3352; font-size:13px;">${formatVND(item.price)} x ${item.quantity}</div>
+      </div>
+      <div class="qty-controls">
+        <button type="button" class="qty-btn" onclick="window.updateCartQty('${item.service_id}', -1)">-</button>
+        <span>${item.quantity}</span>
+        <button type="button" class="qty-btn" onclick="window.updateCartQty('${item.service_id}', 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 5. Sự kiện Form & Tương tác
+function bindEvents() {
+  // Tìm kiếm & lọc danh mục
+  document.getElementById('serviceSearch').addEventListener('input', renderServices);
+  document.querySelectorAll('#categoryFilters .cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#categoryFilters .cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.dataset.cat;
+      renderServices();
+    });
+  });
+
+  // Mở giỏ hàng
+  document.getElementById('btnOpenCart').addEventListener('click', () => {
+    updateCartUI();
+    openModal('cartModal');
+  });
+
+  // Mở hồ sơ
+  document.getElementById('btnOpenProfile').addEventListener('click', async () => {
+    await fetchUserProfile();
+    await loadUserOrders();
+    await loadUserTransactions();
+    openModal('profileModal');
+  });
+
+  // Đăng nhập
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      alert('Đăng nhập thất bại: ' + error.message);
+      return;
+    }
+    closeModal('authModal');
+  });
+
+  // Đăng ký
+  document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('regUsername').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('regPasswordConfirm').value;
+
+    if (password !== confirm) {
+      alert('Mật khẩu nhập lại không khớp!');
+      return;
+    }
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { username } }
+    });
+
+    if (error) {
+      alert('Đăng ký thất bại: ' + error.message);
+      return;
+    }
+    alert('Đăng ký thành công! Bạn đã được đăng nhập tự động.');
+    closeModal('authModal');
+  });
+
+  // Quên mật khẩu
+  document.getElementById('resetForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('resetEmail').value.trim();
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    if (error) {
+      alert('Lỗi: ' + error.message);
+    } else {
+      alert('Đã gửi email khôi phục mật khẩu. Vui lòng kiểm tra hộp thư!');
+      switchAuthView('login');
+    }
+  });
+
+  // Đăng xuất
+  document.getElementById('btnLogout').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    closeModal('profileModal');
+  });
+
+  // Đặt hàng qua Server RPC (Tính tiền phía server)
+  document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!currentUser) {
