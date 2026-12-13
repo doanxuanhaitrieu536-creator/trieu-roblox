@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TRIỀU ROBLOX - Shop Cày Thuê Uy Tín</title>
+    <style>
+        :root {
+            --primary: #e60023;
+            --primary-dark: #b3001b;
+            --bg-dark: #0d0d0d;
+            --card-bg: #18181b;
+            --border-color: #27272a;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a0005 0%, #0d0d0d 100%);
+            border-bottom: 2px solid var(--primary);
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .badge-safe {
+            background: rgba(230, 0, 35, 0.15);
+            border: 1px solid var(--primary);
+            color: #ff4d67;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        /* Banner */
+        .hero {
+            padding: 24px 16px;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(230,0,35,0.2) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .security-note {
+            background: #1f1214;
+            border-left: 4px solid var(--primary);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            text-align: left;
+            color: #fca5a5;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: var(--card-bg);
+            padding: 6px;
+            margin: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            gap: 6px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            padding: 0 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-view {
+            display: none;
+        }
+
+        .section-view.active {
+            display: block;
+        }
+
+        /* Service Categories */
+        .category-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 20px 0 12px;
+            padding-left: 10px;
+            border-left: 4px solid var(--primary);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: border-color 0.2s;
+        }
+
+        .service-card:active {
+            border-color: var(--primary);
+        }
+
+        .service-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .service-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .service-action {
+            text-align: right;
+            min-width: 95px;
+        }
+
+        .price {
+            display: block;
+            font-size: 17px;
+            font-weight: 800;
+            color: #ff4d67;
+            margin-bottom: 6px;
+        }
+
+        .btn-order {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-order:active {
+            background: var(--primary-dark);
+            transform: scale(0.97);
+        }
+
+        /* Guide & Contact Box */
+        .info-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .info-box ol {
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .info-box li {
+            margin-bottom: 6px;
+        }
+
+        .contact-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #ffffff;
+            color: #0d0d0d;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        /* Order Lookup Section */
+        .lookup-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: #0d0d0d;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .order-result-card {
+            margin-top: 16px;
+            background: #121215;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--primary);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .code-display {
+            background: #0d0d0d;
+            border: 1px dashed var(--primary);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        .code-display strong {
+            font-size: 20px;
+            color: #ff4d67;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TRIỀU <span>ROBLOX</span></div>
+        <div class="badge-safe">KHÔNG CẦN MẬT KHẨU</div>
+    </header>
+
+    <div class="hero">
+        <h1>DỊCH VỤ CÀY THUÊ BLOX FRUITS</h1>
+        <p>Nhanh chóng • An toàn tuyệt đối • Hỗ trợ 24/7</p>
+        <div class="security-note">
+            <strong>Lưu ý bảo mật:</strong> Shop chỉ cần <b>Tên hiển thị / Username Roblox</b> để kết bạn hoặc kéo cày chung. Tuyệt đối <b>KHÔNG</b> yêu cầu mật khẩu tài khoản!
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('services', this)">BẢNG GIÁ DỊCH VỤ</button>
+        <button class="tab-btn" onclick="switchTab('lookup', this)">TRA CỨU ĐƠN HÀNG</button>
+    </div>
+
+    <div class="container">
+        <!-- TAB 1: DỊCH VỤ -->
+        <div id="services" class="section-view active">
+            
+            <div class="category-title">Cày Item Hiếm</div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày CDK (Cursed Dual Katana)</h3>
+                        <p>Hoàn thành full nhiệm vụ lấy song kiếm</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">35.000đ</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày CDK', '35.000đ')">Đặt đơn</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày Tam Kiếm (TTK)</h3>
+                        <p>Săn đủ 3 thanh kiếm huyền thoại</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">35.000đ</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày Tam Kiếm', '35.000đ')">Đặt đơn</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày SGT (Soul Guitar)</h3>
+                        <p>Giải đố & nguyên liệu lấy đàn Soul Guitar</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">15.000đ</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày SGT (Soul Guitar)', '15.000đ')">Đặt đơn</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày Kiếm Yama</h3>
+                        <p>Đủ điều kiện săn Elite & rút kiếm Yama</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">15.000đ</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày Kiếm Yama', '15.000đ')">Đặt đơn</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày Kiếm Tushita</h3>
+                        <p>Thắp đuốc giải đố & hạ boss lấy Tushita</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">20.000đ</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày Kiếm Tushita', '20.000đ')">Đặt đơn</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-title">Cày Mastery (Thông Thạo)</div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày Mastery 1 – Full Skill</h3>
+                        <p>Mở khóa toàn bộ chiêu thức vũ khí/trái</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">20.000đ</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày Mastery 1 - Full Skill', '20.000đ')">Đặt đơn</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày Mastery 1 – 600</h3>
+                        <p>Đạt mốc thông thạo tối đa 600</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">30.000đ</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày Mastery 1 - 600', '30.000đ')">Đặt đơn</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-title">Cày Level & Yêu Cầu Riêng</div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-info">
+                        <h3>Cày Level / Combo Theo Yêu Cầu</h3>
+                        <p>Nhắn tin trực tiếp để báo giá theo mốc level</p>
+                    </div>
+                    <div class="service-action">
+                        <span class="price">Thỏa thuận</span>
+                        <button class="btn-order" onclick="openOrderModal('Cày Level / Combo Riêng', 'Báo giá sau')">Đặt đơn</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hướng dẫn & Liên hệ -->
+            <div class="info-box">
+                <h3>HƯỚNG DẪN ĐẶT ĐƠN</h3>
+                <ol>
+                    <li>Chọn gói dịch vụ bạn muốn cày và bấm <b>Đặt đơn</b>.</li>
+                    <li>Nhập chính xác <b>Tên nhân vật Roblox</b> (không nhập mật khẩu).</li>
+                    <li>Sao chép <b>Mã đơn hàng</b> hệ thống vừa tạo.</li>
+                    <li>Gửi mã đơn cho chủ shop để xác nhận thanh toán và bắt đầu cày.</li>
+                </ol>
+                <a href="https://github.com/doanxuanhaitrieu536-creator" target="_blank" class="contact-btn">LIÊN HỆ CHỦ SHOP TRIỀU ROBLOX</a>
+            </div>
+        </div>
+
+        <!-- TAB 2: TRA CỨU ĐƠN HÀNG -->
+        <div id="lookup" class="section-view">
+            <div class="lookup-box">
+                <h3 style="margin-bottom: 12px;">KIỂM TRA TRẠNG THÁI ĐƠN</h3>
+                <div class="form-group">
+                    <label>Nhập Mã đơn hàng hoặc Tên Roblox của bạn:</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Ví dụ: TR-8492 hoặc TenRoblox">
+                </div>
+                <button class="btn-order" style="padding: 12px; font-size: 15px;" onclick="searchOrder()">TRA CỨU NGAY</button>
+
+                <div id="lookupResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ĐẶT ĐƠN -->
+    <div id="orderModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">ĐẶT DỊCH VỤ</h3>
+                <button class="close-btn" onclick="closeOrderModal()">&times;</button>
+            </div>
+
+            <div id="orderFormStep">
+                <p style="font-size: 14px; margin-bottom: 12px; color: var(--text-muted);">
+                    Gói đã chọn: <strong id="selectedServiceText" style="color: white;"></strong> (<span id="selectedPriceText" style="color: #ff4d67;"></span>)
+                </p>
+                <div class="form-group">
+                    <label>Tên tài khoản Roblox (Username):</label>
+                    <input type="text" id="robloxUsername" class="form-control" placeholder="Nhập chính xác tên nhân vật...">
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú thêm (Link Zalo/FB liên hệ):</label>
+                    <input type="text" id="orderNote" class="form-control" placeholder="SĐT Zalo hoặc tên Facebook của bạn">
+                </div>
+                <button class="btn-order" style="padding: 12px; font-size: 15px;" onclick="submitOrder()">XÁC NHẬN TẠO ĐƠN</button>
+            </div>
+
+            <div id="orderSuccessStep" style="display: none; text-align: center;">
+                <p style="color: var(--success); font-weight: 700; font-size: 16px;">TẠO ĐƠN HÀNG THÀNH CÔNG!</p>
+                <div class="code-display">
+                    <div style="font-size: 12px; color: var(--text-muted);">MÃ ĐƠN HÀNG CỦA BẠN</div>
+                    <strong id="generatedCode">TR-0000</strong>
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                    Hãy chụp màn hình hoặc sao chép mã đơn này gửi cho <b>TRIỀU ROBLOX</b> để được xử lý ngay.
+                </p>
+                <button class="btn-order" style="padding: 12px;" onclick="copyOrderCode()">SAO CHÉP MÃ ĐƠN</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentService = '';
+        let currentPrice = '';
+
+        // Chuyển Tab
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+            if (tabId === 'lookup') {
+                renderSavedOrders();
+            }
+        }
+
+        // Mở bảng đặt đơn
+        function openOrderModal(service, price) {
+            currentService = service;
+            currentPrice = price;
+            document.getElementById('selectedServiceText').innerText = service;
+            document.getElementById('selectedPriceText').innerText = price;
+            document.getElementById('robloxUsername').value = '';
+            document.getElementById('orderNote').value = '';
+            document.getElementById('orderFormStep').style.display = 'block';
+            document.getElementById('orderSuccessStep').style.display = 'none';
+            document.getElementById('orderModal').classList.add('show');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('show');
+        }
+
+        // Tạo mã đơn & lưu vào trình duyệt
+        function submitOrder() {
+            const username = document.getElementById('robloxUsername').value.trim();
+            const note = document.getElementById('orderNote').value.trim();
+
+            if (!username) {
+                alert('Vui lòng nhập Tên tài khoản Roblox của bạn!');
+                return;
+            }
+
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const orderCode = 'TR-' + randomNum;
+
+            const newOrder = {
+                code: orderCode,
+                username: username,
+                service: currentService,
+                price: currentPrice,
+                note: note || 'Không có',
+                status: 'Đang chờ xác nhận',
+                time: new Date().toLocaleString('vi-VN')
+            };
+
+            let orders = JSON.parse(localStorage.getItem('trieu_roblox_orders') || '[]');
+            orders.unshift(newOrder);
+            localStorage.setItem('trieu_roblox_orders', JSON.stringify(orders));
+
+            document.getElementById('generatedCode').innerText = orderCode;
+            document.getElementById('orderFormStep').style.display = 'none';
+            document.getElementById('orderSuccessStep').style.display = 'block';
+        }
+
+        function copyOrderCode() {
+            const code = document.getElementById('generatedCode').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Đã sao chép mã đơn: ' + code);
+            });
+        }
+
+        // Tra cứu đơn hàng
+        function searchOrder() {
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+            renderSavedOrders(keyword);
+        }
+
+        function renderSavedOrders(keyword = '') {
+            const container = document.getElementById('lookupResults');
+            const orders = JSON.parse(localStorage.getItem('trieu_roblox_orders') || '[]');
+
+            const filtered = keyword 
+                ? orders.filter(o => o.code.toLowerCase().includes(keyword) || o.username.toLowerCase().includes(keyword))
+                : orders;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-muted); font-size: 13px; margin-top: 14px; text-align: center;">Chưa tìm thấy đơn hàng nào khớp thông tin.</p>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(order => `
+                <div class="order-result-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: #ff4d67; font-size: 16px;">${order.code}</strong>
+                        <span class="status-badge">${order.status}</span>
+                    </div>
+                    <p style="font-size: 13px; margin-bottom: 4px;"><b>Khách hàng:</b> ${order.username}</p>
+                    <p style="font-size: 13px; margin-bottom: 4px;"><b>Dịch vụ:</b> ${order.service} (${order.price})</p>
+                    <p style="font-size: 12px; color: var(--text-muted);">Thời gian: ${order.time}</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
