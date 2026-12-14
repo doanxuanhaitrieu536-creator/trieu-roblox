@@ -9,14 +9,14 @@
     :root {
       --bg: #ffffff;
       --surface: #ffffff;
-      --surface-soft: #fff5f5;
-      --text: #111111;
-      --muted: #555555;
+      --tint: #fff6f6;
+      --ink: #141414;
+      --sub: #595959;
       --red: #d91b24;
-      --red-dark: #a61118;
-      --border: #e7d8d8;
-      --shadow: 0 6px 18px rgba(17, 17, 17, 0.06);
-      --radius: 12px;
+      --red-hover: #b11119;
+      --line: #eadcdc;
+      --shadow: 0 8px 22px rgba(20, 20, 20, 0.06);
+      --radius: 14px;
     }
 
     * {
@@ -29,14 +29,13 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 76px;
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 82px;
       overflow-x: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; color: var(--text); }
+    button, input, select, textarea { font: inherit; color: var(--ink); }
 
     .btn {
       display: inline-flex;
@@ -44,52 +43,65 @@
       justify-content: center;
       gap: 6px;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px 14px;
-      font-weight: 600;
       font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-red:hover { background: var(--red-dark); }
-    .btn-outline { background: #fff; color: var(--red); border-color: var(--red); }
-    .btn-outline:hover { background: var(--surface-soft); }
-    .btn-ghost { background: #f7f7f7; color: var(--text); border-color: #e5e5e5; }
-    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(217, 27, 36, 0.22);
+    }
+    .btn-red:hover { background: var(--red-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--red);
+      border-color: var(--red);
+    }
+    .btn-outline:hover { background: var(--tint); }
+    .btn-soft {
+      background: #f7f7f7;
+      color: var(--ink);
+      border-color: #e6e6e6;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 14px;
+      transition: transform 0.16s ease, box-shadow 0.18s ease;
     }
 
-    .badge {
+    .tag {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
-      background: var(--surface-soft);
+      font-weight: 800;
+      background: var(--tint);
       color: var(--red);
-      border: 1px solid #f4c7c9;
+      border: 1px solid #f4c8cb;
     }
 
     .price { color: var(--red); font-weight: 800; }
 
     /* HEADER */
-    .header {
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--red);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
-    .header-inner {
+    .topbar-inner {
       max-width: 1200px;
       margin: 0 auto;
       padding: 10px 14px;
@@ -99,62 +111,61 @@
       flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--red);
-      letter-spacing: 0.3px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
     }
-    .brand-mark {
+    .brand-badge {
       background: var(--red);
       color: #fff;
       padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      letter-spacing: 0.4px;
     }
-    .search-box {
-      flex: 1 1 200px;
-      min-width: 140px;
+    .search-wrap {
+      flex: 1 1 180px;
+      min-width: 130px;
       display: flex;
       align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
       background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 6px 10px;
     }
-    .search-box input {
+    .search-wrap input {
       width: 100%;
       border: 0;
       background: transparent;
       outline: none;
       font-size: 14px;
     }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 7px; }
     .icon-btn {
       position: relative;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: #fff;
       border-radius: 10px;
       padding: 8px 10px;
       cursor: pointer;
       font-weight: 700;
     }
-    .dot-count {
+    .badge-num {
       position: absolute;
-      top: -4px;
-      right: -4px;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
       background: var(--red);
       color: #fff;
       font-size: 10px;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 999px;
       display: none;
       align-items: center;
       justify-content: center;
@@ -162,315 +173,344 @@
     }
 
     /* DESKTOP NAV */
-    .desktop-nav {
+    .desk-nav {
       display: none;
-      border-top: 1px solid #f2e6e6;
+      border-top: 1px solid #f3e8e8;
       background: #fff;
     }
-    .desktop-nav-inner {
+    .desk-nav-inner {
       max-width: 1200px;
       margin: 0 auto;
       padding: 6px 14px;
       display: flex;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
     }
-    .nav-pill {
+    .nav-btn {
       white-space: nowrap;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
       border: 1px solid transparent;
       background: transparent;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .nav-pill.active, .nav-pill:hover {
-      background: var(--surface-soft);
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--tint);
       color: var(--red);
       border-color: #f3c4c7;
     }
 
-    /* DRAWER MENU */
-    .drawer-backdrop {
+    /* DRAWER */
+    .drawer-bg {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.45);
       z-index: 60;
       display: none;
     }
-    .drawer-backdrop.open { display: block; }
+    .drawer-bg.open { display: block; }
     .drawer {
-      width: 290px;
+      width: 286px;
       max-width: 84vw;
       height: 100%;
       background: #fff;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       overflow-y: auto;
     }
-    .drawer-item {
+    .drawer-link {
       width: 100%;
       text-align: left;
       padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid #f1e4e4;
+      border: 1px solid #f2e5e5;
       background: #fff;
       font-weight: 700;
       cursor: pointer;
     }
-    .drawer-item.active {
+    .drawer-link.active {
       background: var(--red);
       color: #fff;
       border-color: var(--red);
     }
 
-    /* MAIN */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-    .section { margin-bottom: 20px; }
-    .section-head {
+    /* MAIN & SECTIONS */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 14px; }
+    .block { margin-bottom: 22px; }
+    .block-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
       border-left: 4px solid var(--red);
       padding-left: 10px;
     }
-    .section-title { font-size: 17px; font-weight: 800; }
+    .block-title { font-size: 17px; font-weight: 900; }
 
-    /* HERO & SUB BANNERS */
-    .hero-box {
-      background: linear-gradient(120deg, var(--red) 0%, #9e0e15 100%);
-      color: #fff;
+    /* SLIDER & MINI BANNERS */
+    .slider {
+      position: relative;
       border-radius: var(--radius);
-      padding: 20px;
+      overflow: hidden;
+      background: linear-gradient(125deg, var(--red) 0%, #9b0c13 100%);
+      color: #fff;
+      padding: 22px 18px;
       box-shadow: var(--shadow);
+      min-height: 168px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .hero-box h1 { font-size: 22px; font-weight: 900; }
-    .hero-box p { font-size: 14px; opacity: 0.95; max-width: 680px; }
-    .sub-banners {
+    .slider h1 { font-size: 21px; font-weight: 900; }
+    .slider p { font-size: 13.5px; opacity: 0.95; max-width: 660px; }
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 0;
+      cursor: pointer;
+    }
+    .dot.active { width: 20px; background: #fff; }
+
+    .mini-banners {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
       margin-top: 10px;
     }
-    .sub-banner {
-      border: 1px solid var(--border);
+    .mini-banner {
+      background: #fff;
+      border: 1px solid var(--line);
       border-left: 4px solid var(--red);
       border-radius: var(--radius);
-      padding: 12px 14px;
-      background: #fff;
+      padding: 13px 14px;
       box-shadow: var(--shadow);
+      cursor: pointer;
     }
 
-    /* GRIDS - 2 CỘT TRÊN ĐIỆN THOẠI */
+    /* 2 CỘT TRÊN MOBILE */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
-    .grid-auto {
+    .grid-prod {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    .service-card {
+    .prod-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .service-card:hover {
+    .prod-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(217, 27, 36, 0.1);
+      box-shadow: 0 12px 24px rgba(217, 27, 36, 0.1);
     }
     .thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
-      border-radius: 9px;
-      background: var(--surface-soft);
-      border: 1px solid #f2d8da;
+      border-radius: 10px;
+      background: var(--tint);
+      border: 1px solid #f3d7d9;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--red);
-      text-align: center;
       padding: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* FORMS & TABLES */
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .field label { font-size: 13px; font-weight: 700; }
-    .input, .select, .textarea {
+    .field label { font-size: 13px; font-weight: 800; }
+    .ctrl {
       width: 100%;
-      border: 1px solid #d9c8c8;
-      border-radius: 10px;
+      border: 1px solid #decaca;
+      border-radius: 11px;
       padding: 10px 12px;
       background: #fff;
       font-size: 14px;
     }
-    .input:focus, .select:focus, .textarea:focus {
-      outline: none;
-      border-color: var(--red);
-    }
+    .ctrl:focus { outline: none; border-color: var(--red); }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
+    .tbl-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
       padding: 9px 10px;
-      border-bottom: 1px solid #efe3e3;
+      border-bottom: 1px solid #f0e4e4;
       text-align: left;
       white-space: nowrap;
     }
-    th { background: var(--surface-soft); font-weight: 800; }
+    th { background: var(--tint); font-weight: 800; }
 
     .toast {
       position: fixed;
-      top: 68px;
+      top: 70px;
       right: 14px;
       z-index: 90;
-      background: #111;
+      background: #141414;
       color: #fff;
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: var(--shadow);
       display: none;
       max-width: 340px;
     }
-    .toast.error { background: var(--red); }
+    .toast.err { background: var(--red); }
 
     /* MOBILE BOTTOM NAV */
-    .bottom-nav {
+    .m-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 45;
       background: #fff;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px;
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
     }
-    .bottom-btn {
+    .m-btn {
       border: 0;
       background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 2px;
       padding: 5px 2px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--sub);
       cursor: pointer;
     }
-    .bottom-btn.active { color: var(--red); }
+    .m-btn.active { color: var(--red); }
 
-    .footer {
+    .foot {
       border-top: 2px solid var(--red);
       background: #fff;
       padding: 18px 14px;
       margin-top: 24px;
       font-size: 13px;
-      color: var(--muted);
+      color: var(--sub);
     }
 
     @media (min-width: 768px) {
       body { padding-bottom: 20px; }
-      .desktop-nav { display: block; }
-      .bottom-nav { display: none; }
-      .sub-banners { grid-template-columns: repeat(2, 1fr); }
-      .grid-auto { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .desk-nav { display: block; }
+      .m-nav { display: none; }
+      .mini-banners { grid-template-columns: repeat(2, 1fr); }
+      .grid-prod { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
-  <!-- MENU 3 GẠCH -->
-  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()">
+  <div id="drawerBg" class="drawer-bg" onclick="toggleDrawer(false)">
     <aside class="drawer" onclick="event.stopPropagation()">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span class="brand"><span class="brand-mark">TR</span> TRIỀU ROBLOX</span>
-        <button class="btn btn-ghost btn-sm" onclick="closeDrawer()">✕</button>
+        <span class="brand"><span class="brand-badge">TR</span> TRIỀU ROBLOX</span>
+        <button class="btn btn-soft btn-sm" onclick="toggleDrawer(false)">✕</button>
       </div>
-      <div id="drawerMenuList"></div>
+      <div id="drawerList"></div>
     </aside>
   </div>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-inner">
-      <button class="icon-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
-      <a href="#home" class="brand" onclick="navigate('home'); return false;">
-        <span class="brand-mark">TR</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
+      <button class="brand" onclick="go('home')">
+        <span class="brand-badge">TR</span>
         <span>TRIỀU ROBLOX</span>
-      </a>
-      <div class="search-box">
-        <input id="globalSearch" type="search" placeholder="Tìm dịch vụ cày..." oninput="onSearchInput(this.value)" />
+      </button>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Tìm dịch vụ..." oninput="onSearch(this.value)" />
       </div>
-      <div class="header-actions" id="headerAuthArea"></div>
+      <div class="top-actions" id="topActions"></div>
     </div>
-    <nav class="desktop-nav">
-      <div class="desktop-nav-inner" id="desktopNavList"></div>
+    <nav class="desk-nav">
+      <div class="desk-nav-inner" id="deskNav"></div>
     </nav>
   </header>
 
-  <main class="container" id="appView"></main>
+  <main class="wrap" id="app"></main>
 
-  <footer class="footer">
-    <div style="max-width:1200px;margin:0 auto;display:grid;gap:12px;">
-      <div><strong style="color:var(--red);">TRIỀU ROBLOX</strong> — Hệ thống dịch vụ game Roblox minh bạch, rõ ràng.</div>
-      <div id="footerContactText"></div>
-      <div id="footerPolicyText"></div>
-      <div>Chính sách bảo mật: Không yêu cầu mật khẩu Roblox, cookie hay mã OTP Roblox. Không tự cộng tiền khi chưa xác minh giao dịch.</div>
+  <footer class="foot">
+    <div style="max-width:1200px;margin:0 auto;display:grid;gap:8px;">
+      <div><strong style="color:var(--red);">TRIỀU ROBLOX</strong> — Hệ thống dịch vụ game Roblox.</div>
+      <div id="footContact"></div>
+      <div id="footPolicy"></div>
+      <div>Cam kết: Không yêu cầu mật khẩu Roblox, cookie hay mã OTP; không tự cộng tiền khi chưa xác minh giao dịch.</div>
     </div>
   </footer>
 
-  <!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH DƯỚI ĐÁY TRÊN ĐIỆN THOẠI -->
-  <nav class="bottom-nav">
-    <button class="bottom-btn" id="bnav-home" onclick="navigate('home')"><span>🏠</span><span>Trang chủ</span></button>
-    <button class="bottom-btn" id="bnav-category" onclick="navigate('category')"><span>📂</span><span>Danh mục</span></button>
-    <button class="bottom-btn" id="bnav-topup" onclick="navigate('topup')"><span>💳</span><span>Nạp tiền</span></button>
-    <button class="bottom-btn" id="bnav-order" onclick="navigate('order')"><span>🎮</span><span>Đặt đơn</span></button>
-    <button class="bottom-btn" id="bnav-account" onclick="navigate('account')"><span>👤</span><span>Tài khoản</span></button>
+  <nav class="m-nav">
+    <button class="m-btn" id="m-home" onclick="go('home')"><span>🏠</span><span>Trang chủ</span></button>
+    <button class="m-btn" id="m-cat" onclick="go('category')"><span>📂</span><span>Danh mục</span></button>
+    <button class="m-btn" id="m-topup" onclick="go('topup')"><span>💳</span><span>Nạp tiền</span></button>
+    <button class="m-btn" id="m-order" onclick="go('order')"><span>🎮</span><span>Đặt đơn</span></button>
+    <button class="m-btn" id="m-acc" onclick="go('account')"><span>👤</span><span>Tài khoản</span></button>
   </nav>
 
   <script>
-    // =========================================================================
-    // CẤU HÌNH SUPABASE — THAY SUPABASE_ANON_KEY CỦA DỰ ÁN dhtkegrpzaefawsfvfsl
-    // =========================================================================
     const SUPABASE_URL = "https://dhtkegrpzaefawsfvfsl.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const NAV_9 = [
+      { key: "home", label: "Trang chủ" },
+      { key: "cay-level", label: "Cày Level" },
+      { key: "cay-mastery", label: "Cày Mastery" },
+      { key: "cac-dich-vu-khac", label: "Các dịch vụ khác" },
+      { key: "orders", label: "Đơn hàng của tôi" },
+      { key: "pricing", label: "Bảng giá" },
+      { key: "topup", label: "Nạp tiền" },
+      { key: "contact", label: "Liên hệ hỗ trợ" },
+      { key: "account", label: "Đăng nhập / Đăng ký" }
+    ];
+
+    const STATUS_VN = {
+      PENDING: "Chờ xác nhận",
+      CONFIRMED: "Đã xác nhận",
+      PROCESSING: "Đang thực hiện",
+      COMPLETED: "Hoàn thành",
+      CANCELLED: "Đã hủy"
+    };
 
     const state = {
       route: "home",
-      selectedCategoryId: "ALL",
-      selectedServiceId: null,
-      detailServiceId: null,
-      searchQuery: "",
+      catFilter: "ALL",
+      detailId: null,
+      search: "",
+      slideIdx: 0,
+      adminTab: "dashboard",
       user: null,
       profile: null,
       isAdmin: false,
@@ -485,164 +525,124 @@
       reviews: [],
       settings: {
         brand_name: "TRIỀU ROBLOX",
-        announcement: "Chào mừng đến TRIỀU ROBLOX — Hệ thống dịch vụ Roblox minh bạch, rõ ràng.",
+        announcement: "Chào mừng đến TRIỀU ROBLOX — Hệ thống dịch vụ game Roblox.",
         contact_info: "Liên hệ hỗ trợ qua kênh chính thức của TRIỀU ROBLOX.",
-        social_links: "Cập nhật liên kết mạng xã hội trong trang ADMIN.",
+        social_links: "Cập nhật mạng xã hội trong trang ADMIN.",
         policies: "Không yêu cầu mật khẩu Roblox, cookie hay mã OTP; không tự cộng tiền khi chưa xác minh.",
         payment_ready: "false"
       },
-      orderDraft: {
+      draft: {
         categoryId: "",
         serviceId: "",
         packageId: "",
         robloxUsername: "",
         contactInfo: "",
         note: ""
-      },
-      adminTab: "dashboard"
+      }
     };
 
-    const STATUS_LABEL = {
-      PENDING: "Chờ xác nhận",
-      CONFIRMED: "Đã xác nhận",
-      PROCESSING: "Đang thực hiện",
-      COMPLETED: "Hoàn thành",
-      CANCELLED: "Đã hủy"
-    };
-
-    function formatVND(n) {
-      return Number(n || 0).toLocaleString("vi-VN") + "đ";
+    function money(v) {
+      return Number(v || 0).toLocaleString("vi-VN") + "đ";
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
+    function esc(s) {
+      return String(s ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function showToast(msg, isError = false) {
+    function toast(msg, isErr = false) {
       const el = document.getElementById("toast");
       el.textContent = msg;
-      el.className = isError ? "toast error" : "toast";
+      el.className = isErr ? "toast err" : "toast";
       el.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3400);
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 3200);
     }
 
-    function openDrawer() {
-      document.getElementById("drawerBackdrop").classList.add("open");
+    function toggleDrawer(open) {
+      document.getElementById("drawerBg").classList.toggle("open", open);
     }
-
-    function closeDrawer() {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-    }
-
-    const NAV_ITEMS = [
-      { key: "home", label: "Trang chủ" },
-      { key: "cay-level", label: "Cày Level" },
-      { key: "cay-mastery", label: "Cày Mastery" },
-      { key: "cac-dich-vu-khac", label: "Các dịch vụ khác" },
-      { key: "orders", label: "Đơn hàng của tôi" },
-      { key: "pricing", label: "Bảng giá" },
-      { key: "topup", label: "Nạp tiền" },
-      { key: "contact", label: "Liên hệ hỗ trợ" },
-      { key: "account", label: "Đăng nhập / Đăng ký" }
-    ];
 
     function renderNavs() {
-      const items = [...NAV_ITEMS];
-      if (state.isAdmin) {
-        items.push({ key: "admin", label: "Trang ADMIN" });
-      }
-      const desktopHtml = items.map(it =>
-        `<button class="nav-pill ${state.route === it.key ? "active" : ""}" onclick="navigate('${it.key}')">${escapeHtml(it.label)}</button>`
-      ).join("");
-      document.getElementById("desktopNavList").innerHTML = desktopHtml;
+      const list = [...NAV_9];
+      if (state.isAdmin) list.push({ key: "admin", label: "Trang ADMIN" });
 
-      const drawerHtml = items.map(it =>
-        `<button class="drawer-item ${state.route === it.key ? "active" : ""}" onclick="navigate('${it.key}'); closeDrawer();">${escapeHtml(it.label)}</button>`
+      document.getElementById("deskNav").innerHTML = list.map(i =>
+        `<button class="nav-btn ${state.route === i.key ? "active" : ""}" onclick="go('${i.key}')">${esc(i.label)}</button>`
       ).join("");
-      document.getElementById("drawerMenuList").innerHTML = drawerHtml;
 
-      document.querySelectorAll(".bottom-btn").forEach(b => b.classList.remove("active"));
-      const bMap = {
-        home: "bnav-home",
-        category: "bnav-category",
-        "cay-level": "bnav-category",
-        "cay-mastery": "bnav-category",
-        "cac-dich-vu-khac": "bnav-category",
-        pricing: "bnav-category",
-        topup: "bnav-topup",
-        order: "bnav-order",
-        orders: "bnav-order",
-        account: "bnav-account",
-        admin: "bnav-account"
+      document.getElementById("drawerList").innerHTML = list.map(i =>
+        `<button class="drawer-link ${state.route === i.key ? "active" : ""}" onclick="go('${i.key}');toggleDrawer(false)">${esc(i.label)}</button>`
+      ).join("");
+
+      document.querySelectorAll(".m-btn").forEach(b => b.classList.remove("active"));
+      const map = {
+        home: "m-home",
+        category: "m-cat",
+        "cay-level": "m-cat",
+        "cay-mastery": "m-cat",
+        "cac-dich-vu-khac": "m-cat",
+        pricing: "m-cat",
+        topup: "m-topup",
+        order: "m-order",
+        orders: "m-order",
+        account: "m-acc",
+        admin: "m-acc"
       };
-      if (bMap[state.route]) {
-        document.getElementById(bMap[state.route])?.classList.add("active");
-      }
+      if (map[state.route]) document.getElementById(map[state.route])?.classList.add("active");
     }
 
-    function renderHeaderAuth() {
+    function renderTopAuth() {
       const unread = state.notifications.filter(n => !n.is_read).length;
-      const area = document.getElementById("headerAuthArea");
-
+      const box = document.getElementById("topActions");
       if (!state.user) {
-        area.innerHTML = `
-          <button class="icon-btn" onclick="navigate('account')" title="Thông báo">🔔<span class="dot-count"></span></button>
-          <button class="btn btn-red btn-sm" onclick="navigate('account')">Đăng nhập</button>
+        box.innerHTML = `
+          <button class="icon-btn" onclick="go('account')" title="Thông báo">🔔<span class="badge-num"></span></button>
+          <button class="btn btn-red btn-sm" onclick="go('account')">Đăng nhập</button>
         `;
         return;
       }
-
-      area.innerHTML = `
-        <button class="icon-btn" onclick="navigate('account')" title="Thông báo">
-          🔔<span class="dot-count" style="${unread > 0 ? "display:flex" : ""}">${unread}</span>
+      box.innerHTML = `
+        <button class="icon-btn" onclick="go('account')" title="Thông báo">
+          🔔<span class="badge-num" style="${unread > 0 ? "display:flex" : ""}">${unread}</span>
         </button>
-        <button class="btn btn-outline btn-sm" onclick="navigate('topup')">Nạp tiền (${formatVND(state.profile?.balance)})</button>
-        <button class="btn btn-ghost btn-sm" onclick="navigate('account')">${escapeHtml(state.profile?.username || state.user.email || "Tài khoản")}</button>
+        <button class="btn btn-outline btn-sm" onclick="go('topup')">Nạp tiền (${money(state.profile?.balance)})</button>
+        <button class="btn btn-soft btn-sm" onclick="go('account')">${esc(state.profile?.username || state.user.email)}</button>
       `;
     }
 
-    function renderFooter() {
-      document.getElementById("footerContactText").textContent = "Liên hệ hỗ trợ: " + (state.settings.contact_info || "");
-      document.getElementById("footerPolicyText").textContent = "Chính sách: " + (state.settings.policies || "");
+    function renderFoot() {
+      document.getElementById("footContact").textContent = "Liên hệ hỗ trợ: " + (state.settings.contact_info || "");
+      document.getElementById("footPolicy").textContent = "Chính sách: " + (state.settings.policies || "");
     }
 
-    async function loadSessionAndProfile() {
+    async function loadAuth() {
       const { data: { session } } = await sb.auth.getSession();
       state.user = session?.user || null;
       state.profile = null;
       state.isAdmin = false;
 
       if (state.user) {
-        const { data: prof } = await sb
-          .from("profiles")
-          .select("*")
-          .eq("id", state.user.id)
-          .maybeSingle();
-        state.profile = prof || null;
-
-        const { data: roleRow } = await sb
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", state.user.id)
-          .maybeSingle();
-
-        state.isAdmin = !prof?.is_blocked && (
-          prof?.role === "ADMIN" ||
-          roleRow?.role === "ADMIN" ||
+        const [{ data: p }, { data: r }] = await Promise.all([
+          sb.from("profiles").select("*").eq("id", state.user.id).maybeSingle(),
+          sb.from("user_roles").select("role").eq("user_id", state.user.id).maybeSingle()
+        ]);
+        state.profile = p || null;
+        state.isAdmin = !p?.is_blocked && (
+          p?.role === "ADMIN" ||
+          r?.role === "ADMIN" ||
           (state.user.email || "").toLowerCase() === "doanxuanhaitrieu536@gmail.com"
         );
       }
-      renderHeaderAuth();
+      renderTopAuth();
       renderNavs();
     }
 
-    async function loadPublicData() {
-      const [catRes, svcRes, pkgRes, banRes, revRes, setRes] = await Promise.all([
+    async function loadCatalogAndSite() {
+      const [c, s, p, b, rv, st] = await Promise.all([
         sb.from("service_categories").select("*").order("sort_order", { ascending: true }),
         sb.from("services").select("*").order("sort_order", { ascending: true }),
         sb.from("service_packages").select("*").order("sort_order", { ascending: true }),
@@ -650,22 +650,16 @@
         sb.from("reviews").select("*").order("created_at", { ascending: false }),
         sb.from("site_settings").select("*")
       ]);
-
-      state.categories = catRes.data || [];
-      state.services = svcRes.data || [];
-      state.packages = pkgRes.data || [];
-      state.banners = banRes.data || [];
-      state.reviews = revRes.data || [];
-
-      if (setRes.data) {
-        setRes.data.forEach(row => {
-          state.settings[row.key] = row.value;
-        });
-      }
-      renderFooter();
+      state.categories = c.data || [];
+      state.services = s.data || [];
+      state.packages = p.data || [];
+      state.banners = b.data || [];
+      state.reviews = rv.data || [];
+      (st.data || []).forEach(row => { state.settings[row.key] = row.value; });
+      renderFoot();
     }
 
-    async function loadUserData() {
+    async function loadUserRecords() {
       if (!state.user) {
         state.orders = [];
         state.transactions = [];
@@ -673,8 +667,7 @@
         state.orderHistory = [];
         return;
       }
-
-      const [ordRes, txRes, notifRes, histRes] = await Promise.all([
+      const [o, t, n, h] = await Promise.all([
         state.isAdmin
           ? sb.from("orders").select("*").order("created_at", { ascending: false })
           : sb.from("orders").select("*").eq("user_id", state.user.id).order("created_at", { ascending: false }),
@@ -684,145 +677,143 @@
         sb.from("notifications").select("*").eq("user_id", state.user.id).order("created_at", { ascending: false }),
         sb.from("order_status_history").select("*").order("created_at", { ascending: false })
       ]);
-
-      state.orders = ordRes.data || [];
-      state.transactions = txRes.data || [];
-      state.notifications = notifRes.data || [];
-      state.orderHistory = histRes.data || [];
-      renderHeaderAuth();
+      state.orders = o.data || [];
+      state.transactions = t.data || [];
+      state.notifications = n.data || [];
+      state.orderHistory = h.data || [];
+      renderTopAuth();
     }
 
-    function getActiveServices() {
-      const activeCatIds = new Set(state.categories.filter(c => c.is_active).map(c => c.id));
-      return state.services.filter(s => s.is_active && (!s.category_id || activeCatIds.has(s.category_id)));
+    function activeServices() {
+      const activeCat = new Set(state.categories.filter(c => c.is_active).map(c => c.id));
+      return state.services.filter(s => s.is_active && (!s.category_id || activeCat.has(s.category_id)));
     }
 
-    function filterServicesByQuery(list) {
-      const q = (state.searchQuery || "").trim().toLowerCase();
+    function searchList(list) {
+      const q = (state.search || "").trim().toLowerCase();
       if (!q) return list;
-      return list.filter(s =>
-        (s.name || "").toLowerCase().includes(q) ||
-        (s.description || "").toLowerCase().includes(q) ||
-        (s.category || "").toLowerCase().includes(q)
+      return list.filter(x =>
+        (x.name || "").toLowerCase().includes(q) ||
+        (x.description || "").toLowerCase().includes(q) ||
+        (x.category || "").toLowerCase().includes(q)
       );
     }
 
-    function serviceCardHtml(svc) {
-      const catName = state.categories.find(c => c.id === svc.category_id)?.name || svc.category || "";
+    function prodCard(svc) {
+      const cat = state.categories.find(c => c.id === svc.category_id)?.name || svc.category || "";
       return `
-        <div class="card service-card">
+        <div class="card prod-card">
           <div>
             <div class="thumb">
-              ${svc.image_url
-                ? `<img src="${escapeHtml(svc.image_url)}" alt="${escapeHtml(svc.name)}" />`
-                : `<span>${escapeHtml(svc.name)}</span>`}
+              ${svc.image_url ? `<img src="${esc(svc.image_url)}" alt="${esc(svc.name)}" />` : `<span>${esc(svc.name)}</span>`}
             </div>
-            <div style="margin-top:8px;display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap;">
-              <span class="badge">${escapeHtml(catName)}</span>
-              ${svc.estimated_time ? `<span style="font-size:11px;color:var(--muted);">${escapeHtml(svc.estimated_time)}</span>` : ""}
+            <div style="margin-top:8px;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;">
+              <span class="tag">${esc(cat)}</span>
+              ${svc.estimated_time ? `<span style="font-size:11px;color:var(--sub);">${esc(svc.estimated_time)}</span>` : ""}
             </div>
-            <div style="font-weight:800;font-size:15px;margin-top:6px;">${escapeHtml(svc.name)}</div>
-            <p style="font-size:12px;color:var(--muted);margin-top:4px;">${escapeHtml(svc.description || "")}</p>
+            <div style="font-weight:800;font-size:14px;margin-top:6px;">${esc(svc.name)}</div>
+            <p style="font-size:12px;color:var(--sub);margin-top:3px;">${esc(svc.description || "")}</p>
           </div>
           <div>
-            <div class="price" style="font-size:16px;margin-bottom:8px;">${formatVND(svc.price)}</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div class="price" style="font-size:15px;margin-bottom:8px;">${money(svc.price)}</div>
+            <div style="display:flex;gap:6px;">
               <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openDetail('${svc.id}')">Chi tiết</button>
-              <button class="btn btn-red btn-sm" style="flex:1;" onclick="startOrderForService('${svc.id}')">Đặt ngay</button>
+              <button class="btn btn-red btn-sm" style="flex:1;" onclick="pickServiceToOrder('${svc.id}')">Đặt ngay</button>
             </div>
           </div>
         </div>
       `;
     }
 
-    function renderHome() {
-      const heroBanners = state.banners.filter(b => b.slot === "hero" && b.is_active);
+    function viewHome() {
+      const slides = state.banners.filter(b => b.slot === "hero" && b.is_active);
+      const fallbackSlides = [
+        { title: "TRIỀU ROBLOX — Cày Thuê Nhanh & Minh Bạch", subtitle: "Cày Level, Nhiệm vụ ẩn Level 2800–3000 MAX trong Cày Level, Cày Mastery và các gói dịch vụ cập nhật trực tiếp." },
+        { title: "Đặt Đơn 6 Bước Rõ Ràng — Bảo Mật Tài Khoản", subtitle: "Không hỏi mật khẩu Roblox, cookie hay mã OTP. Kiểm tra giá và số dư từ server trước khi tạo đơn." }
+      ];
+      const listSlides = slides.length > 0 ? slides : fallbackSlides;
+      if (state.slideIdx >= listSlides.length) state.slideIdx = 0;
+      const curSlide = listSlides[state.slideIdx];
+
       const subLeft = state.banners.find(b => b.slot === "sub_left" && b.is_active);
       const subRight = state.banners.find(b => b.slot === "sub_right" && b.is_active);
 
-      const activeServices = filterServicesByQuery(getActiveServices());
-      const newestServices = [...activeServices].slice(-4).reverse();
+      const svcs = searchList(activeServices());
+      const newest = [...svcs].slice(-4).reverse();
 
-      const orderCountByService = {};
-      state.orders.forEach(o => {
-        if (o.service_id) {
-          orderCountByService[o.service_id] = (orderCountByService[o.service_id] || 0) + 1;
-        }
-      });
-      const bestSellers = activeServices
-        .filter(s => (orderCountByService[s.id] || 0) > 0)
-        .sort((a, b) => (orderCountByService[b.id] || 0) - (orderCountByService[a.id] || 0))
-        .slice(0, 4);
+      const counts = {};
+      state.orders.forEach(o => { if (o.service_id) counts[o.service_id] = (counts[o.service_id] || 0) + 1; });
+      const best = svcs.filter(s => (counts[s.id] || 0) > 0).sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0)).slice(0, 4);
 
-      const visibleCategories = state.categories.filter(c => c.is_active);
-      const visibleReviews = state.reviews.filter(r => r.is_visible);
+      const cats = state.categories.filter(c => c.is_active);
+      const revs = state.reviews.filter(r => r.is_visible);
 
       return `
-        <section class="section">
-          ${heroBanners.length > 0
-            ? heroBanners.map(b => `
-                <div class="hero-box" style="margin-bottom:10px;">
-                  <span class="badge" style="align-self:flex-start;background:#fff;color:var(--red);">${escapeHtml(state.settings.brand_name)}</span>
-                  <h1>${escapeHtml(b.title)}</h1>
-                  <p>${escapeHtml(b.subtitle)}</p>
-                  <div><button class="btn btn-ghost btn-sm" onclick="navigate('order')">Chọn đơn ngay</button></div>
-                </div>
-              `).join("")
-            : `
-                <div class="hero-box">
-                  <span class="badge" style="align-self:flex-start;background:#fff;color:var(--red);">TRIỀU ROBLOX</span>
-                  <h1>Dịch Vụ Cày Thuê &amp; Hỗ Trợ Roblox</h1>
-                  <p>Danh mục Cày Level (gồm Nhiệm vụ ẩn Level 2800–3000 MAX), Cày Mastery và các dịch vụ cập nhật trực tiếp từ hệ thống.</p>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn btn-ghost btn-sm" onclick="navigate('order')">Tạo đơn nhanh</button>
-                    <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="navigate('pricing')">Xem bảng giá</button>
-                  </div>
-                </div>
-              `}
-
-          <div class="sub-banners">
-            <div class="sub-banner">
-              <div class="badge">DỊCH VỤ NỔI BẬT</div>
-              <div style="font-weight:800;margin-top:6px;">${escapeHtml(subLeft?.title || "Cày Level & Nhiệm Vụ Ẩn 2800–3000 MAX")}</div>
-              <p style="font-size:12px;color:var(--muted);margin-top:4px;">${escapeHtml(subLeft?.subtitle || "Tất cả gói level và nhiệm vụ ẩn đều nằm gọn trong danh mục Cày Level.")}</p>
+        <section class="block">
+          <div class="slider">
+            <div>
+              <span class="tag" style="background:#fff;color:var(--red);">${esc(state.settings.brand_name)}</span>
+              <h1 style="margin-top:8px;">${esc(curSlide.title)}</h1>
+              <p style="margin-top:4px;">${esc(curSlide.subtitle)}</p>
             </div>
-            <div class="sub-banner">
-              <div class="badge">THÔNG THẠO &amp; GÓI DỊCH VỤ</div>
-              <div style="font-weight:800;margin-top:6px;">${escapeHtml(subRight?.title || "Cày Mastery 1–300 & 300–600")}</div>
-              <p style="font-size:12px;color:var(--muted);margin-top:4px;">${escapeHtml(subRight?.subtitle || "Giá niêm yết rõ ràng, kiểm tra giá và số dư phía server khi đặt đơn.")}</p>
+            <div class="slider-controls">
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-soft btn-sm" onclick="go('order')">Đặt đơn ngay</button>
+                <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="go('pricing')">Bảng giá</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="btn btn-soft btn-sm" onclick="prevSlide(${listSlides.length})">‹</button>
+                <div class="dots">
+                  ${listSlides.map((_, idx) => `<button class="dot ${idx === state.slideIdx ? "active" : ""}" onclick="setSlide(${idx})"></button>`).join("")}
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="nextSlide(${listSlides.length})">›</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-banners">
+            <div class="mini-banner" onclick="go('cay-level')">
+              <span class="tag">CÀY LEVEL</span>
+              <div style="font-weight:800;margin-top:6px;">${esc(subLeft?.title || "Cày Level & Nhiệm vụ ẩn Level 2800–3000 MAX")}</div>
+              <p style="font-size:12px;color:var(--sub);margin-top:3px;">${esc(subLeft?.subtitle || "Nhiệm vụ ẩn nằm trực tiếp trong danh mục Cày Level.")}</p>
+            </div>
+            <div class="mini-banner" onclick="go('cay-mastery')">
+              <span class="tag">CÀY MASTERY</span>
+              <div style="font-weight:800;margin-top:6px;">${esc(subRight?.title || "Cày Mastery 1–300 & 300–600")}</div>
+              <p style="font-size:12px;color:var(--sub);margin-top:3px;">${esc(subRight?.subtitle || "Giá rõ ràng, theo dõi tiến độ từng đơn hàng.")}</p>
             </div>
           </div>
         </section>
 
-        <section class="section card" style="background:var(--surface-soft);">
-          <div class="badge">THÔNG BÁO</div>
-          <p style="font-weight:700;margin-top:6px;">${escapeHtml(state.settings.announcement)}</p>
+        <section class="block card" style="background:var(--tint);">
+          <span class="tag">THÔNG BÁO</span>
+          <p style="font-weight:700;margin-top:6px;">${esc(state.settings.announcement)}</p>
         </section>
 
-        <section class="section card">
-          <div class="section-head"><h2 class="section-title">Giới thiệu TRIỀU ROBLOX</h2></div>
-          <p style="font-size:14px;color:var(--muted);">
-            TRIỀU ROBLOX là hệ thống dịch vụ game Roblox tập trung vào tốc độ, minh bạch bảng giá và bảo mật tài khoản. Website tuyệt đối không yêu cầu mật khẩu Roblox, cookie hay mã OTP.
+        <section class="block card">
+          <div class="block-head"><h2 class="block-title">Giới thiệu TRIỀU ROBLOX</h2></div>
+          <p style="font-size:14px;color:var(--sub);">
+            Website bán dịch vụ Roblox vận hành đồng bộ với cơ sở dữ liệu, quản lý danh mục, gói dịch vụ, đơn hàng và cấu hình trực tiếp từ trang quản trị.
           </p>
         </section>
 
-        <section class="section">
-          <div class="section-head">
-            <h2 class="section-title">Danh mục dịch vụ</h2>
-            <button class="btn btn-ghost btn-sm" onclick="navigate('order')">Trang chọn đơn</button>
+        <section class="block">
+          <div class="block-head">
+            <h2 class="block-title">Danh mục dịch vụ nổi bật</h2>
+            <button class="btn btn-soft btn-sm" onclick="go('order')">Chọn đơn</button>
           </div>
           <div class="grid-2">
-            ${visibleCategories.map(cat => {
-              const count = activeServices.filter(s => s.category_id === cat.id).length;
+            ${cats.map(c => {
+              const cnt = svcs.filter(s => s.category_id === c.id).length;
               return `
-                <div class="card service-card" onclick="openCategoryById('${cat.id}')" style="cursor:pointer;">
+                <div class="card prod-card" style="cursor:pointer;" onclick="openCat('${c.id}')">
                   <div>
-                    <div style="font-weight:800;font-size:15px;">${escapeHtml(cat.name)}</div>
-                    <p style="font-size:12px;color:var(--muted);margin-top:4px;">${escapeHtml(cat.description || "")}</p>
+                    <div style="font-weight:800;font-size:15px;">${esc(c.name)}</div>
+                    <p style="font-size:12px;color:var(--sub);margin-top:4px;">${esc(c.description || "")}</p>
                   </div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-                    <span class="badge">${count} dịch vụ</span>
-                    <span style="font-size:12px;font-weight:700;color:var(--red);">Xem →</span>
+                    <span class="tag">${cnt} dịch vụ</span>
+                    <span style="font-size:12px;font-weight:800;color:var(--red);">Xem →</span>
                   </div>
                 </div>
               `;
@@ -830,95 +821,77 @@
           </div>
         </section>
 
-        <section class="section">
-          <div class="section-head">
-            <h2 class="section-title">Sản phẩm mới</h2>
-            <button class="btn btn-outline btn-sm" onclick="navigate('pricing')">Bảng giá</button>
+        <section class="block">
+          <div class="block-head">
+            <h2 class="block-title">Sản phẩm mới</h2>
+            <button class="btn btn-outline btn-sm" onclick="go('pricing')">Bảng giá</button>
           </div>
-          <div class="grid-auto">
-            ${newestServices.length > 0
-              ? newestServices.map(serviceCardHtml).join("")
-              : `<div class="card"><p style="color:var(--muted);">Chưa có dịch vụ nào được bật.</p></div>`}
+          <div class="grid-prod">
+            ${newest.length > 0 ? newest.map(prodCard).join("") : `<div class="card"><p style="color:var(--sub);">Chưa có dịch vụ nào.</p></div>`}
           </div>
         </section>
 
-        ${bestSellers.length > 0 ? `
-          <section class="section">
-            <div class="section-head"><h2 class="section-title">Sản phẩm bán chạy</h2></div>
-            <div class="grid-auto">${bestSellers.map(serviceCardHtml).join("")}</div>
+        ${best.length > 0 ? `
+          <section class="block">
+            <div class="block-head"><h2 class="block-title">Sản phẩm bán chạy</h2></div>
+            <div class="grid-prod">${best.map(prodCard).join("")}</div>
           </section>
         ` : ""}
 
-        <section class="section">
-          <div class="section-head"><h2 class="section-title">Đánh giá khách hàng</h2></div>
-          ${visibleReviews.length > 0
-            ? `<div class="grid-auto">${visibleReviews.map(r => `
+        <section class="block">
+          <div class="block-head"><h2 class="block-title">Đánh giá khách hàng</h2></div>
+          ${revs.length > 0
+            ? `<div class="grid-2">${revs.map(r => `
                 <div class="card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong>${escapeHtml(r.author_name)}</strong>
-                    <span class="badge">${"★".repeat(r.rating)}</span>
-                  </div>
-                  <p style="font-size:13px;color:var(--muted);margin-top:6px;">${escapeHtml(r.comment)}</p>
+                  <div style="display:flex;justify-content:space-between;"><strong>${esc(r.author_name)}</strong><span class="tag">${"★".repeat(r.rating)}</span></div>
+                  <p style="font-size:13px;color:var(--sub);margin-top:6px;">${esc(r.comment)}</p>
                 </div>
               `).join("")}</div>`
-            : `<div class="card"><p style="font-size:13px;color:var(--muted);">Chưa có đánh giá khách hàng nào được hiển thị.</p></div>`}
+            : `<div class="card"><p style="font-size:13px;color:var(--sub);">Chưa có đánh giá khách hàng.</p></div>`}
         </section>
       `;
     }
 
-    function renderCategoryPage(presetSlug = null) {
-      const visibleCats = state.categories.filter(c => c.is_active);
-      if (presetSlug) {
-        const found = visibleCats.find(c => c.slug === presetSlug);
-        state.selectedCategoryId = found ? found.id : "ALL";
+    function viewCategory(slug = null) {
+      const cats = state.categories.filter(c => c.is_active);
+      if (slug) {
+        const found = cats.find(c => c.slug === slug);
+        state.catFilter = found ? found.id : "ALL";
       }
-
-      const filtered = filterServicesByQuery(getActiveServices()).filter(s =>
-        state.selectedCategoryId === "ALL" ? true : s.category_id === state.selectedCategoryId
+      const items = searchList(activeServices()).filter(s =>
+        state.catFilter === "ALL" ? true : s.category_id === state.catFilter
       );
-
       return `
-        <section class="section">
-          <div class="section-head"><h2 class="section-title">Danh mục dịch vụ</h2></div>
-          <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;">
-            <button class="btn btn-sm ${state.selectedCategoryId === "ALL" ? "btn-red" : "btn-ghost"}" onclick="selectCategoryFilter('ALL')">Tất cả</button>
-            ${visibleCats.map(c => `
-              <button class="btn btn-sm ${state.selectedCategoryId === c.id ? "btn-red" : "btn-ghost"}" onclick="selectCategoryFilter('${c.id}')">${escapeHtml(c.name)}</button>
-            `).join("")}
+        <section class="block">
+          <div class="block-head"><h2 class="block-title">Danh mục dịch vụ</h2></div>
+          <div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;">
+            <button class="btn btn-sm ${state.catFilter === "ALL" ? "btn-red" : "btn-soft"}" onclick="state.catFilter='ALL';render();">Tất cả</button>
+            ${cats.map(c => `<button class="btn btn-sm ${state.catFilter === c.id ? "btn-red" : "btn-soft"}" onclick="state.catFilter='${c.id}';render();">${esc(c.name)}</button>`).join("")}
           </div>
-          <div class="grid-auto">
-            ${filtered.length > 0
-              ? filtered.map(serviceCardHtml).join("")
-              : `<div class="card"><p style="color:var(--muted);">Danh mục hiện chưa có dịch vụ hoạt động.</p></div>`}
+          <div class="grid-prod">
+            ${items.length > 0 ? items.map(prodCard).join("") : `<div class="card"><p style="color:var(--sub);">Danh mục hiện chưa có dịch vụ.</p></div>`}
           </div>
         </section>
       `;
     }
 
-    function renderPricingPage() {
-      const activeServices = filterServicesByQuery(getActiveServices());
+    function viewPricing() {
+      const items = searchList(activeServices());
       return `
-        <section class="section card">
-          <div class="section-head"><h2 class="section-title">Bảng giá dịch vụ</h2></div>
-          <div class="table-wrap">
+        <section class="block card">
+          <div class="block-head"><h2 class="block-title">Bảng giá dịch vụ</h2></div>
+          <div class="tbl-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Danh mục</th>
-                  <th>Tên dịch vụ</th>
-                  <th>Giá tiền</th>
-                  <th>Thao tác</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Danh mục</th><th>Tên dịch vụ</th><th>Giá tiền</th><th>Đặt</th></tr></thead>
               <tbody>
-                ${activeServices.map(s => {
-                  const catName = state.categories.find(c => c.id === s.category_id)?.name || s.category || "";
+                ${items.map(s => {
+                  const cname = state.categories.find(c => c.id === s.category_id)?.name || s.category || "";
                   return `
                     <tr>
-                      <td>${escapeHtml(catName)}</td>
-                      <td><strong>${escapeHtml(s.name)}</strong></td>
-                      <td class="price">${formatVND(s.price)}</td>
-                      <td><button class="btn btn-red btn-sm" onclick="startOrderForService('${s.id}')">Đặt ngay</button></td>
+                      <td>${esc(cname)}</td>
+                      <td><strong>${esc(s.name)}</strong></td>
+                      <td class="price">${money(s.price)}</td>
+                      <td><button class="btn btn-red btn-sm" onclick="pickServiceToOrder('${s.id}')">Đặt ngay</button></td>
                     </tr>
                   `;
                 }).join("")}
@@ -929,208 +902,156 @@
       `;
     }
 
-    function renderDetailPage() {
-      const svc = state.services.find(s => s.id === state.detailServiceId) || getActiveServices()[0];
-      if (!svc) {
-        return `<div class="card"><p>Không tìm thấy dịch vụ.</p></div>`;
-      }
-      const pkgs = state.packages.filter(p => p.service_id === svc.id && p.is_active);
-      const svcReviews = state.reviews.filter(r => r.is_visible && r.service_id === svc.id);
-
+    function viewDetail() {
+      const s = state.services.find(x => x.id === state.detailId) || activeServices()[0];
+      if (!s) return `<div class="card"><p>Không tìm thấy dịch vụ.</p></div>`;
+      const pkgs = state.packages.filter(p => p.service_id === s.id && p.is_active);
+      const revs = state.reviews.filter(r => r.is_visible && r.service_id === s.id);
       return `
-        <section class="section card">
-          <button class="btn btn-ghost btn-sm" style="margin-bottom:10px;" onclick="navigate('home')">← Quay lại</button>
+        <section class="block card">
+          <button class="btn btn-soft btn-sm" style="margin-bottom:10px;" onclick="go('home')">← Quay lại</button>
           <div class="thumb" style="max-width:460px;">
-            ${svc.image_url ? `<img src="${escapeHtml(svc.image_url)}" alt="${escapeHtml(svc.name)}" />` : `<span>${escapeHtml(svc.name)}</span>`}
+            ${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.name)}" />` : `<span>${esc(s.name)}</span>`}
           </div>
-          <h2 style="font-size:20px;font-weight:900;margin-top:12px;">${escapeHtml(svc.name)}</h2>
-          <div class="price" style="font-size:18px;margin:6px 0;">${formatVND(svc.price)}</div>
-          <p style="font-size:14px;color:var(--muted);">${escapeHtml(svc.description || "")}</p>
-          ${svc.estimated_time ? `<p style="font-size:13px;margin-top:8px;"><strong>Thời gian dự kiến:</strong> ${escapeHtml(svc.estimated_time)}</p>` : ""}
-          ${svc.order_notice ? `<p style="font-size:13px;margin-top:6px;"><strong>Lưu ý đặt hàng:</strong> ${escapeHtml(svc.order_notice)}</p>` : ""}
-
+          <h2 style="font-size:20px;font-weight:900;margin-top:12px;">${esc(s.name)}</h2>
+          <div class="price" style="font-size:18px;margin:6px 0;">${money(s.price)}</div>
+          <p style="font-size:14px;color:var(--sub);">${esc(s.description || "")}</p>
+          ${s.estimated_time ? `<p style="font-size:13px;margin-top:8px;"><strong>Thời gian dự kiến:</strong> ${esc(s.estimated_time)}</p>` : ""}
+          ${s.order_notice ? `<p style="font-size:13px;margin-top:6px;"><strong>Lưu ý đặt hàng:</strong> ${esc(s.order_notice)}</p>` : ""}
           ${pkgs.length > 0 ? `
             <div style="margin-top:14px;">
               <div style="font-weight:800;margin-bottom:6px;">Các gói có sẵn:</div>
               <div class="grid-2">
-                ${pkgs.map(p => `
-                  <div class="card" style="padding:10px;">
-                    <div style="font-weight:700;">${escapeHtml(p.name)}</div>
-                    <div class="price" style="margin-top:4px;">${formatVND(p.price)}</div>
-                    ${p.estimated_time ? `<div style="font-size:12px;color:var(--muted);">${escapeHtml(p.estimated_time)}</div>` : ""}
-                  </div>
-                `).join("")}
+                ${pkgs.map(p => `<div class="card" style="padding:10px;"><div style="font-weight:700;">${esc(p.name)}</div><div class="price">${money(p.price)}</div>${p.estimated_time ? `<div style="font-size:12px;color:var(--sub);">${esc(p.estimated_time)}</div>` : ""}</div>`).join("")}
               </div>
             </div>
           ` : ""}
-
-          <div style="margin-top:16px;">
-            <button class="btn btn-red" onclick="startOrderForService('${svc.id}')">Đặt ngay</button>
-          </div>
+          <div style="margin-top:16px;"><button class="btn btn-red" onclick="pickServiceToOrder('${s.id}')">Đặt ngay</button></div>
         </section>
-
-        <section class="section card">
-          <h3 style="font-weight:800;margin-bottom:8px;">Đánh giá dịch vụ</h3>
-          ${svcReviews.length > 0
-            ? svcReviews.map(r => `<div style="padding:8px 0;border-bottom:1px solid #f2e6e6;"><strong>${escapeHtml(r.author_name)}</strong> (${r.rating}★): ${escapeHtml(r.comment)}</div>`).join("")
-            : `<p style="font-size:13px;color:var(--muted);">Chưa có đánh giá cho dịch vụ này.</p>`}
+        <section class="block card">
+          <h3 style="font-weight:800;margin-bottom:8px;">Đánh giá</h3>
+          ${revs.length > 0 ? revs.map(r => `<div style="padding:7px 0;border-bottom:1px solid #f2e6e6;"><strong>${esc(r.author_name)}</strong> (${r.rating}★): ${esc(r.comment)}</div>`).join("") : `<p style="font-size:13px;color:var(--sub);">Chưa có đánh giá.</p>`}
         </section>
       `;
     }
 
-    // TRANG CHỌN ĐƠN HÀNG 6 BƯỚC
-    function renderOrderPage() {
-      const activeCats = state.categories.filter(c => c.is_active);
-      const activeSvcs = getActiveServices();
+    function viewOrder() {
+      const cats = state.categories.filter(c => c.is_active);
+      if (!state.draft.categoryId && cats[0]) state.draft.categoryId = cats[0].id;
 
-      if (!state.orderDraft.categoryId && activeCats[0]) {
-        state.orderDraft.categoryId = activeCats[0].id;
+      const svcs = searchList(activeServices().filter(s => !state.draft.categoryId || s.category_id === state.draft.categoryId));
+      if (!svcs.some(s => s.id === state.draft.serviceId)) {
+        state.draft.serviceId = svcs[0]?.id || "";
+        state.draft.packageId = "";
       }
 
-      const svcInCat = filterServicesByQuery(
-        activeSvcs.filter(s => !state.orderDraft.categoryId || s.category_id === state.orderDraft.categoryId)
-      );
+      const curSvc = activeServices().find(s => s.id === state.draft.serviceId) || null;
+      const pkgs = curSvc ? state.packages.filter(p => p.service_id === curSvc.id && p.is_active) : [];
+      if (pkgs.length > 0 && !pkgs.some(p => p.id === state.draft.packageId)) state.draft.packageId = pkgs[0].id;
+      const curPkg = pkgs.find(p => p.id === state.draft.packageId) || null;
 
-      if (!svcInCat.some(s => s.id === state.orderDraft.serviceId)) {
-        state.orderDraft.serviceId = svcInCat[0]?.id || "";
-        state.orderDraft.packageId = "";
-      }
-
-      const currentSvc = activeSvcs.find(s => s.id === state.orderDraft.serviceId) || null;
-      const pkgsForSvc = currentSvc
-        ? state.packages.filter(p => p.service_id === currentSvc.id && p.is_active)
-        : [];
-
-      if (pkgsForSvc.length > 0 && !pkgsForSvc.some(p => p.id === state.orderDraft.packageId)) {
-        state.orderDraft.packageId = pkgsForSvc[0].id;
-      }
-
-      const currentPkg = pkgsForSvc.find(p => p.id === state.orderDraft.packageId) || null;
-      const unitPrice = currentPkg ? Number(currentPkg.price) : (currentSvc ? Number(currentSvc.price) : 0);
+      const unitPrice = curPkg ? Number(curPkg.price) : (curSvc ? Number(curSvc.price) : 0);
 
       return `
-        <section class="section card">
-          <div class="section-head"><h2 class="section-title">Chọn đơn hàng</h2></div>
-          <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
-            Không yêu cầu mật khẩu Roblox, cookie hay mã OTP Roblox. Giá và số dư được kiểm tra trực tiếp từ máy chủ khi xác nhận.
+        <section class="block card">
+          <div class="block-head"><h2 class="block-title">Chọn đơn hàng</h2></div>
+          <p style="font-size:12px;color:var(--sub);margin-bottom:12px;">
+            Không yêu cầu mật khẩu Roblox, cookie hay mã OTP. Giá và số dư được kiểm tra từ server khi đặt đơn.
           </p>
 
-          <!-- Bước 1: Chọn danh mục -->
           <div class="field">
             <label>Bước 1: Chọn danh mục</label>
-            <select class="select" onchange="onDraftCategoryChange(this.value)">
-              ${activeCats.map(c => `<option value="${c.id}" ${state.orderDraft.categoryId === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("")}
+            <select class="ctrl" onchange="state.draft.categoryId=this.value;state.draft.serviceId='';state.draft.packageId='';render();">
+              ${cats.map(c => `<option value="${c.id}" ${state.draft.categoryId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
             </select>
           </div>
 
-          <!-- Tìm kiếm nhanh dịch vụ -->
           <div class="field">
-            <label>Tìm kiếm dịch vụ trong danh mục</label>
-            <input class="input" type="text" value="${escapeHtml(state.searchQuery)}" placeholder="Nhập tên gói dịch vụ..." oninput="onSearchInput(this.value)" />
+            <label>Tìm kiếm dịch vụ</label>
+            <input class="ctrl" type="text" value="${esc(state.search)}" placeholder="Gõ tên dịch vụ để lọc..." oninput="onSearch(this.value)" />
           </div>
 
-          <!-- Bước 2: Chọn dịch vụ -->
           <div class="field">
             <label>Bước 2: Chọn dịch vụ</label>
-            ${svcInCat.length > 0 ? `
-              <select class="select" onchange="onDraftServiceChange(this.value)">
-                ${svcInCat.map(s => `<option value="${s.id}" ${state.orderDraft.serviceId === s.id ? "selected" : ""}>${escapeHtml(s.name)} — ${formatVND(s.price)}</option>`).join("")}
+            ${svcs.length > 0 ? `
+              <select class="ctrl" onchange="state.draft.serviceId=this.value;state.draft.packageId='';render();">
+                ${svcs.map(s => `<option value="${s.id}" ${state.draft.serviceId === s.id ? "selected" : ""}>${esc(s.name)} — ${money(s.price)}</option>`).join("")}
               </select>
-            ` : `
-              <div class="card" style="background:var(--surface-soft);"><p style="color:var(--red);font-weight:700;">Danh mục này hiện chưa có dịch vụ đang hoạt động.</p></div>
-            `}
+            ` : `<div class="card" style="background:var(--tint);"><p style="color:var(--red);font-weight:700;">Chưa có dịch vụ nào trong danh mục này.</p></div>`}
           </div>
 
-          <!-- Bước 3: Chọn gói -->
           <div class="field">
             <label>Bước 3: Chọn gói</label>
-            ${pkgsForSvc.length > 0 ? `
-              <select class="select" onchange="onDraftPackageChange(this.value)">
-                ${pkgsForSvc.map(p => `<option value="${p.id}" ${state.orderDraft.packageId === p.id ? "selected" : ""}>${escapeHtml(p.name)} — ${formatVND(p.price)}</option>`).join("")}
+            ${pkgs.length > 0 ? `
+              <select class="ctrl" onchange="state.draft.packageId=this.value;render();">
+                ${pkgs.map(p => `<option value="${p.id}" ${state.draft.packageId === p.id ? "selected" : ""}>${esc(p.name)} — ${money(p.price)}</option>`).join("")}
               </select>
-            ` : `
-              <input class="input" type="text" readonly value="${currentSvc ? `Gói tiêu chuẩn — ${formatVND(currentSvc.price)}` : "Chưa có gói"}" />
-            `}
+            ` : `<input class="ctrl" type="text" readonly value="${curSvc ? `Gói tiêu chuẩn — ${money(curSvc.price)}` : "Chưa có gói"}" />`}
           </div>
 
-          <!-- Bước 4: Hiển thị thông tin -->
-          ${currentSvc ? `
+          ${curSvc ? `
             <div class="card" style="background:#fcf9f9;margin-bottom:14px;">
               <div style="font-weight:800;margin-bottom:8px;">Bước 4: Thông tin dịch vụ</div>
-              <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;">
-                <div class="thumb" style="width:120px;flex-shrink:0;">
-                  ${currentSvc.image_url ? `<img src="${escapeHtml(currentSvc.image_url)}" alt="${escapeHtml(currentSvc.name)}" />` : `<span>${escapeHtml(currentSvc.name)}</span>`}
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+                <div class="thumb" style="width:118px;flex-shrink:0;">
+                  ${curSvc.image_url ? `<img src="${esc(curSvc.image_url)}" alt="${esc(curSvc.name)}" />` : `<span>${esc(curSvc.name)}</span>`}
                 </div>
                 <div style="flex:1;min-width:180px;">
-                  <div><strong>Tên dịch vụ:</strong> ${escapeHtml(currentSvc.name)}</div>
-                  <div><strong>Gói:</strong> ${escapeHtml(currentPkg ? currentPkg.name : "Gói tiêu chuẩn")}</div>
-                  <div style="color:var(--muted);font-size:13px;margin-top:4px;">${escapeHtml(currentSvc.description || "")}</div>
-                  <div style="margin-top:6px;"><strong>Giá tiền:</strong> <span class="price">${formatVND(unitPrice)}</span></div>
-                  <div style="margin-top:2px;"><strong>Tổng tiền:</strong> <span class="price" style="font-size:16px;">${formatVND(unitPrice)}</span></div>
+                  <div><strong>Tên dịch vụ:</strong> ${esc(curSvc.name)}</div>
+                  <div><strong>Gói:</strong> ${esc(curPkg ? curPkg.name : "Gói tiêu chuẩn")}</div>
+                  <div style="font-size:13px;color:var(--sub);margin-top:3px;">${esc(curSvc.description || "")}</div>
+                  <div style="margin-top:6px;"><strong>Giá tiền:</strong> <span class="price">${money(unitPrice)}</span></div>
+                  <div><strong>Tổng tiền:</strong> <span class="price" style="font-size:16px;">${money(unitPrice)}</span></div>
                 </div>
               </div>
             </div>
           ` : ""}
 
-          <!-- Bước 5: Thông tin khách hàng -->
           <div style="font-weight:800;margin-bottom:8px;">Bước 5: Thông tin khách hàng</div>
           <div class="field">
             <label>Tên nhân vật Roblox *</label>
-            <input class="input" type="text" id="ordRobloxUser" value="${escapeHtml(state.orderDraft.robloxUsername)}" placeholder="Ví dụ: TrieuRoblox_123" oninput="state.orderDraft.robloxUsername = this.value" />
+            <input class="ctrl" type="text" value="${esc(state.draft.robloxUsername)}" placeholder="Ví dụ: TrieuRoblox_01" oninput="state.draft.robloxUsername=this.value" />
           </div>
           <div class="field">
             <label>Thông tin liên hệ</label>
-            <input class="input" type="text" id="ordContact" value="${escapeHtml(state.orderDraft.contactInfo || state.profile?.contact_info || "")}" placeholder="Số điện thoại / Zalo / Discord / Email" oninput="state.orderDraft.contactInfo = this.value" />
+            <input class="ctrl" type="text" value="${esc(state.draft.contactInfo || state.profile?.contact_info || "")}" placeholder="Zalo / Discord / SĐT / Email" oninput="state.draft.contactInfo=this.value" />
           </div>
           <div class="field">
             <label>Ghi chú</label>
-            <textarea class="textarea" rows="2" id="ordNote" placeholder="Ghi chú thêm cho đơn hàng..." oninput="state.orderDraft.note = this.value">${escapeHtml(state.orderDraft.note)}</textarea>
+            <textarea class="ctrl" rows="2" placeholder="Ghi chú thêm cho đơn..." oninput="state.draft.note=this.value">${esc(state.draft.note)}</textarea>
           </div>
 
-          <!-- Bước 6: Xác nhận đặt đơn -->
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);">
             <div>
-              <div style="font-size:12px;color:var(--muted);">Số dư tài khoản: <strong>${state.user ? formatVND(state.profile?.balance) : "Chưa đăng nhập"}</strong></div>
-              <div style="font-size:15px;">Tổng thanh toán: <strong class="price">${formatVND(unitPrice)}</strong></div>
+              <div style="font-size:12px;color:var(--sub);">Số dư: <strong>${state.user ? money(state.profile?.balance) : "Chưa đăng nhập"}</strong></div>
+              <div>Tổng tiền: <strong class="price">${money(unitPrice)}</strong></div>
             </div>
-            <button class="btn btn-red" ${!currentSvc ? "disabled" : ""} onclick="submitOrder()">Bước 6: Xác nhận đặt đơn</button>
+            <button class="btn btn-red" ${!curSvc ? "disabled" : ""} onclick="placeOrder()">Bước 6: Xác nhận đặt đơn</button>
           </div>
         </section>
       `;
     }
 
-    function renderOrdersPage() {
-      if (!state.user) {
-        return `<div class="card"><p>Vui lòng đăng nhập để xem đơn hàng của bạn.</p><button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="navigate('account')">Đăng nhập</button></div>`;
-      }
+    function viewOrders() {
+      if (!state.user) return `<div class="card"><p>Vui lòng đăng nhập để xem đơn hàng.</p><button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="go('account')">Đăng nhập</button></div>`;
       return `
-        <section class="section card">
-          <div class="section-head"><h2 class="section-title">Đơn hàng của tôi</h2></div>
-          <div class="table-wrap">
+        <section class="block card">
+          <div class="block-head"><h2 class="block-title">Đơn hàng của tôi</h2></div>
+          <div class="tbl-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Mã đơn</th>
-                  <th>Tên Roblox</th>
-                  <th>Dịch vụ</th>
-                  <th>Giá lúc đặt</th>
-                  <th>Thời gian</th>
-                  <th>Trạng thái</th>
-                  <th>Lịch sử</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Mã đơn</th><th>Tên Roblox</th><th>Dịch vụ</th><th>Giá lúc đặt</th><th>Thời gian</th><th>Trạng thái</th><th>Lịch sử</th></tr></thead>
               <tbody>
                 ${state.orders.map(o => {
-                  const logs = state.orderHistory.filter(h => h.order_id === o.id);
+                  const h = state.orderHistory.filter(x => x.order_id === o.id);
                   return `
                     <tr>
-                      <td><strong>${escapeHtml(o.order_code)}</strong></td>
-                      <td>${escapeHtml(o.roblox_username)}</td>
-                      <td>${escapeHtml(o.service_name)} (${escapeHtml(o.package_name || "")})</td>
-                      <td class="price">${formatVND(o.amount)}</td>
+                      <td><strong>${esc(o.order_code)}</strong></td>
+                      <td>${esc(o.roblox_username)}</td>
+                      <td>${esc(o.service_name)} (${esc(o.package_name || "")})</td>
+                      <td class="price">${money(o.amount)}</td>
                       <td>${new Date(o.created_at).toLocaleString("vi-VN")}</td>
-                      <td><span class="badge">${escapeHtml(STATUS_LABEL[o.status] || o.status)}</span></td>
-                      <td>${logs.map(l => `${escapeHtml(STATUS_LABEL[l.new_status] || l.new_status)}`).join(" → ") || "—"}</td>
+                      <td><span class="tag">${esc(STATUS_VN[o.status] || o.status)}</span></td>
+                      <td>${h.map(x => esc(STATUS_VN[x.new_status] || x.new_status)).join(" → ") || "—"}</td>
                     </tr>
                   `;
                 }).join("")}
@@ -1141,56 +1062,25 @@
       `;
     }
 
-    function renderTopupPage() {
-      const paymentReady = state.settings.payment_ready === "true";
+    function viewTopup() {
+      const ready = state.settings.payment_ready === "true";
       return `
-        <section class="section card">
-          <div class="section-head"><h2 class="section-title">Nạp tiền</h2></div>
-          ${!paymentReady ? `
-            <div class="card" style="background:var(--surface-soft);margin-bottom:14px;">
-              <strong>Chức năng đang chờ cấu hình</strong>
-              <p style="font-size:13px;color:var(--muted);margin-top:4px;">
-                Cổng thanh toán thực tế chưa được bật. Hệ thống không dùng số tài khoản hay mã QR giả và không tự cộng tiền khi chưa xác minh giao dịch.
-              </p>
-            </div>
-          ` : ""}
-
+        <section class="block card">
+          <div class="block-head"><h2 class="block-title">Nạp tiền</h2></div>
+          ${!ready ? `<div class="card" style="background:var(--tint);margin-bottom:12px;"><strong>Chức năng đang chờ cấu hình</strong><p style="font-size:13px;color:var(--sub);margin-top:4px;">Không tạo ngân hàng, số tài khoản hay QR giả và không tự cộng tiền khi chưa xác minh giao dịch.</p></div>` : ""}
           ${state.user ? `
-            <div class="field">
-              <label>Phương thức thanh toán</label>
-              <select class="select" id="txMethod">
-                <option value="PENDING_CONFIG">Chờ cấu hình phương thức thanh toán</option>
-                <option value="MANUAL_TRANSFER">Chuyển khoản chờ xác minh thủ công</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Số tiền (VNĐ)</label>
-              <input class="input" type="number" min="1000" step="1000" id="txAmount" placeholder="Ví dụ: 20000" />
-            </div>
-            <div class="field">
-              <label>Mã giao dịch / Ghi chú xác minh</label>
-              <input class="input" type="text" id="txProof" placeholder="Nhập mã tham chiếu nếu có" />
-            </div>
-            <button class="btn btn-red" onclick="submitTopupRequest()">Gửi yêu cầu chờ xác minh</button>
-          ` : `<button class="btn btn-red" onclick="navigate('account')">Đăng nhập để gửi yêu cầu nạp tiền</button>`}
-
+            <div class="field"><label>Phương thức thanh toán</label><select class="ctrl" id="txMethod"><option value="PENDING_CONFIG">Chờ cấu hình thanh toán</option><option value="MANUAL_VERIFY">Chờ xác minh thủ công</option></select></div>
+            <div class="field"><label>Số tiền (VNĐ)</label><input class="ctrl" type="number" min="1000" step="1000" id="txAmount" placeholder="Nhập số tiền" /></div>
+            <div class="field"><label>Mã giao dịch / Ghi chú</label><input class="ctrl" type="text" id="txNote" placeholder="Mã giao dịch nếu có" /></div>
+            <button class="btn btn-red" onclick="sendTopup()">Gửi yêu cầu chờ xác minh</button>
+          ` : `<button class="btn btn-red" onclick="go('account')">Đăng nhập để nạp tiền</button>`}
           <div style="margin-top:18px;">
             <h3 style="font-weight:800;margin-bottom:8px;">Lịch sử nạp tiền</h3>
-            <div class="table-wrap">
+            <div class="tbl-wrap">
               <table>
-                <thead>
-                  <tr><th>Mã GD</th><th>Phương thức</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr>
-                </thead>
+                <thead><tr><th>Mã GD</th><th>Phương thức</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead>
                 <tbody>
-                  ${state.transactions.map(t => `
-                    <tr>
-                      <td>${escapeHtml(t.tx_code)}</td>
-                      <td>${escapeHtml(t.method)}</td>
-                      <td class="price">${formatVND(t.amount)}</td>
-                      <td><span class="badge">${escapeHtml(t.status)}</span></td>
-                      <td>${new Date(t.created_at).toLocaleString("vi-VN")}</td>
-                    </tr>
-                  `).join("")}
+                  ${state.transactions.map(t => `<tr><td>${esc(t.tx_code)}</td><td>${esc(t.method)}</td><td class="price">${money(t.amount)}</td><td><span class="tag">${esc(t.status)}</span></td><td>${new Date(t.created_at).toLocaleString("vi-VN")}</td></tr>`).join("")}
                 </tbody>
               </table>
             </div>
@@ -1199,563 +1089,376 @@
       `;
     }
 
-    function renderContactPage() {
+    function viewContact() {
       return `
-        <section class="section card">
-          <div class="section-head"><h2 class="section-title">Liên hệ hỗ trợ</h2></div>
-          <p style="margin-bottom:8px;"><strong>Thông tin liên hệ:</strong> ${escapeHtml(state.settings.contact_info || "")}</p>
-          <p style="margin-bottom:8px;"><strong>Mạng xã hội:</strong> ${escapeHtml(state.settings.social_links || "")}</p>
-          <p style="font-size:13px;color:var(--muted);">${escapeHtml(state.settings.policies || "")}</p>
+        <section class="block card">
+          <div class="block-head"><h2 class="block-title">Liên hệ hỗ trợ</h2></div>
+          <p><strong>Thông tin liên hệ:</strong> ${esc(state.settings.contact_info || "")}</p>
+          <p style="margin-top:6px;"><strong>Mạng xã hội:</strong> ${esc(state.settings.social_links || "")}</p>
+          <p style="margin-top:8px;font-size:13px;color:var(--sub);">${esc(state.settings.policies || "")}</p>
         </section>
       `;
     }
 
-    function renderAccountPage() {
+    function viewAccount() {
       if (!state.user) {
         return `
-          <div class="grid-auto">
+          <div class="grid-2">
             <section class="card">
-              <h2 style="font-size:18px;font-weight:800;margin-bottom:10px;">Đăng nhập</h2>
-              <div class="field"><label>Email</label><input class="input" type="email" id="loginEmail" /></div>
-              <div class="field"><label>Mật khẩu</label><input class="input" type="password" id="loginPassword" /></div>
+              <h2 style="font-size:17px;font-weight:800;margin-bottom:10px;">Đăng nhập</h2>
+              <div class="field"><label>Email</label><input class="ctrl" type="email" id="lEmail" /></div>
+              <div class="field"><label>Mật khẩu</label><input class="ctrl" type="password" id="lPass" /></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-red" onclick="loginWithEmail()">Đăng nhập</button>
-                <button class="btn btn-ghost btn-sm" onclick="resetPassword()">Quên mật khẩu</button>
+                <button class="btn btn-red" onclick="doLogin()">Đăng nhập</button>
+                <button class="btn btn-soft btn-sm" onclick="doReset()">Quên mật khẩu</button>
               </div>
             </section>
             <section class="card">
-              <h2 style="font-size:18px;font-weight:800;margin-bottom:10px;">Đăng ký</h2>
-              <div class="field"><label>Email</label><input class="input" type="email" id="regEmail" /></div>
-              <div class="field"><label>Mật khẩu</label><input class="input" type="password" id="regPassword" /></div>
-              <button class="btn btn-outline" onclick="registerWithEmail()">Đăng ký tài khoản</button>
+              <h2 style="font-size:17px;font-weight:800;margin-bottom:10px;">Đăng ký</h2>
+              <div class="field"><label>Email</label><input class="ctrl" type="email" id="rEmail" /></div>
+              <div class="field"><label>Mật khẩu</label><input class="ctrl" type="password" id="rPass" /></div>
+              <button class="btn btn-outline" onclick="doRegister()">Đăng ký</button>
             </section>
           </div>
         `;
       }
-
       return `
-        <section class="section card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <section class="block card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:18px;font-weight:900;">Hồ sơ cá nhân</h2>
-              <div style="font-size:13px;color:var(--muted);">${escapeHtml(state.user.email)} — Quyền: <strong>${state.isAdmin ? "ADMIN" : "USER"}</strong></div>
+              <div style="font-size:13px;color:var(--sub);">${esc(state.user.email)} — Quyền: <strong>${state.isAdmin ? "ADMIN" : "USER"}</strong></div>
             </div>
             <div style="display:flex;gap:8px;">
-              ${state.isAdmin ? `<button class="btn btn-red btn-sm" onclick="navigate('admin')">Mở trang ADMIN</button>` : ""}
-              <button class="btn btn-ghost btn-sm" onclick="logout()">Đăng xuất</button>
+              ${state.isAdmin ? `<button class="btn btn-red btn-sm" onclick="go('admin')">Trang ADMIN</button>` : ""}
+              <button class="btn btn-soft btn-sm" onclick="doLogout()">Đăng xuất</button>
             </div>
           </div>
-
           <div class="grid-2" style="margin-top:12px;">
-            <div class="card" style="background:var(--surface-soft);">
-              <div style="font-size:12px;color:var(--muted);">Số dư tài khoản</div>
-              <div class="price" style="font-size:20px;">${formatVND(state.profile?.balance)}</div>
-            </div>
-            <div class="card">
-              <div style="font-size:12px;color:var(--muted);">Tổng đơn hàng</div>
-              <div style="font-size:20px;font-weight:800;">${state.orders.length}</div>
-            </div>
+            <div class="card" style="background:var(--tint);"><div style="font-size:12px;color:var(--sub);">Số dư</div><div class="price" style="font-size:19px;">${money(state.profile?.balance)}</div></div>
+            <div class="card"><div style="font-size:12px;color:var(--sub);">Đơn hàng</div><div style="font-size:19px;font-weight:900;">${state.orders.length}</div></div>
           </div>
-
           <div class="field" style="margin-top:14px;">
             <label>Thông tin liên hệ</label>
-            <input class="input" type="text" id="profContact" value="${escapeHtml(state.profile?.contact_info || "")}" />
-            <button class="btn btn-outline btn-sm" style="margin-top:8px;align-self:flex-start;" onclick="saveProfileContact()">Lưu thông tin liên hệ</button>
+            <input class="ctrl" type="text" id="pContact" value="${esc(state.profile?.contact_info || "")}" />
+            <button class="btn btn-outline btn-sm" style="margin-top:8px;align-self:flex-start;" onclick="saveContact()">Lưu liên hệ</button>
           </div>
-
-          <div class="field" style="margin-top:12px;">
+          <div class="field">
             <label>Đổi mật khẩu tài khoản website</label>
-            <input class="input" type="password" id="newPassInput" placeholder="Mật khẩu mới" />
-            <button class="btn btn-ghost btn-sm" style="margin-top:8px;align-self:flex-start;" onclick="changePassword()">Cập nhật mật khẩu</button>
+            <input class="ctrl" type="password" id="newPass" placeholder="Mật khẩu mới" />
+            <button class="btn btn-soft btn-sm" style="margin-top:8px;align-self:flex-start;" onclick="doChangePass()">Đổi mật khẩu</button>
           </div>
-
-          <div style="margin-top:14px;">
-            <h3 style="font-weight:800;margin-bottom:8px;">Thông báo cá nhân</h3>
-            ${state.notifications.length > 0
-              ? state.notifications.map(n => `<div class="card" style="padding:10px;margin-bottom:8px;"><strong>${escapeHtml(n.title)}</strong><div style="font-size:13px;color:var(--muted);">${escapeHtml(n.message)}</div></div>`).join("")
-              : `<p style="font-size:13px;color:var(--muted);">Chưa có thông báo.</p>`}
+          <div style="margin-top:12px;">
+            <h3 style="font-weight:800;margin-bottom:6px;">Thông báo cá nhân</h3>
+            ${state.notifications.length > 0 ? state.notifications.map(n => `<div class="card" style="padding:10px;margin-bottom:8px;"><strong>${esc(n.title)}</strong><div style="font-size:13px;color:var(--sub);">${esc(n.message)}</div></div>`).join("") : `<p style="font-size:13px;color:var(--sub);">Chưa có thông báo.</p>`}
           </div>
         </section>
       `;
     }
 
-    function renderAdminPage() {
-      if (!state.isAdmin) {
-        return `<div class="card"><p style="color:var(--red);font-weight:700;">Chỉ tài khoản ADMIN mới được truy cập khu vực quản trị.</p></div>`;
-      }
-
-      const confirmedOrders = state.orders.filter(o => o.status === "CONFIRMED" || o.status === "PROCESSING" || o.status === "COMPLETED");
-      const revenue = confirmedOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
-      const pendingCount = state.orders.filter(o => o.status === "PENDING").length;
-      const processingCount = state.orders.filter(o => o.status === "PROCESSING").length;
-      const completedCount = state.orders.filter(o => o.status === "COMPLETED").length;
-
-      const tabs = [
-        ["dashboard", "Dashboard"],
-        ["categories", "Danh mục"],
-        ["services", "Dịch vụ"],
-        ["orders", "Đơn hàng"],
-        ["transactions", "Giao dịch"],
-        ["appearance", "Giao diện"]
-      ];
+    function viewAdmin() {
+      if (!state.isAdmin) return `<div class="card"><p style="color:var(--red);font-weight:700;">Chỉ ADMIN mới có quyền truy cập.</p></div>`;
+      const rev = state.orders.filter(o => ["CONFIRMED", "PROCESSING", "COMPLETED"].includes(o.status)).reduce((a, b) => a + Number(b.amount || 0), 0);
+      const tabs = [["dashboard", "Dashboard"], ["categories", "Danh mục"], ["services", "Dịch vụ"], ["orders", "Đơn hàng"], ["transactions", "Giao dịch"], ["appearance", "Giao diện"]];
 
       return `
-        <section class="section card">
-          <div class="section-head"><h2 class="section-title">Trang ADMIN — TRIỀU ROBLOX</h2></div>
+        <section class="block card">
+          <div class="block-head"><h2 class="block-title">Quản trị TRIỀU ROBLOX</h2></div>
           <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;">
-            ${tabs.map(([k, lbl]) => `<button class="btn btn-sm ${state.adminTab === k ? "btn-red" : "btn-ghost"}" onclick="state.adminTab='${k}';renderApp();">${lbl}</button>`).join("")}
+            ${tabs.map(([k, lbl]) => `<button class="btn btn-sm ${state.adminTab === k ? "btn-red" : "btn-soft"}" onclick="state.adminTab='${k}';render();">${lbl}</button>`).join("")}
           </div>
 
           ${state.adminTab === "dashboard" ? `
-            <div class="grid-auto">
-              <div class="card"><div style="font-size:12px;color:var(--muted);">Tổng đơn hàng</div><div style="font-size:20px;font-weight:900;">${state.orders.length}</div></div>
-              <div class="card"><div style="font-size:12px;color:var(--muted);">Đơn đang chờ</div><div style="font-size:20px;font-weight:900;">${pendingCount}</div></div>
-              <div class="card"><div style="font-size:12px;color:var(--muted);">Đơn đang thực hiện</div><div style="font-size:20px;font-weight:900;">${processingCount}</div></div>
-              <div class="card"><div style="font-size:12px;color:var(--muted);">Đơn hoàn thành</div><div style="font-size:20px;font-weight:900;">${completedCount}</div></div>
-              <div class="card"><div style="font-size:12px;color:var(--muted);">Doanh thu đã xác nhận</div><div class="price" style="font-size:20px;">${formatVND(revenue)}</div></div>
+            <div class="grid-2">
+              <div class="card"><div style="font-size:12px;color:var(--sub);">Tổng đơn hàng</div><div style="font-size:20px;font-weight:900;">${state.orders.length}</div></div>
+              <div class="card"><div style="font-size:12px;color:var(--sub);">Đơn chờ xác nhận</div><div style="font-size:20px;font-weight:900;">${state.orders.filter(o => o.status === "PENDING").length}</div></div>
+              <div class="card"><div style="font-size:12px;color:var(--sub);">Đơn đang thực hiện</div><div style="font-size:20px;font-weight:900;">${state.orders.filter(o => o.status === "PROCESSING").length}</div></div>
+              <div class="card"><div style="font-size:12px;color:var(--sub);">Doanh thu đã xác nhận</div><div class="price" style="font-size:20px;">${money(rev)}</div></div>
             </div>
           ` : ""}
 
           ${state.adminTab === "categories" ? `
             <div class="card" style="margin-bottom:12px;">
-              <h3 style="font-weight:800;margin-bottom:8px;">Thêm danh mục mới (VD: Cày Trứng)</h3>
-              <div class="grid-auto">
-                <input class="input" id="newCatName" placeholder="Tên danh mục (VD: Cày Trứng)" />
-                <input class="input" id="newCatSlug" placeholder="Slug (VD: cay-trung)" />
-                <input class="input" id="newCatDesc" placeholder="Mô tả ngắn" />
-                <input class="input" id="newCatImg" placeholder="URL hình ảnh (tùy chọn)" />
+              <h3 style="font-weight:800;margin-bottom:8px;">Thêm danh mục</h3>
+              <div class="grid-2">
+                <input class="ctrl" id="cName" placeholder="Tên danh mục (VD: Cày Trứng)" />
+                <input class="ctrl" id="cSlug" placeholder="Slug (VD: cay-trung)" />
+                <input class="ctrl" id="cDesc" placeholder="Mô tả" />
+                <input class="ctrl" id="cImg" placeholder="URL ảnh" />
               </div>
-              <button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="adminAddCategory()">Thêm danh mục</button>
+              <button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="addCat()">Thêm danh mục</button>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Tên</th><th>Slug</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-                <tbody>
-                  ${state.categories.map(c => `
-                    <tr>
-                      <td>${escapeHtml(c.name)}</td>
-                      <td>${escapeHtml(c.slug)}</td>
-                      <td>${c.is_active ? "Hiển thị" : "Đang ẩn"}</td>
-                      <td><button class="btn btn-ghost btn-sm" onclick="adminToggleCategory('${c.id}', ${!c.is_active})">${c.is_active ? "Ẩn" : "Hiện"}</button></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
+            <div class="tbl-wrap"><table><thead><tr><th>Tên</th><th>Slug</th><th>Trạng thái</th><th>Đổi</th></tr></thead><tbody>
+              ${state.categories.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.slug)}</td><td>${c.is_active ? "Hiện" : "Ẩn"}</td><td><button class="btn btn-soft btn-sm" onclick="toggleCat('${c.id}', ${!c.is_active})">${c.is_active ? "Ẩn" : "Hiện"}</button></td></tr>`).join("")}
+            </tbody></table></div>
           ` : ""}
 
           ${state.adminTab === "services" ? `
             <div class="card" style="margin-bottom:12px;">
-              <h3 style="font-weight:800;margin-bottom:8px;">Thêm dịch vụ mới</h3>
-              <div class="grid-auto">
-                <select class="select" id="newSvcCat">
-                  ${state.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("")}
-                </select>
-                <input class="input" id="newSvcName" placeholder="Tên dịch vụ" />
-                <input class="input" type="number" id="newSvcPrice" placeholder="Giá tiền (VNĐ)" />
-                <input class="input" id="newSvcTime" placeholder="Thời gian dự kiến" />
-                <input class="input" id="newSvcImg" placeholder="URL ảnh dịch vụ" />
-                <input class="input" id="newSvcDesc" placeholder="Mô tả chi tiết" />
+              <h3 style="font-weight:800;margin-bottom:8px;">Thêm dịch vụ</h3>
+              <div class="grid-2">
+                <select class="ctrl" id="sCat">${state.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
+                <input class="ctrl" id="sName" placeholder="Tên dịch vụ" />
+                <input class="ctrl" type="number" id="sPrice" placeholder="Giá tiền (VNĐ)" />
+                <input class="ctrl" id="sTime" placeholder="Thời gian dự kiến" />
+                <input class="ctrl" id="sImg" placeholder="URL ảnh" />
+                <input class="ctrl" id="sDesc" placeholder="Mô tả" />
               </div>
-              <button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="adminAddService()">Lưu dịch vụ</button>
+              <button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="addSvc()">Thêm dịch vụ</button>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Dịch vụ</th><th>Giá</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-                <tbody>
-                  ${state.services.map(s => `
-                    <tr>
-                      <td>${escapeHtml(s.name)}</td>
-                      <td class="price">${formatVND(s.price)}</td>
-                      <td>${s.is_active ? "Hiển thị" : "Đang ẩn"}</td>
-                      <td><button class="btn btn-ghost btn-sm" onclick="adminToggleService('${s.id}', ${!s.is_active})">${s.is_active ? "Ẩn" : "Hiện"}</button></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
+            <div class="tbl-wrap"><table><thead><tr><th>Tên</th><th>Giá</th><th>Trạng thái</th><th>Đổi</th></tr></thead><tbody>
+              ${state.services.map(s => `<tr><td>${esc(s.name)}</td><td class="price">${money(s.price)}</td><td>${s.is_active ? "Hiện" : "Ẩn"}</td><td><button class="btn btn-soft btn-sm" onclick="toggleSvc('${s.id}', ${!s.is_active})">${s.is_active ? "Ẩn" : "Hiện"}</button></td></tr>`).join("")}
+            </tbody></table></div>
           ` : ""}
 
           ${state.adminTab === "orders" ? `
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Mã đơn</th><th>Roblox</th><th>Dịch vụ</th><th>Giá lúc đặt</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
-                <tbody>
-                  ${state.orders.map(o => `
-                    <tr>
-                      <td>${escapeHtml(o.order_code)}</td>
-                      <td>${escapeHtml(o.roblox_username)}</td>
-                      <td>${escapeHtml(o.service_name)}</td>
-                      <td class="price">${formatVND(o.amount)}</td>
-                      <td>
-                        <select class="select" id="st-${o.id}" style="padding:5px;font-size:12px;">
-                          ${Object.entries(STATUS_LABEL).map(([k, v]) => `<option value="${k}" ${o.status === k ? "selected" : ""}>${v}</option>`).join("")}
-                        </select>
-                      </td>
-                      <td><button class="btn btn-red btn-sm" onclick="adminUpdateOrder('${o.id}')">Lưu</button></td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
+            <div class="tbl-wrap"><table><thead><tr><th>Mã đơn</th><th>Roblox</th><th>Dịch vụ</th><th>Giá lúc đặt</th><th>Trạng thái</th><th>Lưu</th></tr></thead><tbody>
+              ${state.orders.map(o => `
+                <tr>
+                  <td>${esc(o.order_code)}</td>
+                  <td>${esc(o.roblox_username)}</td>
+                  <td>${esc(o.service_name)}</td>
+                  <td class="price">${money(o.amount)}</td>
+                  <td><select class="ctrl" id="ost-${o.id}" style="padding:5px;font-size:12px;">${Object.entries(STATUS_VN).map(([k, v]) => `<option value="${k}" ${o.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></td>
+                  <td><button class="btn btn-red btn-sm" onclick="updOrder('${o.id}')">Lưu</button></td>
+                </tr>
+              `).join("")}
+            </tbody></table></div>
           ` : ""}
 
           ${state.adminTab === "transactions" ? `
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Mã GD</th><th>Số tiền</th><th>Trạng thái</th><th>Duyệt</th></tr></thead>
-                <tbody>
-                  ${state.transactions.map(t => `
-                    <tr>
-                      <td>${escapeHtml(t.tx_code)}</td>
-                      <td class="price">${formatVND(t.amount)}</td>
-                      <td>${escapeHtml(t.status)}</td>
-                      <td>
-                        ${t.status === "PENDING" ? `
-                          <button class="btn btn-red btn-sm" onclick="adminReviewTx('${t.id}', 'APPROVED')">Xác nhận</button>
-                          <button class="btn btn-ghost btn-sm" onclick="adminReviewTx('${t.id}', 'REJECTED')">Từ chối</button>
-                        ` : "—"}
-                      </td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
+            <div class="tbl-wrap"><table><thead><tr><th>Mã GD</th><th>Số tiền</th><th>Trạng thái</th><th>Duyệt</th></tr></thead><tbody>
+              ${state.transactions.map(t => `
+                <tr>
+                  <td>${esc(t.tx_code)}</td>
+                  <td class="price">${money(t.amount)}</td>
+                  <td>${esc(t.status)}</td>
+                  <td>${t.status === "PENDING" ? `<button class="btn btn-red btn-sm" onclick="revTx('${t.id}','APPROVED')">Xác nhận</button> <button class="btn btn-soft btn-sm" onclick="revTx('${t.id}','REJECTED')">Từ chối</button>` : "—"}</td>
+                </tr>
+              `).join("")}
+            </tbody></table></div>
           ` : ""}
 
           ${state.adminTab === "appearance" ? `
-            <div class="field"><label>Thông báo trang chủ</label><input class="input" id="setAnnounce" value="${escapeHtml(state.settings.announcement)}" /></div>
-            <div class="field"><label>Thông tin liên hệ</label><input class="input" id="setContact" value="${escapeHtml(state.settings.contact_info)}" /></div>
-            <div class="field"><label>Liên kết mạng xã hội</label><input class="input" id="setSocial" value="${escapeHtml(state.settings.social_links)}" /></div>
-            <button class="btn btn-red btn-sm" onclick="adminSaveSettings()">Lưu cấu hình giao diện</button>
+            <div class="field"><label>Thông báo trang chủ</label><input class="ctrl" id="stAnn" value="${esc(state.settings.announcement)}" /></div>
+            <div class="field"><label>Thông tin liên hệ</label><input class="ctrl" id="stCon" value="${esc(state.settings.contact_info)}" /></div>
+            <div class="field"><label>Liên kết mạng xã hội</label><input class="ctrl" id="stSoc" value="${esc(state.settings.social_links)}" /></div>
+            <button class="btn btn-red btn-sm" onclick="saveSettings()">Lưu cấu hình</button>
           ` : ""}
         </section>
       `;
     }
 
-    function renderApp() {
+    function render() {
       renderNavs();
-      const view = document.getElementById("appView");
-      if (state.route === "home") view.innerHTML = renderHome();
-      else if (state.route === "category") view.innerHTML = renderCategoryPage(null);
-      else if (state.route === "cay-level") view.innerHTML = renderCategoryPage("cay-level");
-      else if (state.route === "cay-mastery") view.innerHTML = renderCategoryPage("cay-mastery");
-      else if (state.route === "cac-dich-vu-khac") view.innerHTML = renderCategoryPage("cac-dich-vu-khac");
-      else if (state.route === "pricing") view.innerHTML = renderPricingPage();
-      else if (state.route === "detail") view.innerHTML = renderDetailPage();
-      else if (state.route === "order") view.innerHTML = renderOrderPage();
-      else if (state.route === "orders") view.innerHTML = renderOrdersPage();
-      else if (state.route === "topup") view.innerHTML = renderTopupPage();
-      else if (state.route === "contact") view.innerHTML = renderContactPage();
-      else if (state.route === "account") view.innerHTML = renderAccountPage();
-      else if (state.route === "admin") view.innerHTML = renderAdminPage();
-      else view.innerHTML = renderHome();
+      const el = document.getElementById("app");
+      if (state.route === "home") el.innerHTML = viewHome();
+      else if (state.route === "category") el.innerHTML = viewCategory(null);
+      else if (state.route === "cay-level") el.innerHTML = viewCategory("cay-level");
+      else if (state.route === "cay-mastery") el.innerHTML = viewCategory("cay-mastery");
+      else if (state.route === "cac-dich-vu-khac") el.innerHTML = viewCategory("cac-dich-vu-khac");
+      else if (state.route === "pricing") el.innerHTML = viewPricing();
+      else if (state.route === "detail") el.innerHTML = viewDetail();
+      else if (state.route === "order") el.innerHTML = viewOrder();
+      else if (state.route === "orders") el.innerHTML = viewOrders();
+      else if (state.route === "topup") el.innerHTML = viewTopup();
+      else if (state.route === "contact") el.innerHTML = viewContact();
+      else if (state.route === "account") el.innerHTML = viewAccount();
+      else if (state.route === "admin") el.innerHTML = viewAdmin();
+      else el.innerHTML = viewHome();
     }
 
-    function navigate(route) {
-      state.route = route;
-      renderApp();
+    function go(r) {
+      state.route = r;
+      render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function onSearchInput(val) {
-      state.searchQuery = val;
-      if (state.route === "home" || state.route === "category" || state.route === "order" || state.route === "pricing") {
-        renderApp();
-      }
+    function onSearch(v) {
+      state.search = v;
+      if (["home", "category", "order", "pricing"].includes(state.route)) render();
     }
 
-    function openCategoryById(catId) {
-      state.selectedCategoryId = catId;
-      state.route = "category";
-      renderApp();
-    }
+    function setSlide(i) { state.slideIdx = i; render(); }
+    function nextSlide(len) { state.slideIdx = (state.slideIdx + 1) % len; render(); }
+    function prevSlide(len) { state.slideIdx = (state.slideIdx - 1 + len) % len; render(); }
+    function openCat(id) { state.catFilter = id; state.route = "category"; render(); }
+    function openDetail(id) { state.detailId = id; state.route = "detail"; render(); }
 
-    function selectCategoryFilter(catId) {
-      state.selectedCategoryId = catId;
-      renderApp();
-    }
-
-    function openDetail(svcId) {
-      state.detailServiceId = svcId;
-      state.route = "detail";
-      renderApp();
-    }
-
-    function startOrderForService(svcId) {
-      const svc = state.services.find(s => s.id === svcId);
-      if (!svc) return;
-      state.orderDraft.categoryId = svc.category_id || "";
-      state.orderDraft.serviceId = svc.id;
-      const pkgs = state.packages.filter(p => p.service_id === svc.id && p.is_active);
-      state.orderDraft.packageId = pkgs[0]?.id || "";
+    function pickServiceToOrder(id) {
+      const s = state.services.find(x => x.id === id);
+      if (!s) return;
+      state.draft.categoryId = s.category_id || "";
+      state.draft.serviceId = s.id;
+      const pkgs = state.packages.filter(p => p.service_id === s.id && p.is_active);
+      state.draft.packageId = pkgs[0]?.id || "";
       state.route = "order";
-      renderApp();
+      render();
     }
 
-    function onDraftCategoryChange(catId) {
-      state.orderDraft.categoryId = catId;
-      state.orderDraft.serviceId = "";
-      state.orderDraft.packageId = "";
-      renderApp();
-    }
-
-    function onDraftServiceChange(svcId) {
-      state.orderDraft.serviceId = svcId;
-      const pkgs = state.packages.filter(p => p.service_id === svcId && p.is_active);
-      state.orderDraft.packageId = pkgs[0]?.id || "";
-      renderApp();
-    }
-
-    function onDraftPackageChange(pkgId) {
-      state.orderDraft.packageId = pkgId;
-      renderApp();
-    }
-
-    async function submitOrder() {
-      if (!state.user) {
-        showToast("Vui lòng đăng nhập trước khi đặt đơn.", true);
-        navigate("account");
-        return;
-      }
-      const robloxUsername = (state.orderDraft.robloxUsername || "").trim();
-      if (!robloxUsername) {
-        showToast("Vui lòng nhập tên nhân vật Roblox.", true);
-        return;
-      }
+    async function placeOrder() {
+      if (!state.user) { toast("Vui lòng đăng nhập trước.", true); go("account"); return; }
+      const userRoblox = (state.draft.robloxUsername || "").trim();
+      if (!userRoblox) { toast("Vui lòng nhập tên nhân vật Roblox.", true); return; }
 
       const { data, error } = await sb.rpc("create_secure_order", {
-        p_roblox_username: robloxUsername,
-        p_service_id: state.orderDraft.serviceId,
-        p_package_id: state.orderDraft.packageId || null,
-        p_contact_info: state.orderDraft.contactInfo || state.profile?.contact_info || "",
-        p_note: state.orderDraft.note || ""
+        p_roblox_username: userRoblox,
+        p_service_id: state.draft.serviceId,
+        p_package_id: state.draft.packageId || null,
+        p_contact_info: state.draft.contactInfo || state.profile?.contact_info || "",
+        p_note: state.draft.note || ""
       });
-
-      if (error) {
-        showToast(error.message || "Không thể tạo đơn.", true);
-        return;
-      }
-
-      showToast(`Đã tạo đơn ${data?.order_code || ""}`);
-      state.orderDraft.robloxUsername = "";
-      state.orderDraft.note = "";
-      await loadSessionAndProfile();
-      await loadUserData();
-      navigate("orders");
+      if (error) { toast(error.message, true); return; }
+      toast(`Đã tạo đơn ${data?.order_code || ""}`);
+      state.draft.robloxUsername = "";
+      state.draft.note = "";
+      await loadAuth();
+      await loadUserRecords();
+      go("orders");
     }
 
-    async function submitTopupRequest() {
+    async function sendTopup() {
       const amount = Number(document.getElementById("txAmount")?.value || 0);
       const method = document.getElementById("txMethod")?.value || "PENDING_CONFIG";
-      const proof = (document.getElementById("txProof")?.value || "").trim();
-      if (!amount || amount <= 0) {
-        showToast("Vui lòng nhập số tiền hợp lệ.", true);
-        return;
-      }
-      const txCode = "GD" + Date.now().toString().slice(-8);
+      const proof_note = (document.getElementById("txNote")?.value || "").trim();
+      if (!amount || amount <= 0) { toast("Nhập số tiền hợp lệ.", true); return; }
       const { error } = await sb.from("transactions").insert({
-        tx_code: txCode,
+        tx_code: "GD" + Date.now().toString().slice(-8),
         user_id: state.user.id,
         method,
         amount,
-        proof_note: proof,
+        proof_note,
         status: "PENDING"
       });
-      if (error) {
-        showToast(error.message, true);
-        return;
-      }
-      showToast("Đã gửi yêu cầu chờ xác minh.");
-      await loadUserData();
-      renderApp();
+      if (error) { toast(error.message, true); return; }
+      toast("Đã gửi yêu cầu chờ xác minh.");
+      await loadUserRecords();
+      render();
     }
 
-    async function loginWithEmail() {
-      const email = document.getElementById("loginEmail")?.value.trim();
-      const password = document.getElementById("loginPassword")?.value || "";
+    async function doLogin() {
+      const email = document.getElementById("lEmail")?.value.trim();
+      const password = document.getElementById("lPass")?.value || "";
       const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        showToast(error.message, true);
-        return;
-      }
-      showToast("Đăng nhập thành công.");
-      await loadSessionAndProfile();
-      await loadUserData();
-      renderApp();
+      if (error) { toast(error.message, true); return; }
+      toast("Đăng nhập thành công.");
+      await loadAuth();
+      await loadUserRecords();
+      render();
     }
 
-    async function registerWithEmail() {
-      const email = document.getElementById("regEmail")?.value.trim();
-      const password = document.getElementById("regPassword")?.value || "";
+    async function doRegister() {
+      const email = document.getElementById("rEmail")?.value.trim();
+      const password = document.getElementById("rPass")?.value || "";
       const { error } = await sb.auth.signUp({ email, password });
-      if (error) {
-        showToast(error.message, true);
-        return;
-      }
-      showToast("Đăng ký thành công. Kiểm tra email nếu cần xác nhận.");
+      if (error) toast(error.message, true);
+      else toast("Đăng ký thành công.");
     }
 
-    async function resetPassword() {
-      const email = document.getElementById("loginEmail")?.value.trim();
-      if (!email) {
-        showToast("Nhập email trước khi bấm Quên mật khẩu.", true);
-        return;
-      }
+    async function doReset() {
+      const email = document.getElementById("lEmail")?.value.trim();
+      if (!email) { toast("Nhập email trước.", true); return; }
       const { error } = await sb.auth.resetPasswordForEmail(email);
-      if (error) showToast(error.message, true);
-      else showToast("Đã gửi hướng dẫn đặt lại mật khẩu.");
+      if (error) toast(error.message, true);
+      else toast("Đã gửi email đặt lại mật khẩu.");
     }
 
-    async function changePassword() {
-      const password = document.getElementById("newPassInput")?.value || "";
-      if (password.length < 6) {
-        showToast("Mật khẩu mới tối thiểu 6 ký tự.", true);
-        return;
-      }
+    async function doChangePass() {
+      const password = document.getElementById("newPass")?.value || "";
+      if (password.length < 6) { toast("Mật khẩu tối thiểu 6 ký tự.", true); return; }
       const { error } = await sb.auth.updateUser({ password });
-      if (error) showToast(error.message, true);
-      else showToast("Đã đổi mật khẩu.");
+      if (error) toast(error.message, true);
+      else toast("Đã cập nhật mật khẩu.");
     }
 
-    async function saveProfileContact() {
-      const contact = document.getElementById("profContact")?.value.trim() || "";
-      const { error } = await sb.from("profiles").update({ contact_info: contact, updated_at: new Date().toISOString() }).eq("id", state.user.id);
-      if (error) showToast(error.message, true);
-      else {
-        showToast("Đã lưu thông tin liên hệ.");
-        await loadSessionAndProfile();
-      }
+    async function saveContact() {
+      const contact_info = document.getElementById("pContact")?.value.trim() || "";
+      const { error } = await sb.from("profiles").update({ contact_info, updated_at: new Date().toISOString() }).eq("id", state.user.id);
+      if (error) toast(error.message, true);
+      else { toast("Đã lưu liên hệ."); await loadAuth(); }
     }
 
-    async function logout() {
+    async function doLogout() {
       await sb.auth.signOut();
-      await loadSessionAndProfile();
-      await loadUserData();
-      navigate("home");
+      await loadAuth();
+      await loadUserRecords();
+      go("home");
     }
 
-    async function adminAddCategory() {
-      const name = document.getElementById("newCatName")?.value.trim();
-      const slug = document.getElementById("newCatSlug")?.value.trim() || name?.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const description = document.getElementById("newCatDesc")?.value.trim() || "";
-      const image_url = document.getElementById("newCatImg")?.value.trim() || null;
-      if (!name || !slug) {
-        showToast("Nhập tên danh mục.", true);
-        return;
-      }
-      const { error } = await sb.from("service_categories").insert({
-        name, slug, description, image_url, is_active: true, sort_order: state.categories.length + 1
-      });
-      if (error) showToast(error.message, true);
-      else {
-        showToast("Đã thêm danh mục.");
-        await loadPublicData();
-        renderApp();
-      }
+    async function addCat() {
+      const name = document.getElementById("cName")?.value.trim();
+      const slug = document.getElementById("cSlug")?.value.trim() || name?.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const description = document.getElementById("cDesc")?.value.trim() || "";
+      const image_url = document.getElementById("cImg")?.value.trim() || null;
+      if (!name || !slug) { toast("Nhập tên danh mục.", true); return; }
+      const { error } = await sb.from("service_categories").insert({ name, slug, description, image_url, is_active: true, sort_order: state.categories.length + 1 });
+      if (error) toast(error.message, true);
+      else { toast("Đã thêm danh mục."); await loadCatalogAndSite(); render(); }
     }
 
-    async function adminToggleCategory(id, nextActive) {
-      const { error } = await sb.from("service_categories").update({ is_active: nextActive }).eq("id", id);
-      if (error) showToast(error.message, true);
-      else {
-        await loadPublicData();
-        renderApp();
-      }
+    async function toggleCat(id, is_active) {
+      const { error } = await sb.from("service_categories").update({ is_active }).eq("id", id);
+      if (error) toast(error.message, true);
+      else { await loadCatalogAndSite(); render(); }
     }
 
-    async function adminAddService() {
-      const category_id = document.getElementById("newSvcCat")?.value;
-      const name = document.getElementById("newSvcName")?.value.trim();
-      const price = Number(document.getElementById("newSvcPrice")?.value || 0);
-      const estimated_time = document.getElementById("newSvcTime")?.value.trim() || "";
-      const image_url = document.getElementById("newSvcImg")?.value.trim() || null;
-      const description = document.getElementById("newSvcDesc")?.value.trim() || "";
-      const catName = state.categories.find(c => c.id === category_id)?.name || "";
-
-      if (!name || price < 0) {
-        showToast("Nhập tên và giá dịch vụ hợp lệ.", true);
-        return;
-      }
-
-      const { data, error } = await sb.from("services").insert({
-        category_id, category: catName, name, price, estimated_time, image_url, description,
-        is_active: true, sort_order: state.services.length + 1
-      }).select().single();
-
-      if (error) {
-        showToast(error.message, true);
-        return;
-      }
-
+    async function addSvc() {
+      const category_id = document.getElementById("sCat")?.value;
+      const name = document.getElementById("sName")?.value.trim();
+      const price = Number(document.getElementById("sPrice")?.value || 0);
+      const estimated_time = document.getElementById("sTime")?.value.trim() || "";
+      const image_url = document.getElementById("sImg")?.value.trim() || null;
+      const description = document.getElementById("sDesc")?.value.trim() || "";
+      const category = state.categories.find(c => c.id === category_id)?.name || "";
+      if (!name || price < 0) { toast("Nhập tên và giá hợp lệ.", true); return; }
+      const { data, error } = await sb.from("services").insert({ category_id, category, name, price, estimated_time, image_url, description, is_active: true, sort_order: state.services.length + 1 }).select().single();
+      if (error) { toast(error.message, true); return; }
       if (data?.id) {
-        await sb.from("service_packages").insert({
-          service_id: data.id, name: "Gói tiêu chuẩn", description, price, estimated_time, is_active: true, sort_order: 1
-        });
+        await sb.from("service_packages").insert({ service_id: data.id, name: "Gói tiêu chuẩn", description, price, estimated_time, is_active: true, sort_order: 1 });
       }
-
-      showToast("Đã thêm dịch vụ.");
-      await loadPublicData();
-      renderApp();
+      toast("Đã thêm dịch vụ.");
+      await loadCatalogAndSite();
+      render();
     }
 
-    async function adminToggleService(id, nextActive) {
-      const { error } = await sb.from("services").update({ is_active: nextActive }).eq("id", id);
-      if (error) showToast(error.message, true);
-      else {
-        await loadPublicData();
-        renderApp();
-      }
+    async function toggleSvc(id, is_active) {
+      const { error } = await sb.from("services").update({ is_active }).eq("id", id);
+      if (error) toast(error.message, true);
+      else { await loadCatalogAndSite(); render(); }
     }
 
-    async function adminUpdateOrder(orderId) {
-      const status = document.getElementById(`st-${orderId}`)?.value;
-      const { error } = await sb.rpc("admin_update_order_status", {
-        p_order_id: orderId,
-        p_new_status: status,
-        p_admin_note: ""
-      });
-      if (error) showToast(error.message, true);
-      else {
-        showToast("Đã cập nhật trạng thái đơn.");
-        await loadUserData();
-        renderApp();
-      }
+    async function updOrder(id) {
+      const p_new_status = document.getElementById(`ost-${id}`)?.value;
+      const { error } = await sb.rpc("admin_update_order_status", { p_order_id: id, p_new_status, p_admin_note: "" });
+      if (error) toast(error.message, true);
+      else { toast("Đã cập nhật đơn."); await loadUserRecords(); render(); }
     }
 
-    async function adminReviewTx(txId, nextStatus) {
-      const { error } = await sb.rpc("admin_review_transaction", {
-        p_tx_id: txId,
-        p_status: nextStatus,
-        p_admin_note: ""
-      });
-      if (error) showToast(error.message, true);
-      else {
-        showToast("Đã xử lý giao dịch.");
-        await loadUserData();
-        renderApp();
-      }
+    async function revTx(id, p_status) {
+      const { error } = await sb.rpc("admin_review_transaction", { p_tx_id: id, p_status, p_admin_note: "" });
+      if (error) toast(error.message, true);
+      else { toast("Đã xử lý giao dịch."); await loadUserRecords(); render(); }
     }
 
-    async function adminSaveSettings() {
-      const updates = [
-        { key: "announcement", value: document.getElementById("setAnnounce")?.value || "" },
-        { key: "contact_info", value: document.getElementById("setContact")?.value || "" },
-        { key: "social_links", value: document.getElementById("setSocial")?.value || "" }
+    async function saveSettings() {
+      const rows = [
+        { key: "announcement", value: document.getElementById("stAnn")?.value || "" },
+        { key: "contact_info", value: document.getElementById("stCon")?.value || "" },
+        { key: "social_links", value: document.getElementById("stSoc")?.value || "" }
       ];
-      for (const row of updates) {
-        await sb.from("site_settings").upsert({ ...row, updated_at: new Date().toISOString() });
+      for (const r of rows) {
+        await sb.from("site_settings").upsert({ ...r, updated_at: new Date().toISOString() });
       }
-      showToast("Đã lưu cấu hình giao diện.");
-      await loadPublicData();
-      renderApp();
+      toast("Đã lưu cấu hình.");
+      await loadCatalogAndSite();
+      render();
     }
 
-    (async function init() {
-      await loadPublicData();
-      await loadSessionAndProfile();
-      await loadUserData();
-      renderApp();
+    (async function boot() {
+      await loadCatalogAndSite();
+      await loadAuth();
+      await loadUserRecords();
+      render();
     })();
   </script>
 </body>
