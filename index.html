@@ -8,15 +8,15 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #ffffff;
-      --soft: #fff5f5;
+      --card: #ffffff;
+      --soft: #fff4f5;
       --ink: #111111;
       --muted: #555555;
       --red: #dc1f26;
-      --red-dark: #ab1218;
-      --line: #e9d8d9;
-      --shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
-      --radius: 12px;
+      --red-dark: #a81218;
+      --line: #ead9da;
+      --shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+      --radius: 14px;
     }
 
     * {
@@ -30,8 +30,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.48;
-      padding-bottom: 82px;
+      line-height: 1.5;
+      padding-bottom: 84px;
       overflow-x: hidden;
     }
 
@@ -43,8 +43,8 @@
       justify-content: center;
       gap: 6px;
       border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 11px;
+      padding: 10px 15px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -54,7 +54,7 @@
     .btn-red {
       background: var(--red);
       color: #fff;
-      box-shadow: 0 5px 14px rgba(220, 31, 38, 0.22);
+      box-shadow: 0 6px 16px rgba(220, 31, 38, 0.22);
     }
     .btn-red:hover { background: var(--red-dark); }
     .btn-outline {
@@ -68,14 +68,14 @@
       color: var(--ink);
       border-color: #e4e4e4;
     }
-    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 14px;
+      padding: 15px;
       transition: transform 0.16s ease, box-shadow 0.18s ease;
     }
 
@@ -124,9 +124,10 @@
     .logo-tag {
       background: var(--red);
       color: #fff;
-      padding: 5px 8px;
-      border-radius: 8px;
+      padding: 5px 9px;
+      border-radius: 9px;
       font-size: 12px;
+      letter-spacing: 0.4px;
     }
     .search-box {
       flex: 1 1 180px;
@@ -135,8 +136,8 @@
       align-items: center;
       background: #fafafa;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 11px;
+      padding: 6px 11px;
     }
     .search-box input {
       width: 100%;
@@ -189,7 +190,7 @@
       border: 1px solid transparent;
       background: transparent;
       padding: 7px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -210,7 +211,7 @@
     }
     .drawer-backdrop.open { display: block; }
     .drawer {
-      width: 286px;
+      width: 288px;
       max-width: 84vw;
       height: 100%;
       background: #fff;
@@ -236,40 +237,35 @@
       border-color: var(--red);
     }
 
-    /* LAYOUT */
+    /* MAIN */
     .main { max-width: 1220px; margin: 0 auto; padding: 14px; }
-    .sec { margin-bottom: 22px; }
+    .sec { margin-bottom: 24px; }
     .sec-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
       border-left: 4px solid var(--red);
       padding-left: 10px;
     }
     .sec-title { font-size: 17px; font-weight: 900; }
 
-    /* HERO + SIDE BOX (THEO BỐ CỤC VIDEO) */
-    .hero-split {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    /* BANNER LỚN + 2 BANNER DỊCH VỤ NHỎ */
     .hero-slide {
-      background: linear-gradient(125deg, var(--red) 0%, #9b0c13 100%);
+      background: linear-gradient(125deg, var(--red) 0%, #980c12 100%);
       color: #fff;
       border-radius: var(--radius);
-      padding: 22px 18px;
+      padding: 24px 20px;
       box-shadow: var(--shadow);
-      min-height: 210px;
+      min-height: 196px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .hero-slide h1 { font-size: 21px; font-weight: 900; }
-    .hero-slide p { font-size: 13.5px; opacity: 0.95; max-width: 640px; }
+    .hero-slide h1 { font-size: 22px; font-weight: 900; }
+    .hero-slide p { font-size: 14px; opacity: 0.95; max-width: 680px; }
 
     .sub-strip {
       display: grid;
@@ -282,12 +278,14 @@
       border: 1px solid var(--line);
       border-left: 4px solid var(--red);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 13px 15px;
       box-shadow: var(--shadow);
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
+    .sub-card:hover { transform: translateY(-2px); }
 
-    /* 2 CỘT TRÊN ĐIỆN THOẠI */
+    /* LƯỚI 2 CỘT TRÊN ĐIỆN THOẠI */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -307,7 +305,7 @@
     }
     .svc-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(220, 31, 38, 0.1);
+      box-shadow: 0 12px 26px rgba(220, 31, 38, 0.1);
     }
     .thumb {
       width: 100%;
@@ -319,15 +317,15 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 6px;
+      padding: 8px;
       text-align: center;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--red);
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* TRANG CHỌN ĐƠN 2 CỘT GIỐNG VIDEO */
+    /* TRANG CHỌN ĐƠN 2 CỘT */
     .order-2col {
       display: grid;
       grid-template-columns: 1fr;
@@ -418,7 +416,7 @@
     }
     .bnav-btn.active { color: var(--red); }
 
-    /* FOOTER NHIỀU CỘT NHƯ VIDEO */
+    /* FOOTER */
     .footer {
       border-top: 2px solid var(--red);
       background: #fff;
@@ -439,7 +437,6 @@
       body { padding-bottom: 20px; }
       .nav-bar { display: block; }
       .bottom-nav { display: none; }
-      .hero-split { grid-template-columns: 1.65fr 1fr; }
       .sub-strip { grid-template-columns: repeat(2, 1fr); }
       .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .order-2col { grid-template-columns: 1.25fr 1fr; }
@@ -468,7 +465,7 @@
         <span>TRIỀU ROBLOX</span>
       </button>
       <div class="search-box">
-        <input id="searchInput" type="search" placeholder="Tìm dịch vụ cày..." oninput="onSearch(this.value)" />
+        <input id="searchInput" type="search" placeholder="Tìm dịch vụ..." oninput="onSearch(this.value)" />
       </div>
       <div class="header-right" id="headerRight"></div>
     </div>
@@ -486,17 +483,17 @@
         <p>Hệ thống dịch vụ game Roblox minh bạch, rõ ràng, tối ưu trên điện thoại và máy tính.</p>
       </div>
       <div>
-        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">THÔNG TIN CHUNG</div>
+        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">CHÍNH SÁCH &amp; BẢO MẬT</div>
         <div id="footPolicy"></div>
       </div>
       <div>
-        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">DỊCH VỤ</div>
+        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">DANH MỤC</div>
         <div>• Cày Level (gồm Nhiệm vụ ẩn 2800–3000 MAX)</div>
-        <div>• Cày Mastery</div>
+        <div>• Cày Mastery (1-300, 300-600)</div>
         <div>• Các dịch vụ khác</div>
       </div>
       <div>
-        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">THÔNG TIN LIÊN HỆ</div>
+        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">LIÊN HỆ HỖ TRỢ</div>
         <div id="footContact"></div>
         <div id="footSocial" style="margin-top:4px;"></div>
       </div>
@@ -744,11 +741,11 @@
               <span class="pill">${esc(catName)}</span>
               ${svc.estimated_time ? `<span style="font-size:11px;color:var(--muted);">${esc(svc.estimated_time)}</span>` : ""}
             </div>
-            <div style="font-weight:800;font-size:14px;margin-top:6px;">${esc(svc.name)}</div>
+            <div style="font-weight:800;font-size:14.5px;margin-top:6px;">${esc(svc.name)}</div>
             <p style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(svc.description || "")}</p>
           </div>
           <div>
-            <div class="price" style="font-size:15px;margin-bottom:8px;">${money(svc.price)}</div>
+            <div class="price" style="font-size:15.5px;margin-bottom:8px;">${money(svc.price)}</div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openDetail('${svc.id}')">Chi tiết</button>
               <button class="btn btn-red btn-sm" style="flex:1;" onclick="pickOrder('${svc.id}')">Đặt ngay</button>
@@ -762,12 +759,12 @@
       const heroList = state.banners.filter(b => b.slot === "hero" && b.is_active);
       const slides = heroList.length > 0 ? heroList : [
         {
-          title: "TRIỀU ROBLOX — Cày Thuê Nhanh & Minh Bạch",
-          subtitle: "Cày Level (gồm Nhiệm vụ ẩn Level 2800–3000 MAX), Cày Mastery và các dịch vụ cập nhật trực tiếp từ hệ thống."
+          title: "TRIỀU ROBLOX — Shop Dịch Vụ Game Roblox",
+          subtitle: "Cày Level (bao gồm Nhiệm vụ ẩn Level 2800–3000 MAX), Cày Mastery 1-300 & 300-600 và các dịch vụ cập nhật trực tiếp."
         },
         {
-          title: "Chọn Đơn 6 Bước Rõ Ràng — An Toàn Tài Khoản",
-          subtitle: "Không yêu cầu mật khẩu Roblox, cookie hay mã OTP. Kiểm tra giá và số dư ở server trước khi tạo đơn."
+          title: "Đặt Đơn Nhanh 6 Bước — Bảo Mật Tài Khoản",
+          subtitle: "Không yêu cầu mật khẩu Roblox, cookie hay mã OTP. Giá niêm yết rõ ràng và lưu bản chụp giá lúc đặt đơn."
         }
       ];
       if (state.slideIdx >= slides.length) state.slideIdx = 0;
@@ -785,48 +782,23 @@
 
       const cats = state.categories.filter(c => c.is_active);
       const revs = state.reviews.filter(r => r.is_visible);
-      const paymentReady = state.settings.payment_ready === "true";
 
       return `
         <section class="sec">
-          <div class="hero-split">
-            <div class="hero-slide">
-              <div>
-                <span class="pill" style="background:#fff;color:var(--red);">${esc(state.settings.brand_name)}</span>
-                <h1 style="margin-top:8px;">${esc(cur.title)}</h1>
-                <p style="margin-top:4px;">${esc(cur.subtitle)}</p>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div style="display:flex;gap:8px;">
-                  <button class="btn btn-light btn-sm" onclick="go('order')">Đặt đơn ngay</button>
-                  <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="go('pricing')">Bảng giá</button>
-                </div>
-                <div style="display:flex;gap:6px;align-items:center;">
-                  <button class="btn btn-light btn-sm" onclick="prevSlide(${slides.length})">‹</button>
-                  <button class="btn btn-light btn-sm" onclick="nextSlide(${slides.length})">›</button>
-                </div>
-              </div>
+          <div class="hero-slide">
+            <div>
+              <span class="pill" style="background:#fff;color:var(--red);">${esc(state.settings.brand_name)}</span>
+              <h1 style="margin-top:8px;">${esc(cur.title)}</h1>
+              <p style="margin-top:4px;">${esc(cur.subtitle)}</p>
             </div>
-
-            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <span style="font-weight:900;font-size:15px;">NẠP TIỀN &amp; SỐ DƯ</span>
-                  <span class="pill">${paymentReady ? "Sẵn sàng" : "Chờ cấu hình"}</span>
-                </div>
-                <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
-                  ${paymentReady
-                    ? "Nhập số tiền cần gửi yêu cầu xác minh giao dịch."
-                    : "Chức năng thanh toán tự động đang chờ cấu hình. Không dùng ngân hàng hay QR giả."}
-                </p>
-                <div class="field" style="margin-bottom:8px;">
-                  <label>Số tiền (VNĐ)</label>
-                  <input class="ctrl" type="number" min="1000" step="1000" id="quickTxAmount" placeholder="Ví dụ: 20000" />
-                </div>
-              </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <div style="display:flex;gap:8px;">
-                <button class="btn btn-red btn-sm" style="flex:1;" onclick="quickGoTopup()">Gửi yêu cầu nạp</button>
-                <button class="btn btn-light btn-sm" onclick="go('topup')">Chi tiết</button>
+                <button class="btn btn-light btn-sm" onclick="go('order')">Chọn đơn ngay</button>
+                <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="go('pricing')">Bảng giá</button>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button class="btn btn-light btn-sm" onclick="prevSlide(${slides.length})">‹</button>
+                <button class="btn btn-light btn-sm" onclick="nextSlide(${slides.length})">›</button>
               </div>
             </div>
           </div>
@@ -839,8 +811,8 @@
             </div>
             <div class="sub-card" onclick="go('cay-mastery')">
               <span class="pill">CÀY MASTERY</span>
-              <div style="font-weight:800;margin-top:6px;">${esc(subRight?.title || "Cày Mastery 1–300 & 300–600")}</div>
-              <p style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(subRight?.subtitle || "Cập nhật giá và dịch vụ trực tiếp trên hệ thống.")}</p>
+              <div style="font-weight:800;margin-top:6px;">${esc(subRight?.title || "Cày Mastery 1-300 & 300-600")}</div>
+              <p style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(subRight?.subtitle || "Chọn gói nhanh, không vào game khi đang thực hiện đơn.")}</p>
             </div>
           </div>
         </section>
@@ -853,14 +825,14 @@
         <section class="sec card">
           <div class="sec-title-row"><h2 class="sec-title">Giới thiệu TRIỀU ROBLOX</h2></div>
           <p style="font-size:14px;color:var(--muted);">
-            TRIỀU ROBLOX cung cấp dịch vụ hỗ trợ game Roblox với quy trình chọn đơn 6 bước rõ ràng, lưu giá tại thời điểm đặt và bảo vệ quyền riêng tư người dùng.
+            TRIỀU ROBLOX là website bán dịch vụ game Roblox giao diện đỏ – trắng – đen, hỗ trợ đặt đơn nhanh trên điện thoại và máy tính với bảng giá minh bạch.
           </p>
         </section>
 
         <section class="sec">
           <div class="sec-title-row">
             <h2 class="sec-title">Danh mục dịch vụ nổi bật</h2>
-            <button class="btn btn-light btn-sm" onclick="go('order')">Chọn đơn</button>
+            <button class="btn btn-light btn-sm" onclick="go('order')">Trang chọn đơn</button>
           </div>
           <div class="grid-2">
             ${cats.map(c => {
@@ -995,7 +967,6 @@
       `;
     }
 
-    // TRANG CHỌN ĐƠN 6 BƯỚC — BỐ CỤC 2 CỘT NHƯ VIDEO
     function renderOrder() {
       const cats = state.categories.filter(c => c.is_active);
       if (!state.draft.categoryId && cats[0]) state.draft.categoryId = cats[0].id;
@@ -1017,7 +988,6 @@
         <section class="sec">
           <div class="sec-title-row"><h2 class="sec-title">Chọn đơn hàng</h2></div>
           <div class="order-2col">
-            <!-- CỘT TRÁI: BƯỚC 1, 2, 4, 5 -->
             <div class="card">
               <div class="field">
                 <label>Bước 1: Chọn danh mục</label>
@@ -1074,7 +1044,6 @@
               </p>
             </div>
 
-            <!-- CỘT PHẢI: BƯỚC 3 CHỌN GÓI + TỔNG TIỀN + BƯỚC 6 XÁC NHẬN -->
             <div class="card" style="align-self:start;">
               <div style="font-weight:800;margin-bottom:8px;">Bước 3: Chọn gói</div>
               ${pkgs.length > 0 ? pkgs.map(p => `
@@ -1344,15 +1313,6 @@
       state.route = r;
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function quickGoTopup() {
-      const val = document.getElementById("quickTxAmount")?.value || "";
-      go("topup");
-      setTimeout(() => {
-        const target = document.getElementById("txAmount");
-        if (target && val) target.value = val;
-      }, 20);
     }
 
     function onSearch(v) {
