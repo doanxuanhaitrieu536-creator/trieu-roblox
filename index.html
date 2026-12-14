@@ -1,531 +1,207 @@
--- ============================================================================
--- TRIỀU ROBLOX SHOP - SUPABASE DATABASE SCHEMA & SECURITY (RLS + RPC)
--- ============================================================================
-
-CREATE EXTENSION IF NOT EXISTS "pgcrypto";
-
--- 1. BẢNG HỒ SƠ NGƯỜI DÙNG (PROFILES)
-CREATE TABLE IF NOT EXISTS public.profiles (
-    id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-    username TEXT NOT NULL,
-    email TEXT NOT NULL,
-    balance BIGINT NOT NULL DEFAULT 0 CHECK (balance >= 0),
-    role TEXT NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
-
--- 2. BẢNG DỊCH VỤ (SERVICES)
-CREATE TABLE IF NOT EXISTS public.services (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    category TEXT NOT NULL CHECK (category IN ('CÀY LEVEL', 'CÀY MASTERY', 'CÀY ITEM')),
-    name TEXT NOT NULL,
-    description TEXT NOT NULL DEFAULT '',
-    price BIGINT NOT NULL CHECK (price >= 0),
-    image_url TEXT NOT NULL DEFAULT '',
-    is_featured BOOLEAN NOT NULL DEFAULT FALSE,
-    is_active BOOLEAN NOT NULL DEFAULT TRUE,
-    sort_order INT NOT NULL DEFAULT 0,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_services_category ON public.services(category);
-CREATE INDEX IF NOT EXISTS idx_services_active ON public.services(is_active);
-
--- 3. BẢNG ĐƠN HÀNG (ORDERS)
-CREATE TABLE IF NOT EXISTS public.orders (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    order_code TEXT UNIQUE NOT NULL,
-    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE RESTRICT,
-    roblox_username TEXT NOT NULL,
-    contact_info TEXT NOT NULL,
-    note TEXT DEFAULT '',
-    total_amount BIGINT NOT NULL CHECK (total_amount >= 0),
-    status TEXT NOT NULL DEFAULT 'Chờ xác nhận'
-        CHECK (status IN ('Chờ xác nhận', 'Đã xác nhận', 'Đang thực hiện', 'Hoàn thành', 'Đã hủy')),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_orders_user_id ON public.orders(user_id);
-CREATE INDEX IF NOT EXISTS idx_orders_status ON public.orders(status);
-CREATE INDEX IF NOT EXISTS idx_orders_created_at ON public.orders(created_at DESC);
-
--- 4. BẢNG CHI TIẾT ĐƠN HÀNG (ORDER_ITEMS)
-CREATE TABLE IF NOT EXISTS public.order_items (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    order_id UUID NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE,
-    service_id UUID REFERENCES public.services(id) ON DELETE SET NULL,
-    service_name TEXT NOT NULL,
-    category TEXT NOT NULL,
-    unit_price BIGINT NOT NULL CHECK (unit_price >= 0),
-    quantity INT NOT NULL DEFAULT 1 CHECK (quantity > 0),
-    subtotal BIGINT NOT NULL CHECK (subtotal >= 0)
-);
-
-CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON public.order_items(order_id);
-
--- 5. BẢNG LỊCH SỬ BIẾN ĐỘNG SỐ DƯ (TRANSACTIONS)
-CREATE TABLE IF NOT EXISTS public.transactions (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    tx_code TEXT UNIQUE NOT NULL,
-    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
-    type TEXT NOT NULL CHECK (type IN ('DEPOSIT', 'ORDER_PAYMENT', 'REFUND', 'ADMIN_ADJUST')),
-    amount BIGINT NOT NULL,
-    balance_before BIGINT NOT NULL,
-    balance_after BIGINT NOT NULL,
-    description TEXT NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_transactions_user_id ON public.transactions(user_id);
-CREATE INDEX IF NOT EXISTS idx_transactions_created_at ON public.transactions(created_at DESC);
-
--- 6. BẢNG NẠP THẺ (DEPOSITS) - KHÔNG LƯU MÃ THẺ/SERIAL THÔ KHI KHÔNG CẦN THIẾT
-CREATE TABLE IF NOT EXISTS public.deposits (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    deposit_code TEXT UNIQUE NOT NULL,
-    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
-    telco TEXT NOT NULL CHECK (telco IN ('Viettel', 'Mobifone', 'Vinaphone')),
-    declared_amount BIGINT NOT NULL CHECK (declared_amount >= 10000),
-    actual_amount BIGINT NOT NULL DEFAULT 0,
-    serial_masked TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'pending'
-        CHECK (status IN ('pending', 'success', 'failed', 'wrong_amount')),
-    provider_message TEXT NOT NULL DEFAULT 'Đang chờ kết nối cổng gạch thẻ hợp pháp',
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_deposits_user_id ON public.deposits(user_id);
-CREATE INDEX IF NOT EXISTS idx_deposits_status ON public.deposits(status);
-
--- 7. BẢNG THÔNG BÁO & CẤU HÌNH TRANG CHỦ (ANNOUNCEMENTS)
-CREATE TABLE IF NOT EXISTS public.announcements (
-    id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-    banner_title TEXT NOT NULL DEFAULT 'TRIỀU ROBLOX SHOP',
-    banner_subtitle TEXT NOT NULL DEFAULT 'SHOP CÀY THUÊ BLOX FRUITS',
-    banner_description TEXT NOT NULL DEFAULT 'Dịch vụ cày thuê nhanh chóng, tiện lợi và chuyên nghiệp.',
-    notice_text TEXT NOT NULL DEFAULT 'Chào mừng bạn đến với TRIỀU ROBLOX SHOP! Hệ thống tự động xử lý đơn hàng 24/7. Tuyệt đối không cung cấp mật khẩu Roblox cho bất kỳ ai.',
-    guide_text TEXT NOT NULL DEFAULT 'Bước 1: Đăng ký / Đăng nhập tài khoản. Bước 2: Nạp tiền qua cổng nạp thẻ tự động. Bước 3: Chọn dịch vụ, thêm vào giỏ và nhập tên nhân vật Roblox (không cần mật khẩu). Bước 4: Theo dõi tiến độ tại mục Lịch sử đơn hàng.',
-    messenger_url TEXT NOT NULL DEFAULT '',
-    admin_contact TEXT NOT NULL DEFAULT 'Chưa cấu hình liên hệ Admin (cập nhật trong trang Quản trị)',
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-INSERT INTO public.announcements (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
-
--- ============================================================================
--- HÀM KIỂM TRA QUYỀN ADMIN PHÍA BACKEND
--- ============================================================================
-CREATE OR REPLACE FUNCTION public.is_admin()
-RETURNS BOOLEAN
-LANGUAGE sql
-STABLE
-SECURITY DEFINER
-SET search_path = public
-AS $$
-    SELECT EXISTS (
-        SELECT 1 FROM public.profiles
-        WHERE id = auth.uid() AND role = 'ADMIN'
-    );
-$$;
-
--- ============================================================================
--- TRIGGER TỰ ĐỘNG TẠO PROFILE KHI ĐĂNG KÝ TÀI KHOẢN MỚI
--- ============================================================================
-CREATE OR REPLACE FUNCTION public.handle_new_user()
-RETURNS TRIGGER
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-    v_username TEXT;
-BEGIN
-    v_username := COALESCE(
-        NULLIF(TRIM(NEW.raw_user_meta_data->>'username'), ''),
-        SPLIT_PART(NEW.email, '@', 1)
-    );
-
-    INSERT INTO public.profiles (id, username, email, balance, role)
-    VALUES (NEW.id, v_username, NEW.email, 0, 'USER');
-
-    RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
-CREATE TRIGGER on_auth_user_created
-    AFTER INSERT ON auth.users
-    FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
-
--- ============================================================================
--- TRIGGER CHẶN NGƯỜI DÙNG TỰ NÂNG QUYỀN ADMIN HOẶC TỰ SỬA SỐ DƯ
--- ============================================================================
-CREATE OR REPLACE FUNCTION public.protect_profile_sensitive_fields()
-RETURNS TRIGGER
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-BEGIN
-    -- Nếu không phải gọi từ service_role / trigger nội bộ và user hiện tại không phải ADMIN
-    IF auth.uid() IS NOT NULL AND NOT public.is_admin() THEN
-        NEW.balance := OLD.balance;
-        NEW.role := OLD.role;
-        NEW.email := OLD.email;
-    END IF;
-    NEW.updated_at := NOW();
-    RETURN NEW;
-END;
-$$;
-
-DROP TRIGGER IF EXISTS trg_protect_profile ON public.profiles;
-CREATE TRIGGER trg_protect_profile
-    BEFORE UPDATE ON public.profiles
-    FOR EACH ROW EXECUTE FUNCTION public.protect_profile_sensitive_fields();
-
--- ============================================================================
--- BẬT ROW LEVEL SECURITY (RLS) & CHÍNH SÁCH PHÂN QUYỀN
--- ============================================================================
-ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.services ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.order_items ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.transactions ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.deposits ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
-
--- PROFILES
-CREATE POLICY "Users view own profile or Admin views all"
-    ON public.profiles FOR SELECT
-    USING (auth.uid() = id OR public.is_admin());
-
-CREATE POLICY "Users update own username or Admin updates all"
-    ON public.profiles FOR UPDATE
-    USING (auth.uid() = id OR public.is_admin());
-
--- SERVICES (Công khai xem dịch vụ đang bật, Admin toàn quyền)
-CREATE POLICY "Public view active services"
-    ON public.services FOR SELECT
-    USING (is_active = TRUE OR public.is_admin());
-
-CREATE POLICY "Admin insert services"
-    ON public.services FOR INSERT
-    WITH CHECK (public.is_admin());
-
-CREATE POLICY "Admin update services"
-    ON public.services FOR UPDATE
-    USING (public.is_admin());
-
-CREATE POLICY "Admin delete services"
-    ON public.services FOR DELETE
-    USING (public.is_admin());
-
--- ORDERS
-CREATE POLICY "Users view own orders or Admin views all"
-    ON public.orders FOR SELECT
-    USING (auth.uid() = user_id OR public.is_admin());
-
-CREATE POLICY "Admin update orders"
-    ON public.orders FOR UPDATE
-    USING (public.is_admin());
-
--- ORDER_ITEMS
-CREATE POLICY "Users view own order items or Admin views all"
-    ON public.order_items FOR SELECT
-    USING (
-        EXISTS (
-            SELECT 1 FROM public.orders o
-            WHERE o.id = order_items.order_id
-              AND (o.user_id = auth.uid() OR public.is_admin())
-        )
-    );
-
--- TRANSACTIONS (Chỉ xem, không ai được sửa/xóa trực tiếp từ client)
-CREATE POLICY "Users view own transactions or Admin views all"
-    ON public.transactions FOR SELECT
-    USING (auth.uid() = user_id OR public.is_admin());
-
--- DEPOSITS
-CREATE POLICY "Users view own deposits or Admin views all"
-    ON public.deposits FOR SELECT
-    USING (auth.uid() = user_id OR public.is_admin());
-
-CREATE POLICY "Admin update deposits"
-    ON public.deposits FOR UPDATE
-    USING (public.is_admin());
-
--- ANNOUNCEMENTS
-CREATE POLICY "Anyone can read announcements"
-    ON public.announcements FOR SELECT
-    USING (TRUE);
-
-CREATE POLICY "Admin updates announcements"
-    ON public.announcements FOR UPDATE
-    USING (public.is_admin());
-
--- ============================================================================
--- RPC 1: ĐẶT HÀNG & TRỪ TIỀN AN TOÀN PHÍA MÁY CHỦ (KHÔNG TIN GIÁ TỪ FRONTEND)
--- ============================================================================
-CREATE OR REPLACE FUNCTION public.create_order_secure(
-    p_roblox_username TEXT,
-    p_contact_info TEXT,
-    p_note TEXT,
-    p_items JSONB -- Mảng dạng [{"service_id": "uuid", "quantity": 1}]
-)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-    v_user_id UUID;
-    v_balance BIGINT;
-    v_total BIGINT := 0;
-    v_item JSONB;
-    v_service RECORD;
-    v_qty INT;
-    v_order_id UUID;
-    v_order_code TEXT;
-    v_tx_code TEXT;
-BEGIN
-    v_user_id := auth.uid();
-    IF v_user_id IS NULL THEN
-        RAISE EXCEPTION 'Bạn cần đăng nhập để đặt hàng.';
-    END IF;
-
-    IF TRIM(COALESCE(p_roblox_username, '')) = '' THEN
-        RAISE EXCEPTION 'Vui lòng nhập tên tài khoản Roblox.';
-    END IF;
-
-    IF TRIM(COALESCE(p_contact_info, '')) = '' THEN
-        RAISE EXCEPTION 'Vui lòng nhập thông tin liên hệ (Zalo/Facebook/Discord).';
-    END IF;
-
-    IF p_items IS NULL OR jsonb_array_length(p_items) = 0 THEN
-        RAISE EXCEPTION 'Giỏ hàng đang trống.';
-    END IF;
-
-    -- Khóa dòng profile để chống race condition (trừ tiền 2 lần cùng lúc)
-    SELECT balance INTO v_balance
-    FROM public.profiles
-    WHERE id = v_user_id
-    FOR UPDATE;
-
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'Không tìm thấy hồ sơ người dùng.';
-    END IF;
-
-    -- Tính tổng tiền trực tiếp từ bảng services trong database
-    FOR v_item IN SELECT * FROM jsonb_array_elements(p_items)
-    LOOP
-        v_qty := COALESCE((v_item->>'quantity')::INT, 1);
-        IF v_qty <= 0 OR v_qty > 50 THEN
-            RAISE EXCEPTION 'Số lượng dịch vụ không hợp lệ.';
-        END IF;
-
-        SELECT id, name, category, price, is_active INTO v_service
-        FROM public.services
-        WHERE id = (v_item->>'service_id')::UUID;
-
-        IF NOT FOUND OR v_service.is_active = FALSE THEN
-            RAISE EXCEPTION 'Một dịch vụ trong giỏ không tồn tại hoặc đã tạm ngưng.';
-        END IF;
-
-        v_total := v_total + (v_service.price * v_qty);
-    END LOOP;
-
-    IF v_balance < v_total THEN
-        RAISE EXCEPTION 'Số dư không đủ (Cần %đ, hiện có %đ). Vui lòng nạp thêm tiền.', v_total, v_balance;
-    END IF;
-
-    -- Tạo mã đơn & mã giao dịch duy nhất
-    v_order_code := 'TR-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
-    v_tx_code := 'TX-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
-
-    -- Trừ số dư
-    UPDATE public.profiles
-    SET balance = v_balance - v_total, updated_at = NOW()
-    WHERE id = v_user_id;
-
-    -- Tạo đơn hàng
-    INSERT INTO public.orders (order_code, user_id, roblox_username, contact_info, note, total_amount, status)
-    VALUES (v_order_code, v_user_id, TRIM(p_roblox_username), TRIM(p_contact_info), TRIM(COALESCE(p_note, '')), v_total, 'Chờ xác nhận')
-    RETURNING id INTO v_order_id;
-
-    -- Lưu chi tiết đơn hàng
-    FOR v_item IN SELECT * FROM jsonb_array_elements(p_items)
-    LOOP
-        v_qty := COALESCE((v_item->>'quantity')::INT, 1);
-        SELECT id, name, category, price INTO v_service
-        FROM public.services
-        WHERE id = (v_item->>'service_id')::UUID;
-
-        INSERT INTO public.order_items (order_id, service_id, service_name, category, unit_price, quantity, subtotal)
-        VALUES (v_order_id, v_service.id, v_service.name, v_service.category, v_service.price, v_qty, v_service.price * v_qty);
-    END LOOP;
-
-    -- Ghi lịch sử giao dịch
-    INSERT INTO public.transactions (tx_code, user_id, type, amount, balance_before, balance_after, description)
-    VALUES (
-        v_tx_code,
-        v_user_id,
-        'ORDER_PAYMENT',
-        -v_total,
-        v_balance,
-        v_balance - v_total,
-        'Thanh toán đơn hàng ' || v_order_code
-    );
-
-    RETURN jsonb_build_object(
-        'success', TRUE,
-        'order_code', v_order_code,
-        'total_amount', v_total,
-        'new_balance', v_balance - v_total
-    );
-END;
-$$;
-
--- ============================================================================
--- RPC 2: TẠO YÊU CẦU NẠP THẺ (KHÔNG CỘNG TIỀN KHI CHƯA CÓ API XÁC MINH THẬT)
--- ============================================================================
-CREATE OR REPLACE FUNCTION public.submit_card_deposit(
-    p_telco TEXT,
-    p_declared_amount BIGINT,
-    p_pin TEXT,
-    p_serial TEXT
-)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-    v_user_id UUID;
-    v_deposit_code TEXT;
-    v_clean_pin TEXT;
-    v_clean_serial TEXT;
-    v_masked_serial TEXT;
-BEGIN
-    v_user_id := auth.uid();
-    IF v_user_id IS NULL THEN
-        RAISE EXCEPTION 'Vui lòng đăng nhập để nạp thẻ.';
-    END IF;
-
-    IF p_telco NOT IN ('Viettel', 'Mobifone', 'Vinaphone') THEN
-        RAISE EXCEPTION 'Nhà mạng không hợp lệ.';
-    END IF;
-
-    IF p_declared_amount NOT IN (10000, 20000, 30000, 50000, 100000, 200000, 500000) THEN
-        RAISE EXCEPTION 'Mệnh giá thẻ không hợp lệ.';
-    END IF;
-
-    v_clean_pin := REGEXP_REPLACE(COALESCE(p_pin, ''), '\s+', '', 'g');
-    v_clean_serial := REGEXP_REPLACE(COALESCE(p_serial, ''), '\s+', '', 'g');
-
-    IF LENGTH(v_clean_pin) < 10 OR LENGTH(v_clean_serial) < 10 THEN
-        RAISE EXCEPTION 'Mã thẻ hoặc số serial không đúng định dạng (tối thiểu 10 ký tự).';
-    END IF;
-
-    -- Che bớt số serial, tuyệt đối không lưu mã thẻ PIN vào database
-    v_masked_serial := LEFT(v_clean_serial, 4) || '****' || RIGHT(v_clean_serial, 3);
-    v_deposit_code := 'NAP-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
-
-    INSERT INTO public.deposits (
-        deposit_code, user_id, telco, declared_amount, actual_amount, serial_masked, status, provider_message
-    )
-    VALUES (
-        v_deposit_code,
-        v_user_id,
-        p_telco,
-        p_declared_amount,
-        0,
-        v_masked_serial,
-        'pending',
-        'Chưa kết nối API cổng gạch thẻ hợp pháp - Giao dịch đang ở trạng thái chờ xác minh, chưa cộng tiền.'
-    );
-
-    RETURN jsonb_build_object(
-        'success', TRUE,
-        'deposit_code', v_deposit_code,
-        'status', 'pending',
-        'message', 'Đã ghi nhận mã giao dịch ' || v_deposit_code || ' ở trạng thái CHỜ XÁC MINH. Hệ thống chưa cộng tiền vì chưa kết nối API nhà cung cấp gạch thẻ.'
-    );
-END;
-$$;
-
--- ============================================================================
--- RPC 3: ADMIN HỦY ĐƠN VÀ HOÀN TIỀN AN TOÀN
--- ============================================================================
-CREATE OR REPLACE FUNCTION public.admin_cancel_and_refund_order(p_order_id UUID)
-RETURNS JSONB
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-    v_order RECORD;
-    v_balance BIGINT;
-    v_tx_code TEXT;
-BEGIN
-    IF NOT public.is_admin() THEN
-        RAISE EXCEPTION 'Chỉ ADMIN mới có quyền thực hiện thao tác này.';
-    END IF;
-
-    SELECT * INTO v_order FROM public.orders WHERE id = p_order_id FOR UPDATE;
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'Không tìm thấy đơn hàng.';
-    END IF;
-
-    IF v_order.status = 'Đã hủy' THEN
-        RAISE EXCEPTION 'Đơn hàng này đã bị hủy trước đó.';
-    END IF;
-
-    SELECT balance INTO v_balance FROM public.profiles WHERE id = v_order.user_id FOR UPDATE;
-
-    UPDATE public.orders SET status = 'Đã hủy', updated_at = NOW() WHERE id = p_order_id;
-
-    UPDATE public.profiles SET balance = v_balance + v_order.total_amount WHERE id = v_order.user_id;
-
-    v_tx_code := 'RF-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
-
-    INSERT INTO public.transactions (tx_code, user_id, type, amount, balance_before, balance_after, description)
-    VALUES (
-        v_tx_code,
-        v_order.user_id,
-        'REFUND',
-        v_order.total_amount,
-        v_balance,
-        v_balance + v_order.total_amount,
-        'Hoàn tiền đơn hàng bị hủy ' || v_order.order_code
-    );
-
-    RETURN jsonb_build_object('success', TRUE, 'order_code', v_order.order_code);
-END;
-$$;
-
--- ============================================================================
--- NẠP DANH SÁCH DỊCH VỤ CHUẨN BẢNG GIÁ TRIỀU ROBLOX SHOP
--- ============================================================================
-INSERT INTO public.services (category, name, description, price, is_featured, sort_order)
-VALUES
-    -- CÀY LEVEL (Bao gồm Nhiệm vụ ẩn Level 2800-3000 MAX theo đúng yêu cầu)
-    ('CÀY LEVEL', 'Level 1–700', 'Cày cấp tốc độ cao từ Sea 1 lên Sea 2, hoàn thành nhiệm vụ mở khóa thế giới mới.', 15000, FALSE, 1),
-    ('CÀY LEVEL', 'Level 700–1500', 'Cày cấp từ Sea 2 lên Sea 3, hỗ trợ mở khóa các đảo và boss cơ bản.', 25000, FALSE, 2),
-    ('CÀY LEVEL', 'Level 1–MAX', 'Gói trọn gói từ cấp 1 lên cấp tối đa (MAX), cày tay an toàn 100%, giữ nguyên trái ác quỷ.', 70000, TRUE, 3),
-    ('CÀY LEVEL', 'Nhiệm vụ ẩn Level 2800–3000 MAX', 'Cày cấp giai đoạn cuối và hoàn thành chuỗi nhiệm vụ ẩn mở khóa giới hạn MAX.', 25000, TRUE, 4),
-
-    -- CÀY MASTERY
-    ('CÀY MASTERY', 'Mastery 1–300', 'Cày thông thạo Melee, Sword hoặc Trái Ác Quỷ từ 1 lên 300 mở khóa toàn bộ chiêu thức.', 10000, FALSE, 5),
-    ('CÀY MASTERY', 'Mastery 300–600', 'Cày thông thạo từ 300 lên tối đa 600 điểm Mastery, tăng sát thương tối đa.', 10000, FALSE, 6),
-
-    -- CÀY ITEM
-    ('CÀY ITEM', 'CDK', 'Hoàn thiện đầy đủ chuỗi nhiệm vụ rèn Song Kiếm Oden (Cursed Dual Katana).', 35000, TRUE, 7),
-    ('CÀY ITEM', 'Tam kiếm', 'Săn đủ 3 thanh kiếm huyền thoại và hợp nhất thành True Triple Katana (TTK).', 35000, TRUE, 8),
-    ('CÀY ITEM', 'SGT', 'Hoàn thành nhiệm vụ giải đố và chế tạo súng Soul Guitar.', 15000, FALSE, 9),
-    ('CÀY ITEM', 'Yama', 'Tiêu diệt đủ Elite Hunter và rút thành công thanh kiếm Yama.', 15000, FALSE, 10),
-    ('CÀY ITEM', 'Tushita', 'Mở cổng bí mật, đánh bại Boss Longma và sở hữu thanh kiếm Tushita.', 20000, FALSE, 11);
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADMIN – TRIỀU ROBLOX SHOP</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-badge">AD</div>
+        <div>QUẢN TRỊ <span>TRIỀU ROBLOX SHOP</span></div>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Về Trang Chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="adminApp" class="section" style="display:none;">
+    <div class="container">
+      <!-- Thống kê Dashboard -->
+      <div class="section-head">
+        <h2 class="section-title">TỔNG QUAN DOANH THU & HOẠT ĐỘNG</h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; margin-bottom:24px;">
+        <div class="panel-card">
+          <div style="font-size:12px; color:var(--text-sub);">Tổng doanh thu (Hoàn thành)</div>
+          <strong id="statRevenue" style="font-size:20px; color:var(--primary);">0đ</strong>
+        </div>
+        <div class="panel-card">
+          <div style="font-size:12px; color:var(--text-sub);">Tổng khách hàng</div>
+          <strong id="statUsers" style="font-size:20px;">0</strong>
+        </div>
+        <div class="panel-card">
+          <div style="font-size:12px; color:var(--text-sub);">Tổng đơn hàng</div>
+          <strong id="statOrders" style="font-size:20px;">0</strong>
+        </div>
+        <div class="panel-card">
+          <div style="font-size:12px; color:var(--text-sub);">Đơn đang chờ</div>
+          <strong id="statPending" style="font-size:20px; color:var(--warning);">0</strong>
+        </div>
+        <div class="panel-card">
+          <div style="font-size:12px; color:var(--text-sub);">Đơn hoàn thành</div>
+          <strong id="statDone" style="font-size:20px; color:var(--success);">0</strong>
+        </div>
+      </div>
+
+      <!-- Biểu đồ doanh thu 7 ngày gần nhất -->
+      <div class="panel-card" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:14px;">Biểu đồ doanh thu 7 ngày gần nhất</h3>
+        <div id="revenueChart" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:10px; align-items:end; height:160px; padding-top:20px;"></div>
+      </div>
+
+      <!-- Tab điều hướng Admin -->
+      <div class="category-tabs" style="margin-bottom:20px;">
+        <button class="tab-btn active" onclick="switchAdminTab('orders', this)">Quản lý đơn hàng</button>
+        <button class="tab-btn" onclick="switchAdminTab('services', this)">Quản lý dịch vụ</button>
+        <button class="tab-btn" onclick="switchAdminTab('users', this)">Quản lý khách hàng</button>
+        <button class="tab-btn" onclick="switchAdminTab('deposits', this)">Quản lý nạp thẻ</button>
+        <button class="tab-btn" onclick="switchAdminTab('settings', this)">Banner & Thông báo</button>
+      </div>
+
+      <!-- TAB 1: QUẢN LÝ ĐƠN HÀNG -->
+      <div id="tab-orders" class="panel-card admin-tab">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h3>Danh sách đơn hàng</h3>
+          <input type="text" id="orderSearchInput" class="form-control" style="max-width:280px;" placeholder="Tìm mã đơn hoặc tên Roblox..." oninput="renderAdminOrders()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Tên Roblox</th>
+                <th>Dịch vụ</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Cập nhật</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: QUẢN LÝ DỊCH VỤ -->
+      <div id="tab-services" class="panel-card admin-tab" style="display:none;">
+        <h3 style="margin-bottom:14px;">Thêm dịch vụ mới</h3>
+        <form onsubmit="handleAddService(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:20px;">
+          <select id="newSrvCat" class="form-control" required>
+            <option value="CÀY LEVEL">CÀY LEVEL</option>
+            <option value="CÀY MASTERY">CÀY MASTERY</option>
+            <option value="CÀY ITEM">CÀY ITEM</option>
+          </select>
+          <input type="text" id="newSrvName" class="form-control" placeholder="Tên dịch vụ" required />
+          <input type="number" id="newSrvPrice" class="form-control" placeholder="Giá VNĐ" min="1000" required />
+          <input type="text" id="newSrvDesc" class="form-control" placeholder="Mô tả ngắn" required />
+          <button type="submit" class="btn btn-primary">+ Thêm dịch vụ</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Danh mục</th>
+                <th>Tên dịch vụ</th>
+                <th>Giá (VNĐ)</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminServicesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUẢN LÝ KHÁCH HÀNG -->
+      <div id="tab-users" class="panel-card admin-tab" style="display:none;">
+        <h3 style="margin-bottom:14px;">Danh sách tài khoản khách hàng</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tên tài khoản</th>
+                <th>Email</th>
+                <th>Số dư</th>
+                <th>Vai trò</th>
+                <th>Ngày tham gia</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: QUẢN LÝ NẠP TIỀN -->
+      <div id="tab-deposits" class="panel-card admin-tab" style="display:none;">
+        <h3 style="margin-bottom:8px;">Danh sách giao dịch nạp thẻ</h3>
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">
+          Hệ thống khóa chức năng tự ý cộng tiền thủ công để đảm bảo mọi khoản nạp đều qua xác minh API nhà mạng hợp pháp.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã GD</th>
+                <th>Nhà mạng</th>
+                <th>Mệnh giá khai báo</th>
+                <th>Serial</th>
+                <th>Trạng thái</th>
+                <th>Thông báo cổng thẻ</th>
+              </tr>
+            </thead>
+            <tbody id="adminDepositsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: BANNER, THÔNG BÁO & LIÊN HỆ -->
+      <div id="tab-settings" class="panel-card admin-tab" style="display:none;">
+        <h3 style="margin-bottom:14px;">Chỉnh sửa Banner, Thông báo & Liên hệ Admin</h3>
+        <form onsubmit="handleSaveSettings(event)">
+          <div class="form-group">
+            <label>Tiêu đề Banner</label>
+            <input type="text" id="setBannerTitle" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Tiêu đề phụ Banner</label>
+            <input type="text" id="setBannerSub" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Mô tả Banner</label>
+            <input type="text" id="setBannerDesc" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Thông báo từ Shop</label>
+            <textarea id="setNotice" class="form-control" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Nội dung Hướng dẫn mua hàng</label>
+            <textarea id="setGuide" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Link Messenger thật của Admin (để trống nếu chưa có)</label>
+            <input type="url" id="setMessenger" class="form-control" placeholder="https://m.me/..." />
+          </div>
+          <div class="form-group">
+            <label>Thông tin liên hệ Admin (Zalo / SĐT / Discord)</label>
+            <input type="text" id="setContact" class="form-control" required />
+          </div>
+          <button type="submit" class="btn btn-primary">LƯU CẤU HÌNH TRANG CHỦ</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
