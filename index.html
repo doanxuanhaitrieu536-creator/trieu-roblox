@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TRIỀU ROBLOX — Dịch Vụ Game Roblox</title>
+  <title>TRIỀU ROBLOX — Shop Dịch Vụ Game Roblox</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #ffffff;
       --surface: #ffffff;
-      --tint: #fff6f6;
-      --ink: #141414;
-      --sub: #595959;
-      --red: #d91b24;
-      --red-hover: #b11119;
-      --line: #eadcdc;
-      --shadow: 0 8px 22px rgba(20, 20, 20, 0.06);
-      --radius: 14px;
+      --soft: #fff5f5;
+      --ink: #111111;
+      --muted: #555555;
+      --red: #dc1f26;
+      --red-dark: #ab1218;
+      --line: #e9d8d9;
+      --shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+      --radius: 12px;
     }
 
     * {
@@ -30,7 +30,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.48;
       padding-bottom: 82px;
       overflow-x: hidden;
     }
@@ -43,7 +43,7 @@
       justify-content: center;
       gap: 6px;
       border: 1px solid transparent;
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 10px 14px;
       font-size: 14px;
       font-weight: 700;
@@ -54,21 +54,21 @@
     .btn-red {
       background: var(--red);
       color: #fff;
-      box-shadow: 0 6px 14px rgba(217, 27, 36, 0.22);
+      box-shadow: 0 5px 14px rgba(220, 31, 38, 0.22);
     }
-    .btn-red:hover { background: var(--red-hover); }
+    .btn-red:hover { background: var(--red-dark); }
     .btn-outline {
       background: #fff;
       color: var(--red);
       border-color: var(--red);
     }
-    .btn-outline:hover { background: var(--tint); }
-    .btn-soft {
-      background: #f7f7f7;
+    .btn-outline:hover { background: var(--soft); }
+    .btn-light {
+      background: #f6f6f6;
       color: var(--ink);
-      border-color: #e6e6e6;
+      border-color: #e4e4e4;
     }
-    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 8px; }
 
     .card {
       background: var(--surface);
@@ -79,30 +79,30 @@
       transition: transform 0.16s ease, box-shadow 0.18s ease;
     }
 
-    .tag {
+    .pill {
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      background: var(--tint);
+      background: var(--soft);
       color: var(--red);
-      border: 1px solid #f4c8cb;
+      border: 1px solid #f4c6c9;
     }
 
     .price { color: var(--red); font-weight: 800; }
 
     /* HEADER */
-    .topbar {
+    .header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--red);
     }
-    .topbar-inner {
-      max-width: 1200px;
+    .header-top {
+      max-width: 1220px;
       margin: 0 auto;
       padding: 10px 14px;
       display: flex;
@@ -110,43 +110,42 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .brand {
+    .logo-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
       font-weight: 900;
       font-size: 17px;
       color: var(--red);
-      cursor: pointer;
-      background: transparent;
-      border: 0;
     }
-    .brand-badge {
+    .logo-tag {
       background: var(--red);
       color: #fff;
       padding: 5px 8px;
-      border-radius: 9px;
+      border-radius: 8px;
       font-size: 12px;
-      letter-spacing: 0.4px;
     }
-    .search-wrap {
+    .search-box {
       flex: 1 1 180px;
       min-width: 130px;
       display: flex;
       align-items: center;
       background: #fafafa;
       border: 1px solid var(--line);
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 6px 10px;
     }
-    .search-wrap input {
+    .search-box input {
       width: 100%;
       border: 0;
       background: transparent;
       outline: none;
       font-size: 14px;
     }
-    .top-actions { display: flex; align-items: center; gap: 7px; }
+    .header-right { display: flex; align-items: center; gap: 7px; }
     .icon-btn {
       position: relative;
       border: 1px solid var(--line);
@@ -156,7 +155,7 @@
       cursor: pointer;
       font-weight: 700;
     }
-    .badge-num {
+    .count-badge {
       position: absolute;
       top: -5px;
       right: -5px;
@@ -172,45 +171,44 @@
       padding: 0 4px;
     }
 
-    /* DESKTOP NAV */
-    .desk-nav {
+    .nav-bar {
       display: none;
-      border-top: 1px solid #f3e8e8;
+      border-top: 1px solid #f3e7e8;
       background: #fff;
     }
-    .desk-nav-inner {
-      max-width: 1200px;
+    .nav-bar-inner {
+      max-width: 1220px;
       margin: 0 auto;
       padding: 6px 14px;
       display: flex;
       gap: 4px;
       overflow-x: auto;
     }
-    .nav-btn {
+    .nav-link {
       white-space: nowrap;
       border: 1px solid transparent;
       background: transparent;
       padding: 7px 12px;
-      border-radius: 9px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .nav-btn.active, .nav-btn:hover {
-      background: var(--tint);
+    .nav-link.active, .nav-link:hover {
+      background: var(--soft);
       color: var(--red);
       border-color: #f3c4c7;
     }
 
     /* DRAWER */
-    .drawer-bg {
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.45);
       z-index: 60;
       display: none;
     }
-    .drawer-bg.open { display: block; }
+    .drawer-backdrop.open { display: block; }
     .drawer {
       width: 286px;
       max-width: 84vw;
@@ -222,26 +220,26 @@
       gap: 7px;
       overflow-y: auto;
     }
-    .drawer-link {
+    .drawer-btn {
       width: 100%;
       text-align: left;
       padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid #f2e5e5;
+      border: 1px solid #f1e4e4;
       background: #fff;
       font-weight: 700;
       cursor: pointer;
     }
-    .drawer-link.active {
+    .drawer-btn.active {
       background: var(--red);
       color: #fff;
       border-color: var(--red);
     }
 
-    /* MAIN & SECTIONS */
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 14px; }
-    .block { margin-bottom: 22px; }
-    .block-head {
+    /* LAYOUT */
+    .main { max-width: 1220px; margin: 0 auto; padding: 14px; }
+    .sec { margin-bottom: 22px; }
+    .sec-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -250,86 +248,72 @@
       border-left: 4px solid var(--red);
       padding-left: 10px;
     }
-    .block-title { font-size: 17px; font-weight: 900; }
+    .sec-title { font-size: 17px; font-weight: 900; }
 
-    /* SLIDER & MINI BANNERS */
-    .slider {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
+    /* HERO + SIDE BOX (THEO BỐ CỤC VIDEO) */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .hero-slide {
       background: linear-gradient(125deg, var(--red) 0%, #9b0c13 100%);
       color: #fff;
+      border-radius: var(--radius);
       padding: 22px 18px;
       box-shadow: var(--shadow);
-      min-height: 168px;
+      min-height: 210px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
     }
-    .slider h1 { font-size: 21px; font-weight: 900; }
-    .slider p { font-size: 13.5px; opacity: 0.95; max-width: 660px; }
-    .slider-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .dots { display: flex; gap: 6px; }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.45);
-      border: 0;
-      cursor: pointer;
-    }
-    .dot.active { width: 20px; background: #fff; }
+    .hero-slide h1 { font-size: 21px; font-weight: 900; }
+    .hero-slide p { font-size: 13.5px; opacity: 0.95; max-width: 640px; }
 
-    .mini-banners {
+    .sub-strip {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
       margin-top: 10px;
     }
-    .mini-banner {
+    .sub-card {
       background: #fff;
       border: 1px solid var(--line);
       border-left: 4px solid var(--red);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 12px 14px;
       box-shadow: var(--shadow);
       cursor: pointer;
     }
 
-    /* 2 CỘT TRÊN MOBILE */
+    /* 2 CỘT TRÊN ĐIỆN THOẠI */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
-    .grid-prod {
+    .grid-4 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    .prod-card {
+    .svc-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
     }
-    .prod-card:hover {
+    .svc-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(217, 27, 36, 0.1);
+      box-shadow: 0 12px 24px rgba(220, 31, 38, 0.1);
     }
     .thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
       border-radius: 10px;
-      background: var(--tint);
+      background: var(--soft);
       border: 1px solid #f3d7d9;
       display: flex;
       align-items: center;
@@ -343,13 +327,35 @@
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* FORMS & TABLES */
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    /* TRANG CHỌN ĐƠN 2 CỘT GIỐNG VIDEO */
+    .order-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .pkg-radio-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .pkg-radio-item.active {
+      border-color: var(--red);
+      background: var(--soft);
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
     .field label { font-size: 13px; font-weight: 800; }
     .ctrl {
       width: 100%;
       border: 1px solid #decaca;
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 10px 12px;
       background: #fff;
       font-size: 14px;
@@ -364,17 +370,17 @@
       text-align: left;
       white-space: nowrap;
     }
-    th { background: var(--tint); font-weight: 800; }
+    th { background: var(--soft); font-weight: 800; }
 
     .toast {
       position: fixed;
       top: 70px;
       right: 14px;
       z-index: 90;
-      background: #141414;
+      background: #111111;
       color: #fff;
       padding: 10px 14px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
       box-shadow: var(--shadow);
@@ -383,8 +389,8 @@
     }
     .toast.err { background: var(--red); }
 
-    /* MOBILE BOTTOM NAV */
-    .m-nav {
+    /* THANH ĐIỀU HƯỚNG CỐ ĐỊNH DƯỚI ĐÁY TRÊN MOBILE */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
@@ -397,7 +403,7 @@
       padding: 6px 4px;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
     }
-    .m-btn {
+    .bnav-btn {
       border: 0;
       background: transparent;
       display: flex;
@@ -407,76 +413,102 @@
       padding: 5px 2px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--sub);
+      color: var(--muted);
       cursor: pointer;
     }
-    .m-btn.active { color: var(--red); }
+    .bnav-btn.active { color: var(--red); }
 
-    .foot {
+    /* FOOTER NHIỀU CỘT NHƯ VIDEO */
+    .footer {
       border-top: 2px solid var(--red);
       background: #fff;
-      padding: 18px 14px;
+      padding: 20px 14px;
       margin-top: 24px;
       font-size: 13px;
-      color: var(--sub);
+      color: var(--muted);
+    }
+    .footer-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
     @media (min-width: 768px) {
       body { padding-bottom: 20px; }
-      .desk-nav { display: block; }
-      .m-nav { display: none; }
-      .mini-banners { grid-template-columns: repeat(2, 1fr); }
-      .grid-prod { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .nav-bar { display: block; }
+      .bottom-nav { display: none; }
+      .hero-split { grid-template-columns: 1.65fr 1fr; }
+      .sub-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .order-2col { grid-template-columns: 1.25fr 1fr; }
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1.2fr; }
     }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
-  <div id="drawerBg" class="drawer-bg" onclick="toggleDrawer(false)">
+  <div id="drawerBg" class="drawer-backdrop" onclick="toggleDrawer(false)">
     <aside class="drawer" onclick="event.stopPropagation()">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span class="brand"><span class="brand-badge">TR</span> TRIỀU ROBLOX</span>
-        <button class="btn btn-soft btn-sm" onclick="toggleDrawer(false)">✕</button>
+        <span class="logo-btn"><span class="logo-tag">TR</span> TRIỀU ROBLOX</span>
+        <button class="btn btn-light btn-sm" onclick="toggleDrawer(false)">✕</button>
       </div>
       <div id="drawerList"></div>
     </aside>
   </div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header class="header">
+    <div class="header-top">
       <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
-      <button class="brand" onclick="go('home')">
-        <span class="brand-badge">TR</span>
+      <button class="logo-btn" onclick="go('home')">
+        <span class="logo-tag">TR</span>
         <span>TRIỀU ROBLOX</span>
       </button>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Tìm dịch vụ..." oninput="onSearch(this.value)" />
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Tìm dịch vụ cày..." oninput="onSearch(this.value)" />
       </div>
-      <div class="top-actions" id="topActions"></div>
+      <div class="header-right" id="headerRight"></div>
     </div>
-    <nav class="desk-nav">
-      <div class="desk-nav-inner" id="deskNav"></div>
+    <nav class="nav-bar">
+      <div class="nav-bar-inner" id="deskNav"></div>
     </nav>
   </header>
 
-  <main class="wrap" id="app"></main>
+  <main class="main" id="app"></main>
 
-  <footer class="foot">
-    <div style="max-width:1200px;margin:0 auto;display:grid;gap:8px;">
-      <div><strong style="color:var(--red);">TRIỀU ROBLOX</strong> — Hệ thống dịch vụ game Roblox.</div>
-      <div id="footContact"></div>
-      <div id="footPolicy"></div>
-      <div>Cam kết: Không yêu cầu mật khẩu Roblox, cookie hay mã OTP; không tự cộng tiền khi chưa xác minh giao dịch.</div>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div style="font-weight:900;font-size:15px;color:var(--red);margin-bottom:6px;">TRIỀU ROBLOX</div>
+        <p>Hệ thống dịch vụ game Roblox minh bạch, rõ ràng, tối ưu trên điện thoại và máy tính.</p>
+      </div>
+      <div>
+        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">THÔNG TIN CHUNG</div>
+        <div id="footPolicy"></div>
+      </div>
+      <div>
+        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">DỊCH VỤ</div>
+        <div>• Cày Level (gồm Nhiệm vụ ẩn 2800–3000 MAX)</div>
+        <div>• Cày Mastery</div>
+        <div>• Các dịch vụ khác</div>
+      </div>
+      <div>
+        <div style="font-weight:800;color:var(--ink);margin-bottom:6px;">THÔNG TIN LIÊN HỆ</div>
+        <div id="footContact"></div>
+        <div id="footSocial" style="margin-top:4px;"></div>
+      </div>
     </div>
   </footer>
 
-  <nav class="m-nav">
-    <button class="m-btn" id="m-home" onclick="go('home')"><span>🏠</span><span>Trang chủ</span></button>
-    <button class="m-btn" id="m-cat" onclick="go('category')"><span>📂</span><span>Danh mục</span></button>
-    <button class="m-btn" id="m-topup" onclick="go('topup')"><span>💳</span><span>Nạp tiền</span></button>
-    <button class="m-btn" id="m-order" onclick="go('order')"><span>🎮</span><span>Đặt đơn</span></button>
-    <button class="m-btn" id="m-acc" onclick="go('account')"><span>👤</span><span>Tài khoản</span></button>
+  <nav class="bottom-nav">
+    <button class="bnav-btn" id="b-home" onclick="go('home')"><span>🏠</span><span>Trang chủ</span></button>
+    <button class="bnav-btn" id="b-cat" onclick="go('category')"><span>📂</span><span>Danh mục</span></button>
+    <button class="bnav-btn" id="b-topup" onclick="go('topup')"><span>💳</span><span>Nạp tiền</span></button>
+    <button class="bnav-btn" id="b-order" onclick="go('order')"><span>🎮</span><span>Đặt đơn</span></button>
+    <button class="bnav-btn" id="b-acc" onclick="go('account')"><span>👤</span><span>Tài khoản</span></button>
   </nav>
 
   <script>
@@ -525,10 +557,10 @@
       reviews: [],
       settings: {
         brand_name: "TRIỀU ROBLOX",
-        announcement: "Chào mừng đến TRIỀU ROBLOX — Hệ thống dịch vụ game Roblox.",
+        announcement: "Chào mừng đến TRIỀU ROBLOX — Hệ thống dịch vụ game Roblox minh bạch, rõ ràng.",
         contact_info: "Liên hệ hỗ trợ qua kênh chính thức của TRIỀU ROBLOX.",
-        social_links: "Cập nhật mạng xã hội trong trang ADMIN.",
-        policies: "Không yêu cầu mật khẩu Roblox, cookie hay mã OTP; không tự cộng tiền khi chưa xác minh.",
+        social_links: "Cập nhật liên kết mạng xã hội trong trang ADMIN.",
+        policies: "Không yêu cầu mật khẩu Roblox, cookie hay mã OTP; không tự cộng tiền khi chưa xác minh giao dịch.",
         payment_ready: "false"
       },
       draft: {
@@ -571,52 +603,53 @@
       if (state.isAdmin) list.push({ key: "admin", label: "Trang ADMIN" });
 
       document.getElementById("deskNav").innerHTML = list.map(i =>
-        `<button class="nav-btn ${state.route === i.key ? "active" : ""}" onclick="go('${i.key}')">${esc(i.label)}</button>`
+        `<button class="nav-link ${state.route === i.key ? "active" : ""}" onclick="go('${i.key}')">${esc(i.label)}</button>`
       ).join("");
 
       document.getElementById("drawerList").innerHTML = list.map(i =>
-        `<button class="drawer-link ${state.route === i.key ? "active" : ""}" onclick="go('${i.key}');toggleDrawer(false)">${esc(i.label)}</button>`
+        `<button class="drawer-btn ${state.route === i.key ? "active" : ""}" onclick="go('${i.key}');toggleDrawer(false)">${esc(i.label)}</button>`
       ).join("");
 
-      document.querySelectorAll(".m-btn").forEach(b => b.classList.remove("active"));
-      const map = {
-        home: "m-home",
-        category: "m-cat",
-        "cay-level": "m-cat",
-        "cay-mastery": "m-cat",
-        "cac-dich-vu-khac": "m-cat",
-        pricing: "m-cat",
-        topup: "m-topup",
-        order: "m-order",
-        orders: "m-order",
-        account: "m-acc",
-        admin: "m-acc"
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
+      const bMap = {
+        home: "b-home",
+        category: "b-cat",
+        "cay-level": "b-cat",
+        "cay-mastery": "b-cat",
+        "cac-dich-vu-khac": "b-cat",
+        pricing: "b-cat",
+        topup: "b-topup",
+        order: "b-order",
+        orders: "b-order",
+        account: "b-acc",
+        admin: "b-acc"
       };
-      if (map[state.route]) document.getElementById(map[state.route])?.classList.add("active");
+      if (bMap[state.route]) document.getElementById(bMap[state.route])?.classList.add("active");
     }
 
-    function renderTopAuth() {
+    function renderHeaderRight() {
       const unread = state.notifications.filter(n => !n.is_read).length;
-      const box = document.getElementById("topActions");
+      const box = document.getElementById("headerRight");
       if (!state.user) {
         box.innerHTML = `
-          <button class="icon-btn" onclick="go('account')" title="Thông báo">🔔<span class="badge-num"></span></button>
+          <button class="icon-btn" onclick="go('account')" title="Thông báo">🔔<span class="count-badge"></span></button>
           <button class="btn btn-red btn-sm" onclick="go('account')">Đăng nhập</button>
         `;
         return;
       }
       box.innerHTML = `
         <button class="icon-btn" onclick="go('account')" title="Thông báo">
-          🔔<span class="badge-num" style="${unread > 0 ? "display:flex" : ""}">${unread}</span>
+          🔔<span class="count-badge" style="${unread > 0 ? "display:flex" : ""}">${unread}</span>
         </button>
         <button class="btn btn-outline btn-sm" onclick="go('topup')">Nạp tiền (${money(state.profile?.balance)})</button>
-        <button class="btn btn-soft btn-sm" onclick="go('account')">${esc(state.profile?.username || state.user.email)}</button>
+        <button class="btn btn-light btn-sm" onclick="go('account')">${esc(state.profile?.username || state.user.email)}</button>
       `;
     }
 
-    function renderFoot() {
-      document.getElementById("footContact").textContent = "Liên hệ hỗ trợ: " + (state.settings.contact_info || "");
-      document.getElementById("footPolicy").textContent = "Chính sách: " + (state.settings.policies || "");
+    function renderFooter() {
+      document.getElementById("footContact").textContent = state.settings.contact_info || "";
+      document.getElementById("footSocial").textContent = state.settings.social_links || "";
+      document.getElementById("footPolicy").textContent = state.settings.policies || "";
     }
 
     async function loadAuth() {
@@ -637,11 +670,11 @@
           (state.user.email || "").toLowerCase() === "doanxuanhaitrieu536@gmail.com"
         );
       }
-      renderTopAuth();
+      renderHeaderRight();
       renderNavs();
     }
 
-    async function loadCatalogAndSite() {
+    async function loadPublic() {
       const [c, s, p, b, rv, st] = await Promise.all([
         sb.from("service_categories").select("*").order("sort_order", { ascending: true }),
         sb.from("services").select("*").order("sort_order", { ascending: true }),
@@ -656,10 +689,10 @@
       state.banners = b.data || [];
       state.reviews = rv.data || [];
       (st.data || []).forEach(row => { state.settings[row.key] = row.value; });
-      renderFoot();
+      renderFooter();
     }
 
-    async function loadUserRecords() {
+    async function loadUserData() {
       if (!state.user) {
         state.orders = [];
         state.transactions = [];
@@ -681,15 +714,15 @@
       state.transactions = t.data || [];
       state.notifications = n.data || [];
       state.orderHistory = h.data || [];
-      renderTopAuth();
+      renderHeaderRight();
     }
 
     function activeServices() {
-      const activeCat = new Set(state.categories.filter(c => c.is_active).map(c => c.id));
-      return state.services.filter(s => s.is_active && (!s.category_id || activeCat.has(s.category_id)));
+      const activeCats = new Set(state.categories.filter(c => c.is_active).map(c => c.id));
+      return state.services.filter(s => s.is_active && (!s.category_id || activeCats.has(s.category_id)));
     }
 
-    function searchList(list) {
+    function filterSearch(list) {
       const q = (state.search || "").trim().toLowerCase();
       if (!q) return list;
       return list.filter(x =>
@@ -699,46 +732,51 @@
       );
     }
 
-    function prodCard(svc) {
-      const cat = state.categories.find(c => c.id === svc.category_id)?.name || svc.category || "";
+    function svcCard(svc) {
+      const catName = state.categories.find(c => c.id === svc.category_id)?.name || svc.category || "";
       return `
-        <div class="card prod-card">
+        <div class="card svc-card">
           <div>
             <div class="thumb">
               ${svc.image_url ? `<img src="${esc(svc.image_url)}" alt="${esc(svc.name)}" />` : `<span>${esc(svc.name)}</span>`}
             </div>
             <div style="margin-top:8px;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;">
-              <span class="tag">${esc(cat)}</span>
-              ${svc.estimated_time ? `<span style="font-size:11px;color:var(--sub);">${esc(svc.estimated_time)}</span>` : ""}
+              <span class="pill">${esc(catName)}</span>
+              ${svc.estimated_time ? `<span style="font-size:11px;color:var(--muted);">${esc(svc.estimated_time)}</span>` : ""}
             </div>
             <div style="font-weight:800;font-size:14px;margin-top:6px;">${esc(svc.name)}</div>
-            <p style="font-size:12px;color:var(--sub);margin-top:3px;">${esc(svc.description || "")}</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(svc.description || "")}</p>
           </div>
           <div>
             <div class="price" style="font-size:15px;margin-bottom:8px;">${money(svc.price)}</div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openDetail('${svc.id}')">Chi tiết</button>
-              <button class="btn btn-red btn-sm" style="flex:1;" onclick="pickServiceToOrder('${svc.id}')">Đặt ngay</button>
+              <button class="btn btn-red btn-sm" style="flex:1;" onclick="pickOrder('${svc.id}')">Đặt ngay</button>
             </div>
           </div>
         </div>
       `;
     }
 
-    function viewHome() {
-      const slides = state.banners.filter(b => b.slot === "hero" && b.is_active);
-      const fallbackSlides = [
-        { title: "TRIỀU ROBLOX — Cày Thuê Nhanh & Minh Bạch", subtitle: "Cày Level, Nhiệm vụ ẩn Level 2800–3000 MAX trong Cày Level, Cày Mastery và các gói dịch vụ cập nhật trực tiếp." },
-        { title: "Đặt Đơn 6 Bước Rõ Ràng — Bảo Mật Tài Khoản", subtitle: "Không hỏi mật khẩu Roblox, cookie hay mã OTP. Kiểm tra giá và số dư từ server trước khi tạo đơn." }
+    function renderHome() {
+      const heroList = state.banners.filter(b => b.slot === "hero" && b.is_active);
+      const slides = heroList.length > 0 ? heroList : [
+        {
+          title: "TRIỀU ROBLOX — Cày Thuê Nhanh & Minh Bạch",
+          subtitle: "Cày Level (gồm Nhiệm vụ ẩn Level 2800–3000 MAX), Cày Mastery và các dịch vụ cập nhật trực tiếp từ hệ thống."
+        },
+        {
+          title: "Chọn Đơn 6 Bước Rõ Ràng — An Toàn Tài Khoản",
+          subtitle: "Không yêu cầu mật khẩu Roblox, cookie hay mã OTP. Kiểm tra giá và số dư ở server trước khi tạo đơn."
+        }
       ];
-      const listSlides = slides.length > 0 ? slides : fallbackSlides;
-      if (state.slideIdx >= listSlides.length) state.slideIdx = 0;
-      const curSlide = listSlides[state.slideIdx];
+      if (state.slideIdx >= slides.length) state.slideIdx = 0;
+      const cur = slides[state.slideIdx];
 
       const subLeft = state.banners.find(b => b.slot === "sub_left" && b.is_active);
       const subRight = state.banners.find(b => b.slot === "sub_right" && b.is_active);
 
-      const svcs = searchList(activeServices());
+      const svcs = filterSearch(activeServices());
       const newest = [...svcs].slice(-4).reverse();
 
       const counts = {};
@@ -747,72 +785,94 @@
 
       const cats = state.categories.filter(c => c.is_active);
       const revs = state.reviews.filter(r => r.is_visible);
+      const paymentReady = state.settings.payment_ready === "true";
 
       return `
-        <section class="block">
-          <div class="slider">
-            <div>
-              <span class="tag" style="background:#fff;color:var(--red);">${esc(state.settings.brand_name)}</span>
-              <h1 style="margin-top:8px;">${esc(curSlide.title)}</h1>
-              <p style="margin-top:4px;">${esc(curSlide.subtitle)}</p>
-            </div>
-            <div class="slider-controls">
-              <div style="display:flex;gap:8px;">
-                <button class="btn btn-soft btn-sm" onclick="go('order')">Đặt đơn ngay</button>
-                <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="go('pricing')">Bảng giá</button>
+        <section class="sec">
+          <div class="hero-split">
+            <div class="hero-slide">
+              <div>
+                <span class="pill" style="background:#fff;color:var(--red);">${esc(state.settings.brand_name)}</span>
+                <h1 style="margin-top:8px;">${esc(cur.title)}</h1>
+                <p style="margin-top:4px;">${esc(cur.subtitle)}</p>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <button class="btn btn-soft btn-sm" onclick="prevSlide(${listSlides.length})">‹</button>
-                <div class="dots">
-                  ${listSlides.map((_, idx) => `<button class="dot ${idx === state.slideIdx ? "active" : ""}" onclick="setSlide(${idx})"></button>`).join("")}
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-light btn-sm" onclick="go('order')">Đặt đơn ngay</button>
+                  <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="go('pricing')">Bảng giá</button>
                 </div>
-                <button class="btn btn-soft btn-sm" onclick="nextSlide(${listSlides.length})">›</button>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button class="btn btn-light btn-sm" onclick="prevSlide(${slides.length})">‹</button>
+                  <button class="btn btn-light btn-sm" onclick="nextSlide(${slides.length})">›</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-weight:900;font-size:15px;">NẠP TIỀN &amp; SỐ DƯ</span>
+                  <span class="pill">${paymentReady ? "Sẵn sàng" : "Chờ cấu hình"}</span>
+                </div>
+                <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+                  ${paymentReady
+                    ? "Nhập số tiền cần gửi yêu cầu xác minh giao dịch."
+                    : "Chức năng thanh toán tự động đang chờ cấu hình. Không dùng ngân hàng hay QR giả."}
+                </p>
+                <div class="field" style="margin-bottom:8px;">
+                  <label>Số tiền (VNĐ)</label>
+                  <input class="ctrl" type="number" min="1000" step="1000" id="quickTxAmount" placeholder="Ví dụ: 20000" />
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-red btn-sm" style="flex:1;" onclick="quickGoTopup()">Gửi yêu cầu nạp</button>
+                <button class="btn btn-light btn-sm" onclick="go('topup')">Chi tiết</button>
               </div>
             </div>
           </div>
 
-          <div class="mini-banners">
-            <div class="mini-banner" onclick="go('cay-level')">
-              <span class="tag">CÀY LEVEL</span>
+          <div class="sub-strip">
+            <div class="sub-card" onclick="go('cay-level')">
+              <span class="pill">CÀY LEVEL</span>
               <div style="font-weight:800;margin-top:6px;">${esc(subLeft?.title || "Cày Level & Nhiệm vụ ẩn Level 2800–3000 MAX")}</div>
-              <p style="font-size:12px;color:var(--sub);margin-top:3px;">${esc(subLeft?.subtitle || "Nhiệm vụ ẩn nằm trực tiếp trong danh mục Cày Level.")}</p>
+              <p style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(subLeft?.subtitle || "Nhiệm vụ ẩn nằm trong Cày Level, không tách danh mục riêng.")}</p>
             </div>
-            <div class="mini-banner" onclick="go('cay-mastery')">
-              <span class="tag">CÀY MASTERY</span>
+            <div class="sub-card" onclick="go('cay-mastery')">
+              <span class="pill">CÀY MASTERY</span>
               <div style="font-weight:800;margin-top:6px;">${esc(subRight?.title || "Cày Mastery 1–300 & 300–600")}</div>
-              <p style="font-size:12px;color:var(--sub);margin-top:3px;">${esc(subRight?.subtitle || "Giá rõ ràng, theo dõi tiến độ từng đơn hàng.")}</p>
+              <p style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(subRight?.subtitle || "Cập nhật giá và dịch vụ trực tiếp trên hệ thống.")}</p>
             </div>
           </div>
         </section>
 
-        <section class="block card" style="background:var(--tint);">
-          <span class="tag">THÔNG BÁO</span>
+        <section class="sec card" style="background:var(--soft);">
+          <span class="pill">THÔNG BÁO</span>
           <p style="font-weight:700;margin-top:6px;">${esc(state.settings.announcement)}</p>
         </section>
 
-        <section class="block card">
-          <div class="block-head"><h2 class="block-title">Giới thiệu TRIỀU ROBLOX</h2></div>
-          <p style="font-size:14px;color:var(--sub);">
-            Website bán dịch vụ Roblox vận hành đồng bộ với cơ sở dữ liệu, quản lý danh mục, gói dịch vụ, đơn hàng và cấu hình trực tiếp từ trang quản trị.
+        <section class="sec card">
+          <div class="sec-title-row"><h2 class="sec-title">Giới thiệu TRIỀU ROBLOX</h2></div>
+          <p style="font-size:14px;color:var(--muted);">
+            TRIỀU ROBLOX cung cấp dịch vụ hỗ trợ game Roblox với quy trình chọn đơn 6 bước rõ ràng, lưu giá tại thời điểm đặt và bảo vệ quyền riêng tư người dùng.
           </p>
         </section>
 
-        <section class="block">
-          <div class="block-head">
-            <h2 class="block-title">Danh mục dịch vụ nổi bật</h2>
-            <button class="btn btn-soft btn-sm" onclick="go('order')">Chọn đơn</button>
+        <section class="sec">
+          <div class="sec-title-row">
+            <h2 class="sec-title">Danh mục dịch vụ nổi bật</h2>
+            <button class="btn btn-light btn-sm" onclick="go('order')">Chọn đơn</button>
           </div>
           <div class="grid-2">
             ${cats.map(c => {
               const cnt = svcs.filter(s => s.category_id === c.id).length;
               return `
-                <div class="card prod-card" style="cursor:pointer;" onclick="openCat('${c.id}')">
+                <div class="card svc-card" style="cursor:pointer;" onclick="openCat('${c.id}')">
                   <div>
                     <div style="font-weight:800;font-size:15px;">${esc(c.name)}</div>
-                    <p style="font-size:12px;color:var(--sub);margin-top:4px;">${esc(c.description || "")}</p>
+                    <p style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(c.description || "")}</p>
                   </div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-                    <span class="tag">${cnt} dịch vụ</span>
+                    <span class="pill">${cnt} dịch vụ</span>
                     <span style="font-size:12px;font-weight:800;color:var(--red);">Xem →</span>
                   </div>
                 </div>
@@ -821,77 +881,77 @@
           </div>
         </section>
 
-        <section class="block">
-          <div class="block-head">
-            <h2 class="block-title">Sản phẩm mới</h2>
+        <section class="sec">
+          <div class="sec-title-row">
+            <h2 class="sec-title">Sản phẩm mới</h2>
             <button class="btn btn-outline btn-sm" onclick="go('pricing')">Bảng giá</button>
           </div>
-          <div class="grid-prod">
-            ${newest.length > 0 ? newest.map(prodCard).join("") : `<div class="card"><p style="color:var(--sub);">Chưa có dịch vụ nào.</p></div>`}
+          <div class="grid-4">
+            ${newest.length > 0 ? newest.map(svcCard).join("") : `<div class="card"><p style="color:var(--muted);">Chưa có dịch vụ.</p></div>`}
           </div>
         </section>
 
         ${best.length > 0 ? `
-          <section class="block">
-            <div class="block-head"><h2 class="block-title">Sản phẩm bán chạy</h2></div>
-            <div class="grid-prod">${best.map(prodCard).join("")}</div>
+          <section class="sec">
+            <div class="sec-title-row"><h2 class="sec-title">Sản phẩm bán chạy</h2></div>
+            <div class="grid-4">${best.map(svcCard).join("")}</div>
           </section>
         ` : ""}
 
-        <section class="block">
-          <div class="block-head"><h2 class="block-title">Đánh giá khách hàng</h2></div>
+        <section class="sec">
+          <div class="sec-title-row"><h2 class="sec-title">Đánh giá khách hàng</h2></div>
           ${revs.length > 0
             ? `<div class="grid-2">${revs.map(r => `
                 <div class="card">
-                  <div style="display:flex;justify-content:space-between;"><strong>${esc(r.author_name)}</strong><span class="tag">${"★".repeat(r.rating)}</span></div>
-                  <p style="font-size:13px;color:var(--sub);margin-top:6px;">${esc(r.comment)}</p>
+                  <div style="display:flex;justify-content:space-between;"><strong>${esc(r.author_name)}</strong><span class="pill">${"★".repeat(r.rating)}</span></div>
+                  <p style="font-size:13px;color:var(--muted);margin-top:6px;">${esc(r.comment)}</p>
                 </div>
               `).join("")}</div>`
-            : `<div class="card"><p style="font-size:13px;color:var(--sub);">Chưa có đánh giá khách hàng.</p></div>`}
+            : `<div class="card"><p style="font-size:13px;color:var(--muted);">Chưa có đánh giá khách hàng.</p></div>`}
         </section>
       `;
     }
 
-    function viewCategory(slug = null) {
+    function renderCategory(slug = null) {
       const cats = state.categories.filter(c => c.is_active);
       if (slug) {
         const found = cats.find(c => c.slug === slug);
         state.catFilter = found ? found.id : "ALL";
       }
-      const items = searchList(activeServices()).filter(s =>
+      const list = filterSearch(activeServices()).filter(s =>
         state.catFilter === "ALL" ? true : s.category_id === state.catFilter
       );
       return `
-        <section class="block">
-          <div class="block-head"><h2 class="block-title">Danh mục dịch vụ</h2></div>
+        <section class="sec">
+          <div class="sec-title-row"><h2 class="sec-title">Danh mục dịch vụ</h2></div>
           <div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;">
-            <button class="btn btn-sm ${state.catFilter === "ALL" ? "btn-red" : "btn-soft"}" onclick="state.catFilter='ALL';render();">Tất cả</button>
-            ${cats.map(c => `<button class="btn btn-sm ${state.catFilter === c.id ? "btn-red" : "btn-soft"}" onclick="state.catFilter='${c.id}';render();">${esc(c.name)}</button>`).join("")}
+            <button class="btn btn-sm ${state.catFilter === "ALL" ? "btn-red" : "btn-light"}" onclick="state.catFilter='ALL';render();">Tất cả</button>
+            ${cats.map(c => `<button class="btn btn-sm ${state.catFilter === c.id ? "btn-red" : "btn-light"}" onclick="state.catFilter='${c.id}';render();">${esc(c.name)}</button>`).join("")}
           </div>
-          <div class="grid-prod">
-            ${items.length > 0 ? items.map(prodCard).join("") : `<div class="card"><p style="color:var(--sub);">Danh mục hiện chưa có dịch vụ.</p></div>`}
+          <div class="grid-4">
+            ${list.length > 0 ? list.map(svcCard).join("") : `<div class="card"><p style="color:var(--muted);">Danh mục hiện chưa có dịch vụ.</p></div>`}
           </div>
         </section>
       `;
     }
 
-    function viewPricing() {
-      const items = searchList(activeServices());
+    function renderPricing() {
+      const list = filterSearch(activeServices());
       return `
-        <section class="block card">
-          <div class="block-head"><h2 class="block-title">Bảng giá dịch vụ</h2></div>
+        <section class="sec card">
+          <div class="sec-title-row"><h2 class="sec-title">Bảng giá dịch vụ</h2></div>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Danh mục</th><th>Tên dịch vụ</th><th>Giá tiền</th><th>Đặt</th></tr></thead>
               <tbody>
-                ${items.map(s => {
+                ${list.map(s => {
                   const cname = state.categories.find(c => c.id === s.category_id)?.name || s.category || "";
                   return `
                     <tr>
                       <td>${esc(cname)}</td>
                       <td><strong>${esc(s.name)}</strong></td>
                       <td class="price">${money(s.price)}</td>
-                      <td><button class="btn btn-red btn-sm" onclick="pickServiceToOrder('${s.id}')">Đặt ngay</button></td>
+                      <td><button class="btn btn-red btn-sm" onclick="pickOrder('${s.id}')">Đặt ngay</button></td>
                     </tr>
                   `;
                 }).join("")}
@@ -902,44 +962,45 @@
       `;
     }
 
-    function viewDetail() {
+    function renderDetail() {
       const s = state.services.find(x => x.id === state.detailId) || activeServices()[0];
       if (!s) return `<div class="card"><p>Không tìm thấy dịch vụ.</p></div>`;
       const pkgs = state.packages.filter(p => p.service_id === s.id && p.is_active);
       const revs = state.reviews.filter(r => r.is_visible && r.service_id === s.id);
       return `
-        <section class="block card">
-          <button class="btn btn-soft btn-sm" style="margin-bottom:10px;" onclick="go('home')">← Quay lại</button>
+        <section class="sec card">
+          <button class="btn btn-light btn-sm" style="margin-bottom:10px;" onclick="go('home')">← Quay lại</button>
           <div class="thumb" style="max-width:460px;">
             ${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.name)}" />` : `<span>${esc(s.name)}</span>`}
           </div>
           <h2 style="font-size:20px;font-weight:900;margin-top:12px;">${esc(s.name)}</h2>
           <div class="price" style="font-size:18px;margin:6px 0;">${money(s.price)}</div>
-          <p style="font-size:14px;color:var(--sub);">${esc(s.description || "")}</p>
+          <p style="font-size:14px;color:var(--muted);">${esc(s.description || "")}</p>
           ${s.estimated_time ? `<p style="font-size:13px;margin-top:8px;"><strong>Thời gian dự kiến:</strong> ${esc(s.estimated_time)}</p>` : ""}
           ${s.order_notice ? `<p style="font-size:13px;margin-top:6px;"><strong>Lưu ý đặt hàng:</strong> ${esc(s.order_notice)}</p>` : ""}
           ${pkgs.length > 0 ? `
             <div style="margin-top:14px;">
               <div style="font-weight:800;margin-bottom:6px;">Các gói có sẵn:</div>
               <div class="grid-2">
-                ${pkgs.map(p => `<div class="card" style="padding:10px;"><div style="font-weight:700;">${esc(p.name)}</div><div class="price">${money(p.price)}</div>${p.estimated_time ? `<div style="font-size:12px;color:var(--sub);">${esc(p.estimated_time)}</div>` : ""}</div>`).join("")}
+                ${pkgs.map(p => `<div class="card" style="padding:10px;"><div style="font-weight:700;">${esc(p.name)}</div><div class="price">${money(p.price)}</div>${p.estimated_time ? `<div style="font-size:12px;color:var(--muted);">${esc(p.estimated_time)}</div>` : ""}</div>`).join("")}
               </div>
             </div>
           ` : ""}
-          <div style="margin-top:16px;"><button class="btn btn-red" onclick="pickServiceToOrder('${s.id}')">Đặt ngay</button></div>
+          <div style="margin-top:16px;"><button class="btn btn-red" onclick="pickOrder('${s.id}')">Đặt ngay</button></div>
         </section>
-        <section class="block card">
+        <section class="sec card">
           <h3 style="font-weight:800;margin-bottom:8px;">Đánh giá</h3>
-          ${revs.length > 0 ? revs.map(r => `<div style="padding:7px 0;border-bottom:1px solid #f2e6e6;"><strong>${esc(r.author_name)}</strong> (${r.rating}★): ${esc(r.comment)}</div>`).join("") : `<p style="font-size:13px;color:var(--sub);">Chưa có đánh giá.</p>`}
+          ${revs.length > 0 ? revs.map(r => `<div style="padding:7px 0;border-bottom:1px solid #f2e6e6;"><strong>${esc(r.author_name)}</strong> (${r.rating}★): ${esc(r.comment)}</div>`).join("") : `<p style="font-size:13px;color:var(--muted);">Chưa có đánh giá.</p>`}
         </section>
       `;
     }
 
-    function viewOrder() {
+    // TRANG CHỌN ĐƠN 6 BƯỚC — BỐ CỤC 2 CỘT NHƯ VIDEO
+    function renderOrder() {
       const cats = state.categories.filter(c => c.is_active);
       if (!state.draft.categoryId && cats[0]) state.draft.categoryId = cats[0].id;
 
-      const svcs = searchList(activeServices().filter(s => !state.draft.categoryId || s.category_id === state.draft.categoryId));
+      const svcs = filterSearch(activeServices().filter(s => !state.draft.categoryId || s.category_id === state.draft.categoryId));
       if (!svcs.some(s => s.id === state.draft.serviceId)) {
         state.draft.serviceId = svcs[0]?.id || "";
         state.draft.packageId = "";
@@ -953,90 +1014,101 @@
       const unitPrice = curPkg ? Number(curPkg.price) : (curSvc ? Number(curSvc.price) : 0);
 
       return `
-        <section class="block card">
-          <div class="block-head"><h2 class="block-title">Chọn đơn hàng</h2></div>
-          <p style="font-size:12px;color:var(--sub);margin-bottom:12px;">
-            Không yêu cầu mật khẩu Roblox, cookie hay mã OTP. Giá và số dư được kiểm tra từ server khi đặt đơn.
-          </p>
+        <section class="sec">
+          <div class="sec-title-row"><h2 class="sec-title">Chọn đơn hàng</h2></div>
+          <div class="order-2col">
+            <!-- CỘT TRÁI: BƯỚC 1, 2, 4, 5 -->
+            <div class="card">
+              <div class="field">
+                <label>Bước 1: Chọn danh mục</label>
+                <select class="ctrl" onchange="state.draft.categoryId=this.value;state.draft.serviceId='';state.draft.packageId='';render();">
+                  ${cats.map(c => `<option value="${c.id}" ${state.draft.categoryId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+                </select>
+              </div>
 
-          <div class="field">
-            <label>Bước 1: Chọn danh mục</label>
-            <select class="ctrl" onchange="state.draft.categoryId=this.value;state.draft.serviceId='';state.draft.packageId='';render();">
-              ${cats.map(c => `<option value="${c.id}" ${state.draft.categoryId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
-            </select>
-          </div>
+              <div class="field">
+                <label>Tìm kiếm dịch vụ</label>
+                <input class="ctrl" type="text" value="${esc(state.search)}" placeholder="Gõ tên dịch vụ để tìm..." oninput="onSearch(this.value)" />
+              </div>
 
-          <div class="field">
-            <label>Tìm kiếm dịch vụ</label>
-            <input class="ctrl" type="text" value="${esc(state.search)}" placeholder="Gõ tên dịch vụ để lọc..." oninput="onSearch(this.value)" />
-          </div>
+              <div class="field">
+                <label>Bước 2: Chọn dịch vụ</label>
+                ${svcs.length > 0 ? `
+                  <select class="ctrl" onchange="state.draft.serviceId=this.value;state.draft.packageId='';render();">
+                    ${svcs.map(s => `<option value="${s.id}" ${state.draft.serviceId === s.id ? "selected" : ""}>${esc(s.name)} — ${money(s.price)}</option>`).join("")}
+                  </select>
+                ` : `<div class="card" style="background:var(--soft);margin-bottom:10px;"><p style="color:var(--red);font-weight:700;">Danh mục này hiện chưa có dịch vụ hoạt động.</p></div>`}
+              </div>
 
-          <div class="field">
-            <label>Bước 2: Chọn dịch vụ</label>
-            ${svcs.length > 0 ? `
-              <select class="ctrl" onchange="state.draft.serviceId=this.value;state.draft.packageId='';render();">
-                ${svcs.map(s => `<option value="${s.id}" ${state.draft.serviceId === s.id ? "selected" : ""}>${esc(s.name)} — ${money(s.price)}</option>`).join("")}
-              </select>
-            ` : `<div class="card" style="background:var(--tint);"><p style="color:var(--red);font-weight:700;">Chưa có dịch vụ nào trong danh mục này.</p></div>`}
-          </div>
-
-          <div class="field">
-            <label>Bước 3: Chọn gói</label>
-            ${pkgs.length > 0 ? `
-              <select class="ctrl" onchange="state.draft.packageId=this.value;render();">
-                ${pkgs.map(p => `<option value="${p.id}" ${state.draft.packageId === p.id ? "selected" : ""}>${esc(p.name)} — ${money(p.price)}</option>`).join("")}
-              </select>
-            ` : `<input class="ctrl" type="text" readonly value="${curSvc ? `Gói tiêu chuẩn — ${money(curSvc.price)}` : "Chưa có gói"}" />`}
-          </div>
-
-          ${curSvc ? `
-            <div class="card" style="background:#fcf9f9;margin-bottom:14px;">
-              <div style="font-weight:800;margin-bottom:8px;">Bước 4: Thông tin dịch vụ</div>
-              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;">
-                <div class="thumb" style="width:118px;flex-shrink:0;">
-                  ${curSvc.image_url ? `<img src="${esc(curSvc.image_url)}" alt="${esc(curSvc.name)}" />` : `<span>${esc(curSvc.name)}</span>`}
+              ${curSvc ? `
+                <div class="card" style="background:#fcf9f9;margin-bottom:12px;">
+                  <div style="font-weight:800;margin-bottom:6px;">Bước 4: Thông tin dịch vụ</div>
+                  <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+                    <div class="thumb" style="width:110px;flex-shrink:0;">
+                      ${curSvc.image_url ? `<img src="${esc(curSvc.image_url)}" alt="${esc(curSvc.name)}" />` : `<span>${esc(curSvc.name)}</span>`}
+                    </div>
+                    <div style="flex:1;min-width:160px;">
+                      <div><strong>Tên dịch vụ:</strong> ${esc(curSvc.name)}</div>
+                      <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">${esc(curSvc.description || "")}</div>
+                      <div style="margin-top:5px;"><strong>Giá tiền:</strong> <span class="price">${money(unitPrice)}</span></div>
+                    </div>
+                  </div>
                 </div>
-                <div style="flex:1;min-width:180px;">
-                  <div><strong>Tên dịch vụ:</strong> ${esc(curSvc.name)}</div>
-                  <div><strong>Gói:</strong> ${esc(curPkg ? curPkg.name : "Gói tiêu chuẩn")}</div>
-                  <div style="font-size:13px;color:var(--sub);margin-top:3px;">${esc(curSvc.description || "")}</div>
-                  <div style="margin-top:6px;"><strong>Giá tiền:</strong> <span class="price">${money(unitPrice)}</span></div>
-                  <div><strong>Tổng tiền:</strong> <span class="price" style="font-size:16px;">${money(unitPrice)}</span></div>
+              ` : ""}
+
+              <div style="font-weight:800;margin-bottom:8px;">Bước 5: Thông tin khách hàng</div>
+              <div class="field">
+                <label>Tên nhân vật Roblox *</label>
+                <input class="ctrl" type="text" value="${esc(state.draft.robloxUsername)}" placeholder="Nhập tên nhân vật Roblox" oninput="state.draft.robloxUsername=this.value" />
+              </div>
+              <div class="field">
+                <label>Thông tin liên hệ</label>
+                <input class="ctrl" type="text" value="${esc(state.draft.contactInfo || state.profile?.contact_info || "")}" placeholder="Zalo / Discord / SĐT / Email" oninput="state.draft.contactInfo=this.value" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Ghi chú</label>
+                <textarea class="ctrl" rows="2" placeholder="Ghi chú thêm cho đơn hàng..." oninput="state.draft.note=this.value">${esc(state.draft.note)}</textarea>
+              </div>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:8px;">
+                Không yêu cầu mật khẩu Roblox, cookie hay mã OTP Roblox.
+              </p>
+            </div>
+
+            <!-- CỘT PHẢI: BƯỚC 3 CHỌN GÓI + TỔNG TIỀN + BƯỚC 6 XÁC NHẬN -->
+            <div class="card" style="align-self:start;">
+              <div style="font-weight:800;margin-bottom:8px;">Bước 3: Chọn gói</div>
+              ${pkgs.length > 0 ? pkgs.map(p => `
+                <div class="pkg-radio-item ${state.draft.packageId === p.id ? "active" : ""}" onclick="state.draft.packageId='${p.id}';render();">
+                  <div>
+                    <div style="font-weight:700;font-size:13.5px;">${esc(p.name)}</div>
+                    ${p.description ? `<div style="font-size:12px;color:var(--muted);">${esc(p.description)}</div>` : ""}
+                  </div>
+                  <div class="price">${money(p.price)}</div>
                 </div>
+              `).join("") : `<p style="font-size:13px;color:var(--muted);margin-bottom:10px;">${curSvc ? `Gói tiêu chuẩn (${money(curSvc.price)})` : "Chưa có gói dịch vụ."}</p>`}
+
+              <div style="border-top:1px solid var(--line);padding-top:12px;margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                  <span>Số dư tài khoản:</span>
+                  <strong>${state.user ? money(state.profile?.balance) : "Chưa đăng nhập"}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:16px;margin-bottom:12px;">
+                  <strong>Tổng tiền:</strong>
+                  <strong class="price">${money(unitPrice)}</strong>
+                </div>
+                <button class="btn btn-red" style="width:100%;" ${!curSvc ? "disabled" : ""} onclick="placeOrder()">Bước 6: Xác nhận đặt đơn</button>
               </div>
             </div>
-          ` : ""}
-
-          <div style="font-weight:800;margin-bottom:8px;">Bước 5: Thông tin khách hàng</div>
-          <div class="field">
-            <label>Tên nhân vật Roblox *</label>
-            <input class="ctrl" type="text" value="${esc(state.draft.robloxUsername)}" placeholder="Ví dụ: TrieuRoblox_01" oninput="state.draft.robloxUsername=this.value" />
-          </div>
-          <div class="field">
-            <label>Thông tin liên hệ</label>
-            <input class="ctrl" type="text" value="${esc(state.draft.contactInfo || state.profile?.contact_info || "")}" placeholder="Zalo / Discord / SĐT / Email" oninput="state.draft.contactInfo=this.value" />
-          </div>
-          <div class="field">
-            <label>Ghi chú</label>
-            <textarea class="ctrl" rows="2" placeholder="Ghi chú thêm cho đơn..." oninput="state.draft.note=this.value">${esc(state.draft.note)}</textarea>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);">
-            <div>
-              <div style="font-size:12px;color:var(--sub);">Số dư: <strong>${state.user ? money(state.profile?.balance) : "Chưa đăng nhập"}</strong></div>
-              <div>Tổng tiền: <strong class="price">${money(unitPrice)}</strong></div>
-            </div>
-            <button class="btn btn-red" ${!curSvc ? "disabled" : ""} onclick="placeOrder()">Bước 6: Xác nhận đặt đơn</button>
           </div>
         </section>
       `;
     }
 
-    function viewOrders() {
+    function renderOrders() {
       if (!state.user) return `<div class="card"><p>Vui lòng đăng nhập để xem đơn hàng.</p><button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="go('account')">Đăng nhập</button></div>`;
       return `
-        <section class="block card">
-          <div class="block-head"><h2 class="block-title">Đơn hàng của tôi</h2></div>
+        <section class="sec card">
+          <div class="sec-title-row"><h2 class="sec-title">Đơn hàng của tôi</h2></div>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Mã đơn</th><th>Tên Roblox</th><th>Dịch vụ</th><th>Giá lúc đặt</th><th>Thời gian</th><th>Trạng thái</th><th>Lịch sử</th></tr></thead>
@@ -1050,7 +1122,7 @@
                       <td>${esc(o.service_name)} (${esc(o.package_name || "")})</td>
                       <td class="price">${money(o.amount)}</td>
                       <td>${new Date(o.created_at).toLocaleString("vi-VN")}</td>
-                      <td><span class="tag">${esc(STATUS_VN[o.status] || o.status)}</span></td>
+                      <td><span class="pill">${esc(STATUS_VN[o.status] || o.status)}</span></td>
                       <td>${h.map(x => esc(STATUS_VN[x.new_status] || x.new_status)).join(" → ") || "—"}</td>
                     </tr>
                   `;
@@ -1062,12 +1134,12 @@
       `;
     }
 
-    function viewTopup() {
+    function renderTopup() {
       const ready = state.settings.payment_ready === "true";
       return `
-        <section class="block card">
-          <div class="block-head"><h2 class="block-title">Nạp tiền</h2></div>
-          ${!ready ? `<div class="card" style="background:var(--tint);margin-bottom:12px;"><strong>Chức năng đang chờ cấu hình</strong><p style="font-size:13px;color:var(--sub);margin-top:4px;">Không tạo ngân hàng, số tài khoản hay QR giả và không tự cộng tiền khi chưa xác minh giao dịch.</p></div>` : ""}
+        <section class="sec card">
+          <div class="sec-title-row"><h2 class="sec-title">Nạp tiền</h2></div>
+          ${!ready ? `<div class="card" style="background:var(--soft);margin-bottom:12px;"><strong>Chức năng đang chờ cấu hình</strong><p style="font-size:13px;color:var(--muted);margin-top:4px;">Không tạo ngân hàng, số tài khoản hay QR giả và không tự cộng tiền khi chưa xác minh giao dịch.</p></div>` : ""}
           ${state.user ? `
             <div class="field"><label>Phương thức thanh toán</label><select class="ctrl" id="txMethod"><option value="PENDING_CONFIG">Chờ cấu hình thanh toán</option><option value="MANUAL_VERIFY">Chờ xác minh thủ công</option></select></div>
             <div class="field"><label>Số tiền (VNĐ)</label><input class="ctrl" type="number" min="1000" step="1000" id="txAmount" placeholder="Nhập số tiền" /></div>
@@ -1080,7 +1152,7 @@
               <table>
                 <thead><tr><th>Mã GD</th><th>Phương thức</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th></tr></thead>
                 <tbody>
-                  ${state.transactions.map(t => `<tr><td>${esc(t.tx_code)}</td><td>${esc(t.method)}</td><td class="price">${money(t.amount)}</td><td><span class="tag">${esc(t.status)}</span></td><td>${new Date(t.created_at).toLocaleString("vi-VN")}</td></tr>`).join("")}
+                  ${state.transactions.map(t => `<tr><td>${esc(t.tx_code)}</td><td>${esc(t.method)}</td><td class="price">${money(t.amount)}</td><td><span class="pill">${esc(t.status)}</span></td><td>${new Date(t.created_at).toLocaleString("vi-VN")}</td></tr>`).join("")}
                 </tbody>
               </table>
             </div>
@@ -1089,18 +1161,18 @@
       `;
     }
 
-    function viewContact() {
+    function renderContact() {
       return `
-        <section class="block card">
-          <div class="block-head"><h2 class="block-title">Liên hệ hỗ trợ</h2></div>
+        <section class="sec card">
+          <div class="sec-title-row"><h2 class="sec-title">Liên hệ hỗ trợ</h2></div>
           <p><strong>Thông tin liên hệ:</strong> ${esc(state.settings.contact_info || "")}</p>
           <p style="margin-top:6px;"><strong>Mạng xã hội:</strong> ${esc(state.settings.social_links || "")}</p>
-          <p style="margin-top:8px;font-size:13px;color:var(--sub);">${esc(state.settings.policies || "")}</p>
+          <p style="margin-top:8px;font-size:13px;color:var(--muted);">${esc(state.settings.policies || "")}</p>
         </section>
       `;
     }
 
-    function viewAccount() {
+    function renderAccount() {
       if (!state.user) {
         return `
           <div class="grid-2">
@@ -1110,7 +1182,7 @@
               <div class="field"><label>Mật khẩu</label><input class="ctrl" type="password" id="lPass" /></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn btn-red" onclick="doLogin()">Đăng nhập</button>
-                <button class="btn btn-soft btn-sm" onclick="doReset()">Quên mật khẩu</button>
+                <button class="btn btn-light btn-sm" onclick="doReset()">Quên mật khẩu</button>
               </div>
             </section>
             <section class="card">
@@ -1123,20 +1195,20 @@
         `;
       }
       return `
-        <section class="block card">
+        <section class="sec card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:18px;font-weight:900;">Hồ sơ cá nhân</h2>
-              <div style="font-size:13px;color:var(--sub);">${esc(state.user.email)} — Quyền: <strong>${state.isAdmin ? "ADMIN" : "USER"}</strong></div>
+              <div style="font-size:13px;color:var(--muted);">${esc(state.user.email)} — Quyền: <strong>${state.isAdmin ? "ADMIN" : "USER"}</strong></div>
             </div>
             <div style="display:flex;gap:8px;">
               ${state.isAdmin ? `<button class="btn btn-red btn-sm" onclick="go('admin')">Trang ADMIN</button>` : ""}
-              <button class="btn btn-soft btn-sm" onclick="doLogout()">Đăng xuất</button>
+              <button class="btn btn-light btn-sm" onclick="doLogout()">Đăng xuất</button>
             </div>
           </div>
           <div class="grid-2" style="margin-top:12px;">
-            <div class="card" style="background:var(--tint);"><div style="font-size:12px;color:var(--sub);">Số dư</div><div class="price" style="font-size:19px;">${money(state.profile?.balance)}</div></div>
-            <div class="card"><div style="font-size:12px;color:var(--sub);">Đơn hàng</div><div style="font-size:19px;font-weight:900;">${state.orders.length}</div></div>
+            <div class="card" style="background:var(--soft);"><div style="font-size:12px;color:var(--muted);">Số dư</div><div class="price" style="font-size:19px;">${money(state.profile?.balance)}</div></div>
+            <div class="card"><div style="font-size:12px;color:var(--muted);">Đơn hàng</div><div style="font-size:19px;font-weight:900;">${state.orders.length}</div></div>
           </div>
           <div class="field" style="margin-top:14px;">
             <label>Thông tin liên hệ</label>
@@ -1146,34 +1218,34 @@
           <div class="field">
             <label>Đổi mật khẩu tài khoản website</label>
             <input class="ctrl" type="password" id="newPass" placeholder="Mật khẩu mới" />
-            <button class="btn btn-soft btn-sm" style="margin-top:8px;align-self:flex-start;" onclick="doChangePass()">Đổi mật khẩu</button>
+            <button class="btn btn-light btn-sm" style="margin-top:8px;align-self:flex-start;" onclick="doChangePass()">Đổi mật khẩu</button>
           </div>
           <div style="margin-top:12px;">
             <h3 style="font-weight:800;margin-bottom:6px;">Thông báo cá nhân</h3>
-            ${state.notifications.length > 0 ? state.notifications.map(n => `<div class="card" style="padding:10px;margin-bottom:8px;"><strong>${esc(n.title)}</strong><div style="font-size:13px;color:var(--sub);">${esc(n.message)}</div></div>`).join("") : `<p style="font-size:13px;color:var(--sub);">Chưa có thông báo.</p>`}
+            ${state.notifications.length > 0 ? state.notifications.map(n => `<div class="card" style="padding:10px;margin-bottom:8px;"><strong>${esc(n.title)}</strong><div style="font-size:13px;color:var(--muted);">${esc(n.message)}</div></div>`).join("") : `<p style="font-size:13px;color:var(--muted);">Chưa có thông báo.</p>`}
           </div>
         </section>
       `;
     }
 
-    function viewAdmin() {
+    function renderAdmin() {
       if (!state.isAdmin) return `<div class="card"><p style="color:var(--red);font-weight:700;">Chỉ ADMIN mới có quyền truy cập.</p></div>`;
       const rev = state.orders.filter(o => ["CONFIRMED", "PROCESSING", "COMPLETED"].includes(o.status)).reduce((a, b) => a + Number(b.amount || 0), 0);
       const tabs = [["dashboard", "Dashboard"], ["categories", "Danh mục"], ["services", "Dịch vụ"], ["orders", "Đơn hàng"], ["transactions", "Giao dịch"], ["appearance", "Giao diện"]];
 
       return `
-        <section class="block card">
-          <div class="block-head"><h2 class="block-title">Quản trị TRIỀU ROBLOX</h2></div>
+        <section class="sec card">
+          <div class="sec-title-row"><h2 class="sec-title">Quản trị TRIỀU ROBLOX</h2></div>
           <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;">
-            ${tabs.map(([k, lbl]) => `<button class="btn btn-sm ${state.adminTab === k ? "btn-red" : "btn-soft"}" onclick="state.adminTab='${k}';render();">${lbl}</button>`).join("")}
+            ${tabs.map(([k, lbl]) => `<button class="btn btn-sm ${state.adminTab === k ? "btn-red" : "btn-light"}" onclick="state.adminTab='${k}';render();">${lbl}</button>`).join("")}
           </div>
 
           ${state.adminTab === "dashboard" ? `
             <div class="grid-2">
-              <div class="card"><div style="font-size:12px;color:var(--sub);">Tổng đơn hàng</div><div style="font-size:20px;font-weight:900;">${state.orders.length}</div></div>
-              <div class="card"><div style="font-size:12px;color:var(--sub);">Đơn chờ xác nhận</div><div style="font-size:20px;font-weight:900;">${state.orders.filter(o => o.status === "PENDING").length}</div></div>
-              <div class="card"><div style="font-size:12px;color:var(--sub);">Đơn đang thực hiện</div><div style="font-size:20px;font-weight:900;">${state.orders.filter(o => o.status === "PROCESSING").length}</div></div>
-              <div class="card"><div style="font-size:12px;color:var(--sub);">Doanh thu đã xác nhận</div><div class="price" style="font-size:20px;">${money(rev)}</div></div>
+              <div class="card"><div style="font-size:12px;color:var(--muted);">Tổng đơn hàng</div><div style="font-size:20px;font-weight:900;">${state.orders.length}</div></div>
+              <div class="card"><div style="font-size:12px;color:var(--muted);">Đơn chờ xác nhận</div><div style="font-size:20px;font-weight:900;">${state.orders.filter(o => o.status === "PENDING").length}</div></div>
+              <div class="card"><div style="font-size:12px;color:var(--muted);">Đơn đang thực hiện</div><div style="font-size:20px;font-weight:900;">${state.orders.filter(o => o.status === "PROCESSING").length}</div></div>
+              <div class="card"><div style="font-size:12px;color:var(--muted);">Doanh thu đã xác nhận</div><div class="price" style="font-size:20px;">${money(rev)}</div></div>
             </div>
           ` : ""}
 
@@ -1189,7 +1261,7 @@
               <button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="addCat()">Thêm danh mục</button>
             </div>
             <div class="tbl-wrap"><table><thead><tr><th>Tên</th><th>Slug</th><th>Trạng thái</th><th>Đổi</th></tr></thead><tbody>
-              ${state.categories.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.slug)}</td><td>${c.is_active ? "Hiện" : "Ẩn"}</td><td><button class="btn btn-soft btn-sm" onclick="toggleCat('${c.id}', ${!c.is_active})">${c.is_active ? "Ẩn" : "Hiện"}</button></td></tr>`).join("")}
+              ${state.categories.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.slug)}</td><td>${c.is_active ? "Hiện" : "Ẩn"}</td><td><button class="btn btn-light btn-sm" onclick="toggleCat('${c.id}', ${!c.is_active})">${c.is_active ? "Ẩn" : "Hiện"}</button></td></tr>`).join("")}
             </tbody></table></div>
           ` : ""}
 
@@ -1207,7 +1279,7 @@
               <button class="btn btn-red btn-sm" style="margin-top:8px;" onclick="addSvc()">Thêm dịch vụ</button>
             </div>
             <div class="tbl-wrap"><table><thead><tr><th>Tên</th><th>Giá</th><th>Trạng thái</th><th>Đổi</th></tr></thead><tbody>
-              ${state.services.map(s => `<tr><td>${esc(s.name)}</td><td class="price">${money(s.price)}</td><td>${s.is_active ? "Hiện" : "Ẩn"}</td><td><button class="btn btn-soft btn-sm" onclick="toggleSvc('${s.id}', ${!s.is_active})">${s.is_active ? "Ẩn" : "Hiện"}</button></td></tr>`).join("")}
+              ${state.services.map(s => `<tr><td>${esc(s.name)}</td><td class="price">${money(s.price)}</td><td>${s.is_active ? "Hiện" : "Ẩn"}</td><td><button class="btn btn-light btn-sm" onclick="toggleSvc('${s.id}', ${!s.is_active})">${s.is_active ? "Ẩn" : "Hiện"}</button></td></tr>`).join("")}
             </tbody></table></div>
           ` : ""}
 
@@ -1233,7 +1305,7 @@
                   <td>${esc(t.tx_code)}</td>
                   <td class="price">${money(t.amount)}</td>
                   <td>${esc(t.status)}</td>
-                  <td>${t.status === "PENDING" ? `<button class="btn btn-red btn-sm" onclick="revTx('${t.id}','APPROVED')">Xác nhận</button> <button class="btn btn-soft btn-sm" onclick="revTx('${t.id}','REJECTED')">Từ chối</button>` : "—"}</td>
+                  <td>${t.status === "PENDING" ? `<button class="btn btn-red btn-sm" onclick="revTx('${t.id}','APPROVED')">Xác nhận</button> <button class="btn btn-light btn-sm" onclick="revTx('${t.id}','REJECTED')">Từ chối</button>` : "—"}</td>
                 </tr>
               `).join("")}
             </tbody></table></div>
@@ -1252,20 +1324,20 @@
     function render() {
       renderNavs();
       const el = document.getElementById("app");
-      if (state.route === "home") el.innerHTML = viewHome();
-      else if (state.route === "category") el.innerHTML = viewCategory(null);
-      else if (state.route === "cay-level") el.innerHTML = viewCategory("cay-level");
-      else if (state.route === "cay-mastery") el.innerHTML = viewCategory("cay-mastery");
-      else if (state.route === "cac-dich-vu-khac") el.innerHTML = viewCategory("cac-dich-vu-khac");
-      else if (state.route === "pricing") el.innerHTML = viewPricing();
-      else if (state.route === "detail") el.innerHTML = viewDetail();
-      else if (state.route === "order") el.innerHTML = viewOrder();
-      else if (state.route === "orders") el.innerHTML = viewOrders();
-      else if (state.route === "topup") el.innerHTML = viewTopup();
-      else if (state.route === "contact") el.innerHTML = viewContact();
-      else if (state.route === "account") el.innerHTML = viewAccount();
-      else if (state.route === "admin") el.innerHTML = viewAdmin();
-      else el.innerHTML = viewHome();
+      if (state.route === "home") el.innerHTML = renderHome();
+      else if (state.route === "category") el.innerHTML = renderCategory(null);
+      else if (state.route === "cay-level") el.innerHTML = renderCategory("cay-level");
+      else if (state.route === "cay-mastery") el.innerHTML = renderCategory("cay-mastery");
+      else if (state.route === "cac-dich-vu-khac") el.innerHTML = renderCategory("cac-dich-vu-khac");
+      else if (state.route === "pricing") el.innerHTML = renderPricing();
+      else if (state.route === "detail") el.innerHTML = renderDetail();
+      else if (state.route === "order") el.innerHTML = renderOrder();
+      else if (state.route === "orders") el.innerHTML = renderOrders();
+      else if (state.route === "topup") el.innerHTML = renderTopup();
+      else if (state.route === "contact") el.innerHTML = renderContact();
+      else if (state.route === "account") el.innerHTML = renderAccount();
+      else if (state.route === "admin") el.innerHTML = renderAdmin();
+      else el.innerHTML = renderHome();
     }
 
     function go(r) {
@@ -1274,18 +1346,26 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function quickGoTopup() {
+      const val = document.getElementById("quickTxAmount")?.value || "";
+      go("topup");
+      setTimeout(() => {
+        const target = document.getElementById("txAmount");
+        if (target && val) target.value = val;
+      }, 20);
+    }
+
     function onSearch(v) {
       state.search = v;
       if (["home", "category", "order", "pricing"].includes(state.route)) render();
     }
 
-    function setSlide(i) { state.slideIdx = i; render(); }
     function nextSlide(len) { state.slideIdx = (state.slideIdx + 1) % len; render(); }
     function prevSlide(len) { state.slideIdx = (state.slideIdx - 1 + len) % len; render(); }
     function openCat(id) { state.catFilter = id; state.route = "category"; render(); }
     function openDetail(id) { state.detailId = id; state.route = "detail"; render(); }
 
-    function pickServiceToOrder(id) {
+    function pickOrder(id) {
       const s = state.services.find(x => x.id === id);
       if (!s) return;
       state.draft.categoryId = s.category_id || "";
@@ -1313,7 +1393,7 @@
       state.draft.robloxUsername = "";
       state.draft.note = "";
       await loadAuth();
-      await loadUserRecords();
+      await loadUserData();
       go("orders");
     }
 
@@ -1332,7 +1412,7 @@
       });
       if (error) { toast(error.message, true); return; }
       toast("Đã gửi yêu cầu chờ xác minh.");
-      await loadUserRecords();
+      await loadUserData();
       render();
     }
 
@@ -1343,7 +1423,7 @@
       if (error) { toast(error.message, true); return; }
       toast("Đăng nhập thành công.");
       await loadAuth();
-      await loadUserRecords();
+      await loadUserData();
       render();
     }
 
@@ -1381,7 +1461,7 @@
     async function doLogout() {
       await sb.auth.signOut();
       await loadAuth();
-      await loadUserRecords();
+      await loadUserData();
       go("home");
     }
 
@@ -1393,13 +1473,13 @@
       if (!name || !slug) { toast("Nhập tên danh mục.", true); return; }
       const { error } = await sb.from("service_categories").insert({ name, slug, description, image_url, is_active: true, sort_order: state.categories.length + 1 });
       if (error) toast(error.message, true);
-      else { toast("Đã thêm danh mục."); await loadCatalogAndSite(); render(); }
+      else { toast("Đã thêm danh mục."); await loadPublic(); render(); }
     }
 
     async function toggleCat(id, is_active) {
       const { error } = await sb.from("service_categories").update({ is_active }).eq("id", id);
       if (error) toast(error.message, true);
-      else { await loadCatalogAndSite(); render(); }
+      else { await loadPublic(); render(); }
     }
 
     async function addSvc() {
@@ -1417,27 +1497,27 @@
         await sb.from("service_packages").insert({ service_id: data.id, name: "Gói tiêu chuẩn", description, price, estimated_time, is_active: true, sort_order: 1 });
       }
       toast("Đã thêm dịch vụ.");
-      await loadCatalogAndSite();
+      await loadPublic();
       render();
     }
 
     async function toggleSvc(id, is_active) {
       const { error } = await sb.from("services").update({ is_active }).eq("id", id);
       if (error) toast(error.message, true);
-      else { await loadCatalogAndSite(); render(); }
+      else { await loadPublic(); render(); }
     }
 
     async function updOrder(id) {
       const p_new_status = document.getElementById(`ost-${id}`)?.value;
       const { error } = await sb.rpc("admin_update_order_status", { p_order_id: id, p_new_status, p_admin_note: "" });
       if (error) toast(error.message, true);
-      else { toast("Đã cập nhật đơn."); await loadUserRecords(); render(); }
+      else { toast("Đã cập nhật đơn."); await loadUserData(); render(); }
     }
 
     async function revTx(id, p_status) {
       const { error } = await sb.rpc("admin_review_transaction", { p_tx_id: id, p_status, p_admin_note: "" });
       if (error) toast(error.message, true);
-      else { toast("Đã xử lý giao dịch."); await loadUserRecords(); render(); }
+      else { toast("Đã xử lý giao dịch."); await loadUserData(); render(); }
     }
 
     async function saveSettings() {
@@ -1450,14 +1530,14 @@
         await sb.from("site_settings").upsert({ ...r, updated_at: new Date().toISOString() });
       }
       toast("Đã lưu cấu hình.");
-      await loadCatalogAndSite();
+      await loadPublic();
       render();
     }
 
     (async function boot() {
-      await loadCatalogAndSite();
+      await loadPublic();
       await loadAuth();
-      await loadUserRecords();
+      await loadUserData();
       render();
     })();
   </script>
