@@ -140,7 +140,6 @@
       display: grid; place-items: center;
     }
 
-    /* ================= DANH MỤC & Ô DỊCH VỤ CÓ ẢNH ================= */
     .cat-header-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       border-left: 4px solid var(--red); padding-left: 10px; margin: 18px 0 10px;
@@ -165,21 +164,14 @@
       box-shadow: 0 3px 10px rgba(15,23,42,0.05); transition: 0.15s;
     }
     .srv-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,42,0.09); }
-
     .srv-img-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
+      position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
       background: linear-gradient(135deg, #1e3a8a 0%, #991b1b 100%);
       border-bottom: 1px solid var(--line);
     }
-    .srv-img-box img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .srv-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .srv-art-fallback {
-      width: 100%; height: 100%;
-      padding: 10px;
+      width: 100%; height: 100%; padding: 10px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; color: #fff;
       background: radial-gradient(circle at top right, #f59e0b 0%, #dc2626 48%, #1e1b4b 100%);
@@ -187,15 +179,10 @@
     .art-chip {
       background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.35);
       font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
-      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+      text-transform: uppercase; margin-bottom: 4px;
     }
-    .art-main {
-      font-size: 14px; font-weight: 900; line-height: 1.15;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
-    }
-    .art-sub {
-      font-size: 10px; font-weight: 700; opacity: 0.92; margin-top: 3px;
-    }
+    .art-main { font-size: 14px; font-weight: 900; line-height: 1.15; }
+    .art-sub { font-size: 10px; font-weight: 700; opacity: 0.92; margin-top: 3px; }
     .tag-hot {
       position: absolute; top: 6px; left: 6px; z-index: 2;
       background: #ef4444; color: #fff; font-size: 10px; font-weight: 900;
@@ -206,7 +193,6 @@
       background: rgba(17,24,39,0.78); color: #fff; font-size: 9px; font-weight: 800;
       padding: 2px 6px; border-radius: 4px;
     }
-
     .srv-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
     .srv-title { font-size: 13px; font-weight: 900; text-transform: uppercase; margin-bottom: 3px; }
     .srv-desc { font-size: 11.5px; color: var(--sub); flex: 1; margin-bottom: 8px; }
@@ -255,10 +241,24 @@
     }
     .b-item.active { color: var(--red); font-weight: 800; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 120; }
+    /* ================= POPUP THÔNG BÁO HỆ THỐNG GIỐNG ẢNH MẪU ================= */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.58); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 120; }
     .modal-bg.open { display: flex; }
     .modal { background: #fff; border-radius: 14px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; padding: 16px; }
     .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+    .sys-modal { padding: 0; overflow: hidden; border-radius: 14px; max-width: 420px; }
+    .sys-head {
+      background: var(--red); color: #fff; padding: 13px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 900; font-size: 15px; text-transform: uppercase;
+    }
+    .sys-close-x {
+      background: transparent; border: none; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; line-height: 1;
+    }
+    .sys-body { padding: 18px 16px 14px; font-size: 14px; line-height: 1.55; color: #1f2937; white-space: pre-line; }
+    .sys-foot { padding: 0 16px 16px; display: flex; justify-content: flex-end; gap: 8px; }
+
     .toast { position: fixed; bottom: 70px; right: 14px; background: #111827; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; display: none; z-index: 200; max-width: 90vw; }
     .toast.show { display: block; }
 
@@ -273,6 +273,22 @@
 </head>
 <body>
 
+  <!-- ================= POPUP THÔNG BÁO HỆ THỐNG ================= -->
+  <div id="sysNoticeModal" class="modal-bg">
+    <div class="modal sys-modal">
+      <div class="sys-head">
+        <span id="sysHeadTitle">🔔 THÔNG BÁO TỪ HỆ THỐNG</span>
+        <button class="sys-close-x" onclick="closeMod('sysNoticeModal')">✕</button>
+      </div>
+      <div id="sysBodyText" class="sys-body">Chào mừng bạn đến với TRIỀU ROBLOX.
+Cày tay Blox Fruits 100%, không yêu cầu mật khẩu Roblox.
+Vui lòng nhập đúng tên nhân vật Roblox khi đặt hàng.</div>
+      <div class="sys-foot">
+        <button class="btn btn-red btn-sq" onclick="closeMod('sysNoticeModal')">Đã hiểu & Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="wrap nav">
       <a href="#top" class="brand">
@@ -282,6 +298,7 @@
 
       <div class="hdr-btns">
         <span id="hdrBal" class="bal-pill" style="display:none;">0đ</span>
+        <button class="btn btn-light btn-sq" onclick="openMod('sysNoticeModal')" title="Thông báo hệ thống">🔔</button>
         <button class="btn btn-light btn-sq" onclick="openCart()" title="Giỏ hàng">🛒 <span id="cartCnt">0</span></button>
         <a href="#deposit" class="btn btn-red">⊕ Nạp tiền</a>
         <div id="guestHdr" style="display:flex;gap:6px;">
@@ -310,7 +327,7 @@
           <p id="bDesc">Dịch vụ cày thuê nhanh chóng, tiện lợi và chuyên nghiệp.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <a href="#services" class="btn btn-red btn-sq">KHÁM PHÁ DỊCH VỤ</a>
-            <button class="btn btn-light btn-sq" onclick="openCart()">ĐẶT HÀNG NGAY</button>
+            <button class="btn btn-light btn-sq" onclick="openMod('sysNoticeModal')">THÔNG BÁO HỆ THỐNG</button>
           </div>
           <div class="slide-dots">
             <span class="dot active" onclick="setSlide(0)"></span>
@@ -432,7 +449,7 @@
           <div id="accGuest" style="font-size:13px;color:var(--sub);">Vui lòng đăng nhập hoặc đăng ký để xem hồ sơ, số dư và tra cứu đơn hàng.</div>
           <div id="accUser" style="display:none;font-size:13px;">
             <p><strong>Tên tài khoản:</strong> <span id="pUser">-</span></p>
-            <p><strong>Email:</strong> <span id="pEmail">-</span></p>
+            <p><strong>Email đăng nhập:</strong> <span id="pEmail">-</span></p>
             <p><strong>Số dư:</strong> <strong id="pBal" style="color:var(--red);">0đ</strong></p>
             <p><strong>Vai trò:</strong> <span id="pRole">USER</span></p>
           </div>
@@ -474,6 +491,7 @@
     </div>
   </section>
 
+  <!-- ================= TRANG QUẢN TRỊ ADMIN ================= -->
   <section id="adminPanel" style="display:none;" class="sec-pad">
     <div class="wrap">
       <div class="card-box" style="border:2px solid var(--red);">
@@ -484,6 +502,18 @@
             <div class="card-box" style="padding:10px;margin:0;"><small>Tổng khách hàng</small><div id="adUsersCnt" style="font-size:16px;font-weight:900;">0</div></div>
             <div class="card-box" style="padding:10px;margin:0;"><small>Tổng đơn hàng</small><div id="adOrdCnt" style="font-size:16px;font-weight:900;">0</div></div>
             <div class="card-box" style="padding:10px;margin:0;"><small>Chờ / Hoàn thành</small><div id="adStCnt" style="font-size:15px;font-weight:800;">0 / 0</div></div>
+          </div>
+
+          <!-- ĐỔI GMAIL ĐĂNG NHẬP CHỈ DÀNH CHO ADMIN -->
+          <div class="card-box" style="padding:12px;background:#fffafa;border-color:#fecaca;margin-bottom:16px;">
+            <h4 style="font-weight:900;margin-bottom:6px;color:var(--red);">🔐 Đổi Gmail đăng nhập (Chỉ riêng tài khoản ADMIN)</h4>
+            <p style="font-size:12px;color:var(--sub);margin-bottom:10px;">
+              Chỉ tài khoản có quyền <strong>ADMIN</strong> mới được phép đổi Gmail đăng nhập tại đây. Sau khi bấm lưu, hãy kiểm tra hộp thư Gmail mới để xác nhận nếu Supabase yêu cầu.
+            </p>
+            <form onsubmit="changeAdminEmail(event)" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="adminNewEmail" type="email" class="fc" style="flex:1;min-width:220px;" placeholder="Nhập Gmail đăng nhập mới cho Admin" required />
+              <button class="btn btn-red btn-sq">Cập nhật Gmail Admin</button>
+            </form>
           </div>
 
           <h4 style="font-weight:900;margin-bottom:8px;">Quản lý đơn hàng</h4>
@@ -523,12 +553,15 @@
             </div>
 
             <div>
-              <h4 style="font-weight:900;margin-bottom:8px;">Sửa Banner, Thông báo & Liên hệ</h4>
+              <h4 style="font-weight:900;margin-bottom:8px;">Sửa Banner, Thông báo & Popup hệ thống</h4>
               <form onsubmit="saveAnn(event)">
                 <div class="fg"><input id="aTitle" class="fc" placeholder="Tiêu đề Banner" required /></div>
                 <div class="fg"><input id="aSub" class="fc" placeholder="Phụ đề Banner" required /></div>
                 <div class="fg"><input id="aDesc" class="fc" placeholder="Mô tả Banner" required /></div>
-                <div class="fg"><input id="aNotice" class="fc" placeholder="Thông báo" required /></div>
+                <div class="fg"><input id="aNotice" class="fc" placeholder="Thông báo thanh vàng" required /></div>
+                <div class="fg"><input id="aPopupTitle" class="fc" placeholder="Tiêu đề bảng Thông báo hệ thống" required /></div>
+                <div class="fg"><textarea id="aPopupBody" rows="4" class="fc" placeholder="Nội dung bảng Thông báo hệ thống" required></textarea></div>
+                <div class="fg"><label style="font-size:12px;font-weight:800;"><input id="aPopupShow" type="checkbox" checked /> Tự hiện bảng thông báo khi mở trang</label></div>
                 <div class="fg"><input id="aGuide" class="fc" placeholder="Hướng dẫn mua hàng" required /></div>
                 <div class="fg"><input id="aMsg" class="fc" placeholder="Link Messenger thật (để trống nếu chưa có)" /></div>
                 <div class="fg"><input id="aContact" class="fc" placeholder="Thông tin liên hệ Admin" required /></div>
@@ -548,8 +581,8 @@
         <span>TRIỀU <b>ROBLOX</b></span>
       </div>
       <p><strong>TRIỀU ROBLOX</strong> – Hệ thống dịch vụ cày thuê Blox Fruits.</p>
+      <p><a href="javascript:void(0)" onclick="openMod('sysNoticeModal')">› Bảng thông báo hệ thống</a></p>
       <p><a href="#guide">› Hướng dẫn & Chính sách dịch vụ</a></p>
-      <p><a href="#contact">› Điều khoản sử dụng</a></p>
 
       <h4>THÔNG TIN CHUNG</h4>
       <div class="red-txt">HỆ THỐNG CÀY THUÊ TỰ ĐỘNG ĐẢM BẢO UY TÍN VÀ CHẤT LƯỢNG.</div>
@@ -639,7 +672,11 @@
     function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.className = "toast show"; clearTimeout(window.__tt); window.__tt = setTimeout(() => t.className = "toast", 3500); }
     function openMod(id) { document.getElementById(id).classList.add("open"); }
     function closeMod(id) { document.getElementById(id).classList.remove("open"); }
-    function openAdmin() { document.getElementById("adminPanel").style.display = "block"; document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" }); }
+    function openAdmin() {
+      if (profile?.role !== "ADMIN") return toast("Chỉ tài khoản ADMIN mới có quyền mở khu vực này.");
+      document.getElementById("adminPanel").style.display = "block";
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
 
     function renderSlide() {
       const s = slidesData[slideIdx];
@@ -675,6 +712,13 @@
     document.addEventListener("DOMContentLoaded", async () => {
       updCart();
       await Promise.all([loadAnn(), loadServices()]);
+      const localPopup = JSON.parse(localStorage.getItem("tr_popup") || "null");
+      if (localPopup?.title) sysHeadTitle.textContent = localPopup.title;
+      if (localPopup?.body) sysBodyText.textContent = localPopup.body;
+      if (localPopup?.show !== false && !sessionStorage.getItem("tr_popup_closed")) {
+        openMod("sysNoticeModal");
+        sessionStorage.setItem("tr_popup_closed", "1");
+      }
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) await onLogin(session.user);
       sb.auth.onAuthStateChange(async (_, s) => s?.user ? await onLogin(s.user) : onLogout());
@@ -692,6 +736,8 @@
       if (data.messenger_url) msgFooterBtn.href = data.messenger_url;
       aTitle.value = data.banner_title; aSub.value = data.banner_subtitle; aDesc.value = data.banner_description;
       aNotice.value = data.notice_text; aGuide.value = data.guide_text; aMsg.value = data.messenger_url || ""; aContact.value = data.admin_contact;
+      aPopupTitle.value = sysHeadTitle.textContent;
+      aPopupBody.value = sysBodyText.textContent;
     }
 
     async function loadServices() {
@@ -854,8 +900,15 @@
       if (data) {
         profile = data;
         hdrBal.textContent = vnd(data.balance); hdrUserBtn.textContent = data.username;
-        pUser.textContent = data.username; pEmail.textContent = data.email; pBal.textContent = vnd(data.balance); pRole.textContent = data.role;
-        if (data.role === "ADMIN") { adminHdrBtn.style.display = "inline-flex"; await loadAdmin(); }
+        pUser.textContent = data.username; pEmail.textContent = user.email || data.email; pBal.textContent = vnd(data.balance); pRole.textContent = data.role;
+        if (data.role === "ADMIN") {
+          adminHdrBtn.style.display = "inline-flex";
+          adminNewEmail.value = user.email || data.email || "";
+          await loadAdmin();
+        } else {
+          adminHdrBtn.style.display = "none";
+          adminPanel.style.display = "none";
+        }
       }
       const [ords, txs, deps] = await Promise.all([
         sb.from("orders").select("*,order_items(*)").eq("user_id", user.id).order("created_at", { ascending: false }),
@@ -865,6 +918,18 @@
       ordBody.innerHTML = (ords.data || []).map(o => `<tr><td><b>${esc(o.order_code)}</b></td><td>${esc(o.roblox_username)}</td><td>${esc((o.order_items||[]).map(i=>i.service_name).join(", "))}</td><td><strong style="color:var(--red);">${vnd(o.total_amount)}</strong></td><td>${new Date(o.created_at).toLocaleDateString("vi-VN")}</td><td>${esc(o.status)}</td></tr>`).join("") || "<tr><td colspan='6'>Chưa có đơn hàng.</td></tr>";
       txBody.innerHTML = (txs.data || []).map(t => `<tr><td>${esc(t.tx_code)}</td><td>${esc(t.type)}</td><td>${vnd(t.amount)}</td><td>${vnd(t.balance_after)}</td><td>${esc(t.description)}</td></tr>`).join("") || "<tr><td colspan='5'>Chưa có giao dịch.</td></tr>";
       depBody.innerHTML = (deps.data || []).map(d => `<tr><td>${esc(d.deposit_code)}</td><td>${esc(d.telco)}</td><td>${vnd(d.declared_amount)}</td><td>${esc(d.serial_masked)}</td><td>${esc(d.status)}</td></tr>`).join("") || "<tr><td colspan='5'>Chưa có lần nạp.</td></tr>";
+    }
+
+    async function changeAdminEmail(e) {
+      e.preventDefault();
+      if (!user || profile?.role !== "ADMIN") return toast("Chỉ riêng tài khoản ADMIN mới được đổi Gmail đăng nhập!");
+      const newEmail = adminNewEmail.value.trim();
+      if (!newEmail) return toast("Vui lòng nhập Gmail mới.");
+      const { error } = await sb.auth.updateUser({ email: newEmail });
+      if (error) return toast("Lỗi đổi Gmail: " + error.message);
+      await sb.from("profiles").update({ email: newEmail }).eq("id", user.id);
+      toast("Đã gửi yêu cầu đổi Gmail Admin! Kiểm tra hộp thư để xác nhận nếu cần.");
+      await refreshMe();
     }
 
     async function submitDeposit(e) {
@@ -913,7 +978,24 @@
     async function updSrv(id) { const { error } = await sb.from("services").update({ name: document.getElementById("sn_"+id).value, price: Number(document.getElementById("sp_"+id).value) }).eq("id", id); toast(error ? error.message : "Đã lưu!"); await loadServices(); }
     async function togSrv(id, v) { const { error } = await sb.from("services").update({ is_active: v }).eq("id", id); toast(error ? error.message : "Đã cập nhật!"); await loadServices(); await loadAdmin(); }
     async function delSrv(id) { const { error } = await sb.from("services").delete().eq("id", id); toast(error ? error.message : "Đã xóa!"); await loadServices(); await loadAdmin(); }
-    async function saveAnn(e) { e.preventDefault(); const { error } = await sb.from("announcements").update({ banner_title: aTitle.value, banner_subtitle: aSub.value, banner_description: aDesc.value, notice_text: aNotice.value, guide_text: aGuide.value, messenger_url: aMsg.value, admin_contact: aContact.value }).eq("id", 1); toast(error ? error.message : "Đã lưu cấu hình!"); await loadAnn(); }
+    async function saveAnn(e) {
+      e.preventDefault();
+      if (profile?.role !== "ADMIN") return toast("Chỉ ADMIN mới có quyền lưu cấu hình.");
+      const { error } = await sb.from("announcements").update({
+        banner_title: aTitle.value, banner_subtitle: aSub.value, banner_description: aDesc.value,
+        notice_text: aNotice.value, guide_text: aGuide.value, messenger_url: aMsg.value, admin_contact: aContact.value
+      }).eq("id", 1);
+      if (error) return toast(error.message);
+      sysHeadTitle.textContent = aPopupTitle.value.trim() || "🔔 THÔNG BÁO TỪ HỆ THỐNG";
+      sysBodyText.textContent = aPopupBody.value;
+      localStorage.setItem("tr_popup", JSON.stringify({
+        title: sysHeadTitle.textContent,
+        body: sysBodyText.textContent,
+        show: aPopupShow.checked
+      }));
+      toast("Đã lưu cấu hình & bảng thông báo!");
+      await loadAnn();
+    }
   </script>
 </body>
 </html>
