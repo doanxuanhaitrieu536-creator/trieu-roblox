@@ -11,7 +11,6 @@
       --red-dark: #b91c1c;
       --red-soft: #fef2f2;
       --red-head: #fde8e8;
-      --yellow-bar: #fde047;
       --bg: #f3f4f6;
       --card: #ffffff;
       --text: #111827;
@@ -25,13 +24,12 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 72px; /* Chừa chỗ cho thanh điều hướng đáy trên điện thoại */
+      padding-bottom: 72px;
     }
     button, input, select, textarea { font-family: inherit; font-size: 16px; }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 12px; }
 
-    /* ================= HEADER GIỐNG ẢNH MẪU ================= */
     header {
       position: sticky; top: 0; z-index: 60;
       background: #ffffff;
@@ -56,12 +54,12 @@
 
     .btn {
       border: 1px solid transparent; border-radius: 999px;
-      padding: 7px 13px; font-size: 13px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 12px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       transition: 0.15s; white-space: nowrap;
     }
     .btn-sq { border-radius: 8px; }
-    .btn-red { background: var(--red); color: #fff; box-shadow: 0 2px 6px rgba(220,38,38,0.25); }
+    .btn-red { background: var(--red); color: #fff; box-shadow: 0 2px 6px rgba(220,38,38,0.22); }
     .btn-red:hover { background: var(--red-dark); }
     .btn-outline-red { background: #fff; color: var(--text); border: 1.5px solid var(--red); }
     .btn-light { background: #fff; color: var(--text); border: 1px solid var(--line); }
@@ -69,15 +67,14 @@
     .btn-block { width: 100%; }
     .bal-pill {
       background: var(--red-soft); color: var(--red); border: 1px solid #fecaca;
-      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
     }
 
-    /* ================= BANNER THÔNG BÁO VÀNG & SLIDER ================= */
     .top-marquee {
       background: linear-gradient(90deg, #facc15, #fde047);
       color: #111827; text-align: center;
       padding: 9px 12px; font-size: 12px; font-weight: 900;
-      text-transform: uppercase; letter-spacing: 0.2px;
+      text-transform: uppercase;
     }
     .sec-pad { padding: 12px 0; }
     .card-box {
@@ -88,11 +85,11 @@
     .banner-slider {
       position: relative;
       background: linear-gradient(135deg, #fff1f2 0%, #eff6ff 55%, #fefce8 100%);
-      padding: 24px 36px; min-height: 165px;
+      padding: 22px 34px; min-height: 155px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
     }
-    .banner-slider h1 { font-size: 24px; font-weight: 900; color: var(--text); }
-    .banner-slider .b-sub { font-size: 14px; font-weight: 800; color: var(--red); margin: 4px 0 6px; }
+    .banner-slider h1 { font-size: 23px; font-weight: 900; color: var(--text); }
+    .banner-slider .b-sub { font-size: 13px; font-weight: 800; color: var(--red); margin: 4px 0 6px; }
     .banner-slider p { font-size: 13px; color: var(--sub); max-width: 560px; margin-bottom: 12px; }
     .slide-arrow {
       position: absolute; top: 50%; transform: translateY(-50%);
@@ -106,11 +103,9 @@
     .dot { width: 8px; height: 8px; border-radius: 999px; background: #fca5a5; cursor: pointer; }
     .dot.active { width: 18px; background: var(--red); }
 
-    /* ================= KHỐI NẠP THẺ & TOP NẠP ================= */
     .box-head-pink {
       background: var(--red-head); padding: 12px; text-align: center;
       font-weight: 900; font-size: 15px; color: var(--text);
-      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .box-body { padding: 14px; }
     .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
@@ -125,12 +120,10 @@
       border-radius: 8px; background: #fff; color: var(--text);
     }
 
-    /* Dải Vừa mua & Tiện ích hỗ trợ */
     .recent-bar {
       background: #fff; border-radius: 12px; padding: 10px 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #eef0f3;
       display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 12px;
-      overflow: hidden;
     }
     .badge-recent {
       background: var(--red); color: #fff; font-weight: 900; font-size: 11px;
@@ -147,10 +140,10 @@
       display: grid; place-items: center;
     }
 
-    /* ================= DANH MỤC & CARD DỊCH VỤ (2 CỘT TRÊN MOBILE) ================= */
+    /* ================= DANH MỤC & Ô DỊCH VỤ CÓ ẢNH ================= */
     .cat-header-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      border-left: 4px solid var(--red); padding-left: 10px; margin: 16px 0 10px;
+      border-left: 4px solid var(--red); padding-left: 10px; margin: 18px 0 10px;
     }
     .cat-header-row h2 { font-size: 17px; font-weight: 900; text-transform: uppercase; line-height: 1.2; }
     .cat-sub { font-size: 11px; font-weight: 800; color: var(--sub); text-transform: uppercase; }
@@ -158,7 +151,7 @@
       background: var(--red-soft); color: var(--red); font-size: 11px; font-weight: 800;
       padding: 4px 10px; border-radius: 999px; white-space: nowrap;
     }
-    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .f-btn {
       padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
       background: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
@@ -169,34 +162,61 @@
     .srv-card {
       background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
       overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: 0.15s;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.05); transition: 0.15s;
     }
-    .srv-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
-    .srv-banner {
+    .srv-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,42,0.09); }
+
+    .srv-img-box {
       position: relative;
-      background: linear-gradient(135deg, #1d4ed8 0%, #dc2626 100%);
-      color: #fff; padding: 14px 8px; min-height: 86px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e3a8a 0%, #991b1b 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .srv-img-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .srv-art-fallback {
+      width: 100%; height: 100%;
+      padding: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #fff;
+      background: radial-gradient(circle at top right, #f59e0b 0%, #dc2626 48%, #1e1b4b 100%);
+    }
+    .art-chip {
+      background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.35);
+      font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+    }
+    .art-main {
+      font-size: 14px; font-weight: 900; line-height: 1.15;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+    .art-sub {
+      font-size: 10px; font-weight: 700; opacity: 0.92; margin-top: 3px;
     }
     .tag-hot {
-      position: absolute; top: 6px; left: 6px;
+      position: absolute; top: 6px; left: 6px; z-index: 2;
       background: #ef4444; color: #fff; font-size: 10px; font-weight: 900;
       padding: 2px 6px; border-radius: 4px; border: 1px solid #fff;
     }
-    .srv-banner .b-cat { font-size: 10px; font-weight: 800; opacity: 0.9; text-transform: uppercase; }
-    .srv-banner .b-name { font-size: 13px; font-weight: 900; margin-top: 2px; }
+    .tag-cat {
+      position: absolute; bottom: 6px; right: 6px; z-index: 2;
+      background: rgba(17,24,39,0.78); color: #fff; font-size: 9px; font-weight: 800;
+      padding: 2px 6px; border-radius: 4px;
+    }
+
     .srv-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
-    .srv-title { font-size: 13px; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; }
-    .srv-meta { font-size: 11px; color: var(--sub); margin-bottom: 6px; }
-    .srv-desc { font-size: 12px; color: var(--sub); flex: 1; margin-bottom: 8px; }
-    .price-pill-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .srv-title { font-size: 13px; font-weight: 900; text-transform: uppercase; margin-bottom: 3px; }
+    .srv-desc { font-size: 11.5px; color: var(--sub); flex: 1; margin-bottom: 8px; }
+    .price-pill-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
     .price-badge {
       background: var(--red); color: #fff; font-size: 12px; font-weight: 900;
       padding: 3px 8px; border-radius: 6px;
     }
     .srv-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
-    /* ================= 4 Ô CAM KẾT GIỐNG ẢNH CUỐI ================= */
     .perk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .perk-card {
       background: #fff; border-radius: 14px; padding: 18px 12px;
@@ -205,7 +225,6 @@
     .perk-ico { font-size: 28px; color: #e11d48; margin-bottom: 8px; }
     .perk-txt { font-size: 13px; font-weight: 800; color: #e11d48; }
 
-    /* ================= BẢNG & FOOTER TỐI GIỐNG ẢNH MẪU ================= */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .tbl-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -224,7 +243,6 @@
       padding: 10px 18px; border-radius: 999px; margin-top: 8px;
     }
 
-    /* ================= BOTTOM NAV DI ĐỘNG ================= */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 65;
       background: #ffffff; border-top: 1px solid var(--line);
@@ -233,12 +251,10 @@
     }
     .b-item {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 700; color: var(--sub); gap: 2px; cursor: pointer;
+      font-size: 11px; font-weight: 700; color: var(--sub); gap: 2px;
     }
     .b-item.active { color: var(--red); font-weight: 800; }
-    .b-item span:first-child { font-size: 18px; line-height: 1; }
 
-    /* Modal & Toast */
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 120; }
     .modal-bg.open { display: flex; }
     .modal { background: #fff; border-radius: 14px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; padding: 16px; }
@@ -257,7 +273,6 @@
 </head>
 <body>
 
-  <!-- ================= HEADER ================= -->
   <header>
     <div class="wrap nav">
       <a href="#top" class="brand">
@@ -280,12 +295,10 @@
     </div>
   </header>
 
-  <!-- DẢI THÔNG BÁO VÀNG -->
   <div class="top-marquee" id="topMarquee">
     🔥 CHÀO MỪNG BẠN ĐẾN VỚI TRIỀU ROBLOX – SHOP CÀY THUÊ BLOX FRUITS UY TÍN 🔥
   </div>
 
-  <!-- ================= BANNER TRƯỢT ================= -->
   <section id="top" class="sec-pad">
     <div class="wrap">
       <div class="card-box">
@@ -300,13 +313,12 @@
             <button class="btn btn-light btn-sq" onclick="openCart()">ĐẶT HÀNG NGAY</button>
           </div>
           <div class="slide-dots">
-            <span class="dot active" onclick="setSlide(0,this)"></span>
-            <span class="dot" onclick="setSlide(1,this)"></span>
+            <span class="dot active" onclick="setSlide(0)"></span>
+            <span class="dot" onclick="setSlide(1)"></span>
           </div>
         </div>
       </div>
 
-      <!-- ================= KHỐI NẠP THẺ & TOP NẠP ================= -->
       <div id="deposit" class="card-box">
         <div class="box-head-pink">🏆 NẠP TIỀN & TOP NẠP</div>
         <div class="box-body">
@@ -340,33 +352,22 @@
                   <option value="500000">500.000đ</option>
                 </select>
               </div>
-              <div class="fg">
-                <input id="dPin" class="fc" placeholder="Nhập mã thẻ (PIN)" required />
-              </div>
-              <div class="fg">
-                <input id="dSerial" class="fc" placeholder="Nhập số Serial" required />
-              </div>
+              <div class="fg"><input id="dPin" class="fc" placeholder="Nhập mã thẻ (PIN)" required /></div>
+              <div class="fg"><input id="dSerial" class="fc" placeholder="Nhập số Serial" required /></div>
               <button class="btn btn-red btn-sq btn-block">NẠP THẺ NGAY</button>
             </form>
           </div>
 
-          <div id="depTabTop" style="display:none;font-size:13px;color:var(--sub);">
-            Chưa có dữ liệu bảng xếp hạng nạp tháng này.
-          </div>
-
-          <div id="depTabReward" style="display:none;font-size:13px;color:var(--sub);">
-            Phần thưởng sẽ được Admin cập nhật theo từng đợt ưu đãi trên hệ thống.
-          </div>
+          <div id="depTabTop" style="display:none;font-size:13px;color:var(--sub);">Chưa có dữ liệu bảng xếp hạng nạp tháng này.</div>
+          <div id="depTabReward" style="display:none;font-size:13px;color:var(--sub);">Phần thưởng sẽ được Admin cập nhật theo từng đợt ưu đãi trên hệ thống.</div>
         </div>
       </div>
 
-      <!-- DẢI VỪA MUA -->
       <div class="recent-bar">
         <span class="badge-recent">🔔 VỪA MUA</span>
         <span id="recentOrderText">Hệ thống sẵn sàng nhận đơn cày thuê Blox Fruits 24/7.</span>
       </div>
 
-      <!-- TIỆN ÍCH & HỖ TRỢ NHANH -->
       <div id="contact" class="card-box">
         <div class="box-body">
           <div style="font-weight:900;font-size:14px;margin-bottom:10px;">📌 TIỆN ÍCH & HỖ TRỢ NHANH</div>
@@ -387,7 +388,6 @@
     </div>
   </section>
 
-  <!-- ================= DANH MỤC & DỊCH VỤ BLOX FRUITS ================= -->
   <section id="services" class="sec-pad">
     <div class="wrap">
       <div class="cat-header-row">
@@ -409,7 +409,6 @@
     </div>
   </section>
 
-  <!-- ================= LỊCH SỬ NẠP, HỒ SƠ & TRA CỨU ĐƠN ================= -->
   <section id="account" class="sec-pad">
     <div class="wrap two-col">
       <div class="card-box">
@@ -430,9 +429,7 @@
             <h3 style="font-size:15px;font-weight:900;">HỒ SƠ KHÁCH HÀNG</h3>
             <button id="logoutBtn" class="btn btn-light btn-sq" style="display:none;" onclick="logout()">Đăng xuất</button>
           </div>
-          <div id="accGuest" style="font-size:13px;color:var(--sub);">
-            Vui lòng đăng nhập hoặc đăng ký để xem hồ sơ, số dư và tra cứu đơn hàng.
-          </div>
+          <div id="accGuest" style="font-size:13px;color:var(--sub);">Vui lòng đăng nhập hoặc đăng ký để xem hồ sơ, số dư và tra cứu đơn hàng.</div>
           <div id="accUser" style="display:none;font-size:13px;">
             <p><strong>Tên tài khoản:</strong> <span id="pUser">-</span></p>
             <p><strong>Email:</strong> <span id="pEmail">-</span></p>
@@ -466,31 +463,17 @@
     </div>
   </section>
 
-  <!-- ================= 4 Ô CAM KẾT GIỐNG ẢNH MẪU ================= -->
   <section id="guide" class="sec-pad">
     <div class="wrap">
       <div class="perk-grid">
-        <div class="perk-card">
-          <div class="perk-ico">🛍️</div>
-          <div class="perk-txt">Dịch Vụ Đa Dạng, Cập Nhật Liên Tục.</div>
-        </div>
-        <div class="perk-card">
-          <div class="perk-ico">🛡️</div>
-          <div class="perk-txt">Hàng Ngàn Khách Hàng Tin Tưởng, Ủng Hộ.</div>
-        </div>
-        <div class="perk-card">
-          <div class="perk-ico">📞</div>
-          <div class="perk-txt">Trung Tâm Hỗ Trợ Nhanh Chóng, Tận Tình 24/7.</div>
-        </div>
-        <div class="perk-card">
-          <div class="perk-ico">👍</div>
-          <div class="perk-txt">Giá Rẻ, Uy Tín, Chất Lượng Nhất Thị Trường.</div>
-        </div>
+        <div class="perk-card"><div class="perk-ico">🛍️</div><div class="perk-txt">Dịch Vụ Đa Dạng, Cập Nhật Liên Tục.</div></div>
+        <div class="perk-card"><div class="perk-ico">🛡️</div><div class="perk-txt">Hàng Ngàn Khách Hàng Tin Tưởng, Ủng Hộ.</div></div>
+        <div class="perk-card"><div class="perk-ico">📞</div><div class="perk-txt">Trung Tâm Hỗ Trợ Nhanh Chóng, Tận Tình 24/7.</div></div>
+        <div class="perk-card"><div class="perk-ico">👍</div><div class="perk-txt">Giá Rẻ, Uy Tín, Chất Lượng Nhất Thị Trường.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= TRANG QUẢN TRỊ ADMIN ================= -->
   <section id="adminPanel" style="display:none;" class="sec-pad">
     <div class="wrap">
       <div class="card-box" style="border:2px solid var(--red);">
@@ -513,10 +496,11 @@
           </div>
 
           <h4 style="font-weight:900;margin-bottom:8px;">Quản lý dịch vụ</h4>
-          <form onsubmit="addService(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px;">
+          <form onsubmit="addService(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px;">
             <select id="sCat" class="fc"><option>CÀY LEVEL</option><option>CÀY MASTERY</option><option>CÀY ITEM</option></select>
             <input id="sName" class="fc" placeholder="Tên dịch vụ" required />
             <input id="sPrice" type="number" class="fc" placeholder="Giá VNĐ" required />
+            <input id="sImg" class="fc" placeholder="Link ảnh (tùy chọn)" />
             <input id="sDesc" class="fc" placeholder="Mô tả" required />
             <button class="btn btn-red btn-sq">+ Thêm dịch vụ</button>
           </form>
@@ -557,7 +541,6 @@
     </div>
   </section>
 
-  <!-- ================= FOOTER TỐI GIỐNG ẢNH MẪU ================= -->
   <footer class="dark-footer">
     <div class="wrap">
       <div class="brand" style="color:#fff;margin-bottom:8px;">
@@ -578,7 +561,6 @@
     </div>
   </footer>
 
-  <!-- ================= BOTTOM NAV CỐ ĐỊNH TRÊN ĐIỆN THOẠI ================= -->
   <nav class="bottom-nav">
     <a href="#top" class="b-item active"><span>🏠</span><span>Trang chủ</span></a>
     <a href="#services" class="b-item"><span>🏷️</span><span>Bảng giá</span></a>
@@ -586,14 +568,12 @@
     <a href="#account" class="b-item"><span>👤</span><span>Tài khoản</span></a>
   </nav>
 
-  <!-- ================= MODAL ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
   <div id="authModal" class="modal-bg">
     <div class="modal">
       <div class="modal-top">
         <h3 id="authTitle" style="font-size:16px;font-weight:900;">ĐĂNG NHẬP</h3>
         <button class="btn btn-light btn-sq" onclick="closeMod('authModal')">✕</button>
       </div>
-
       <form id="fLogin" onsubmit="login(event)">
         <div class="fg"><label style="font-size:12px;font-weight:800;">Email</label><input id="lEmail" type="email" class="fc" required /></div>
         <div class="fg"><label style="font-size:12px;font-weight:800;">Mật khẩu</label><input id="lPass" type="password" class="fc" required /></div>
@@ -606,7 +586,6 @@
           Chưa có tài khoản? <a href="javascript:void(0)" style="color:var(--red);font-weight:900;" onclick="openAuth('register')">ĐĂNG KÝ</a>
         </p>
       </form>
-
       <form id="fReg" style="display:none;" onsubmit="register(event)">
         <div class="fg"><label style="font-size:12px;font-weight:800;">Tên tài khoản</label><input id="rUser" class="fc" required /></div>
         <div class="fg"><label style="font-size:12px;font-weight:800;">Email</label><input id="rEmail" type="email" class="fc" required /></div>
@@ -620,7 +599,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL GIỎ HÀNG & ĐẶT HÀNG ================= -->
   <div id="cartModal" class="modal-bg">
     <div class="modal">
       <div class="modal-top">
@@ -723,16 +701,24 @@
     }
 
     function srvCardHTML(s) {
+      const hasUrl = s.image_url && /^https?:\/\//i.test(s.image_url.trim());
+      const visual = hasUrl
+        ? `<img src="${esc(s.image_url.trim())}" alt="${esc(s.name)}" loading="lazy" />`
+        : `<div class="srv-art-fallback">
+             <span class="art-chip">BLOX FRUITS</span>
+             <div class="art-main">${esc(s.name)}</div>
+             <div class="art-sub">TRIỀU ROBLOX</div>
+           </div>`;
+
       return `
         <div class="srv-card">
-          <div class="srv-banner">
+          <div class="srv-img-box">
             ${s.is_featured ? `<span class="tag-hot">HOT</span>` : ""}
-            <div class="b-cat">${esc(s.category)}</div>
-            <div class="b-name">${esc(s.name)}</div>
+            ${visual}
+            <span class="tag-cat">${esc(s.category)}</span>
           </div>
           <div class="srv-body">
             <div class="srv-title">${esc(s.name)}</div>
-            <div class="srv-meta">Dịch vụ: ${esc(s.category)}</div>
             <div class="srv-desc">${esc(s.description)}</div>
             <div class="price-pill-row">
               <span class="price-badge">${vnd(s.price)}</span>
@@ -923,7 +909,7 @@
 
     async function setSt(id, st) { const { error } = await sb.from("orders").update({ status: st }).eq("id", id); toast(error ? error.message : "Đã cập nhật!"); await loadAdmin(); }
     async function refOrd(id) { const { error } = await sb.rpc("admin_cancel_refund", { p_order_id: id }); toast(error ? error.message : "Đã hủy & hoàn tiền!"); await loadAdmin(); await refreshMe(); }
-    async function addService(e) { e.preventDefault(); const { error } = await sb.from("services").insert({ category: sCat.value, name: sName.value, price: Number(sPrice.value), description: sDesc.value, sort_order: 99 }); if (error) return toast(error.message); e.target.reset(); toast("Đã thêm!"); await loadServices(); await loadAdmin(); }
+    async function addService(e) { e.preventDefault(); const { error } = await sb.from("services").insert({ category: sCat.value, name: sName.value, price: Number(sPrice.value), image_url: sImg.value.trim(), description: sDesc.value, sort_order: 99 }); if (error) return toast(error.message); e.target.reset(); toast("Đã thêm!"); await loadServices(); await loadAdmin(); }
     async function updSrv(id) { const { error } = await sb.from("services").update({ name: document.getElementById("sn_"+id).value, price: Number(document.getElementById("sp_"+id).value) }).eq("id", id); toast(error ? error.message : "Đã lưu!"); await loadServices(); }
     async function togSrv(id, v) { const { error } = await sb.from("services").update({ is_active: v }).eq("id", id); toast(error ? error.message : "Đã cập nhật!"); await loadServices(); await loadAdmin(); }
     async function delSrv(id) { const { error } = await sb.from("services").delete().eq("id", id); toast(error ? error.message : "Đã xóa!"); await loadServices(); await loadAdmin(); }
