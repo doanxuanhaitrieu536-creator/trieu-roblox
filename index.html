@@ -647,4 +647,299 @@
           document.getElementById("shopAnnouncement").innerHTML = `<strong>${escapeHtml(data.title)}:</strong> ${escapeHtml(data.content)}`;
         }
         if (data.banner_title) document.getElementById("heroTitle").textContent = data.banner_title;
-        if (data.banner_subtitle) document.getElementBy
+        if (data.banner_subtitle) document.getElementById("heroSubtitle").textContent = data.banner_subtitle;
+        if (data.contact_link) document.getElementById("contactMessengerBtn").href = data.contact_link;
+      }
+    }
+
+    async function loadServices() {
+      if (!sbClient) return;
+      const container = document.getElementById("servicesContainer");
+
+      const { data, error } = await sbClient
+        .from("services")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        container.innerHTML = `<div class="panel" style="color:#fca5a5;">Không tải được dịch vụ: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      allServices = data || [];
+      renderServices();
+    }
+
+    function renderServices() {
+      const container = document.getElementById("servicesContainer");
+      const keyword = (document.getElementById("searchServiceInput")?.value || "").trim().toLowerCase();
+
+      const filtered = allServices.filter((s) => {
+        const matchCat = currentCategory === "ALL" || s.category === currentCategory;
+        const matchKey = !keyword || (s.name || "").toLowerCase().includes(keyword) || (s.description || "").toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="panel">Chưa có dịch vụ nào phù hợp. Hãy thêm dịch vụ vào bảng <strong>services</strong> trên Supabase.</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid">` + filtered.map((srv) => `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <span class="card-cat">${escapeHtml(srv.category)}</span>
+              <div class="card-title">${escapeHtml(srv.name)}</div>
+              <div class="card-desc">${escapeHtml(srv.description || "")}</div>
+            </div>
+            <div class="price">${formatVND(srv.price)}</div>
+          </div>
+          <button class="btn btn-primary" onclick="openOrderModalById('${srv.id}')">Đặt đơn</button>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    async function refreshUserUI() {
+      const bar = document.getElementById("userBar");
+      if (!currentUser || !sbClient) {
+        bar.innerHTML = `
+          <button class="btn btn-outline" onclick="openAuthModal('login')">Đăng nhập</button>
+          <button class="btn btn-primary" onclick="openAuthModal('register')">Đăng ký</button>
+        `;
+        return;
+      }
+
+      const { data: profile } = await sbClient
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      bar.innerHTML = `
+        <span>Xin chào, <strong>${escapeHtml(profile?.username || currentUser.email)}</strong></span>
+        <span class="balance-pill">Ví: ${formatVND(profile?.balance || 0)}</span>
+        <button class="btn btn-outline" onclick="logoutUser()">Đăng xuất</button>
+      `;
+    }
+
+    function openAuthModal(mode) {
+      authMode = mode;
+      hideMsg("authModalMsg");
+      document.getElementById("authModalTitle").textContent = mode === "login" ? "Đăng nhập" : "Đăng ký tài khoản";
+      document.getElementById("authUsernameGroup").classList.toggle("hidden", mode === "login");
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Đăng nhập" : "Tạo tài khoản";
+      document.getElementById("authModal").classList.add("show");
+    }
+
+    async function submitAuth() {
+      if (!sbClient) return showMsg("authModalMsg", "Chưa kết nối Supabase.");
+      hideMsg("authModalMsg");
+
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const username = document.getElementById("authUsername").value.trim();
+
+      if (!email || !password) {
+        return showMsg("authModalMsg", "Vui lòng nhập đầy đủ email và mật khẩu.");
+      }
+
+      if (authMode === "login") {
+        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) return showMsg("authModalMsg", error.message);
+        closeModal("authModal");
+        showMsg("globalAlert", "Đăng nhập thành công!", "success");
+      } else {
+        const { error } = await sbClient.auth.signUp({
+          email,
+          password,
+          options: { data: { username: username || email.split("@")[0] } }
+        });
+        if (error) return showMsg("authModalMsg", error.message);
+        closeModal("authModal");
+        showMsg("globalAlert", "Đăng ký thành công! Bạn đã có thể sử dụng tài khoản.", "success");
+      }
+    }
+
+    async function logoutUser() {
+      if (!sbClient) return;
+      await sbClient.auth.signOut();
+      showMsg("globalAlert", "Đã đăng xuất.", "success");
+    }
+
+    function openOrderModalById(serviceId) {
+      const srv = allServices.find((s) => s.id === serviceId);
+      if (!srv) return;
+
+      if (!currentUser) {
+        openAuthModal("login");
+        showMsg("authModalMsg", "Bạn cần đăng nhập trước khi đặt đơn hàng.");
+        return;
+      }
+
+      selectedService = srv;
+      hideMsg("orderModalMsg");
+      document.getElementById("orderServiceInfo").textContent = `${srv.name} — ${formatVND(srv.price)}`;
+      document.getElementById("orderModal").classList.add("show");
+    }
+
+    async function submitOrder() {
+      if (!selectedService || !sbClient) return;
+      hideMsg("orderModalMsg");
+
+      const robloxUser = document.getElementById("orderRobloxUser").value.trim();
+      const contact = document.getElementById("orderContact").value.trim();
+      const qty = parseInt(document.getElementById("orderQty").value, 10) || 1;
+      const note = document.getElementById("orderNote").value.trim();
+      const payWithBalance = document.getElementById("payWithBalance").checked;
+
+      if (!robloxUser || !contact) {
+        return showMsg("orderModalMsg", "Vui lòng nhập tên Roblox và thông tin liên hệ.");
+      }
+
+      const btn = document.getElementById("btnConfirmOrder");
+      btn.disabled = true;
+      btn.textContent = "Đang xử lý...";
+
+      const { data, error } = await sbClient.rpc("create_secure_order", {
+        p_roblox_username: robloxUser,
+        p_contact_info: contact,
+        p_note: note,
+        p_items: [{ service_id: selectedService.id, quantity: qty }],
+        p_pay_with_balance: payWithBalance
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Xác nhận đặt đơn";
+
+      if (error) {
+        return showMsg("orderModalMsg", error.message);
+      }
+
+      closeModal("orderModal");
+      await refreshUserUI();
+      await loadMyOrders();
+      showMsg("globalAlert", `Đặt đơn thành công! Mã đơn: ${data.order_code} (${formatVND(data.total_price)})`, "success");
+    }
+
+    async function lookupOrderByCode() {
+      if (!sbClient) return;
+      const code = document.getElementById("lookupCodeInput").value.trim().toUpperCase();
+      const box = document.getElementById("lookupResult");
+      if (!code) return;
+
+      const { data, error } = await sbClient
+        .from("orders")
+        .select("order_code, roblox_username, total_price, status, admin_note, created_at")
+        .eq("order_code", code)
+        .maybeSingle();
+
+      if (error || !data) {
+        box.innerHTML = `<div class="order-item">Không tìm thấy đơn hàng mã <strong>${escapeHtml(code)}</strong> (lưu ý bạn chỉ xem được đơn của tài khoản đang đăng nhập).</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="order-item">
+          <div><strong>Mã đơn:</strong> ${escapeHtml(data.order_code)} — <strong>Trạng thái:</strong> ${escapeHtml(data.status)}</div>
+          <div><strong>Roblox:</strong> ${escapeHtml(data.roblox_username)} | <strong>Tổng tiền:</strong> ${formatVND(data.total_price)}</div>
+          ${data.admin_note ? `<div><strong>Phản hồi từ shop:</strong> ${escapeHtml(data.admin_note)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    async function loadMyOrders() {
+      const el = document.getElementById("myOrdersList");
+      if (!currentUser || !sbClient) {
+        el.innerHTML = "Đăng nhập để xem lịch sử đơn hàng của bạn.";
+        return;
+      }
+
+      const { data, error } = await sbClient
+        .from("orders")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        el.innerHTML = `Lỗi tải đơn hàng: ${escapeHtml(error.message)}`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        el.innerHTML = "Bạn chưa có đơn hàng nào.";
+        return;
+      }
+
+      el.innerHTML = data.map((o) => `
+        <div class="order-item">
+          <div><strong>${escapeHtml(o.order_code)}</strong> • Trạng thái: <strong>${escapeHtml(o.status)}</strong></div>
+          <div>Roblox: ${escapeHtml(o.roblox_username)} • Tổng tiền: <strong>${formatVND(o.total_price)}</strong></div>
+          ${o.admin_note ? `<div style="color:#f59e0b;">Phản hồi shop: ${escapeHtml(o.admin_note)}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    async function submitDepositRequest() {
+      if (!currentUser || !sbClient) {
+        openAuthModal("login");
+        showMsg("authModalMsg", "Vui lòng đăng nhập để gửi yêu cầu nạp tiền.");
+        return;
+      }
+
+      const amount = parseInt(document.getElementById("depositAmount").value, 10);
+      const note = document.getElementById("depositNote").value.trim();
+
+      if (!amount || amount <= 0) {
+        return showMsg("globalAlert", "Vui lòng nhập số tiền nạp hợp lệ.", "error");
+      }
+
+      const { error } = await sbClient.from("transactions").insert({
+        user_id: currentUser.id,
+        amount,
+        transaction_type: "Nạp tiền",
+        note: note || "Yêu cầu nạp tiền",
+        status: "Chờ duyệt"
+      });
+
+      if (error) {
+        return showMsg("globalAlert", `Lỗi gửi yêu cầu: ${error.message}`, "error");
+      }
+
+      document.getElementById("depositAmount").value = "";
+      document.getElementById("depositNote").value = "";
+      await loadTransactions();
+      showMsg("globalAlert", "Đã gửi yêu cầu nạp tiền! Vui lòng chờ duyệt.", "success");
+    }
+
+    async function loadTransactions() {
+      const el = document.getElementById("transactionsList");
+      if (!currentUser || !sbClient) {
+        el.innerHTML = "Đăng nhập để xem lịch sử nạp/trừ tiền.";
+        return;
+      }
+
+      const { data, error } = await sbClient
+        .from("transactions")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error || !data || data.length === 0) {
+        el.innerHTML = "Chưa có giao dịch nào.";
+        return;
+      }
+
+      el.innerHTML = data.map((t) => `
+        <div class="order-item">
+          <div><strong>${escapeHtml(t.transaction_type)}</strong>: <strong>${formatVND(Math.abs(t.amount))}</strong> (${escapeHtml(t.status)})</div>
+          ${t.note ? `<div style="color:#a1a1aa;">${escapeHtml(t.note)}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
