@@ -1,945 +1,531 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIỀU ROBLOX — Shop Cày Thuê Blox Fruits Uy Tín</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --primary: #e60023;
-      --primary-dark: #b3001b;
-      --bg-dark: #0d0d0d;
-      --card-bg: #18181b;
-      --border-color: #27272a;
-      --text-main: #ffffff;
-      --text-muted: #a1a1aa;
-      --success: #10b981;
-      --warning: #f59e0b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 60px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(13, 13, 13, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 18px;
-      letter-spacing: 0.5px;
-    }
-
-    .badge-safe {
-      background: rgba(230, 0, 35, 0.16);
-      border: 1px solid var(--primary);
-      color: #ff6b81;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .user-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      flex-wrap: wrap;
-    }
-
-    .balance-pill {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid var(--success);
-      padding: 4px 10px;
-      border-radius: 8px;
-      color: #34d399;
-      font-weight: 700;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: #fff;
-      border: 1px solid var(--border-color);
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 18px 16px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 24px 14px;
-      background: linear-gradient(180deg, rgba(230, 0, 35, 0.18) 0%, rgba(24, 24, 27, 0.95) 100%);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: 25px;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .notice {
-      background: rgba(230, 0, 35, 0.12);
-      border-left: 4px solid var(--primary);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      background: var(--card-bg);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
-      padding: 11px 8px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .cat-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cat-pill {
-      background: #27272a;
-      color: #e4e4e7;
-      border: 1px solid #3f3f46;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cat-pill.active {
-      background: #ffffff;
-      color: #0d0d0d;
-      border-color: #ffffff;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 800;
-      border-left: 4px solid var(--primary);
-      padding-left: 10px;
-      margin: 20px 0 12px;
-      text-transform: uppercase;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .card-cat {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #ff6b81;
-      background: rgba(230, 0, 35, 0.14);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 4px;
-    }
-
-    .card-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .card-desc {
-      color: var(--text-muted);
-      font-size: 12.5px;
-      margin-top: 4px;
-    }
-
-    .price {
-      color: #ff4d67;
-      font-weight: 800;
-      font-size: 16px;
-      white-space: nowrap;
-    }
-
-    .panel {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: #111113;
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-
-    .order-item {
-      border: 1px solid var(--border-color);
-      background: #121215;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-
-    .guide-list {
-      padding-left: 18px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .guide-list strong {
-      color: #fff;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .msg {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .msg.error {
-      display: block;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid #ef4444;
-      color: #fca5a5;
-    }
-
-    .msg.success {
-      display: block;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid #10b981;
-      color: #6ee7b7;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <span>TRIỀU ROBLOX</span>
-      <span class="badge-safe">KHÔNG CẦN MẬT KHẨU</span>
-    </div>
-    <div class="user-bar" id="userBar">
-      <button class="btn btn-outline" onclick="openAuthModal('login')">Đăng nhập</button>
-      <button class="btn btn-primary" onclick="openAuthModal('register')">Đăng ký</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <h1 id="heroTitle">DỊCH VỤ CÀY THUÊ BLOX FRUITS UY TÍN</h1>
-      <p id="heroSubtitle">Tốc độ thần tốc • Bảo mật 100% không cần mật khẩu • Hỗ trợ 24/7</p>
-    </section>
-
-    <div class="notice" id="shopAnnouncement">
-      <strong>Lưu ý bảo mật:</strong> Shop chỉ cần <strong>Tên hiển thị / Username Roblox</strong> để kết bạn hoặc kéo cày chung. Tuyệt đối <strong>KHÔNG</strong> cung cấp mật khẩu tài khoản ở bất kỳ đâu!
-    </div>
-
-    <div id="globalAlert" class="msg"></div>
-
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-services" onclick="switchTab('services')">DỊCH VỤ &amp; BẢNG GIÁ</button>
-      <button class="tab-btn" id="tab-orders" onclick="switchTab('orders')">TRA CỨU ĐƠN HÀNG</button>
-      <button class="tab-btn" id="tab-wallet" onclick="switchTab('wallet')">NẠP TIỀN &amp; VÍ</button>
-    </div>
-
-    <!-- TAB 1: DỊCH VỤ -->
-    <section id="view-services">
-      <div class="filter-bar">
-        <input type="text" id="searchServiceInput" placeholder="Tìm dịch vụ (ví dụ: CDK, Level 1-MAX, Mastery...)" oninput="renderServices()" />
-        <div class="cat-pills" id="categoryPills">
-          <button class="cat-pill active" onclick="setCategory('ALL', this)">Tất cả</button>
-          <button class="cat-pill" onclick="setCategory('CÀY LEVEL', this)">Cày Level</button>
-          <button class="cat-pill" onclick="setCategory('CÀY MASTERY', this)">Cày Mastery</button>
-          <button class="cat-pill" onclick="setCategory('CÀY ITEM', this)">Cày Item</button>
-        </div>
-      </div>
-
-      <div id="servicesContainer">
-        <div class="panel">Đang tải danh sách dịch vụ từ máy chủ...</div>
-      </div>
-
-      <div class="panel" style="margin-top: 22px;">
-        <h3 style="margin-bottom: 10px;">HƯỚNG DẪN ĐẶT ĐƠN AN TOÀN</h3>
-        <ol class="guide-list">
-          <li><strong>Đăng ký / Đăng nhập</strong> tài khoản trên TRIỀU ROBLOX để quản lý đơn và số dư.</li>
-          <li>Chọn dịch vụ cày thuê mong muốn và bấm <strong>Đặt đơn</strong>.</li>
-          <li>Nhập chính xác <strong>Tên nhân vật Roblox (Username)</strong> và thông tin liên hệ (Zalo/Facebook).</li>
-          <li><strong>Tuyệt đối không cung cấp mật khẩu Roblox</strong> ở bất kỳ ô nhập liệu nào.</li>
-          <li>Theo dõi trạng thái đơn trực tiếp trong mục <strong>Tra cứu đơn hàng</strong>.</li>
-        </ol>
-      </div>
-
-      <div class="panel">
-        <h3 style="margin-bottom: 10px;">THÔNG TIN LIÊN HỆ &amp; HỖ TRỢ</h3>
-        <ul class="guide-list">
-          <li><strong>Thương hiệu:</strong> TRIỀU ROBLOX</li>
-          <li><strong>Thời gian hỗ trợ:</strong> 08:00 – 23:30 hằng ngày</li>
-          <li><strong>Bảo mật:</strong> Chỉ giao dịch qua kênh chính thức của shop.</li>
-        </ul>
-        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <a id="contactMessengerBtn" href="https://m.me/" target="_blank" class="btn btn-primary" style="text-decoration: none;">Nhắn Messenger Hỗ Trợ</a>
-          <button class="btn btn-outline" onclick="switchTab('orders')">Kiểm tra đơn hàng</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: TRA CỨU / ĐƠN CỦA TÔI -->
-    <section id="view-orders" class="hidden">
-      <div class="panel">
-        <h3 style="margin-bottom: 10px;">Tra cứu nhanh theo mã đơn</h3>
-        <div style="display: flex; gap: 8px;">
-          <input type="text" id="lookupCodeInput" placeholder="Nhập mã đơn (VD: TR-A1B2C3)" />
-          <button class="btn btn-primary" onclick="lookupOrderByCode()">Tra cứu</button>
-        </div>
-        <div id="lookupResult" style="margin-top: 12px;"></div>
-      </div>
-
-      <div class="panel">
-        <h3 style="margin-bottom: 10px;">Đơn hàng của tài khoản</h3>
-        <div id="myOrdersList">Đăng nhập để xem lịch sử đơn hàng của bạn.</div>
-      </div>
-    </section>
-
-    <!-- TAB 3: NẠP TIỀN & VÍ -->
-    <section id="view-wallet" class="hidden">
-      <div class="panel">
-        <h3 style="margin-bottom: 10px;">Gửi yêu cầu nạp tiền</h3>
-        <div class="form-group">
-          <label>Số tiền muốn nạp (VNĐ)</label>
-          <input type="number" id="depositAmount" min="5000" step="1000" placeholder="Ví dụ: 20000" />
-        </div>
-        <div class="form-group">
-          <label>Nội dung / Mã chuyển khoản</label>
-          <input type="text" id="depositNote" placeholder="VD: Nap tien nick trieu123" />
-        </div>
-        <button class="btn btn-primary" onclick="submitDepositRequest()">Gửi yêu cầu nạp</button>
-      </div>
-
-      <div class="panel">
-        <h3 style="margin-bottom: 10px;">Lịch sử giao dịch</h3>
-        <div id="transactionsList">Đăng nhập để xem lịch sử nạp/trừ tiền.</div>
-      </div>
-    </section>
-  </main>
-
-  <!-- MODAL ĐẶT ĐƠN -->
-  <div class="modal-backdrop" id="orderModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Đặt dịch vụ</h3>
-        <button class="btn btn-outline" onclick="closeModal('orderModal')">Đóng</button>
-      </div>
-      <div id="orderServiceInfo" style="margin-bottom: 12px; font-weight: 700; color: #ff6b81;"></div>
-      <div id="orderModalMsg" class="msg"></div>
-      <div class="form-group">
-        <label>Tên nhân vật Roblox (Username) *</label>
-        <input type="text" id="orderRobloxUser" placeholder="Nhập tên Roblox của bạn" />
-      </div>
-      <div class="form-group">
-        <label>Thông tin liên hệ (Zalo / Facebook) *</label>
-        <input type="text" id="orderContact" placeholder="Nhập số Zalo hoặc link Facebook" />
-      </div>
-      <div class="form-group">
-        <label>Số lượng</label>
-        <input type="number" id="orderQty" value="1" min="1" />
-      </div>
-      <div class="form-group">
-        <label>Ghi chú thêm (Không ghi mật khẩu)</label>
-        <textarea id="orderNote" rows="2" placeholder="VD: Đang ở Sea 2, cần kéo gấp..."></textarea>
-      </div>
-      <div class="form-group">
-        <label style="display: flex; align-items: center; gap: 8px; color: #fff; cursor: pointer;">
-          <input type="checkbox" id="payWithBalance" style="width: auto;" checked />
-          Thanh toán trực tiếp bằng số dư ví tài khoản
-        </label>
-      </div>
-      <button class="btn btn-primary" style="width: 100%;" id="btnConfirmOrder" onclick="submitOrder()">Xác nhận đặt đơn</button>
-    </div>
-  </div>
-
-  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="authModalTitle">Đăng nhập</h3>
-        <button class="btn btn-outline" onclick="closeModal('authModal')">Đóng</button>
-      </div>
-      <div id="authModalMsg" class="msg"></div>
-      <div class="form-group hidden" id="authUsernameGroup">
-        <label>Tên tài khoản hiển thị</label>
-        <input type="text" id="authUsername" placeholder="VD: trieu_roblox" />
-      </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="authEmail" placeholder="nhapemail@gmail.com" />
-      </div>
-      <div class="form-group">
-        <label>Mật khẩu</label>
-        <input type="password" id="authPassword" placeholder="Tối thiểu 6 ký tự" />
-      </div>
-      <button class="btn btn-primary" style="width: 100%;" id="authSubmitBtn" onclick="submitAuth()">Tiếp tục</button>
-    </div>
-  </div>
-
-  <script>
-    // =====================================================================
-    // THAY 2 DÒNG DƯỚI ĐÂY BẰNG THÔNG TIN DỰ ÁN SUPABASE CỦA BẠN
-    // =====================================================================const SUPABASE_URL = "
-    const SUPABASE_URL = "https://dhtkegrpzaefawsfvfsl.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRodGtlZ3JwemFlZmF3c2Z2ZnNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMTczMTAsImV4cCI6MjExMjc5MzMxMH0.fqwjA9gYoQhfL30amJ1WzjiUdmEkZFZr0Y9jcyjGCNE";
-
-    let sbClient = null;
-    let allServices = [];
-    let currentCategory = "ALL";
-    let currentUser = null;
-    let selectedService = null;
-    let authMode = "login";
-
-    function formatVND(num) {
-      return Number(num || 0).toLocaleString("vi-VN") + "đ";
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function showMsg(elId, text, type = "error") {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.textContent = text;
-      el.className = `msg ${type}`;
-    }
-
-    function hideMsg(elId) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.className = "msg";
-      el.textContent = "";
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("show");
-    }
-
-    function switchTab(tab) {
-      ["services", "orders", "wallet"].forEach((t) => {
-        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
-        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
-      });
-
-      if (tab === "orders") loadMyOrders();
-      if (tab === "wallet") loadTransactions();
-    }
-
-    function setCategory(cat, btnEl) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderServices();
-    }
-
-    async function initApp() {
-      const container = document.getElementById("servicesContainer");
-
-      if (!SUPABASE_URL || SUPABASE_URL.startsWith("YOUR_") || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
-        showMsg("globalAlert", "Bạn chưa điền SUPABASE_URL và SUPABASE_ANON_KEY trong file index.html!", "error");
-        container.innerHTML = `<div class="panel">Chưa kết nối máy chủ Supabase. Hãy điền <strong>SUPABASE_URL</strong> và <strong>SUPABASE_ANON_KEY</strong> vào code <code>index.html</code>.</div>`;
-        return;
-      }
-
-      try {
-        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      } catch (err) {
-        showMsg("globalAlert", "Lỗi khởi tạo Supabase: " + err.message, "error");
-        return;
-      }
-
-      const { data: { session } } = await sbClient.auth.getSession();
-      currentUser = session?.user || null;
-
-      await Promise.all([
-        refreshUserUI(),
-        loadSiteSettings(),
-        loadServices()
-      ]);
-
-      sbClient.auth.onAuthStateChange(async (_event, newSession) => {
-        currentUser = newSession?.user || null;
-        await refreshUserUI();
-        await loadMyOrders();
-        await loadTransactions();
-      });
-    }
-
-    async function loadSiteSettings() {
-      if (!sbClient) return;
-      const { data } = await sbClient
-        .from("announcements")
-        .select("*")
-        .eq("is_active", true)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (data) {
-        if (data.title && data.content) {
-          document.getElementById("shopAnnouncement").innerHTML = `<strong>${escapeHtml(data.title)}:</strong> ${escapeHtml(data.content)}`;
-        }
-        if (data.banner_title) document.getElementById("heroTitle").textContent = data.banner_title;
-        if (data.banner_subtitle) document.getElementById("heroSubtitle").textContent = data.banner_subtitle;
-        if (data.contact_link) document.getElementById("contactMessengerBtn").href = data.contact_link;
-      }
-    }
-
-    async function loadServices() {
-      if (!sbClient) return;
-      const container = document.getElementById("servicesContainer");
-
-      const { data, error } = await sbClient
-        .from("services")
-        .select("*")
-        .eq("is_active", true)
-        .order("created_at", { ascending: true });
-
-      if (error) {
-        container.innerHTML = `<div class="panel" style="color:#fca5a5;">Không tải được dịch vụ: ${escapeHtml(error.message)}</div>`;
-        return;
-      }
-
-      allServices = data || [];
-      renderServices();
-    }
-
-    function renderServices() {
-      const container = document.getElementById("servicesContainer");
-      const keyword = (document.getElementById("searchServiceInput")?.value || "").trim().toLowerCase();
-
-      const filtered = allServices.filter((s) => {
-        const matchCat = currentCategory === "ALL" || s.category === currentCategory;
-        const matchKey = !keyword || (s.name || "").toLowerCase().includes(keyword) || (s.description || "").toLowerCase().includes(keyword);
-        return matchCat && matchKey;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="panel">Chưa có dịch vụ nào phù hợp. Hãy thêm dịch vụ vào bảng <strong>services</strong> trên Supabase.</div>`;
-        return;
-      }
-
-      container.innerHTML = `<div class="grid">` + filtered.map((srv) => `
-        <div class="card">
-          <div class="card-top">
-            <div>
-              <span class="card-cat">${escapeHtml(srv.category)}</span>
-              <div class="card-title">${escapeHtml(srv.name)}</div>
-              <div class="card-desc">${escapeHtml(srv.description || "")}</div>
-            </div>
-            <div class="price">${formatVND(srv.price)}</div>
-          </div>
-          <button class="btn btn-primary" onclick="openOrderModalById('${srv.id}')">Đặt đơn</button>
-        </div>
-      `).join("") + `</div>`;
-    }
-
-    async function refreshUserUI() {
-      const bar = document.getElementById("userBar");
-      if (!currentUser || !sbClient) {
-        bar.innerHTML = `
-          <button class="btn btn-outline" onclick="openAuthModal('login')">Đăng nhập</button>
-          <button class="btn btn-primary" onclick="openAuthModal('register')">Đăng ký</button>
-        `;
-        return;
-      }
-
-      const { data: profile } = await sbClient
-        .from("profiles")
-        .select("*")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-      bar.innerHTML = `
-        <span>Xin chào, <strong>${escapeHtml(profile?.username || currentUser.email)}</strong></span>
-        <span class="balance-pill">Ví: ${formatVND(profile?.balance || 0)}</span>
-        <button class="btn btn-outline" onclick="logoutUser()">Đăng xuất</button>
-      `;
-    }
-
-    function openAuthModal(mode) {
-      authMode = mode;
-      hideMsg("authModalMsg");
-      document.getElementById("authModalTitle").textContent = mode === "login" ? "Đăng nhập" : "Đăng ký tài khoản";
-      document.getElementById("authUsernameGroup").classList.toggle("hidden", mode === "login");
-      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Đăng nhập" : "Tạo tài khoản";
-      document.getElementById("authModal").classList.add("show");
-    }
-
-    async function submitAuth() {
-      if (!sbClient) return showMsg("authModalMsg", "Chưa kết nối Supabase.");
-      hideMsg("authModalMsg");
-
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const username = document.getElementById("authUsername").value.trim();
-
-      if (!email || !password) {
-        return showMsg("authModalMsg", "Vui lòng nhập đầy đủ email và mật khẩu.");
-      }
-
-      if (authMode === "login") {
-        const { error } = await sbClient.auth.signInWithPassword({ email, password });
-        if (error) return showMsg("authModalMsg", error.message);
-        closeModal("authModal");
-        showMsg("globalAlert", "Đăng nhập thành công!", "success");
-      } else {
-        const { error } = await sbClient.auth.signUp({
-          email,
-          password,
-          options: { data: { username: username || email.split("@")[0] } }
-        });
-        if (error) return showMsg("authModalMsg", error.message);
-        closeModal("authModal");
-        showMsg("globalAlert", "Đăng ký thành công! Bạn đã có thể sử dụng tài khoản.", "success");
-      }
-    }
-
-    async function logoutUser() {
-      if (!sbClient) return;
-      await sbClient.auth.signOut();
-      showMsg("globalAlert", "Đã đăng xuất.", "success");
-    }
-
-    function openOrderModalById(serviceId) {
-      const srv = allServices.find((s) => s.id === serviceId);
-      if (!srv) return;
-
-      if (!currentUser) {
-        openAuthModal("login");
-        showMsg("authModalMsg", "Bạn cần đăng nhập trước khi đặt đơn hàng.");
-        return;
-      }
-
-      selectedService = srv;
-      hideMsg("orderModalMsg");
-      document.getElementById("orderServiceInfo").textContent = `${srv.name} — ${formatVND(srv.price)}`;
-      document.getElementById("orderModal").classList.add("show");
-    }
-
-    async function submitOrder() {
-      if (!selectedService || !sbClient) return;
-      hideMsg("orderModalMsg");
-
-      const robloxUser = document.getElementById("orderRobloxUser").value.trim();
-      const contact = document.getElementById("orderContact").value.trim();
-      const qty = parseInt(document.getElementById("orderQty").value, 10) || 1;
-      const note = document.getElementById("orderNote").value.trim();
-      const payWithBalance = document.getElementById("payWithBalance").checked;
-
-      if (!robloxUser || !contact) {
-        return showMsg("orderModalMsg", "Vui lòng nhập tên Roblox và thông tin liên hệ.");
-      }
-
-      const btn = document.getElementById("btnConfirmOrder");
-      btn.disabled = true;
-      btn.textContent = "Đang xử lý...";
-
-      const { data, error } = await sbClient.rpc("create_secure_order", {
-        p_roblox_username: robloxUser,
-        p_contact_info: contact,
-        p_note: note,
-        p_items: [{ service_id: selectedService.id, quantity: qty }],
-        p_pay_with_balance: payWithBalance
-      });
-
-      btn.disabled = false;
-      btn.textContent = "Xác nhận đặt đơn";
-
-      if (error) {
-        return showMsg("orderModalMsg", error.message);
-      }
-
-      closeModal("orderModal");
-      await refreshUserUI();
-      await loadMyOrders();
-      showMsg("globalAlert", `Đặt đơn thành công! Mã đơn: ${data.order_code} (${formatVND(data.total_price)})`, "success");
-    }
-
-    async function lookupOrderByCode() {
-      if (!sbClient) return;
-      const code = document.getElementById("lookupCodeInput").value.trim().toUpperCase();
-      const box = document.getElementById("lookupResult");
-      if (!code) return;
-
-      const { data, error } = await sbClient
-        .from("orders")
-        .select("order_code, roblox_username, total_price, status, admin_note, created_at")
-        .eq("order_code", code)
-        .maybeSingle();
-
-      if (error || !data) {
-        box.innerHTML = `<div class="order-item">Không tìm thấy đơn hàng mã <strong>${escapeHtml(code)}</strong> (lưu ý bạn chỉ xem được đơn của tài khoản đang đăng nhập).</div>`;
-        return;
-      }
-
-      box.innerHTML = `
-        <div class="order-item">
-          <div><strong>Mã đơn:</strong> ${escapeHtml(data.order_code)} — <strong>Trạng thái:</strong> ${escapeHtml(data.status)}</div>
-          <div><strong>Roblox:</strong> ${escapeHtml(data.roblox_username)} | <strong>Tổng tiền:</strong> ${formatVND(data.total_price)}</div>
-          ${data.admin_note ? `<div><strong>Phản hồi từ shop:</strong> ${escapeHtml(data.admin_note)}</div>` : ""}
-        </div>
-      `;
-    }
-
-    async function loadMyOrders() {
-      const el = document.getElementById("myOrdersList");
-      if (!currentUser || !sbClient) {
-        el.innerHTML = "Đăng nhập để xem lịch sử đơn hàng của bạn.";
-        return;
-      }
-
-      const { data, error } = await sbClient
-        .from("orders")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        el.innerHTML = `Lỗi tải đơn hàng: ${escapeHtml(error.message)}`;
-        return;
-      }
-
-      if (!data || data.length === 0) {
-        el.innerHTML = "Bạn chưa có đơn hàng nào.";
-        return;
-      }
-
-      el.innerHTML = data.map((o) => `
-        <div class="order-item">
-          <div><strong>${escapeHtml(o.order_code)}</strong> • Trạng thái: <strong>${escapeHtml(o.status)}</strong></div>
-          <div>Roblox: ${escapeHtml(o.roblox_username)} • Tổng tiền: <strong>${formatVND(o.total_price)}</strong></div>
-          ${o.admin_note ? `<div style="color:#f59e0b;">Phản hồi shop: ${escapeHtml(o.admin_note)}</div>` : ""}
-        </div>
-      `).join("");
-    }
-
-    async function submitDepositRequest() {
-      if (!currentUser || !sbClient) {
-        openAuthModal("login");
-        showMsg("authModalMsg", "Vui lòng đăng nhập để gửi yêu cầu nạp tiền.");
-        return;
-      }
-
-      const amount = parseInt(document.getElementById("depositAmount").value, 10);
-      const note = document.getElementById("depositNote").value.trim();
-
-      if (!amount || amount <= 0) {
-        return showMsg("globalAlert", "Vui lòng nhập số tiền nạp hợp lệ.", "error");
-      }
-
-      const { error } = await sbClient.from("transactions").insert({
-        user_id: currentUser.id,
-        amount,
-        transaction_type: "Nạp tiền",
-        note: note || "Yêu cầu nạp tiền",
-        status: "Chờ duyệt"
-      });
-
-      if (error) {
-        return showMsg("globalAlert", `Lỗi gửi yêu cầu: ${error.message}`, "error");
-      }
-
-      document.getElementById("depositAmount").value = "";
-      document.getElementById("depositNote").value = "";
-      await loadTransactions();
-      showMsg("globalAlert", "Đã gửi yêu cầu nạp tiền! Vui lòng chờ duyệt.", "success");
-    }
-
-    async function loadTransactions() {
-      const el = document.getElementById("transactionsList");
-      if (!currentUser || !sbClient) {
-        el.innerHTML = "Đăng nhập để xem lịch sử nạp/trừ tiền.";
-        return;
-      }
-
-      const { data, error } = await sbClient
-        .from("transactions")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false });
-
-      if (error || !data || data.length === 0) {
-        el.innerHTML = "Chưa có giao dịch nào.";
-        return;
-      }
-
-      el.innerHTML = data.map((t) => `
-        <div class="order-item">
-          <div><strong>${escapeHtml(t.transaction_type)}</strong>: <strong>${formatVND(Math.abs(t.amount))}</strong> (${escapeHtml(t.status)})</div>
-          ${t.note ? `<div style="color:#a1a1aa;">${escapeHtml(t.note)}</div>` : ""}
-        </div>
-      `).join("");
-    }
-
-    initApp();
-  </script>
-</body>
-</html>
+-- ============================================================================
+-- TRIỀU ROBLOX SHOP - SUPABASE DATABASE SCHEMA & SECURITY (RLS + RPC)
+-- ============================================================================
+
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- 1. BẢNG HỒ SƠ NGƯỜI DÙNG (PROFILES)
+CREATE TABLE IF NOT EXISTS public.profiles (
+    id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    username TEXT NOT NULL,
+    email TEXT NOT NULL,
+    balance BIGINT NOT NULL DEFAULT 0 CHECK (balance >= 0),
+    role TEXT NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
+
+-- 2. BẢNG DỊCH VỤ (SERVICES)
+CREATE TABLE IF NOT EXISTS public.services (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    category TEXT NOT NULL CHECK (category IN ('CÀY LEVEL', 'CÀY MASTERY', 'CÀY ITEM')),
+    name TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    price BIGINT NOT NULL CHECK (price >= 0),
+    image_url TEXT NOT NULL DEFAULT '',
+    is_featured BOOLEAN NOT NULL DEFAULT FALSE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_services_category ON public.services(category);
+CREATE INDEX IF NOT EXISTS idx_services_active ON public.services(is_active);
+
+-- 3. BẢNG ĐƠN HÀNG (ORDERS)
+CREATE TABLE IF NOT EXISTS public.orders (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    order_code TEXT UNIQUE NOT NULL,
+    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE RESTRICT,
+    roblox_username TEXT NOT NULL,
+    contact_info TEXT NOT NULL,
+    note TEXT DEFAULT '',
+    total_amount BIGINT NOT NULL CHECK (total_amount >= 0),
+    status TEXT NOT NULL DEFAULT 'Chờ xác nhận'
+        CHECK (status IN ('Chờ xác nhận', 'Đã xác nhận', 'Đang thực hiện', 'Hoàn thành', 'Đã hủy')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_orders_user_id ON public.orders(user_id);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON public.orders(status);
+CREATE INDEX IF NOT EXISTS idx_orders_created_at ON public.orders(created_at DESC);
+
+-- 4. BẢNG CHI TIẾT ĐƠN HÀNG (ORDER_ITEMS)
+CREATE TABLE IF NOT EXISTS public.order_items (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    order_id UUID NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE,
+    service_id UUID REFERENCES public.services(id) ON DELETE SET NULL,
+    service_name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    unit_price BIGINT NOT NULL CHECK (unit_price >= 0),
+    quantity INT NOT NULL DEFAULT 1 CHECK (quantity > 0),
+    subtotal BIGINT NOT NULL CHECK (subtotal >= 0)
+);
+
+CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON public.order_items(order_id);
+
+-- 5. BẢNG LỊCH SỬ BIẾN ĐỘNG SỐ DƯ (TRANSACTIONS)
+CREATE TABLE IF NOT EXISTS public.transactions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    tx_code TEXT UNIQUE NOT NULL,
+    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    type TEXT NOT NULL CHECK (type IN ('DEPOSIT', 'ORDER_PAYMENT', 'REFUND', 'ADMIN_ADJUST')),
+    amount BIGINT NOT NULL,
+    balance_before BIGINT NOT NULL,
+    balance_after BIGINT NOT NULL,
+    description TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_transactions_user_id ON public.transactions(user_id);
+CREATE INDEX IF NOT EXISTS idx_transactions_created_at ON public.transactions(created_at DESC);
+
+-- 6. BẢNG NẠP THẺ (DEPOSITS) - KHÔNG LƯU MÃ THẺ/SERIAL THÔ KHI KHÔNG CẦN THIẾT
+CREATE TABLE IF NOT EXISTS public.deposits (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    deposit_code TEXT UNIQUE NOT NULL,
+    user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    telco TEXT NOT NULL CHECK (telco IN ('Viettel', 'Mobifone', 'Vinaphone')),
+    declared_amount BIGINT NOT NULL CHECK (declared_amount >= 10000),
+    actual_amount BIGINT NOT NULL DEFAULT 0,
+    serial_masked TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (status IN ('pending', 'success', 'failed', 'wrong_amount')),
+    provider_message TEXT NOT NULL DEFAULT 'Đang chờ kết nối cổng gạch thẻ hợp pháp',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_deposits_user_id ON public.deposits(user_id);
+CREATE INDEX IF NOT EXISTS idx_deposits_status ON public.deposits(status);
+
+-- 7. BẢNG THÔNG BÁO & CẤU HÌNH TRANG CHỦ (ANNOUNCEMENTS)
+CREATE TABLE IF NOT EXISTS public.announcements (
+    id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+    banner_title TEXT NOT NULL DEFAULT 'TRIỀU ROBLOX SHOP',
+    banner_subtitle TEXT NOT NULL DEFAULT 'SHOP CÀY THUÊ BLOX FRUITS',
+    banner_description TEXT NOT NULL DEFAULT 'Dịch vụ cày thuê nhanh chóng, tiện lợi và chuyên nghiệp.',
+    notice_text TEXT NOT NULL DEFAULT 'Chào mừng bạn đến với TRIỀU ROBLOX SHOP! Hệ thống tự động xử lý đơn hàng 24/7. Tuyệt đối không cung cấp mật khẩu Roblox cho bất kỳ ai.',
+    guide_text TEXT NOT NULL DEFAULT 'Bước 1: Đăng ký / Đăng nhập tài khoản. Bước 2: Nạp tiền qua cổng nạp thẻ tự động. Bước 3: Chọn dịch vụ, thêm vào giỏ và nhập tên nhân vật Roblox (không cần mật khẩu). Bước 4: Theo dõi tiến độ tại mục Lịch sử đơn hàng.',
+    messenger_url TEXT NOT NULL DEFAULT '',
+    admin_contact TEXT NOT NULL DEFAULT 'Chưa cấu hình liên hệ Admin (cập nhật trong trang Quản trị)',
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO public.announcements (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
+
+-- ============================================================================
+-- HÀM KIỂM TRA QUYỀN ADMIN PHÍA BACKEND
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+    SELECT EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE id = auth.uid() AND role = 'ADMIN'
+    );
+$$;
+
+-- ============================================================================
+-- TRIGGER TỰ ĐỘNG TẠO PROFILE KHI ĐĂNG KÝ TÀI KHOẢN MỚI
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_username TEXT;
+BEGIN
+    v_username := COALESCE(
+        NULLIF(TRIM(NEW.raw_user_meta_data->>'username'), ''),
+        SPLIT_PART(NEW.email, '@', 1)
+    );
+
+    INSERT INTO public.profiles (id, username, email, balance, role)
+    VALUES (NEW.id, v_username, NEW.email, 0, 'USER');
+
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created
+    AFTER INSERT ON auth.users
+    FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- ============================================================================
+-- TRIGGER CHẶN NGƯỜI DÙNG TỰ NÂNG QUYỀN ADMIN HOẶC TỰ SỬA SỐ DƯ
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.protect_profile_sensitive_fields()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+    -- Nếu không phải gọi từ service_role / trigger nội bộ và user hiện tại không phải ADMIN
+    IF auth.uid() IS NOT NULL AND NOT public.is_admin() THEN
+        NEW.balance := OLD.balance;
+        NEW.role := OLD.role;
+        NEW.email := OLD.email;
+    END IF;
+    NEW.updated_at := NOW();
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_protect_profile ON public.profiles;
+CREATE TRIGGER trg_protect_profile
+    BEFORE UPDATE ON public.profiles
+    FOR EACH ROW EXECUTE FUNCTION public.protect_profile_sensitive_fields();
+
+-- ============================================================================
+-- BẬT ROW LEVEL SECURITY (RLS) & CHÍNH SÁCH PHÂN QUYỀN
+-- ============================================================================
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.services ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.order_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.transactions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.deposits ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
+
+-- PROFILES
+CREATE POLICY "Users view own profile or Admin views all"
+    ON public.profiles FOR SELECT
+    USING (auth.uid() = id OR public.is_admin());
+
+CREATE POLICY "Users update own username or Admin updates all"
+    ON public.profiles FOR UPDATE
+    USING (auth.uid() = id OR public.is_admin());
+
+-- SERVICES (Công khai xem dịch vụ đang bật, Admin toàn quyền)
+CREATE POLICY "Public view active services"
+    ON public.services FOR SELECT
+    USING (is_active = TRUE OR public.is_admin());
+
+CREATE POLICY "Admin insert services"
+    ON public.services FOR INSERT
+    WITH CHECK (public.is_admin());
+
+CREATE POLICY "Admin update services"
+    ON public.services FOR UPDATE
+    USING (public.is_admin());
+
+CREATE POLICY "Admin delete services"
+    ON public.services FOR DELETE
+    USING (public.is_admin());
+
+-- ORDERS
+CREATE POLICY "Users view own orders or Admin views all"
+    ON public.orders FOR SELECT
+    USING (auth.uid() = user_id OR public.is_admin());
+
+CREATE POLICY "Admin update orders"
+    ON public.orders FOR UPDATE
+    USING (public.is_admin());
+
+-- ORDER_ITEMS
+CREATE POLICY "Users view own order items or Admin views all"
+    ON public.order_items FOR SELECT
+    USING (
+        EXISTS (
+            SELECT 1 FROM public.orders o
+            WHERE o.id = order_items.order_id
+              AND (o.user_id = auth.uid() OR public.is_admin())
+        )
+    );
+
+-- TRANSACTIONS (Chỉ xem, không ai được sửa/xóa trực tiếp từ client)
+CREATE POLICY "Users view own transactions or Admin views all"
+    ON public.transactions FOR SELECT
+    USING (auth.uid() = user_id OR public.is_admin());
+
+-- DEPOSITS
+CREATE POLICY "Users view own deposits or Admin views all"
+    ON public.deposits FOR SELECT
+    USING (auth.uid() = user_id OR public.is_admin());
+
+CREATE POLICY "Admin update deposits"
+    ON public.deposits FOR UPDATE
+    USING (public.is_admin());
+
+-- ANNOUNCEMENTS
+CREATE POLICY "Anyone can read announcements"
+    ON public.announcements FOR SELECT
+    USING (TRUE);
+
+CREATE POLICY "Admin updates announcements"
+    ON public.announcements FOR UPDATE
+    USING (public.is_admin());
+
+-- ============================================================================
+-- RPC 1: ĐẶT HÀNG & TRỪ TIỀN AN TOÀN PHÍA MÁY CHỦ (KHÔNG TIN GIÁ TỪ FRONTEND)
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.create_order_secure(
+    p_roblox_username TEXT,
+    p_contact_info TEXT,
+    p_note TEXT,
+    p_items JSONB -- Mảng dạng [{"service_id": "uuid", "quantity": 1}]
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_user_id UUID;
+    v_balance BIGINT;
+    v_total BIGINT := 0;
+    v_item JSONB;
+    v_service RECORD;
+    v_qty INT;
+    v_order_id UUID;
+    v_order_code TEXT;
+    v_tx_code TEXT;
+BEGIN
+    v_user_id := auth.uid();
+    IF v_user_id IS NULL THEN
+        RAISE EXCEPTION 'Bạn cần đăng nhập để đặt hàng.';
+    END IF;
+
+    IF TRIM(COALESCE(p_roblox_username, '')) = '' THEN
+        RAISE EXCEPTION 'Vui lòng nhập tên tài khoản Roblox.';
+    END IF;
+
+    IF TRIM(COALESCE(p_contact_info, '')) = '' THEN
+        RAISE EXCEPTION 'Vui lòng nhập thông tin liên hệ (Zalo/Facebook/Discord).';
+    END IF;
+
+    IF p_items IS NULL OR jsonb_array_length(p_items) = 0 THEN
+        RAISE EXCEPTION 'Giỏ hàng đang trống.';
+    END IF;
+
+    -- Khóa dòng profile để chống race condition (trừ tiền 2 lần cùng lúc)
+    SELECT balance INTO v_balance
+    FROM public.profiles
+    WHERE id = v_user_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Không tìm thấy hồ sơ người dùng.';
+    END IF;
+
+    -- Tính tổng tiền trực tiếp từ bảng services trong database
+    FOR v_item IN SELECT * FROM jsonb_array_elements(p_items)
+    LOOP
+        v_qty := COALESCE((v_item->>'quantity')::INT, 1);
+        IF v_qty <= 0 OR v_qty > 50 THEN
+            RAISE EXCEPTION 'Số lượng dịch vụ không hợp lệ.';
+        END IF;
+
+        SELECT id, name, category, price, is_active INTO v_service
+        FROM public.services
+        WHERE id = (v_item->>'service_id')::UUID;
+
+        IF NOT FOUND OR v_service.is_active = FALSE THEN
+            RAISE EXCEPTION 'Một dịch vụ trong giỏ không tồn tại hoặc đã tạm ngưng.';
+        END IF;
+
+        v_total := v_total + (v_service.price * v_qty);
+    END LOOP;
+
+    IF v_balance < v_total THEN
+        RAISE EXCEPTION 'Số dư không đủ (Cần %đ, hiện có %đ). Vui lòng nạp thêm tiền.', v_total, v_balance;
+    END IF;
+
+    -- Tạo mã đơn & mã giao dịch duy nhất
+    v_order_code := 'TR-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
+    v_tx_code := 'TX-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
+
+    -- Trừ số dư
+    UPDATE public.profiles
+    SET balance = v_balance - v_total, updated_at = NOW()
+    WHERE id = v_user_id;
+
+    -- Tạo đơn hàng
+    INSERT INTO public.orders (order_code, user_id, roblox_username, contact_info, note, total_amount, status)
+    VALUES (v_order_code, v_user_id, TRIM(p_roblox_username), TRIM(p_contact_info), TRIM(COALESCE(p_note, '')), v_total, 'Chờ xác nhận')
+    RETURNING id INTO v_order_id;
+
+    -- Lưu chi tiết đơn hàng
+    FOR v_item IN SELECT * FROM jsonb_array_elements(p_items)
+    LOOP
+        v_qty := COALESCE((v_item->>'quantity')::INT, 1);
+        SELECT id, name, category, price INTO v_service
+        FROM public.services
+        WHERE id = (v_item->>'service_id')::UUID;
+
+        INSERT INTO public.order_items (order_id, service_id, service_name, category, unit_price, quantity, subtotal)
+        VALUES (v_order_id, v_service.id, v_service.name, v_service.category, v_service.price, v_qty, v_service.price * v_qty);
+    END LOOP;
+
+    -- Ghi lịch sử giao dịch
+    INSERT INTO public.transactions (tx_code, user_id, type, amount, balance_before, balance_after, description)
+    VALUES (
+        v_tx_code,
+        v_user_id,
+        'ORDER_PAYMENT',
+        -v_total,
+        v_balance,
+        v_balance - v_total,
+        'Thanh toán đơn hàng ' || v_order_code
+    );
+
+    RETURN jsonb_build_object(
+        'success', TRUE,
+        'order_code', v_order_code,
+        'total_amount', v_total,
+        'new_balance', v_balance - v_total
+    );
+END;
+$$;
+
+-- ============================================================================
+-- RPC 2: TẠO YÊU CẦU NẠP THẺ (KHÔNG CỘNG TIỀN KHI CHƯA CÓ API XÁC MINH THẬT)
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.submit_card_deposit(
+    p_telco TEXT,
+    p_declared_amount BIGINT,
+    p_pin TEXT,
+    p_serial TEXT
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_user_id UUID;
+    v_deposit_code TEXT;
+    v_clean_pin TEXT;
+    v_clean_serial TEXT;
+    v_masked_serial TEXT;
+BEGIN
+    v_user_id := auth.uid();
+    IF v_user_id IS NULL THEN
+        RAISE EXCEPTION 'Vui lòng đăng nhập để nạp thẻ.';
+    END IF;
+
+    IF p_telco NOT IN ('Viettel', 'Mobifone', 'Vinaphone') THEN
+        RAISE EXCEPTION 'Nhà mạng không hợp lệ.';
+    END IF;
+
+    IF p_declared_amount NOT IN (10000, 20000, 30000, 50000, 100000, 200000, 500000) THEN
+        RAISE EXCEPTION 'Mệnh giá thẻ không hợp lệ.';
+    END IF;
+
+    v_clean_pin := REGEXP_REPLACE(COALESCE(p_pin, ''), '\s+', '', 'g');
+    v_clean_serial := REGEXP_REPLACE(COALESCE(p_serial, ''), '\s+', '', 'g');
+
+    IF LENGTH(v_clean_pin) < 10 OR LENGTH(v_clean_serial) < 10 THEN
+        RAISE EXCEPTION 'Mã thẻ hoặc số serial không đúng định dạng (tối thiểu 10 ký tự).';
+    END IF;
+
+    -- Che bớt số serial, tuyệt đối không lưu mã thẻ PIN vào database
+    v_masked_serial := LEFT(v_clean_serial, 4) || '****' || RIGHT(v_clean_serial, 3);
+    v_deposit_code := 'NAP-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
+
+    INSERT INTO public.deposits (
+        deposit_code, user_id, telco, declared_amount, actual_amount, serial_masked, status, provider_message
+    )
+    VALUES (
+        v_deposit_code,
+        v_user_id,
+        p_telco,
+        p_declared_amount,
+        0,
+        v_masked_serial,
+        'pending',
+        'Chưa kết nối API cổng gạch thẻ hợp pháp - Giao dịch đang ở trạng thái chờ xác minh, chưa cộng tiền.'
+    );
+
+    RETURN jsonb_build_object(
+        'success', TRUE,
+        'deposit_code', v_deposit_code,
+        'status', 'pending',
+        'message', 'Đã ghi nhận mã giao dịch ' || v_deposit_code || ' ở trạng thái CHỜ XÁC MINH. Hệ thống chưa cộng tiền vì chưa kết nối API nhà cung cấp gạch thẻ.'
+    );
+END;
+$$;
+
+-- ============================================================================
+-- RPC 3: ADMIN HỦY ĐƠN VÀ HOÀN TIỀN AN TOÀN
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.admin_cancel_and_refund_order(p_order_id UUID)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_order RECORD;
+    v_balance BIGINT;
+    v_tx_code TEXT;
+BEGIN
+    IF NOT public.is_admin() THEN
+        RAISE EXCEPTION 'Chỉ ADMIN mới có quyền thực hiện thao tác này.';
+    END IF;
+
+    SELECT * INTO v_order FROM public.orders WHERE id = p_order_id FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Không tìm thấy đơn hàng.';
+    END IF;
+
+    IF v_order.status = 'Đã hủy' THEN
+        RAISE EXCEPTION 'Đơn hàng này đã bị hủy trước đó.';
+    END IF;
+
+    SELECT balance INTO v_balance FROM public.profiles WHERE id = v_order.user_id FOR UPDATE;
+
+    UPDATE public.orders SET status = 'Đã hủy', updated_at = NOW() WHERE id = p_order_id;
+
+    UPDATE public.profiles SET balance = v_balance + v_order.total_amount WHERE id = v_order.user_id;
+
+    v_tx_code := 'RF-' || TO_CHAR(NOW(), 'YYMMDD') || '-' || UPPER(SUBSTRING(gen_random_uuid()::TEXT, 1, 6));
+
+    INSERT INTO public.transactions (tx_code, user_id, type, amount, balance_before, balance_after, description)
+    VALUES (
+        v_tx_code,
+        v_order.user_id,
+        'REFUND',
+        v_order.total_amount,
+        v_balance,
+        v_balance + v_order.total_amount,
+        'Hoàn tiền đơn hàng bị hủy ' || v_order.order_code
+    );
+
+    RETURN jsonb_build_object('success', TRUE, 'order_code', v_order.order_code);
+END;
+$$;
+
+-- ============================================================================
+-- NẠP DANH SÁCH DỊCH VỤ CHUẨN BẢNG GIÁ TRIỀU ROBLOX SHOP
+-- ============================================================================
+INSERT INTO public.services (category, name, description, price, is_featured, sort_order)
+VALUES
+    -- CÀY LEVEL (Bao gồm Nhiệm vụ ẩn Level 2800-3000 MAX theo đúng yêu cầu)
+    ('CÀY LEVEL', 'Level 1–700', 'Cày cấp tốc độ cao từ Sea 1 lên Sea 2, hoàn thành nhiệm vụ mở khóa thế giới mới.', 15000, FALSE, 1),
+    ('CÀY LEVEL', 'Level 700–1500', 'Cày cấp từ Sea 2 lên Sea 3, hỗ trợ mở khóa các đảo và boss cơ bản.', 25000, FALSE, 2),
+    ('CÀY LEVEL', 'Level 1–MAX', 'Gói trọn gói từ cấp 1 lên cấp tối đa (MAX), cày tay an toàn 100%, giữ nguyên trái ác quỷ.', 70000, TRUE, 3),
+    ('CÀY LEVEL', 'Nhiệm vụ ẩn Level 2800–3000 MAX', 'Cày cấp giai đoạn cuối và hoàn thành chuỗi nhiệm vụ ẩn mở khóa giới hạn MAX.', 25000, TRUE, 4),
+
+    -- CÀY MASTERY
+    ('CÀY MASTERY', 'Mastery 1–300', 'Cày thông thạo Melee, Sword hoặc Trái Ác Quỷ từ 1 lên 300 mở khóa toàn bộ chiêu thức.', 10000, FALSE, 5),
+    ('CÀY MASTERY', 'Mastery 300–600', 'Cày thông thạo từ 300 lên tối đa 600 điểm Mastery, tăng sát thương tối đa.', 10000, FALSE, 6),
+
+    -- CÀY ITEM
+    ('CÀY ITEM', 'CDK', 'Hoàn thiện đầy đủ chuỗi nhiệm vụ rèn Song Kiếm Oden (Cursed Dual Katana).', 35000, TRUE, 7),
+    ('CÀY ITEM', 'Tam kiếm', 'Săn đủ 3 thanh kiếm huyền thoại và hợp nhất thành True Triple Katana (TTK).', 35000, TRUE, 8),
+    ('CÀY ITEM', 'SGT', 'Hoàn thành nhiệm vụ giải đố và chế tạo súng Soul Guitar.', 15000, FALSE, 9),
+    ('CÀY ITEM', 'Yama', 'Tiêu diệt đủ Elite Hunter và rút thành công thanh kiếm Yama.', 15000, FALSE, 10),
+    ('CÀY ITEM', 'Tushita', 'Mở cổng bí mật, đánh bại Boss Longma và sở hữu thanh kiếm Tushita.', 20000, FALSE, 11);
