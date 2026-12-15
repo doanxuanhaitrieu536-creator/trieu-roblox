@@ -891,6 +891,145 @@
       await loadUserData();
       render();
     })();
+    <!-- CSS + HTML POPUP THÀNH CÔNG & NÚT XEM MẬT KHẨU / QUÊN MẬT KHẨU -->
+<style>
+  .tr-pass-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .tr-pass-wrap input {
+    width: 100%;
+    padding-right: 42px !important;
+  }
+  .tr-eye-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tr-eye-btn:hover {
+    color: #0284c7;
+  }
+  .tr-forgot-link {
+    display: inline-block;
+    float: right;
+    margin: 6px 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0284c7;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .tr-forgot-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Bảng Thành công xanh biển nhạt */
+  .tr-success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+  }
+  .tr-success-overlay.show {
+    display: flex;
+    animation: fadeOverlay 0.25s ease-out;
+  }
+  .tr-success-box {
+    background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 2px solid #7dd3fc;
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    box-shadow: 0 20px 35px -10px rgba(2, 132, 199, 0.35);
+    animation: popScale 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .tr-check-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #bae6fd;
+    border: 3px solid #0284c7;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.2);
+  }
+  .tr-check-svg {
+    width: 38px;
+    height: 38px;
+    stroke: #0369a1;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+  }
+  .tr-success-overlay.show .tr-check-svg {
+    animation: drawTick 0.45s ease-out 0.15s forwards;
+  }
+  .tr-success-title {
+    color: #0369a1;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+  .tr-success-sub {
+    color: #0c4a6e;
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 0 0 20px;
+  }
+  .tr-success-btn {
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+  }
+  @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popScale {
+    0% { opacity: 0; transform: scale(0.75) translateY(12px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes drawTick { to { stroke-dashoffset: 0; } }
+</style>
+
+<div id="trSuccessModal" class="tr-success-overlay" onclick="closeTrSuccess()">
+  <div class="tr-success-box" onclick="event.stopPropagation()">
+    <div class="tr-check-circle">
+      <svg class="tr-check-svg" viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h3 class="tr-success-title" id="trSuccessTitle">Thành công</h3>
+    <p class="tr-success-sub" id="trSuccessMsg">Thao tác của bạn đã hoàn tất.</p>
+    <button type="button" class="tr-success-btn" onclick="closeTrSuccess()">Đóng</button>
+  </div>
+</div>
   </script>
 </body>
 </html>
