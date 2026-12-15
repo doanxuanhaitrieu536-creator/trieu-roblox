@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TRIỀU ROBLOX - Shop Cày Thuê Blox Fruits Uy Tín</title>
+  <title>TRIỀU ROBLOX — Dịch Vụ Cày Thuê Blox Fruits</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --electric: #0066ff;
-      --electric-dark: #004ecc;
+      --electric-dark: #0047b3;
       --electric-bright: #00a3ff;
-      --electric-bg: #eef5ff;
+      --electric-soft: #eef5ff;
       --electric-border: #bfdbfe;
       --text-main: #0f172a;
       --text-sub: #475569;
-      --card-bg: #ffffff;
       --radius: 16px;
     }
 
@@ -26,7 +25,7 @@
     }
 
     body {
-      background: #f4f8ff;
+      background: #f2f7ff;
       color: var(--text-main);
       padding-bottom: 84px;
       min-height: 100vh;
@@ -37,13 +36,13 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: linear-gradient(135deg, #0052d4 0%, #0066ff 55%, #0099ff 100%);
-      color: #fff;
+      background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #0099ff 100%);
+      color: #ffffff;
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 18px rgba(0, 102, 255, 0.28);
+      box-shadow: 0 4px 16px rgba(0, 102, 255, 0.25);
     }
 
     .brand {
@@ -52,7 +51,6 @@
       gap: 10px;
       font-weight: 800;
       font-size: 18px;
-      letter-spacing: 0.4px;
     }
 
     .brand-logo {
@@ -62,7 +60,6 @@
       font-size: 14px;
       padding: 6px 9px;
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
     .header-actions {
@@ -72,13 +69,12 @@
     }
 
     .balance-pill {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      backdrop-filter: blur(4px);
     }
 
     .btn-header {
@@ -92,163 +88,71 @@
       cursor: pointer;
     }
 
-    /* BANNER THÔNG BÁO */
     .container {
-      max-width: 960px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 14px 14px 0;
+      padding: 14px;
     }
 
-    .hero-banner {
-      background: linear-gradient(135deg, #004ecc 0%, #0077ff 60%, #00b4ff 100%);
-      color: #fff;
-      border-radius: 20px;
+    /* BANNER XANH ĐIỆN */
+    .hero-box {
+      background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #00a3ff 100%);
+      color: #ffffff;
+      border-radius: 18px;
       padding: 20px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(0, 102, 255, 0.22);
-      position: relative;
-      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(0, 102, 255, 0.22);
     }
 
-    .hero-banner h1 {
-      font-size: 20px;
+    .hero-box h1 {
+      font-size: 19px;
       font-weight: 800;
       margin-bottom: 6px;
+      text-transform: uppercase;
     }
 
-    .hero-banner p {
+    .hero-box p {
       font-size: 13.5px;
-      opacity: 0.92;
       line-height: 1.45;
+      opacity: 0.96;
     }
 
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .hero-badge {
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* TIÊU ĐỀ MỤC */
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: #0b2545;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-title::before {
-      content: "";
-      width: 5px;
-      height: 20px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #0066ff, #00a3ff);
-    }
-
-    /* LƯỚI DỊCH VỤ */
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .service-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .service-card {
-      background: var(--card-bg);
-      border: 1.5px solid #dbeafe;
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0, 102, 255, 0.06);
-      transition: transform 0.15s, border-color 0.2s;
-      cursor: pointer;
-    }
-
-    .service-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--electric);
-    }
-
-    .svc-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #e0edff, #bae0ff);
-      color: var(--electric);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-
-    .svc-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .svc-desc {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 10px;
-      line-height: 1.35;
-    }
-
-    .svc-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px dashed #e2e8f0;
-    }
-
-    .svc-price {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--electric);
-    }
-
-    .svc-btn {
-      background: linear-gradient(135deg, #0066ff, #0095ff);
-      color: #fff;
-      border: none;
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* FORM & CARD CHUNG */
+    /* KHUNG CHỌN DỊCH VỤ & GÓI */
     .card {
       background: #ffffff;
       border: 1.5px solid #dbeafe;
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(0, 102, 255, 0.05);
+      box-shadow: 0 4px 14px rgba(0, 102, 255, 0.06);
+    }
+
+    .selector-banner {
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid var(--electric);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #0047b3;
+      background: #f8fbff;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .form-row label.row-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
     }
 
     .form-group {
@@ -257,10 +161,10 @@
 
     .form-group label {
       display: block;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 5px;
+      color: #0f172a;
+      margin-bottom: 6px;
     }
 
     .form-control {
@@ -269,9 +173,9 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 11px;
       font-size: 14px;
-      outline: none;
+      color: #0f172a;
       background: #f8fafc;
-      transition: border-color 0.2s, background 0.2s;
+      outline: none;
     }
 
     .form-control:focus {
@@ -280,9 +184,32 @@
       box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
     }
 
+    .price-summary {
+      background: var(--electric-soft);
+      border: 1.5px solid var(--electric-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-summary span {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .price-summary strong {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--electric);
+    }
+
     .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, #005ce6 0%, #0077ff 60%, #00a3ff 100%);
+      background: linear-gradient(135deg, #0052d4 0%, #0066ff 60%, #00a3ff 100%);
       color: #ffffff;
       border: none;
       padding: 13px;
@@ -290,17 +217,12 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 102, 255, 0.28);
-      transition: transform 0.12s;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
+      box-shadow: 0 6px 16px rgba(0, 102, 255, 0.25);
     }
 
     .btn-outline {
       width: 100%;
-      background: #eef5ff;
+      background: var(--electric-soft);
       color: var(--electric);
       border: 1.5px solid #93c5fd;
       padding: 11px;
@@ -311,7 +233,7 @@
       margin-top: 8px;
     }
 
-    /* Ô MẬT KHẨU CÓ NÚT CON MẮT */
+    /* Ô MẬT KHẨU + NÚT CON MẮT + QUÊN MẬT KHẨU */
     .pass-wrap {
       position: relative;
       display: flex;
@@ -357,11 +279,10 @@
       text-decoration: underline;
     }
 
-    /* TAB CHUYỂN ĐĂNG NHẬP / ĐĂNG KÝ */
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #eef5ff;
+      background: var(--electric-soft);
       padding: 4px;
       border-radius: 12px;
       margin-bottom: 16px;
@@ -382,10 +303,8 @@
     .auth-tab.active {
       background: var(--electric);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 102, 255, 0.25);
     }
 
-    /* DANH SÁCH ĐƠN HÀNG */
     .order-item {
       border: 1.5px solid #dbeafe;
       border-radius: 13px;
@@ -415,12 +334,7 @@
       color: #15803d;
     }
 
-    .badge-cancel {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    /* THANH MENU DƯỚI CÙNG */
+    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -432,7 +346,6 @@
       grid-template-columns: repeat(4, 1fr);
       padding: 8px 4px 10px;
       z-index: 100;
-      box-shadow: 0 -4px 16px rgba(0, 102, 255, 0.08);
     }
 
     .nav-btn {
@@ -457,63 +370,7 @@
       height: 22px;
     }
 
-    /* MODAL ĐẶT ĐƠN */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 500;
-      padding: 14px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #ffffff;
-      border-radius: 20px;
-      width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      border: 2px solid #93c5fd;
-      box-shadow: 0 20px 40px rgba(0, 50, 150, 0.25);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .modal-header h3 {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--electric);
-    }
-
-    .close-x {
-      background: #eef5ff;
-      color: var(--electric);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* BẢNG THÀNH CÔNG XANH BIỂN NHẠT + TÍCH XANH TRONG HÌNH TRÒN */
+    /* POPUP THÀNH CÔNG XANH BIỂN NHẠT + TÍCH XANH TRONG HÌNH TRÒN */
     .tr-success-overlay {
       position: fixed;
       inset: 0;
@@ -621,29 +478,61 @@
     </div>
   </header>
 
-  <!-- NỘI DUNG CHÍNH -->
   <main class="container">
 
-    <!-- TAB 1: DỊCH VỤ -->
+    <!-- TAB 1: DỊCH VỤ (CHỌN DỊCH VỤ & GÓI TRỰC TIẾP) -->
     <section id="tab-services">
-      <div class="hero-banner">
-        <h1>HỆ THỐNG CÀY THUÊ BLOX FRUITS</h1>
-        <p>Tốc độ siêu tốc • Bảo mật tài khoản 100% • Hỗ trợ nhiệt tình 24/7</p>
-        <div class="hero-badges">
-          <span class="hero-badge">⚡ Cày tay uy tín</span>
-          <span class="hero-badge">🛡️ An toàn tuyệt đối</span>
-          <span class="hero-badge">💎 Giá học sinh</span>
-        </div>
+      <div class="hero-box">
+        <h1>TRIỀU ROBLOX — DỊCH VỤ CÀY THUÊ UY TÍN 24/7</h1>
+        <p>Chọn đúng Dịch vụ (Cày Level, Cày Mastery, Lấy Melee, Lấy Item, Race V4, Draco, Haki V2...) và chọn Gói bên dưới.</p>
       </div>
 
-      <div class="section-title">Danh Mục Dịch Vụ</div>
-      <div class="service-grid" id="serviceGrid"></div>
+      <div class="card">
+        <div class="selector-banner">DỊCH VỤ TR — CHỌN DỊCH VỤ &amp; GÓI</div>
+
+        <div class="form-row">
+          <label class="row-label" for="serviceSelect">Dịch vụ</label>
+          <select id="serviceSelect" class="form-control" onchange="onServiceChange()"></select>
+        </div>
+
+        <div class="form-row">
+          <label class="row-label" for="packageSelect">Gói</label>
+          <select id="packageSelect" class="form-control" onchange="updateOrderPrice()"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="robloxUser">Tài khoản / Tên nhân vật Roblox *</label>
+          <input type="text" id="robloxUser" class="form-control" placeholder="Nhập tài khoản / tên nhân vật Roblox..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="robloxPass">Mật khẩu Roblox *</label>
+          <div class="pass-wrap">
+            <input type="password" id="robloxPass" class="form-control" placeholder="Nhập mật khẩu Roblox..." required />
+            <button type="button" class="eye-btn" onclick="togglePass('robloxPass', this)" title="Xem / Ẩn mật khẩu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderNote">Liên hệ / Ghi chú</label>
+          <input type="text" id="orderNote" class="form-control" placeholder="Nhập link FB/Zalo hoặc ghi chú thêm..." />
+        </div>
+
+        <div class="price-summary">
+          <span>Thành tiền gói đã chọn:</span>
+          <strong id="orderTotalPrice">0đ</strong>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
+      </div>
     </section>
 
     <!-- TAB 2: NẠP TIỀN -->
     <section id="tab-topup" class="hidden">
-      <div class="section-title">Nạp Thẻ Cào Tự Động</div>
       <div class="card">
+        <div class="selector-banner">NẠP THẺ CÀO TỰ ĐỘNG</div>
         <div class="form-group">
           <label>Loại thẻ *</label>
           <select id="cardType" class="form-control">
@@ -668,40 +557,41 @@
         </div>
         <div class="form-group">
           <label>Số Seri *</label>
-          <input type="text" id="cardSerial" class="form-control" placeholder="Nhập chính xác số Seri trên thẻ..." />
+          <input type="text" id="cardSerial" class="form-control" placeholder="Nhập chính xác số Seri..." />
         </div>
         <div class="form-group">
           <label>Mã thẻ (PIN) *</label>
-          <input type="text" id="cardPin" class="form-control" placeholder="Nhập chính xác mã số thẻ..." />
+          <input type="text" id="cardPin" class="form-control" placeholder="Nhập chính xác mã thẻ..." />
         </div>
-        <button class="btn-primary" onclick="submitTopup()">GỬI THẺ NẠP NGAY</button>
+        <button type="button" class="btn-primary" onclick="submitTopup()">GỬI THẺ NẠP NGAY</button>
       </div>
     </section>
 
     <!-- TAB 3: ĐƠN HÀNG -->
     <section id="tab-orders" class="hidden">
-      <div class="section-title">Lịch Sử Đơn Hàng Của Bạn</div>
-      <div id="ordersList">
-        <div class="card" style="text-align:center; color:#64748b;">Vui lòng đăng nhập để xem đơn hàng.</div>
+      <div class="card">
+        <div class="selector-banner">LỊCH SỬ ĐƠN HÀNG</div>
+        <div id="ordersList">
+          <p style="text-align:center; color:#64748b; font-size:14px;">Vui lòng đăng nhập để xem đơn hàng.</p>
+        </div>
       </div>
     </section>
 
     <!-- TAB 4: TÀI KHOẢN -->
     <section id="tab-account" class="hidden">
-      <!-- KHUNG CHƯA ĐĂNG NHẬP -->
       <div id="authSection" class="card">
         <div class="auth-tabs">
-          <button class="auth-tab active" id="tabBtnLogin" onclick="setAuthMode('login')">ĐĂNG NHẬP</button>
-          <button class="auth-tab" id="tabBtnRegister" onclick="setAuthMode('register')">ĐĂNG KÝ</button>
+          <button type="button" class="auth-tab active" id="tabBtnLogin" onclick="setAuthMode('login')">ĐĂNG NHẬP</button>
+          <button type="button" class="auth-tab" id="tabBtnRegister" onclick="setAuthMode('register')">ĐĂNG KÝ</button>
         </div>
 
         <div class="form-group">
-          <label>Tên tài khoản hoặc Email *</label>
+          <label for="authEmail">Tên tài khoản hoặc Email *</label>
           <input type="text" id="authEmail" class="form-control" placeholder="Nhập tên tài khoản hoặc email..." autocomplete="username" />
         </div>
 
         <div class="form-group">
-          <label>Mật khẩu *</label>
+          <label for="authPass">Mật khẩu *</label>
           <div class="pass-wrap">
             <input type="password" id="authPass" class="form-control" placeholder="Nhập mật khẩu (từ 6 ký tự)..." autocomplete="current-password" />
             <button type="button" class="eye-btn" onclick="togglePass('authPass', this)" title="Xem / Ẩn mật khẩu">
@@ -714,7 +604,7 @@
         </div>
 
         <div class="form-group hidden" id="confirmPassGroup">
-          <label>Nhập lại mật khẩu *</label>
+          <label for="authPassConfirm">Nhập lại mật khẩu *</label>
           <div class="pass-wrap">
             <input type="password" id="authPassConfirm" class="form-control" placeholder="Nhập lại mật khẩu..." />
             <button type="button" class="eye-btn" onclick="togglePass('authPassConfirm', this)" title="Xem / Ẩn mật khẩu">
@@ -723,64 +613,21 @@
           </div>
         </div>
 
-        <button class="btn-primary" id="authSubmitBtn" onclick="submitAuth()">ĐĂNG NHẬP NGAY</button>
+        <button type="button" class="btn-primary" id="authSubmitBtn" onclick="submitAuth()">ĐĂNG NHẬP NGAY</button>
       </div>
 
-      <!-- KHUNG ĐÃ ĐĂNG NHẬP -->
       <div id="profileSection" class="card hidden">
-        <div class="section-title">Thông Tin Tài Khoản</div>
+        <div class="selector-banner">THÔNG TIN TÀI KHOẢN</div>
         <p style="margin-bottom:8px; font-size:14px;"><strong>Tài khoản:</strong> <span id="profEmail">-</span></p>
         <p style="margin-bottom:16px; font-size:15px;"><strong>Số dư hiện tại:</strong> <span id="profBalance" style="color:#0066ff; font-weight:800;">0đ</span></p>
-        <button class="btn-primary" onclick="switchTab('topup')">NẠP THÊM TIỀN</button>
-        <button class="btn-outline" onclick="logoutUser()">Đăng xuất tài khoản</button>
+        <button type="button" class="btn-primary" onclick="switchTab('topup')">NẠP THÊM TIỀN</button>
+        <button type="button" class="btn-outline" onclick="logoutUser()">Đăng xuất tài khoản</button>
       </div>
     </section>
 
   </main>
 
-  <!-- MODAL ĐẶT DỊCH VỤ -->
-  <div class="modal-overlay" id="orderModal" onclick="closeOrderModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <h3 id="modalSvcTitle">Đặt Dịch Vụ</h3>
-        <button class="close-x" onclick="closeOrderModal()">×</button>
-      </div>
-
-      <div class="form-group">
-        <label>Chọn gói dịch vụ *</label>
-        <select id="packageSelect" class="form-control" onchange="updateSelectedPrice()"></select>
-      </div>
-
-      <div class="form-group">
-        <label>Tài khoản / Tên đăng nhập Roblox *</label>
-        <input type="text" id="robloxUser" class="form-control" placeholder="Nhập tài khoản Roblox..." required />
-      </div>
-
-      <div class="form-group">
-        <label>Mật khẩu Roblox *</label>
-        <div class="pass-wrap">
-          <input type="password" id="robloxPass" class="form-control" placeholder="Nhập mật khẩu Roblox..." required />
-          <button type="button" class="eye-btn" onclick="togglePass('robloxPass', this)" title="Xem / Ẩn mật khẩu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Ghi chú thêm cho shop (Mã 2FA / Yêu cầu riêng)</label>
-        <input type="text" id="orderNote" class="form-control" placeholder="Ví dụ: Đã tắt xác minh 2 bước..." />
-      </div>
-
-      <div style="background:#eef5ff; padding:12px; border-radius:12px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:14px; font-weight:700; color:#1e293b;">Tổng thanh toán:</span>
-        <span id="modalTotalPrice" style="font-size:18px; font-weight:900; color:#0066ff;">0đ</span>
-      </div>
-
-      <button class="btn-primary" onclick="submitServiceOrder()">XÁC NHẬN ĐẶT ĐƠN</button>
-    </div>
-  </div>
-
-  <!-- BẢNG THÀNH CÔNG XANH BIỂN NHẠT + TÍCH XANH TRONG HÌNH TRÒN -->
+  <!-- POPUP THÀNH CÔNG XANH BIỂN NHẠT -->
   <div id="trSuccessModal" class="tr-success-overlay" onclick="closeTrSuccess()">
     <div class="tr-success-box" onclick="event.stopPropagation()">
       <div class="tr-check-circle">
@@ -794,7 +641,7 @@
     </div>
   </div>
 
-  <!-- MENU DƯỚI CÙNG -->
+  <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-services" onclick="switchTab('services')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -815,27 +662,26 @@
   </nav>
 
   <script>
+    // DÁN ĐÚNG SUPABASE_URL VÀ SUPABASE_ANON_KEY TỪ SUPABASE -> PROJECT SETTINGS -> API
     const SUPABASE_URL = "https://dhtkegrpzaefawsfvfsl.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRodGtlZ3JwemFlZmF3c2Z2ZnNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MDY4ODcsImV4cCI6MjA4OTQ4Mjg4N30.8c29fJ4V2n71x-7fP6V_6-0k2fW6_4w1o9k6R0d-k6s";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // BẢNG GIÁ ĐẦY ĐỦ 11 DANH MỤC & 54 GÓI
     const FALLBACK_SERVICES = [
-      { id: "fb-level", icon: "⚡", name: "Cày Level", price: 10000, description: "Cày Level nhanh chóng, an toàn 24/7" },
-      { id: "fb-mastery-vk", icon: "⚔️", name: "Cày Mastery Võ, Kiếm", price: 10000, description: "Cày thông thạo võ và kiếm theo yêu cầu" },
-      { id: "fb-mastery-ts", icon: "🔥", name: "Cày Mastery Trái, Súng", price: 10000, description: "Cày thông thạo trái ác quỷ và súng" },
-      { id: "fb-melee", icon: "🥊", name: "Lấy Melee", price: 10000, description: "Mở khóa các loại võ thuật trong Blox Fruits" },
-      { id: "fb-v4", icon: "🌀", name: "Race V4", price: 10000, description: "Lấy tộc và thức tỉnh nâng cấp Gear V4" },
-      { id: "fb-material", icon: "💎", name: "Lấy Vật Phẩm", price: 5000, description: "Săn nguyên liệu và vật phẩm cần thiết" },
-      { id: "fb-item", icon: "🗡️", name: "Lấy Item", price: 10000, description: "Săn kiếm và súng hiếm" },
-      { id: "fb-resource", icon: "💰", name: "Beli - Frags - Bone", price: 10000, description: "Cày tài nguyên Beli, Điểm F và Xương" },
-      { id: "fb-sea", icon: "🌊", name: "Sea Event", price: 10000, description: "Săn sự kiện biển, Leviathan và Đảo Rồng" },
-      { id: "fb-draco", icon: "🐉", name: "Draco", price: 5000, description: "Lấy tộc Draco, mở cổng và nâng Full Gear" },
-      { id: "fb-haki", icon: "👁️", name: "Haki V2", price: 3000, description: "Cày điểm Haki và mở khóa Haki Quan Sát V2" }
+      { id: "fb-level", name: "Cày Level" },
+      { id: "fb-mastery-vk", name: "Cày Mastery Võ, Kiếm" },
+      { id: "fb-mastery-ts", name: "Cày Mastery Trái, Súng" },
+      { id: "fb-melee", name: "Lấy Melee" },
+      { id: "fb-v4", name: "Race V4" },
+      { id: "fb-material", name: "Lấy Vật Phẩm" },
+      { id: "fb-item", name: "Lấy Item" },
+      { id: "fb-resource", name: "Beli - Frags - Bone" },
+      { id: "fb-sea", name: "Sea Event" },
+      { id: "fb-draco", name: "Draco" },
+      { id: "fb-haki", name: "Haki V2" }
     ];
 
     const FALLBACK_PACKAGES = [
-      // 1. Cày Level
       { id: "pkg-lv1", service_id: "fb-level", name: "1 - 700", price: 10000 },
       { id: "pkg-lv2", service_id: "fb-level", name: "700 - 1500", price: 15000 },
       { id: "pkg-lv3", service_id: "fb-level", name: "1500 - 2800", price: 20000 },
@@ -843,17 +689,14 @@
       { id: "pkg-lv5", service_id: "fb-level", name: "Làm 39 nhiệm vụ ẩn", price: 35000 },
       { id: "pkg-lv6", service_id: "fb-level", name: "1 - 3000 Max", price: 75000 },
 
-      // 2. Cày Mastery Võ, Kiếm
       { id: "pkg-mvk1", service_id: "fb-mastery-vk", name: "1 - 300", price: 10000 },
       { id: "pkg-mvk2", service_id: "fb-mastery-vk", name: "300 - 600", price: 10000 },
       { id: "pkg-mvk3", service_id: "fb-mastery-vk", name: "1 - 600", price: 15000 },
 
-      // 3. Cày Mastery Trái, Súng
       { id: "pkg-mts1", service_id: "fb-mastery-ts", name: "1 - 300", price: 10000 },
       { id: "pkg-mts2", service_id: "fb-mastery-ts", name: "300 - 600", price: 10000 },
       { id: "pkg-mts3", service_id: "fb-mastery-ts", name: "1 - 600", price: 20000 },
 
-      // 4. Lấy Melee
       { id: "pkg-ml1", service_id: "fb-melee", name: "Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn)", price: 10000 },
       { id: "pkg-ml2", service_id: "fb-melee", name: "Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn)", price: 45000 },
       { id: "pkg-ml3", service_id: "fb-melee", name: "Chân Đen V2", price: 10000 },
@@ -869,7 +712,6 @@
       { id: "pkg-ml13", service_id: "fb-melee", name: "Sanguine Art (chưa đánh Levi)", price: 40000 },
       { id: "pkg-ml14", service_id: "fb-melee", name: "Full Võ", price: 150000 },
 
-      // 5. Race V4
       { id: "pkg-v4-1", service_id: "fb-v4", name: "Lấy tộc Quỷ", price: 10000 },
       { id: "pkg-v4-2", service_id: "fb-v4", name: "Lấy tộc Máy", price: 15000 },
       { id: "pkg-v4-3", service_id: "fb-v4", name: "V4 Full Gear (đã có mũ Rip và mảnh gương)", price: 45000 },
@@ -877,12 +719,10 @@
       { id: "pkg-v4-5", service_id: "fb-v4", name: "Nâng 1 Gear", price: 10000 },
       { id: "pkg-v4-6", service_id: "fb-v4", name: "Nâng 1 Gear (chưa có mũ Rip và mảnh gương)", price: 20000 },
 
-      // 6. Lấy Vật Phẩm
       { id: "pkg-mat1", service_id: "fb-material", name: "Mảnh gương", price: 5000 },
       { id: "pkg-mat2", service_id: "fb-material", name: "Mũ Rip", price: 5000 },
       { id: "pkg-mat3", service_id: "fb-material", name: "Nguyên thạch bóng tối", price: 9000 },
 
-      // 7. Lấy Item
       { id: "pkg-it1", service_id: "fb-item", name: "CDK", price: 35000 },
       { id: "pkg-it2", service_id: "fb-item", name: "Tam Kiếm", price: 35000 },
       { id: "pkg-it3", service_id: "fb-item", name: "Lưỡi Hái Bóng Tối", price: 25000 },
@@ -892,17 +732,14 @@
       { id: "pkg-it7", service_id: "fb-item", name: "Yama", price: 10000 },
       { id: "pkg-it8", service_id: "fb-item", name: "Tusita", price: 15000 },
 
-      // 8. Beli - Frags - Bone
       { id: "pkg-res1", service_id: "fb-resource", name: "10k Beli", price: 10000 },
       { id: "pkg-res2", service_id: "fb-resource", name: "10k Frags", price: 15000 },
       { id: "pkg-res3", service_id: "fb-resource", name: "5k Bone", price: 10000 },
 
-      // 9. Sea Event
       { id: "pkg-sea1", service_id: "fb-sea", name: "Tìm Levi", price: 30000 },
       { id: "pkg-sea2", service_id: "fb-sea", name: "Levi - Hydra", price: 30000 },
       { id: "pkg-sea3", service_id: "fb-sea", name: "Đảo Rồng", price: 10000 },
 
-      // 10. Draco
       { id: "pkg-dr1", service_id: "fb-draco", name: "V1", price: 5000 },
       { id: "pkg-dr2", service_id: "fb-draco", name: "V2", price: 5000 },
       { id: "pkg-dr3", service_id: "fb-draco", name: "V3", price: 10000 },
@@ -912,7 +749,6 @@
       { id: "pkg-dr7", service_id: "fb-draco", name: "Gear Draco lẻ", price: 10000 },
       { id: "pkg-dr8", service_id: "fb-draco", name: "Mở cổng", price: 25000 },
 
-      // 11. Haki V2
       { id: "pkg-hk1", service_id: "fb-haki", name: "Lấy Haki V2 (chưa đủ 5000 điểm)", price: 20000 },
       { id: "pkg-hk2", service_id: "fb-haki", name: "Lấy Haki V2 (đủ 5000 điểm)", price: 5000 },
       { id: "pkg-hk3", service_id: "fb-haki", name: "5000 điểm Haki", price: 15000 },
@@ -922,11 +758,9 @@
     let currentUser = null;
     let userBalance = 0;
     let authMode = "login";
-    let selectedService = null;
 
     const formatVND = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
 
-    // HIỂN THỊ BẢNG THÀNH CÔNG XANH BIỂN NHẠT
     function showTrSuccess(subText = "Thao tác đã hoàn tất!", titleText = "Thành công") {
       document.getElementById("trSuccessTitle").textContent = titleText;
       document.getElementById("trSuccessMsg").textContent = subText;
@@ -940,7 +774,6 @@
       document.getElementById("trSuccessModal").classList.remove("show");
     }
 
-    // XEM / ẨN MẬT KHẨU
     function togglePass(inputId, btn) {
       const input = document.getElementById(inputId);
       const isPass = input.type === "password";
@@ -950,7 +783,6 @@
         : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
     }
 
-    // CHUYỂN TAB
     function switchTab(tabName) {
       ["services", "topup", "orders", "account"].forEach((t) => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
@@ -959,81 +791,59 @@
       if (tabName === "orders" && currentUser) loadOrders();
     }
 
-    // RENDER DANH SÁCH DỊCH VỤ
-    function renderServices() {
-      const grid = document.getElementById("serviceGrid");
-      grid.innerHTML = FALLBACK_SERVICES.map((s) => `
-        <div class="service-card" onclick="openOrderModal('${s.id}')">
-          <div>
-            <div class="svc-icon">${s.icon}</div>
-            <div class="svc-name">${s.name}</div>
-            <div class="svc-desc">${s.description}</div>
-          </div>
-          <div class="svc-footer">
-            <span class="svc-price">Từ ${formatVND(s.price)}</span>
-            <button type="button" class="svc-btn">Đặt ngay</button>
-          </div>
-        </div>
-      `).join("");
+    function initServiceDropdowns() {
+      const svcSel = document.getElementById("serviceSelect");
+      svcSel.innerHTML = FALLBACK_SERVICES.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+      onServiceChange();
     }
 
-    // MỞ MODAL ĐẶT GÓI
-    function openOrderModal(serviceId) {
-      selectedService = FALLBACK_SERVICES.find((s) => s.id === serviceId);
-      if (!selectedService) return;
-
-      document.getElementById("modalSvcTitle").textContent = selectedService.name;
-      const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === serviceId);
-      const sel = document.getElementById("packageSelect");
-      sel.innerHTML = pkgs.map((p) => `<option value="${p.id}" data-price="${p.price}">${p.name} — ${formatVND(p.price)}</option>`).join("");
-
-      updateSelectedPrice();
-      document.getElementById("orderModal").classList.add("open");
+    function onServiceChange() {
+      const svcId = document.getElementById("serviceSelect").value;
+      const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === svcId);
+      const pkgSel = document.getElementById("packageSelect");
+      pkgSel.innerHTML = pkgs.map((p) => `<option value="${p.id}" data-price="${p.price}">${p.name} — ${formatVND(p.price)}</option>`).join("");
+      updateOrderPrice();
     }
 
-    function closeOrderModal() {
-      document.getElementById("orderModal").classList.remove("open");
-    }
-
-    function updateSelectedPrice() {
-      const sel = document.getElementById("packageSelect");
-      const opt = sel.options[sel.selectedIndex];
+    function updateOrderPrice() {
+      const pkgSel = document.getElementById("packageSelect");
+      const opt = pkgSel.options[pkgSel.selectedIndex];
       const price = opt ? opt.getAttribute("data-price") : 0;
-      document.getElementById("modalTotalPrice").textContent = formatVND(price);
+      document.getElementById("orderTotalPrice").textContent = formatVND(price);
     }
 
-    // ĐẶT ĐƠN DỊCH VỤ (BẮT BUỘC MẬT KHẨU ROBLOX)
     async function submitServiceOrder() {
       if (!currentUser) {
-        closeOrderModal();
         switchTab("account");
-        alert("Vui lòng đăng nhập tài khoản shop trước khi đặt dịch vụ!");
+        alert("Vui lòng đăng nhập tài khoản shop trước khi đặt đơn!");
         return;
       }
 
-      const sel = document.getElementById("packageSelect");
-      const opt = sel.options[sel.selectedIndex];
-      const pkgName = opt ? opt.textContent : "";
-      const price = Number(opt ? opt.getAttribute("data-price") : 0);
+      const svcSel = document.getElementById("serviceSelect");
+      const pkgSel = document.getElementById("packageSelect");
+      const svcName = svcSel.options[svcSel.selectedIndex]?.textContent || "";
+      const pkgOpt = pkgSel.options[pkgSel.selectedIndex];
+      const pkgName = pkgOpt?.textContent || "";
+      const price = Number(pkgOpt?.getAttribute("data-price") || 0);
+
       const robloxUser = document.getElementById("robloxUser").value.trim();
       const robloxPass = document.getElementById("robloxPass").value.trim();
       const note = document.getElementById("orderNote").value.trim();
 
       if (!robloxUser || !robloxPass) {
-        alert("Vui lòng nhập đầy đủ Tài khoản và Mật khẩu Roblox!");
+        alert("Vui lòng nhập đầy đủ Tài khoản / Tên nhân vật Roblox và Mật khẩu Roblox!");
         return;
       }
 
       if (userBalance < price) {
-        alert("Số dư tài khoản không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
-        closeOrderModal();
+        alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
         switchTab("topup");
         return;
       }
 
       const { error } = await sb.from("orders").insert({
         user_id: currentUser.id,
-        service_name: selectedService.name + " - " + pkgName,
+        service_name: `${svcName} - ${pkgName}`,
         amount: price,
         roblox_username: robloxUser,
         roblox_password: robloxPass,
@@ -1042,11 +852,10 @@
       });
 
       if (error) {
-        alert("Lỗi tạo đơn hàng: " + error.message);
+        alert("Lỗi đặt đơn: " + error.message);
         return;
       }
 
-      // Trừ số dư
       userBalance -= price;
       await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
       updateUserUI();
@@ -1054,11 +863,9 @@
       document.getElementById("robloxUser").value = "";
       document.getElementById("robloxPass").value = "";
       document.getElementById("orderNote").value = "";
-      closeOrderModal();
       showTrSuccess("Đặt đơn cày thuê thành công! Shop sẽ xử lý đơn của bạn ngay.");
     }
 
-    // NẠP THẺ CÀO
     async function submitTopup() {
       if (!currentUser) {
         switchTab("account");
@@ -1066,7 +873,7 @@
         return;
       }
 
-      const cardType = document.getElementById("cardType").value;
+      const provider = document.getElementById("cardType").value;
       const amount = Number(document.getElementById("cardAmount").value);
       const serial = document.getElementById("cardSerial").value.trim();
       const pin = document.getElementById("cardPin").value.trim();
@@ -1078,10 +885,10 @@
 
       const { error } = await sb.from("topups").insert({
         user_id: currentUser.id,
-        provider: cardType,
-        amount: amount,
-        serial: serial,
-        pin: pin,
+        provider,
+        amount,
+        serial,
+        pin,
         status: "pending"
       });
 
@@ -1092,13 +899,12 @@
 
       document.getElementById("cardSerial").value = "";
       document.getElementById("cardPin").value = "";
-      showTrSuccess("Gửi thẻ thành công! Vui lòng chờ shop duyệt thẻ trong ít phút.", "Thành công");
+      showTrSuccess("Gửi thẻ thành công! Vui lòng chờ shop duyệt thẻ trong ít phút.");
     }
 
-    // TẢI LỊCH SỬ ĐƠN HÀNG
     async function loadOrders() {
       const box = document.getElementById("ordersList");
-      box.innerHTML = `<div class="card" style="text-align:center;">Đang tải đơn hàng...</div>`;
+      box.innerHTML = `<p style="text-align:center;">Đang tải đơn hàng...</p>`;
 
       const { data, error } = await sb
         .from("orders")
@@ -1107,25 +913,24 @@
         .order("created_at", { ascending: false });
 
       if (error || !data || data.length === 0) {
-        box.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">Bạn chưa có đơn hàng nào.</div>`;
+        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:14px;">Bạn chưa có đơn hàng nào.</p>`;
         return;
       }
 
       box.innerHTML = data.map((o) => `
         <div class="order-item">
           <div class="order-top">
-            <strong style="font-size:14px; color:#0f172a;">${o.service_name || "Dịch vụ cày thuê"}</strong>
-            <span class="badge-status ${o.status === 'completed' ? 'badge-done' : ''}">
-              ${o.status === 'completed' ? 'Hoàn thành' : 'Đang xử lý'}
+            <strong style="font-size:14px;">${o.service_name || "Dịch vụ cày thuê"}</strong>
+            <span class="badge-status ${o.status === "completed" ? "badge-done" : ""}">
+              ${o.status === "completed" ? "Hoàn thành" : "Đang xử lý"}
             </span>
           </div>
-          <div style="font-size:13px; color:#475569;">Tài khoản Roblox: <strong>${o.roblox_username || "-"}</strong></div>
+          <div style="font-size:13px; color:#475569;">Roblox: <strong>${o.roblox_username || "-"}</strong></div>
           <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:4px;">Giá: ${formatVND(o.amount)}</div>
         </div>
       `).join("");
     }
 
-    // CHUYỂN CHẾ ĐỘ ĐĂNG NHẬP / ĐĂNG KÝ
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById("tabBtnLogin").classList.toggle("active", mode === "login");
@@ -1135,14 +940,12 @@
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? "ĐĂNG NHẬP NGAY" : "TẠO TÀI KHOẢN NGAY";
     }
 
-    // CHUẨN HÓA EMAIL/TÀI KHOẢN ĐỒNG NHẤT
     function normalizeShopEmail(raw) {
       const val = (raw || "").trim().toLowerCase();
       if (!val) return "";
       return val.includes("@") ? val : `${val}@trieuroblox.shop`;
     }
 
-    // XỬ LÝ ĐĂNG NHẬP / ĐĂNG KÝ
     async function submitAuth() {
       const rawUser = document.getElementById("authEmail").value;
       const email = normalizeShopEmail(rawUser);
@@ -1164,7 +967,7 @@
           return;
         }
 
-        const { data, error } = await sb.auth.signUp({ email, password });
+        const { error } = await sb.auth.signUp({ email, password });
         if (error) {
           alert("Lỗi đăng ký: " + error.message);
           return;
@@ -1173,13 +976,9 @@
         await checkUserSession();
         showTrSuccess("Đăng ký tài khoản thành công! Chào mừng bạn đến với TRIỀU ROBLOX.");
       } else {
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        const { error } = await sb.auth.signInWithPassword({ email, password });
         if (error) {
-          if (error.message.includes("Email not confirmed")) {
-            alert("Tài khoản chưa xác nhận Email! Vui lòng kiểm tra hộp thư hoặc tắt Confirm Email trong Supabase.");
-          } else {
-            alert("Tài khoản hoặc mật khẩu không chính xác!");
-          }
+          alert("Lỗi đăng nhập: " + error.message);
           return;
         }
 
@@ -1188,11 +987,10 @@
       }
     }
 
-    // QUÊN MẬT KHẨU
     async function handleForgotPassword() {
       const raw = document.getElementById("authEmail").value.trim();
       if (!raw || !raw.includes("@")) {
-        alert("Vui lòng nhập đúng địa chỉ Email thật của bạn vào ô tài khoản rồi bấm Quên mật khẩu!");
+        alert("Vui lòng nhập đúng địa chỉ Email vào ô tài khoản rồi bấm Quên mật khẩu!");
         return;
       }
 
@@ -1203,11 +1001,10 @@
       if (error) {
         alert("Lỗi gửi email khôi phục: " + error.message);
       } else {
-        showTrSuccess("Đã gửi liên kết đặt lại mật khẩu tới " + raw + ". Hãy kiểm tra hộp thư!", "Thành công");
+        showTrSuccess("Đã gửi liên kết đặt lại mật khẩu tới " + raw + ". Hãy kiểm tra hộp thư!");
       }
     }
 
-    // ĐĂNG XUẤT
     async function logoutUser() {
       await sb.auth.signOut();
       currentUser = null;
@@ -1216,7 +1013,6 @@
       showTrSuccess("Đã đăng xuất khỏi tài khoản.");
     }
 
-    // KIỂM TRA PHIÊN ĐĂNG NHẬP & SỐ DƯ
     async function checkUserSession() {
       const { data: { user } } = await sb.auth.getUser();
       currentUser = user;
@@ -1249,9 +1045,8 @@
       }
     }
 
-    // KHỞI CHẠY TRANG
     (async function init() {
-      renderServices();
+      initServiceDropdowns();
       await checkUserSession();
     })();
   </script>
