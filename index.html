@@ -171,7 +171,7 @@
       font-weight: 800; font-size: 12.5px; cursor: pointer;
     }
 
-    /* 3 phần menu mới */
+    /* 3 phần menu tài khoản */
     .menu-3-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -318,7 +318,6 @@
   </style>
 </head>
 <body>
-  <!-- Popup thông báo khi vào shop có nút X và nút đóng trong 1h -->
   <div id="shopNoticeModal" class="popup-backdrop">
     <div class="popup-card">
       <div class="popup-head">
@@ -341,7 +340,6 @@
     </div>
   </div>
 
-  <!-- Nút liên hệ hỗ trợ Messenger nổi góc dưới -->
   <a id="messContactLink" class="mess-float-btn" href="https://m.me/your-fanpage-username" target="_blank" rel="noopener noreferrer">
     <span>💬 Liên hệ hỗ trợ (Mess)</span>
   </a>
@@ -360,7 +358,6 @@
   </header>
 
   <main class="main-wrap">
-    <!-- TAB 1: DỊCH VỤ -->
     <section id="view-service">
       <div class="service-hero">
         <h1>TRIỀU ROBLOX — DỊCH VỤ CÀY THUÊ UY TÍN 24/7</h1>
@@ -419,7 +416,6 @@
         <div id="orderStatusMsg" class="feedback-msg"></div>
       </div>
 
-      <!-- 3 phần menu mới + chi tiết + Admin đổi ảnh -->
       <div class="card">
         <div class="section-pill-head">DANH MỤC TÀI KHOẢN</div>
         <div class="menu-3-grid">
@@ -475,7 +471,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: NẠP TIỀN -->
     <section id="view-topup" class="hidden">
       <div class="card">
         <div class="section-pill-head">NẠP THẺ CÀO TỰ ĐỘNG</div>
@@ -517,7 +512,6 @@
       </div>
     </section>
 
-    <!-- TAB 3: ĐƠN HÀNG -->
     <section id="view-orders" class="hidden">
       <div class="card">
         <div class="section-pill-head">LỊCH SỬ ĐƠN HÀNG</div>
@@ -531,7 +525,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: TÀI KHOẢN -->
     <section id="view-account" class="hidden">
       <div id="authBox" class="card">
         <div class="mode-switch">
@@ -629,7 +622,6 @@
         <button type="button" class="secondary-btn" onclick="logoutAcc()">Đăng xuất</button>
       </div>
 
-      <!-- Khu vực Admin -->
       <div id="adminPanelCard" class="card hidden">
         <div class="section-pill-head">BẢNG ĐIỀU KHIỂN ADMIN</div>
 
@@ -700,7 +692,6 @@
 
     document.getElementById("messContactLink").href = MESSENGER_URL;
 
-    // Tất cả gói dịch vụ dùng dấu ":" rồi tới giá
     const PACKAGES_BY_SERVICE = {
       "Cày Level": [
         { text: "1 - 700 : 10.000đ", price: 10000 },
@@ -783,7 +774,6 @@
       if (btn) btn.style.color = toText ? "#2563eb" : "#475569";
     }
 
-    // Popup vào shop + đóng trong 1h
     const HIDE_1H_KEY = "tr_shop_notice_until";
     function closeShopNotice(oneHour) {
       if (oneHour) localStorage.setItem(HIDE_1H_KEY, String(Date.now() + 60 * 60 * 1000));
@@ -818,7 +808,6 @@
       document.getElementById("txtSelectedPrice").textContent = formatMoney(price);
     }
 
-    // 3 phần menu mới + Admin đổi ảnh
     function getMenuPhoto(key) {
       return localStorage.getItem("tr_menu_img_" + key) || MENU_CATEGORIES[key].defaultImg;
     }
