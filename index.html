@@ -16,15 +16,13 @@
       --blue-soft: #eff6ff;
       --line: #dbeafe;
       --border-input: #cbd5e1;
-      --danger: #dc2626;
-      --success: #16a34a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
       background: var(--bg-page);
       color: var(--ink);
-      padding-bottom: 88px;
+      padding-bottom: 84px;
       line-height: 1.45;
       overflow-x: hidden;
     }
@@ -39,7 +37,7 @@
       box-shadow: 0 3px 12px rgba(37, 99, 235, 0.22);
     }
     .top-header-inner {
-      max-width: 720px; margin: 0 auto;
+      max-width: 680px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
@@ -63,7 +61,7 @@
       cursor: pointer;
     }
 
-    .main-wrap { max-width: 720px; margin: 14px auto 0; padding: 0 12px; }
+    .main-wrap { max-width: 680px; margin: 14px auto 0; padding: 0 12px; }
 
     /* Banner xanh đầu tab Dịch vụ */
     .service-hero {
@@ -85,6 +83,7 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
 
+    /* Khung tiêu đề bo xanh có vạch trái đậm */
     .section-pill-head {
       display: flex; align-items: center; justify-content: center;
       background: #ffffff;
@@ -116,6 +115,7 @@
       outline: none; border-color: var(--blue-main);
     }
 
+    /* Ô mật khẩu kèm nút mắt */
     .pw-wrapper { position: relative; display: flex; align-items: center; }
     .pw-wrapper input.form-control { padding-right: 44px; }
     .eye-toggle-btn {
@@ -125,6 +125,7 @@
       padding: 4px; line-height: 1;
     }
 
+    /* Dòng Thành tiền gói đã chọn */
     .amount-bar {
       background: var(--blue-soft);
       border: 1.5px solid #bfdbfe;
@@ -145,58 +146,10 @@
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
     }
-    .danger-submit-btn {
-      width: 100%; border: none; border-radius: 12px;
-      padding: 12px 16px;
-      background: linear-gradient(90deg, #ef4444, #dc2626);
-      color: #ffffff; font-weight: 900; font-size: 13.5px;
-      letter-spacing: 0.3px; text-transform: uppercase;
-      cursor: pointer; margin-bottom: 10px;
-    }
-    .green-submit-btn {
-      width: 100%; border: none; border-radius: 12px;
-      padding: 11px 14px;
-      background: linear-gradient(90deg, #16a34a, #15803d);
-      color: #ffffff; font-weight: 800; font-size: 13.5px;
-      text-transform: uppercase; cursor: pointer;
-    }
     .secondary-btn {
       width: 100%; border: 1.5px solid #bfdbfe; border-radius: 12px;
       padding: 11px 14px; background: var(--blue-soft); color: #1d4ed8;
       font-weight: 800; font-size: 13.5px; cursor: pointer; margin-top: 8px;
-    }
-    .btn-mini {
-      width: auto; border: 1.5px solid #bfdbfe; border-radius: 10px;
-      padding: 8px 12px; background: var(--blue-soft); color: #1d4ed8;
-      font-weight: 800; font-size: 12.5px; cursor: pointer;
-    }
-
-    /* 3 phần menu tài khoản */
-    .menu-3-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-    .menu-card {
-      border: 1.5px solid #dbeafe; border-radius: 14px;
-      overflow: hidden; background: #f8fafc;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .menu-card-img {
-      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
-      background: #dbeafe;
-    }
-    .menu-card-body { padding: 11px; }
-    .menu-card-title { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
-    .menu-card-price { font-size: 13px; font-weight: 800; color: #1d4ed8; margin-bottom: 9px; }
-
-    .detail-box {
-      margin-top: 14px; border: 1.5px solid #93c5fd; border-radius: 14px;
-      padding: 14px; background: #f8fafc;
-    }
-    .detail-hero-img {
-      width: 100%; max-height: 250px; object-fit: cover;
-      border-radius: 10px; margin-bottom: 10px; background: #dbeafe;
     }
 
     /* Switch Đăng nhập / Đăng ký */
@@ -214,25 +167,6 @@
       background: var(--blue-main); color: #ffffff;
     }
 
-    .role-pill {
-      display: inline-block; padding: 2px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 800; background: #dbeafe; color: #1d4ed8;
-    }
-    .role-pill.admin { background: #fee2e2; color: #b91c1c; }
-
-    .subtabs-3 {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin: 12px 0 14px;
-    }
-    .subtab-item {
-      border: 1.5px solid #bfdbfe; border-radius: 10px;
-      background: #f8fafc; color: #334155;
-      padding: 9px 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .subtab-item.active {
-      background: var(--blue-main); color: #ffffff; border-color: var(--blue-main);
-    }
-
     .forgot-link-row {
       display: flex; justify-content: flex-end;
       margin-top: -6px; margin-bottom: 14px;
@@ -247,50 +181,6 @@
       font-size: 14px; padding: 10px 0 4px;
     }
 
-    /* Popup vào shop + đóng trong 1h */
-    .popup-backdrop {
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(15, 23, 42, 0.55);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px;
-    }
-    .popup-card {
-      width: 100%; max-width: 400px;
-      background: #ffffff; border: 2px solid #3b82f6;
-      border-radius: 18px; overflow: hidden;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
-    }
-    .popup-head {
-      background: var(--blue-grad); color: #ffffff;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
-      font-weight: 800; font-size: 15px;
-    }
-    .popup-close-x {
-      width: 30px; height: 30px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.45);
-      background: rgba(255,255,255,0.18); color: #ffffff;
-      font-weight: 900; font-size: 15px; cursor: pointer;
-    }
-    .popup-body { padding: 16px; }
-    .popup-box-note {
-      background: var(--blue-soft); border: 1px solid #bfdbfe;
-      border-radius: 11px; padding: 10px 12px;
-      font-size: 13px; color: #1e3a8a; font-weight: 600;
-      margin: 10px 0 14px;
-    }
-    .popup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    /* Nút liên hệ Messenger nổi góc dưới */
-    .mess-float-btn {
-      position: fixed; right: 14px; bottom: 74px; z-index: 900;
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--blue-grad); color: #ffffff;
-      text-decoration: none; font-weight: 800; font-size: 12.5px;
-      padding: 10px 14px; border-radius: 999px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-    }
-
     /* Thanh điều hướng dưới cùng */
     .bottom-tabbar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
@@ -299,7 +189,7 @@
       box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
     }
     .bottom-tabbar-inner {
-      max-width: 720px; margin: 0 auto;
+      max-width: 680px; margin: 0 auto;
       display: grid; grid-template-columns: repeat(4, 1fr);
     }
     .tab-nav-btn {
@@ -318,32 +208,6 @@
   </style>
 </head>
 <body>
-  <div id="shopNoticeModal" class="popup-backdrop">
-    <div class="popup-card">
-      <div class="popup-head">
-        <span>THÔNG BÁO TRIỀU ROBLOX</span>
-        <button type="button" class="popup-close-x" onclick="closeShopNotice(false)">✕</button>
-      </div>
-      <div class="popup-body">
-        <h3 style="font-size:16px; color:#1d4ed8; margin-bottom:6px;">CHÀO MỪNG ĐẾN VỚI TRIỀU ROBLOX</h3>
-        <p style="font-size:13.5px; color:#334155;">
-          Dịch vụ cày thuê Blox Fruits, mua acc Blox Fruits, acc tự chọn và acc có tộc V4 full gear 100%.
-        </p>
-        <div class="popup-box-note">
-          Đơn hàng sẽ được kiểm tra và xử lý sớm nhất. Cần hỗ trợ nhanh hãy bấm Liên hệ hỗ trợ (Mess).
-        </div>
-        <div class="popup-actions">
-          <button type="button" class="secondary-btn" style="margin:0;" onclick="closeShopNotice(true)">Đóng trong 1h</button>
-          <button type="button" class="primary-submit-btn" style="padding:11px 12px; text-transform:none;" onclick="closeShopNotice(false)">Đóng</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <a id="messContactLink" class="mess-float-btn" href="https://m.me/your-fanpage-username" target="_blank" rel="noopener noreferrer">
-    <span>💬 Liên hệ hỗ trợ (Mess)</span>
-  </a>
-
   <header class="top-header">
     <div class="top-header-inner">
       <div class="brand-wrap">
@@ -358,6 +222,7 @@
   </header>
 
   <main class="main-wrap">
+    <!-- TAB 1: DỊCH VỤ -->
     <section id="view-service">
       <div class="service-hero">
         <h1>TRIỀU ROBLOX — DỊCH VỤ CÀY THUÊ UY TÍN 24/7</h1>
@@ -415,62 +280,9 @@
         <button type="button" class="primary-submit-btn" onclick="submitOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
         <div id="orderStatusMsg" class="feedback-msg"></div>
       </div>
-
-      <div class="card">
-        <div class="section-pill-head">DANH MỤC TÀI KHOẢN</div>
-        <div class="menu-3-grid">
-          <div class="menu-card">
-            <img id="img_acc_bf" class="menu-card-img" src="https://placehold.co/600x375/dbeafe/1d4ed8?text=Mua+acc+blox+fruit+%3A+45k" alt="Mua acc blox fruit : 45k" />
-            <div class="menu-card-body">
-              <div class="menu-card-title">Mua acc blox fruit : 45k</div>
-              <div class="menu-card-price">Giá gói: 45.000đ</div>
-              <button type="button" class="primary-submit-btn" style="padding:9px 10px; font-size:12.5px;" onclick="openMenuDetail('acc_bf')">Xem chi tiết</button>
-            </div>
-          </div>
-
-          <div class="menu-card">
-            <img id="img_acc_tuchon" class="menu-card-img" src="https://placehold.co/600x375/dbeafe/1d4ed8?text=Mua+acc+tu+chon+%3A+20k" alt="Mua acc tự chọn : 20k" />
-            <div class="menu-card-body">
-              <div class="menu-card-title">Mua acc tự chọn : 20k</div>
-              <div class="menu-card-price">Giá gói: 20.000đ</div>
-              <button type="button" class="primary-submit-btn" style="padding:9px 10px; font-size:12.5px;" onclick="openMenuDetail('acc_tuchon')">Xem chi tiết</button>
-            </div>
-          </div>
-
-          <div class="menu-card">
-            <img id="img_acc_v4" class="menu-card-img" src="https://placehold.co/600x375/dbeafe/1d4ed8?text=Acc+toc+v4+full+gear100%25+%3A+90k" alt="Acc có tộc v4 full gear100% : 90k" />
-            <div class="menu-card-body">
-              <div class="menu-card-title">Acc có tộc v4 full gear100% : 90k</div>
-              <div class="menu-card-price">Giá gói: 90.000đ</div>
-              <button type="button" class="primary-submit-btn" style="padding:9px 10px; font-size:12.5px;" onclick="openMenuDetail('acc_v4')">Xem chi tiết</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="menuDetailPanel" class="detail-box hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <button type="button" class="btn-mini" onclick="closeMenuDetail()">← Quay lại</button>
-            <span id="detailPriceLabel" style="font-weight:900; color:#1d4ed8; font-size:14px;"></span>
-          </div>
-          <img id="detailHeroImg" class="detail-hero-img" src="" alt="Ảnh gói" />
-          <h3 id="detailTitleText" style="font-size:16px; margin-bottom:4px;"></h3>
-          <p id="detailDescText" style="font-size:13px; color:#475569; margin-bottom:12px;"></p>
-
-          <div id="adminImgEditor" class="hidden" style="background:#eff6ff; border:1px dashed #3b82f6; border-radius:12px; padding:10px; margin-bottom:12px;">
-            <label for="adminImgUrlInput">Admin đổi ảnh phần này (dán link URL ảnh):</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <input id="adminImgUrlInput" class="form-control" type="url" placeholder="https://..." style="flex:1; min-width:180px;" />
-              <button type="button" class="btn-mini" style="background:#16a34a; color:#fff; border-color:#16a34a;" onclick="saveMenuImage()">Lưu ảnh</button>
-            </div>
-            <div id="adminImgMsg" class="feedback-msg"></div>
-          </div>
-
-          <button type="button" class="primary-submit-btn" onclick="buyMenuPackage()">MUA GÓI NÀY</button>
-          <div id="menuBuyMsg" class="feedback-msg"></div>
-        </div>
-      </div>
     </section>
 
+    <!-- TAB 2: NẠP TIỀN -->
     <section id="view-topup" class="hidden">
       <div class="card">
         <div class="section-pill-head">NẠP THẺ CÀO TỰ ĐỘNG</div>
@@ -512,6 +324,7 @@
       </div>
     </section>
 
+    <!-- TAB 3: ĐƠN HÀNG -->
     <section id="view-orders" class="hidden">
       <div class="card">
         <div class="section-pill-head">LỊCH SỬ ĐƠN HÀNG</div>
@@ -525,6 +338,7 @@
       </div>
     </section>
 
+    <!-- TAB 4: TÀI KHOẢN -->
     <section id="view-account" class="hidden">
       <div id="authBox" class="card">
         <div class="mode-switch">
@@ -563,97 +377,15 @@
 
       <div id="userInfoBox" class="card hidden">
         <div class="section-pill-head">THÔNG TIN TÀI KHOẢN</div>
-
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-          <strong>Tài khoản:</strong> <span id="lblAccEmail">-</span>
-          <span id="lblRoleBadge" class="role-pill">Thành viên</span>
-        </div>
-
+        <p style="margin-bottom:6px;"><strong>Tài khoản:</strong> <span id="lblAccEmail">-</span></p>
         <p style="margin-bottom:6px; font-size:13px; color:var(--muted);">
           UID: <code id="lblAccUid">---</code> • Tổng nạp: <span id="lblAccDeposit">0đ</span>
         </p>
-
         <p style="margin-bottom:14px; font-size:15px;">
           <strong>Số dư hiện tại:</strong> <span id="lblAccBalance" style="color:#1d4ed8; font-weight:900;">0đ</span>
         </p>
-
-        <button type="button" id="btnOpenAdmin" class="danger-submit-btn hidden" onclick="toggleAdminPanel()">
-          ⚙ BẢNG ĐIỀU KHIỂN ADMIN
-        </button>
-
         <button type="button" class="primary-submit-btn" onclick="switchMainTab('topup')">NẠP THÊM TIỀN</button>
-
-        <div class="subtabs-3">
-          <button type="button" class="subtab-item active" id="stBtn-sec" onclick="switchAccountSub('sec')">Bảo mật &amp; Roblox</button>
-          <button type="button" class="subtab-item" id="stBtn-tx" onclick="switchAccountSub('tx')">Lịch sử số dư</button>
-          <button type="button" class="subtab-item" id="stBtn-ord" onclick="switchAccountSub('ord')">Đơn của tôi</button>
-        </div>
-
-        <div id="subPanel-sec">
-          <div class="form-row">
-            <label for="inpDefaultRbx">Tên nhân vật Roblox mặc định</label>
-            <input id="inpDefaultRbx" class="form-control" type="text" placeholder="Lưu sẵn tên Roblox để đặt đơn nhanh..." />
-          </div>
-          <button type="button" class="secondary-btn" style="margin-top:0; margin-bottom:12px;" onclick="saveDefaultRbx()">Lưu tên Roblox</button>
-
-          <div class="form-row">
-            <label for="inpNewPass">Đổi mật khẩu trực tiếp</label>
-            <input id="inpNewPass" class="form-control" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)..." style="margin-bottom:8px;" />
-            <input id="inpNewPass2" class="form-control" type="password" placeholder="Nhập lại mật khẩu mới..." />
-          </div>
-          <button type="button" class="secondary-btn" style="margin-top:0;" onclick="updateAccPassword()">Cập nhật mật khẩu</button>
-        </div>
-
-        <div id="subPanel-tx" class="hidden">
-          <table>
-            <thead><tr><th>Số tiền</th><th>Loại</th><th>Ghi chú</th></tr></thead>
-            <tbody id="subTxBody"></tbody>
-          </table>
-        </div>
-
-        <div id="subPanel-ord" class="hidden">
-          <table>
-            <thead><tr><th>Đơn hàng</th><th>Trạng thái</th></tr></thead>
-            <tbody id="subOrdBody"></tbody>
-          </table>
-        </div>
-
-        <div id="accInfoMsg" class="feedback-msg"></div>
         <button type="button" class="secondary-btn" onclick="logoutAcc()">Đăng xuất</button>
-      </div>
-
-      <div id="adminPanelCard" class="card hidden">
-        <div class="section-pill-head">BẢNG ĐIỀU KHIỂN ADMIN</div>
-
-        <div class="form-row">
-          <label for="admEmail">Email người dùng</label>
-          <input id="admEmail" class="form-control" type="email" placeholder="Nhập gmail người dùng..." />
-        </div>
-
-        <div class="form-row">
-          <label for="admAmount">Số tiền cộng / trừ (VNĐ)</label>
-          <input id="admAmount" class="form-control" type="number" placeholder="50000" />
-        </div>
-
-        <button type="button" class="green-submit-btn" style="margin-bottom:10px;" onclick="admAdjustBalance()">CẬP NHẬT SỐ DƯ</button>
-        <button type="button" class="secondary-btn" style="margin-top:0;" onclick="admLoadData()">Tải lại danh sách &amp; đơn hàng</button>
-        <div id="admStatusMsg" class="feedback-msg"></div>
-
-        <h4 style="margin-top:14px; font-size:13.5px;">Danh sách tài khoản</h4>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Email</th><th>Role</th><th>Số dư</th></tr></thead>
-            <tbody id="admUsersTbody"></tbody>
-          </table>
-        </div>
-
-        <h4 style="margin-top:14px; font-size:13.5px;">Đơn hàng gần đây</h4>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>ID</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead>
-            <tbody id="admOrdersTbody"></tbody>
-          </table>
-        </div>
       </div>
     </section>
   </main>
@@ -682,89 +414,60 @@
   <script>
     const SUPABASE_URL = "https://dhtkegrozaefawsfvfsl.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const MESSENGER_URL = "https://m.me/your-fanpage-username";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let sessionState = null;
     let profileState = null;
     let currentAuthMode = "register";
-    let activeMenuKey = null;
-
-    document.getElementById("messContactLink").href = MESSENGER_URL;
 
     const PACKAGES_BY_SERVICE = {
       "Cày Level": [
-        { text: "1 - 700 : 10.000đ", price: 10000 },
-        { text: "700 - 1500 : 15.000đ", price: 15000 },
-        { text: "1500 - 2800 : 20.000đ", price: 20000 },
-        { text: "1 - 2800 : 45.000đ", price: 45000 },
-        { text: "Làm 39 nhiệm vụ ẩn : 35.000đ", price: 35000 },
-        { text: "1 - 3000 Max : 75.000đ", price: 75000 }
+        { text: "1 - 700 — 10.000đ", price: 10000 },
+        { text: "700 - 1500 — 15.000đ", price: 15000 },
+        { text: "1500 - 2800 — 20.000đ", price: 20000 },
+        { text: "1 - 2800 — 45.000đ", price: 45000 },
+        { text: "Làm 39 nhiệm vụ ẩn — 35.000đ", price: 35000 },
+        { text: "1 - 3000 Max — 75.000đ", price: 75000 }
       ],
       "Cày Mastery Võ, Kiếm": [
-        { text: "Mastery 0 - 300 : 15.000đ", price: 15000 },
-        { text: "Mastery 0 - 600 : 30.000đ", price: 30000 }
+        { text: "Mastery 0 - 300 — 15.000đ", price: 15000 },
+        { text: "Mastery 0 - 600 — 30.000đ", price: 30000 }
       ],
       "Cày Mastery Trái, Súng": [
-        { text: "Mastery 0 - 300 : 15.000đ", price: 15000 },
-        { text: "Mastery 0 - 600 : 30.000đ", price: 30000 }
+        { text: "Mastery 0 - 300 — 15.000đ", price: 15000 },
+        { text: "Mastery 0 - 600 — 30.000đ", price: 30000 }
       ],
       "Lấy Melee": [
-        { text: "Godhuman : 40.000đ", price: 40000 },
-        { text: "Sanguine Art : 45.000đ", price: 45000 }
+        { text: "Godhuman — 40.000đ", price: 40000 },
+        { text: "Sanguine Art — 45.000đ", price: 45000 }
       ],
       "Race V4": [
-        { text: "Mở tộc V4 + 1 Gear : 35.000đ", price: 35000 },
-        { text: "Tộc V4 Full Gear 100% : 90.000đ", price: 90000 }
+        { text: "Mở tộc V4 + 1 Gear — 35.000đ", price: 35000 },
+        { text: "Tộc V4 Full Gear — 90.000đ", price: 90000 }
       ],
       "Lấy Vật Phẩm": [
-        { text: "Cursed Dual Katana : 35.000đ", price: 35000 },
-        { text: "Soul Guitar : 35.000đ", price: 35000 }
+        { text: "Cursed Dual Katana — 35.000đ", price: 35000 },
+        { text: "Soul Guitar — 35.000đ", price: 35000 }
       ],
       "Lấy Item": [
-        { text: "Gói Item : 25.000đ", price: 25000 }
+        { text: "Gói Item — 25.000đ", price: 25000 }
       ],
       "Beli - Frags - Bone": [
-        { text: "10.000 Fragments : 15.000đ", price: 15000 },
-        { text: "1.000 Bones : 15.000đ", price: 15000 }
+        { text: "10.000 Fragments — 15.000đ", price: 15000 },
+        { text: "1.000 Bones — 15.000đ", price: 15000 }
       ],
       "Sea Event": [
-        { text: "Săn Hải Tặc / Sea Event : 25.000đ", price: 25000 }
+        { text: "Săn Hải Tặc / Sea Event — 25.000đ", price: 25000 }
       ],
       "Draco": [
-        { text: "Gói Draco : 35.000đ", price: 35000 }
+        { text: "Gói Draco — 35.000đ", price: 35000 }
       ],
       "Haki V2": [
-        { text: "Mở Haki Quan Sát V2 : 30.000đ", price: 30000 }
+        { text: "Mở Haki Quan Sát V2 — 30.000đ", price: 30000 }
       ]
     };
 
-    const MENU_CATEGORIES = {
-      acc_bf: {
-        title: "Mua acc blox fruit : 45k",
-        price: 45000,
-        priceText: "45.000đ",
-        desc: "Tài khoản Blox Fruits giao dịch nhanh, thông tin rõ ràng.",
-        defaultImg: "https://placehold.co/800x450/dbeafe/1d4ed8?text=Mua+acc+blox+fruit+%3A+45k"
-      },
-      acc_tuchon: {
-        title: "Mua acc tự chọn : 20k",
-        price: 20000,
-        priceText: "20.000đ",
-        desc: "Tài khoản tự chọn giá rẻ, phù hợp cày phụ hoặc trải nghiệm.",
-        defaultImg: "https://placehold.co/800x450/dbeafe/1d4ed8?text=Mua+acc+tu+chon+%3A+20k"
-      },
-      acc_v4: {
-        title: "Acc có tộc v4 full gear100% : 90k",
-        price: 90000,
-        priceText: "90.000đ",
-        desc: "Tài khoản sở hữu tộc V4 full gear 100%, sẵn sàng sử dụng.",
-        defaultImg: "https://placehold.co/800x450/dbeafe/1d4ed8?text=Acc+toc+v4+full+gear100%25+%3A+90k"
-      }
-    };
-
     const formatMoney = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
-    const isAdmin = (r) => String(r || "").trim().toLowerCase() === "admin";
 
     function toggleEye(inputId, btn) {
       const el = document.getElementById(inputId);
@@ -772,17 +475,6 @@
       const toText = el.type === "password";
       el.type = toText ? "text" : "password";
       if (btn) btn.style.color = toText ? "#2563eb" : "#475569";
-    }
-
-    const HIDE_1H_KEY = "tr_shop_notice_until";
-    function closeShopNotice(oneHour) {
-      if (oneHour) localStorage.setItem(HIDE_1H_KEY, String(Date.now() + 60 * 60 * 1000));
-      document.getElementById("shopNoticeModal").classList.add("hidden");
-    }
-    function initShopNotice() {
-      const until = Number(localStorage.getItem(HIDE_1H_KEY) || 0);
-      if (Date.now() < until) document.getElementById("shopNoticeModal").classList.add("hidden");
-      else document.getElementById("shopNoticeModal").classList.remove("hidden");
     }
 
     function switchMainTab(tab) {
@@ -806,178 +498,6 @@
       const opt = document.getElementById("selPackage").selectedOptions[0];
       const price = Number(opt?.dataset?.price || 0);
       document.getElementById("txtSelectedPrice").textContent = formatMoney(price);
-    }
-
-    function getMenuPhoto(key) {
-      return localStorage.getItem("tr_menu_img_" + key) || MENU_CATEGORIES[key].defaultImg;
-    }
-
-    async function loadMenuPhotos() {
-      try {
-        const { data } = await sb.from("category_images").select("category_key, image_url");
-        (data || []).forEach((row) => {
-          if (MENU_CATEGORIES[row.category_key] && row.image_url) {
-            localStorage.setItem("tr_menu_img_" + row.category_key, row.image_url);
-          }
-        });
-      } catch (_) {}
-
-      Object.keys(MENU_CATEGORIES).forEach((k) => {
-        const url = getMenuPhoto(k);
-        const cardImg = document.getElementById("img_" + k);
-        if (cardImg) cardImg.src = url;
-        if (activeMenuKey === k) {
-          document.getElementById("detailHeroImg").src = url;
-          document.getElementById("adminImgUrlInput").value = url;
-        }
-      });
-    }
-
-    function openMenuDetail(key) {
-      const item = MENU_CATEGORIES[key];
-      if (!item) return;
-      activeMenuKey = key;
-      const url = getMenuPhoto(key);
-      document.getElementById("detailTitleText").textContent = item.title;
-      document.getElementById("detailPriceLabel").textContent = "Giá gói: " + item.priceText;
-      document.getElementById("detailDescText").textContent = item.desc;
-      document.getElementById("detailHeroImg").src = url;
-      document.getElementById("adminImgUrlInput").value = url;
-      document.getElementById("menuBuyMsg").textContent = "";
-      document.getElementById("adminImgMsg").textContent = "";
-      document.getElementById("adminImgEditor").classList.toggle("hidden", !isAdmin(profileState?.role));
-      document.getElementById("menuDetailPanel").classList.remove("hidden");
-    }
-
-    function closeMenuDetail() {
-      activeMenuKey = null;
-      document.getElementById("menuDetailPanel").classList.add("hidden");
-    }
-
-    async function saveMenuImage() {
-      if (!activeMenuKey || !isAdmin(profileState?.role)) return;
-      const url = document.getElementById("adminImgUrlInput").value.trim();
-      const msg = document.getElementById("adminImgMsg");
-      if (!url) {
-        msg.textContent = "Vui lòng nhập link ảnh hợp lệ.";
-        return;
-      }
-      localStorage.setItem("tr_menu_img_" + activeMenuKey, url);
-      document.getElementById("img_" + activeMenuKey).src = url;
-      document.getElementById("detailHeroImg").src = url;
-
-      try {
-        const { error } = await sb.from("category_images").upsert({
-          category_key: activeMenuKey, image_url: url, updated_at: new Date().toISOString()
-        }, { onConflict: "category_key" });
-        msg.textContent = error ? "Đã đổi ảnh trên máy (" + error.message + ")" : "Đã lưu ảnh mới thành công!";
-      } catch (_) {
-        msg.textContent = "Đã lưu ảnh mới thành công!";
-      }
-    }
-
-    async function createBalanceOrder(label, price, noteText) {
-      if (!sessionState?.user) return "Vui lòng đăng nhập ở tab Tài khoản trước khi đặt đơn.";
-      const bal = Number(profileState?.balance || 0);
-      if (bal < price) return `Số dư (${formatMoney(bal)}) chưa đủ cho gói ${label}.`;
-
-      const nextBal = bal - price;
-      const { error } = await sb.from("profiles").update({ balance: nextBal }).eq("id", sessionState.user.id);
-      if (error) return "Lỗi trừ số dư: " + error.message;
-
-      await sb.from("orders").insert({
-        user_id: sessionState.user.id,
-        status: "pending",
-        note: noteText || label
-      });
-      await sb.from("transactions").insert({
-        user_id: sessionState.user.id,
-        amount: -price,
-        type: "order",
-        note: label
-      });
-
-      await syncAccountTab();
-      return `Đặt đơn thành công! Số dư còn lại: ${formatMoney(nextBal)}.`;
-    }
-
-    async function submitOrder() {
-      const svc = document.getElementById("selService").value;
-      const opt = document.getElementById("selPackage").selectedOptions[0];
-      const pkgText = opt.value;
-      const price = Number(opt.dataset.price || 0);
-      const rbxAcc = document.getElementById("inpRbxAccount").value.trim();
-      const rbxPw = document.getElementById("inpRbxPassword").value;
-      const note = document.getElementById("inpNote").value.trim();
-      const msg = document.getElementById("orderStatusMsg");
-
-      if (!rbxAcc || !rbxPw) {
-        msg.textContent = "Vui lòng nhập đầy đủ Tài khoản / Tên nhân vật Roblox và Mật khẩu Roblox.";
-        return;
-      }
-
-      msg.textContent = "Đang tạo đơn hàng...";
-      msg.textContent = await createBalanceOrder(pkgText, price, `${svc} — ${pkgText} | Acc: ${rbxAcc} | ${note || "Không ghi chú"}`);
-    }
-
-    async function buyMenuPackage() {
-      if (!activeMenuKey) return;
-      const item = MENU_CATEGORIES[activeMenuKey];
-      const msg = document.getElementById("menuBuyMsg");
-      msg.textContent = "Đang xử lý...";
-      msg.textContent = await createBalanceOrder(item.title, item.price, item.title);
-    }
-
-    async function submitCard() {
-      const telco = document.getElementById("selTelco").value;
-      const denom = Number(document.getElementById("selDenom").value);
-      const serial = document.getElementById("inpSerial").value.trim();
-      const pin = document.getElementById("inpPin").value.trim();
-      const msg = document.getElementById("topupStatusMsg");
-
-      if (!sessionState?.user) {
-        msg.textContent = "Vui lòng đăng nhập trước khi gửi thẻ nạp.";
-        return;
-      }
-      if (!serial || !pin) {
-        msg.textContent = "Vui lòng nhập chính xác Số Seri và Mã thẻ (PIN).";
-        return;
-      }
-
-      await sb.from("transactions").insert({
-        user_id: sessionState.user.id,
-        amount: 0,
-        type: "card_pending",
-        note: `Thẻ ${telco} ${formatMoney(denom)} | Seri: ${serial} | PIN: ${pin}`
-      });
-      msg.textContent = "Đã gửi thẻ nạp thành công! Vui lòng chờ hệ thống xử lý.";
-    }
-
-    async function loadOrdersTab() {
-      const emptyEl = document.getElementById("ordersEmptyMsg");
-      const boxEl = document.getElementById("ordersTableBox");
-      const tbody = document.getElementById("ordersTbody");
-
-      if (!sessionState?.user) {
-        emptyEl.textContent = "Bạn chưa có đơn hàng nào.";
-        emptyEl.classList.remove("hidden");
-        boxEl.classList.add("hidden");
-        return;
-      }
-
-      const { data } = await sb.from("orders").select("*").eq("user_id", sessionState.user.id).limit(20);
-      if (!data || !data.length) {
-        emptyEl.textContent = "Bạn chưa có đơn hàng nào.";
-        emptyEl.classList.remove("hidden");
-        boxEl.classList.add("hidden");
-        return;
-      }
-
-      emptyEl.classList.add("hidden");
-      boxEl.classList.remove("hidden");
-      tbody.innerHTML = data.map((row) => `
-        <tr><td>${row.note || JSON.stringify(row)}</td><td><strong>${row.status || "pending"}</strong></td></tr>
-      `).join("");
     }
 
     function setAuthMode(mode) {
@@ -1046,58 +566,105 @@
       await syncAccountTab();
     }
 
-    function switchAccountSub(sub) {
-      ["sec", "tx", "ord"].forEach((k) => {
-        document.getElementById("stBtn-" + k)?.classList.toggle("active", k === sub);
-        document.getElementById("subPanel-" + k)?.classList.toggle("hidden", k !== sub);
+    async function submitOrder() {
+      const svc = document.getElementById("selService").value;
+      const opt = document.getElementById("selPackage").selectedOptions[0];
+      const pkgText = opt.value;
+      const price = Number(opt.dataset.price || 0);
+      const rbxAcc = document.getElementById("inpRbxAccount").value.trim();
+      const rbxPw = document.getElementById("inpRbxPassword").value;
+      const note = document.getElementById("inpNote").value.trim();
+      const msg = document.getElementById("orderStatusMsg");
+
+      if (!sessionState?.user) {
+        msg.textContent = "Vui lòng đăng nhập ở tab Tài khoản trước khi đặt đơn.";
+        return;
+      }
+      if (!rbxAcc || !rbxPw) {
+        msg.textContent = "Vui lòng nhập đầy đủ Tài khoản / Tên nhân vật Roblox và Mật khẩu Roblox.";
+        return;
+      }
+
+      const bal = Number(profileState?.balance || 0);
+      if (bal < price) {
+        msg.textContent = `Số dư (${formatMoney(bal)}) không đủ cho gói ${pkgText}.`;
+        return;
+      }
+
+      msg.textContent = "Đang tạo đơn hàng...";
+      const nextBal = bal - price;
+      const { error } = await sb.from("profiles").update({ balance: nextBal }).eq("id", sessionState.user.id);
+      if (error) {
+        msg.textContent = "Lỗi trừ số dư: " + error.message;
+        return;
+      }
+
+      await sb.from("orders").insert({
+        user_id: sessionState.user.id,
+        status: "pending",
+        note: `${svc} — ${pkgText} | Acc: ${rbxAcc} | ${note || "Không ghi chú"}`
       });
-      if (sub === "tx") loadAccountTransactions();
-      if (sub === "ord") loadAccountOrders();
+      await sb.from("transactions").insert({
+        user_id: sessionState.user.id,
+        amount: -price,
+        type: "order",
+        note: `${svc} — ${pkgText}`
+      });
+
+      await syncAccountTab();
+      msg.textContent = `Đặt đơn thành công! Số dư còn lại: ${formatMoney(nextBal)}.`;
     }
 
-    function saveDefaultRbx() {
-      const nick = document.getElementById("inpDefaultRbx").value.trim();
-      localStorage.setItem("tr_default_rbx_nick", nick);
-      if (nick && !document.getElementById("inpRbxAccount").value) {
-        document.getElementById("inpRbxAccount").value = nick;
-      }
-      document.getElementById("accInfoMsg").textContent = "Đã lưu tên nhân vật Roblox mặc định.";
-    }
+    async function submitCard() {
+      const telco = document.getElementById("selTelco").value;
+      const denom = Number(document.getElementById("selDenom").value);
+      const serial = document.getElementById("inpSerial").value.trim();
+      const pin = document.getElementById("inpPin").value.trim();
+      const msg = document.getElementById("topupStatusMsg");
 
-    async function updateAccPassword() {
-      const p1 = document.getElementById("inpNewPass").value;
-      const p2 = document.getElementById("inpNewPass2").value;
-      const msg = document.getElementById("accInfoMsg");
-      if (p1.length < 6) {
-        msg.textContent = "Mật khẩu mới cần ít nhất 6 ký tự.";
+      if (!sessionState?.user) {
+        msg.textContent = "Vui lòng đăng nhập trước khi gửi thẻ nạp.";
         return;
       }
-      if (p1 !== p2) {
-        msg.textContent = "Mật khẩu nhập lại không khớp.";
+      if (!serial || !pin) {
+        msg.textContent = "Vui lòng nhập chính xác Số Seri và Mã thẻ (PIN).";
         return;
       }
-      const { error } = await sb.auth.updateUser({ password: p1 });
-      msg.textContent = error ? "Lỗi đổi mật khẩu: " + error.message : "Đã cập nhật mật khẩu thành công!";
-      if (!error) {
-        document.getElementById("inpNewPass").value = "";
-        document.getElementById("inpNewPass2").value = "";
+
+      await sb.from("transactions").insert({
+        user_id: sessionState.user.id,
+        amount: 0,
+        type: "card_pending",
+        note: `Thẻ ${telco} ${formatMoney(denom)} | Seri: ${serial} | PIN: ${pin}`
+      });
+      msg.textContent = "Đã gửi thẻ nạp thành công! Vui lòng chờ hệ thống xử lý.";
+    }
+
+    async function loadOrdersTab() {
+      const emptyEl = document.getElementById("ordersEmptyMsg");
+      const boxEl = document.getElementById("ordersTableBox");
+      const tbody = document.getElementById("ordersTbody");
+
+      if (!sessionState?.user) {
+        emptyEl.textContent = "Bạn chưa có đơn hàng nào.";
+        emptyEl.classList.remove("hidden");
+        boxEl.classList.add("hidden");
+        return;
       }
-    }
 
-    async function loadAccountTransactions() {
-      if (!sessionState?.user) return;
-      const { data } = await sb.from("transactions").select("*").eq("user_id", sessionState.user.id).limit(20);
-      document.getElementById("subTxBody").innerHTML = (data || []).map((t) => `
-        <tr><td>${formatMoney(t.amount)}</td><td>${t.type || "-"}</td><td>${t.note || "-"}</td></tr>
-      `).join("") || `<tr><td colspan="3">Chưa có giao dịch</td></tr>`;
-    }
-
-    async function loadAccountOrders() {
-      if (!sessionState?.user) return;
       const { data } = await sb.from("orders").select("*").eq("user_id", sessionState.user.id).limit(20);
-      document.getElementById("subOrdBody").innerHTML = (data || []).map((o) => `
-        <tr><td>${o.note || JSON.stringify(o)}</td><td>${o.status || "pending"}</td></tr>
-      `).join("") || `<tr><td colspan="2">Chưa có đơn hàng</td></tr>`;
+      if (!data || !data.length) {
+        emptyEl.textContent = "Bạn chưa có đơn hàng nào.";
+        emptyEl.classList.remove("hidden");
+        boxEl.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      boxEl.classList.remove("hidden");
+      tbody.innerHTML = data.map((row) => `
+        <tr><td>${row.note || JSON.stringify(row)}</td><td><strong>${row.status || "pending"}</strong></td></tr>
+      `).join("");
     }
 
     async function syncAccountTab() {
@@ -1106,7 +673,6 @@
 
       const authBox = document.getElementById("authBox");
       const infoBox = document.getElementById("userInfoBox");
-      const adminCard = document.getElementById("adminPanelCard");
       const hdrBal = document.getElementById("hdrBalance");
       const hdrBtn = document.getElementById("hdrActionBtn");
 
@@ -1114,11 +680,9 @@
         profileState = null;
         authBox.classList.remove("hidden");
         infoBox.classList.add("hidden");
-        adminCard.classList.add("hidden");
         hdrBal.classList.add("hidden");
         hdrBtn.textContent = "Đăng nhập";
         hdrBtn.onclick = () => switchMainTab("account");
-        if (activeMenuKey) document.getElementById("adminImgEditor").classList.add("hidden");
         return;
       }
 
@@ -1131,80 +695,19 @@
       const { data: prof } = await sb.from("profiles").select("*").eq("id", sessionState.user.id).maybeSingle();
       profileState = prof || { id: sessionState.user.id, email: sessionState.user.email, role: "member", balance: 0 };
 
-      const adminFlag = isAdmin(profileState.role);
-      const badge = document.getElementById("lblRoleBadge");
-      badge.textContent = adminFlag ? "ADMIN" : "Thành viên";
-      badge.classList.toggle("admin", adminFlag);
-      document.getElementById("btnOpenAdmin").classList.toggle("hidden", !adminFlag);
-      if (!adminFlag) adminCard.classList.add("hidden");
-      if (activeMenuKey) document.getElementById("adminImgEditor").classList.toggle("hidden", !adminFlag);
-
       const uidShort = String(sessionState.user.id || "").replace(/-/g, "").slice(0, 7).toUpperCase();
       document.getElementById("lblAccEmail").textContent = profileState.email || sessionState.user.email || "-";
       document.getElementById("lblAccUid").textContent = uidShort || "---";
       document.getElementById("lblAccBalance").textContent = formatMoney(profileState.balance);
       hdrBal.textContent = formatMoney(profileState.balance);
 
-      const savedNick = localStorage.getItem("tr_default_rbx_nick") || "";
-      if (savedNick) {
-        document.getElementById("inpDefaultRbx").value = savedNick;
-        if (!document.getElementById("inpRbxAccount").value) document.getElementById("inpRbxAccount").value = savedNick;
-      }
-
       const { data: txs } = await sb.from("transactions").select("amount").eq("user_id", sessionState.user.id);
       const totalDep = (txs || []).map((t) => Number(t.amount || 0)).filter((v) => v > 0).reduce((sum, v) => sum + v, 0);
       document.getElementById("lblAccDeposit").textContent = formatMoney(totalDep);
     }
 
-    function toggleAdminPanel() {
-      if (!isAdmin(profileState?.role)) return;
-      const card = document.getElementById("adminPanelCard");
-      card.classList.toggle("hidden");
-      if (!card.classList.contains("hidden")) admLoadData();
-    }
-
-    async function admLoadData() {
-      if (!isAdmin(profileState?.role)) return;
-      const { data: users } = await sb.from("profiles").select("id, email, role, balance").limit(50);
-      document.getElementById("admUsersTbody").innerHTML = (users || []).map((u) => `
-        <tr><td>${u.email || "-"}</td><td><strong>${u.role || "member"}</strong></td><td>${formatMoney(u.balance)}</td></tr>
-      `).join("") || `<tr><td colspan="3">Trống</td></tr>`;
-
-      const { data: orders } = await sb.from("orders").select("*").limit(20);
-      document.getElementById("admOrdersTbody").innerHTML = (orders || []).map((o) => `
-        <tr><td><code>${o.id || "-"}</code></td><td>${o.status || "-"}</td><td>${o.note || JSON.stringify(o)}</td></tr>
-      `).join("") || `<tr><td colspan="3">Trống</td></tr>`;
-    }
-
-    async function admAdjustBalance() {
-      if (!isAdmin(profileState?.role)) return;
-      const email = document.getElementById("admEmail").value.trim();
-      const delta = Number(document.getElementById("admAmount").value);
-      const msg = document.getElementById("admStatusMsg");
-
-      const { data: target } = await sb.from("profiles").select("id, email, balance").eq("email", email).maybeSingle();
-      if (!target || Number.isNaN(delta) || delta === 0) {
-        msg.textContent = "Nhập gmail và số tiền hợp lệ.";
-        return;
-      }
-      const nextBal = Number(target.balance || 0) + delta;
-      const { error } = await sb.from("profiles").update({ balance: nextBal }).eq("id", target.id);
-      if (error) {
-        msg.textContent = "Lỗi: " + error.message;
-        return;
-      }
-      await sb.from("transactions").insert({
-        user_id: target.id, amount: delta, type: delta > 0 ? "admin_add" : "admin_sub", note: "Admin điều chỉnh số dư"
-      });
-      msg.textContent = `Đã cập nhật ${email}: ${formatMoney(nextBal)}`;
-      await syncAccountTab();
-      await admLoadData();
-    }
-
     sb.auth.onAuthStateChange(() => syncAccountTab());
-    initShopNotice();
     onServiceChange();
-    loadMenuPhotos();
     syncAccountTab();
   </script>
 </body>
