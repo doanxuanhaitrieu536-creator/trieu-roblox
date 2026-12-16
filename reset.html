@@ -3,93 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đặt Lại Mật Khẩu</title>
+  <title>Đặt Lại Mật Khẩu — TRIỀU ROBLOX</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #071b38, #0d47a1, #0288d1);
-      color: #fff;
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #003380 0%, #0066ff 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px; color: #fff;
     }
     .box {
-      width: 100%;
-      max-width: 400px;
-      background: rgba(8, 25, 54, 0.94);
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      border-radius: 14px;
-      padding: 24px;
+      background: #0f172a; border: 1px solid #1e3a8a; border-radius: 18px;
+      padding: 28px 22px; width: 100%; max-width: 380px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     }
-    h2 { font-size: 20px; color: #7dd3fc; margin-bottom: 14px; }
+    h2 { margin: 0 0 18px; color: #38bdf8; font-size: 22px; }
     input {
-      width: 100%;
-      padding: 11px 12px;
-      margin-bottom: 12px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-size: 14px;
+      width: 100%; box-sizing: border-box; padding: 13px 14px; margin-bottom: 12px;
+      border-radius: 10px; border: 1px solid #334155; background: #1e293b;
+      color: #fff; font-size: 15px; outline: none;
     }
     button {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      background: #0284c7;
-      color: #fff;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      background: #0284c7; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
     }
-    #msg { margin-top: 12px; font-size: 13px; line-height: 1.4; }
-    a { display: inline-block; margin-top: 14px; color: #7dd3fc; font-size: 13px; text-decoration: none; }
+    #msg { margin-top: 14px; font-size: 14px; line-height: 1.4; }
+    a { display: inline-block; margin-top: 16px; color: #7dd3fc; text-decoration: none; font-size: 14px; }
   </style>
 </head>
 <body>
   <div class="box">
     <h2>Đặt Lại Mật Khẩu</h2>
-    <form id="f">
-      <input id="p1" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)" required minlength="6" />
-      <input id="p2" type="password" placeholder="Nhập lại mật khẩu mới" required minlength="6" />
-      <button type="submit">Cập Nhật Mật Khẩu</button>
-    </form>
-    <div id="msg"></div>
-    <a href="./">← Về trang chủ</a>
+    <input type="password" id="p1" placeholder="Nhập mật khẩu mới (từ 6 ký tự)" />
+    <input type="password" id="p2" placeholder="Nhập lại mật khẩu mới" />
+    <button id="btnSave" onclick="saveNewPass()">Cập Nhật Mật Khẩu</button>
+    <div id="msg">Đang xác thực liên kết khôi phục...</div>
+    <a href="https://doanxuanhaitrieu536-creator.github.io/trieu-roblox/">← Về trang chủ</a>
   </div>
 
   <script>
-    // Điền đúng SUPABASE_URL và SUPABASE_ANON_KEY của dự án bạn
-    const SUPABASE_URL = "https://dhtkeg rpzaefawsfvfsi.supabase.co".replace(/\s+/g, "");
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-
+    const SUPABASE_URL = "https://dhtkegrpzaefawsfvfsl.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Yoh2VFg6YFq6pXaLJ9c7hQ_7QnKzupu";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const msg = document.getElementById("msg");
 
-    (async () => {
-      const code = new URLSearchParams(location.search).get("code");
+    const msgEl = document.getElementById("msg");
+    let readySession = false;
+
+    async function initRecovery() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const tokenHash = params.get("token_hash");
+      const type = params.get("type");
+
       if (code) {
         const { error } = await sb.auth.exchangeCodeForSession(code);
-        if (error) msg.textContent = "Link không hợp lệ hoặc đã hết hạn: " + error.message;
+        if (error) {
+          msgEl.style.color = "#f87171";
+          msgEl.textContent = "Liên kết không hợp lệ hoặc mở khác trình duyệt: " + error.message;
+          return;
+        }
+      } else if (tokenHash && type === "recovery") {
+        const { error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+        if (error) {
+          msgEl.style.color = "#f87171";
+          msgEl.textContent = "Lỗi xác thực mã khôi phục: " + error.message;
+          return;
+        }
       }
-    })();
 
-    document.getElementById("f").addEventListener("submit", async (e) => {
-      e.preventDefault();
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        readySession = true;
+        msgEl.style.color = "#4ade80";
+        msgEl.textContent = "Đã xác thực tài khoản! Hãy nhập mật khẩu mới bên trên.";
+      } else {
+        msgEl.style.color = "#fbbf24";
+        msgEl.textContent = "Chưa nhận được phiên đăng nhập. Hãy bấm biểu tượng chia sẻ góc trên và chọn 'Mở trong Safari/Chrome' hoặc gửi lại email quên mật khẩu.";
+      }
+    }
+
+    sb.auth.onAuthStateChange((event, session) => {
+      if ((event === "PASSWORD_RECOVERY" || event === "SIGNED_IN") && session) {
+        readySession = true;
+        msgEl.style.color = "#4ade80";
+        msgEl.textContent = "Đã xác thực tài khoản! Hãy nhập mật khẩu mới bên trên.";
+      }
+    });
+
+    async function saveNewPass() {
       const p1 = document.getElementById("p1").value;
       const p2 = document.getElementById("p2").value;
-      if (p1 !== p2) {
-        msg.textContent = "Mật khẩu nhập lại không khớp.";
+      if (p1.length < 6) {
+        msgEl.style.color = "#f87171";
+        msgEl.textContent = "Mật khẩu phải từ 6 ký tự trở lên.";
         return;
       }
+      if (p1 !== p2) {
+        msgEl.style.color = "#f87171";
+        msgEl.textContent = "Mật khẩu nhập lại không khớp.";
+        return;
+      }
+
+      msgEl.style.color = "#38bdf8";
+      msgEl.textContent = "Đang cập nhật mật khẩu...";
+
       const { error } = await sb.auth.updateUser({ password: p1 });
-      msg.textContent = error ? "Lỗi: " + error.message : "Đổi mật khẩu thành công!";
-      if (!error) e.target.reset();
-    });
+      if (error) {
+        msgEl.style.color = "#f87171";
+        msgEl.textContent = "Lỗi: " + error.message;
+      } else {
+        msgEl.style.color = "#4ade80";
+        msgEl.textContent = "Đổi mật khẩu thành công! Bạn có thể quay về trang chủ để đăng nhập.";
+      }
+    }
+
+    initRecovery();
   </script>
 </body>
 </html>
