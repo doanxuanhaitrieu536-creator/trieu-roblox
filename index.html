@@ -33,7 +33,6 @@
 
     .container { max-width: 960px; margin: 0 auto; }
 
-    /* Thanh đầu trang */
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       background: rgba(18, 38, 71, 0.94);
@@ -55,7 +54,6 @@
       border-radius: 999px;
     }
 
-    /* Card & Banner xanh đặc trưng */
     .card {
       background: rgba(18, 38, 71, 0.94);
       border: 1px solid var(--border);
@@ -103,130 +101,70 @@
       background: #ffffff; color: #0f172a; font-size: 14px;
     }
 
-    /* Ô mật khẩu kèm nút con mắt */
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .password-wrap input {
-      padding-right: 42px;
-    }
+    .password-wrap { position: relative; display: flex; align-items: center; }
+    .password-wrap input { padding-right: 42px; }
     .toggle-pw-btn {
-      position: absolute;
-      right: 10px;
-      background: transparent;
-      border: none;
-      color: #334155;
-      cursor: pointer;
-      font-size: 16px;
-      line-height: 1;
-      padding: 4px;
+      position: absolute; right: 10px; background: transparent; border: none;
+      color: #334155; cursor: pointer; font-size: 16px; line-height: 1; padding: 4px;
     }
 
-    /* Sub-tabs trong tài khoản */
     .pf-subtabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px;
     }
     .pf-subtab {
-      background: var(--card-inner);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      border-radius: 10px;
-      padding: 9px 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--card-inner); border: 1px solid var(--border); color: #cbd5e1;
+      border-radius: 10px; padding: 9px 8px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .pf-subtab.active {
-      background: var(--banner-grad);
-      color: #ffffff;
-      border-color: transparent;
-    }
+    .pf-subtab.active { background: var(--banner-grad); color: #ffffff; border-color: transparent; }
 
-    /* 3 phần menu mới trên nền xanh */
     .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
     }
     .menu-box {
-      background: var(--card-inner);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--card-inner); border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .menu-img {
-      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
-      background: #071936;
-    }
+    .menu-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #071936; }
     .menu-body { padding: 12px; }
     .menu-title { font-size: 15px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
     .menu-price { font-size: 13px; font-weight: 700; color: #38bdf8; margin-bottom: 10px; }
 
     .detail-panel {
-      background: var(--card-inner);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 14px;
+      background: var(--card-inner); border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 14px; padding: 14px; margin-top: 14px;
     }
-    .detail-img {
-      width: 100%; max-height: 270px; object-fit: cover;
-      border-radius: 10px; margin-bottom: 10px; background: #071936;
-    }
+    .detail-img { width: 100%; max-height: 270px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; background: #071936; }
 
-    /* Popup thông báo khi vào shop + đóng trong 1h */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 999;
-      background: rgba(2, 6, 23, 0.75);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 999; background: rgba(2, 6, 23, 0.75);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
-      width: 100%; max-width: 420px;
-      background: #122647;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      overflow: hidden;
+      width: 100%; max-width: 420px; background: #122647;
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 16px; overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .modal-head {
-      background: var(--banner-grad);
-      color: #fff; padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between;
-      font-weight: 800; font-size: 15px;
+      background: var(--banner-grad); color: #fff; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 15px;
     }
     .modal-close {
-      width: 30px; height: 30px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(15, 23, 42, 0.35); color: #fff;
-      font-size: 16px; font-weight: 800; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(15, 23, 42, 0.35); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
     }
     .modal-body { padding: 16px; }
     .modal-note {
-      background: #0b1930; border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; font-size: 13px;
-      color: #e2e8f0; margin: 12px 0;
+      background: #0b1930; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 13px; color: #e2e8f0; margin: 12px 0;
     }
     .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 
-    /* Nút liên hệ Messenger dưới góc */
     .messenger-btn {
       position: fixed; right: 16px; bottom: 16px; z-index: 950;
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--banner-grad);
-      color: #ffffff; text-decoration: none;
-      font-weight: 800; font-size: 13px;
-      padding: 11px 15px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.4);
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.45);
+      background: var(--banner-grad); color: #ffffff; text-decoration: none;
+      font-weight: 800; font-size: 13px; padding: 11px 15px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 10px 24px rgba(2, 132, 199, 0.45);
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
@@ -236,7 +174,6 @@
   </style>
 </head>
 <body>
-  <!-- Popup thông báo khi vào shop -->
   <div id="welcomeModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-head">
@@ -259,13 +196,11 @@
     </div>
   </div>
 
-  <!-- Nút liên hệ hỗ trợ Messenger dưới góc -->
   <a id="messengerLink" class="messenger-btn" href="https://m.me/your-fanpage-username" target="_blank" rel="noopener noreferrer">
     <span>💬 Liên hệ hỗ trợ (Mess)</span>
   </a>
 
   <div class="container">
-    <!-- Thanh đầu trang -->
     <div class="topbar">
       <div class="brand">TR • TRIỀU ROBLOX</div>
       <div class="topbar-right">
@@ -275,7 +210,6 @@
       </div>
     </div>
 
-    <!-- Khung đăng nhập / đăng ký -->
     <div id="authSection" class="card">
       <div class="selector-banner">ĐĂNG NHẬP TÀI KHOẢN</div>
       <div class="grid-2">
@@ -287,13 +221,7 @@
           <label for="authPassword">Mật khẩu</label>
           <div class="password-wrap">
             <input id="authPassword" type="password" placeholder="••••••••••••" />
-            <button
-              type="button"
-              id="togglePasswordBtn"
-              class="toggle-pw-btn"
-              aria-label="Hiện hoặc ẩn mật khẩu"
-              onclick="togglePasswordVisibility()"
-            >👁️</button>
+            <button type="button" id="togglePasswordBtn" class="toggle-pw-btn" aria-label="Hiện hoặc ẩn mật khẩu" onclick="togglePasswordVisibility()">👁️</button>
           </div>
         </div>
       </div>
@@ -304,33 +232,25 @@
       <div id="authMsg" class="msg"></div>
     </div>
 
-    <!-- Khung thông tin tài khoản -->
     <div id="profileSection" class="card hidden">
       <div class="selector-banner">THÔNG TIN TÀI KHOẢN</div>
-
       <div class="pf-meta-row">
         <span><strong>Tài khoản:</strong> <span id="profEmail">-</span></span>
         <span id="profRoleBadge" class="tr-badge hidden">ADMIN</span>
       </div>
-
       <div class="pf-meta-row" style="font-size:13px; color:var(--muted);">
         <span><strong>UID:</strong> <code id="profUid">---</code></span>
         <span>•</span>
         <span><strong>Tổng nạp:</strong> <span id="profTotalDeposit">0đ</span></span>
       </div>
-
       <p style="margin-bottom:14px; font-size:15px;">
         <strong>Số dư hiện tại:</strong>
         <span id="profBalance" style="color:#38bdf8; font-weight:800;">0đ</span>
       </p>
-
       <button type="button" id="btnToggleAdmin" class="btn btn-red hidden" onclick="toggleAdminPanel()">
         ⚙ BẢNG ĐIỀU KHIỂN ADMIN
       </button>
-
-      <button type="button" class="btn btn-blue" onclick="switchTab('topup')">
-        NẠP THÊM TIỀN
-      </button>
+      <button type="button" class="btn btn-blue" onclick="switchTab('topup')">NẠP THÊM TIỀN</button>
 
       <div class="pf-subtabs">
         <button type="button" class="pf-subtab active" id="subbtn-security" onclick="switchProfileSubtab('security')">Bảo mật &amp; Roblox</button>
@@ -344,7 +264,6 @@
           <input id="profRobloxDefault" type="text" placeholder="Lưu sẵn tên Roblox để đặt đơn nhanh..." />
         </div>
         <button type="button" class="btn btn-dark btn-sm" onclick="saveDefaultRoblox()">Lưu tên Roblox</button>
-
         <div class="form-group" style="margin-top:14px;">
           <label for="newPasswordInput">Đổi mật khẩu trực tiếp</label>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -370,7 +289,6 @@
       </div>
     </div>
 
-    <!-- Mục đơn hàng / gói dịch vụ có dấu ":" rồi tới giá -->
     <div id="serviceOrderSection" class="card">
       <div class="selector-banner">ĐƠN HÀNG &amp; GÓI DỊCH VỤ</div>
       <div class="grid-2">
@@ -400,7 +318,6 @@
       <div id="orderMsg" class="msg"></div>
     </div>
 
-    <!-- 3 phần menu mới -->
     <div class="card">
       <div class="selector-banner">DANH MỤC TÀI KHOẢN</div>
       <div class="menu-grid">
@@ -432,7 +349,6 @@
         </div>
       </div>
 
-      <!-- Khung chi tiết khi bấm vào 1 trong 3 phần + Admin đổi ảnh -->
       <div id="menuDetailBox" class="detail-panel hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <button type="button" class="btn btn-dark btn-sm" onclick="closeMenuItem()">← Đóng chi tiết</button>
@@ -456,7 +372,6 @@
       </div>
     </div>
 
-    <!-- Bảng điều khiển Admin -->
     <div id="adminPanel" class="card hidden">
       <div class="selector-banner">BẢNG ĐIỀU KHIỂN ADMIN</div>
       <div class="grid-2">
@@ -499,7 +414,6 @@
   </div>
 
   <script>
-    // Thay đúng URL và Anon Public Key của Supabase project vào 2 dòng dưới:
     const SUPABASE_URL = "https://dhtkegrozaefawsfvfsl.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
     const MESSENGER_URL = "https://m.me/your-fanpage-username";
@@ -547,27 +461,18 @@
       if (btn) btn.textContent = show ? "🙈" : "👁️";
     }
 
-    // Popup vào shop + đóng trong 1h
     const HIDE_1H_KEY = "trieu_roblox_hide_popup_until";
-    function openWelcomeModal() {
-      document.getElementById("welcomeModal").classList.remove("hidden");
-    }
+    function openWelcomeModal() { document.getElementById("welcomeModal").classList.remove("hidden"); }
     function closeWelcomeModal(oneHour) {
-      if (oneHour) {
-        localStorage.setItem(HIDE_1H_KEY, String(Date.now() + 60 * 60 * 1000));
-      }
+      if (oneHour) localStorage.setItem(HIDE_1H_KEY, String(Date.now() + 60 * 60 * 1000));
       document.getElementById("welcomeModal").classList.add("hidden");
     }
     function initPopup() {
       const until = Number(localStorage.getItem(HIDE_1H_KEY) || 0);
-      if (Date.now() < until) {
-        document.getElementById("welcomeModal").classList.add("hidden");
-      } else {
-        openWelcomeModal();
-      }
+      if (Date.now() < until) document.getElementById("welcomeModal").classList.add("hidden");
+      else openWelcomeModal();
     }
 
-    // Sub-tabs tài khoản
     function switchProfileSubtab(tab) {
       ["security", "tx", "myorders"].forEach((t) => {
         document.getElementById("subbtn-" + t)?.classList.toggle("active", t === tab);
@@ -620,7 +525,6 @@
       `).join("") || `<tr><td colspan="2">Chưa có đơn hàng</td></tr>`;
     }
 
-    // Ảnh cho 3 phần menu
     function getMenuImg(key) {
       return localStorage.getItem("menu_img_" + key) || MENU_ITEMS[key].defaultImg;
     }
@@ -660,7 +564,6 @@
       document.getElementById("menuBuyMsg").textContent = "";
       document.getElementById("adminImgStatus").textContent = "";
       document.getElementById("adminChangeImageBox").classList.toggle("hidden", !isAdmin(currentProfile?.role));
-
       document.getElementById("menuDetailBox").classList.remove("hidden");
     }
 
@@ -688,9 +591,7 @@
           image_url: url,
           updated_at: new Date().toISOString()
         }, { onConflict: "category_key" });
-        statusEl.textContent = error
-          ? "Đã đổi ảnh trên máy này (" + error.message + ")"
-          : "Đã lưu ảnh mới thành công!";
+        statusEl.textContent = error ? "Đã đổi ảnh trên máy này (" + error.message + ")" : "Đã lưu ảnh mới thành công!";
       } catch (_) {
         statusEl.textContent = "Đã đổi ảnh thành công!";
       }
@@ -705,17 +606,8 @@
       const { error } = await sb.from("profiles").update({ balance: nextBal }).eq("id", currentUser.id);
       if (error) return "Lỗi cập nhật số dư: " + error.message;
 
-      await sb.from("orders").insert({
-        user_id: currentUser.id,
-        status: "pending",
-        note: noteText || label
-      });
-      await sb.from("transactions").insert({
-        user_id: currentUser.id,
-        amount: -price,
-        type: "order",
-        note: label
-      });
+      await sb.from("orders").insert({ user_id: currentUser.id, status: "pending", note: noteText || label });
+      await sb.from("transactions").insert({ user_id: currentUser.id, amount: -price, type: "order", note: label });
 
       await renderAccount();
       return `Đặt thành công "${label}"! Số dư còn: ${formatVND(nextBal)}.`;
@@ -748,12 +640,8 @@
       const adminFlag = isAdmin(role);
       document.getElementById("profRoleBadge").classList.toggle("hidden", !adminFlag);
       document.getElementById("btnToggleAdmin").classList.toggle("hidden", !adminFlag);
-      if (selectedMenuKey) {
-        document.getElementById("adminChangeImageBox").classList.toggle("hidden", !adminFlag);
-      }
-      if (!adminFlag) {
-        document.getElementById("adminPanel").classList.add("hidden");
-      }
+      if (selectedMenuKey) document.getElementById("adminChangeImageBox").classList.toggle("hidden", !adminFlag);
+      if (!adminFlag) document.getElementById("adminPanel").classList.add("hidden");
     }
 
     async function renderAccount() {
@@ -821,9 +709,7 @@
         return;
       }
       if (data?.user?.id) {
-        await sb.from("profiles").upsert({
-          id: data.user.id, email, role: "member", balance: 0, is_banned: false
-        }, { onConflict: "id" });
+        await sb.from("profiles").upsert({ id: data.user.id, email, role: "member", balance: 0, is_banned: false }, { onConflict: "id" });
       }
       msg.textContent = "Đăng ký thành công!";
     }
@@ -870,9 +756,7 @@
         msg.textContent = "Lỗi: " + error.message;
         return;
       }
-      await sb.from("transactions").insert({
-        user_id: target.id, amount: delta, type: delta > 0 ? "admin_add" : "admin_sub", note: "Admin điều chỉnh"
-      });
+      await sb.from("transactions").insert({ user_id: target.id, amount: delta, type: delta > 0 ? "admin_add" : "admin_sub", note: "Admin điều chỉnh" });
       msg.textContent = `Đã cập nhật ${email}: ${formatVND(nextBal)}`;
       await renderAccount();
       await loadAdminTables();
