@@ -29,6 +29,7 @@
       color: var(--text-main);
       padding-bottom: 92px;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     /* HEADER XANH ĐIỆN */
@@ -228,10 +229,17 @@
     }
 
     /* LƯỚI 2 CỘT DANH MỤC & ACC NHỎ GỌN + PHÂN TRANG */
-    .tr-cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    .tr-cat-grid,
+    .tr-acc-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+
+    .tr-cat-grid.hidden,
+    .tr-acc-grid.hidden {
+      display: none !important;
     }
 
     .tr-cat-card {
@@ -242,6 +250,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
     }
 
     .tr-cat-thumb {
@@ -258,6 +269,7 @@
       flex-direction: column;
       gap: 5px;
       flex: 1;
+      min-width: 0;
     }
 
     .tr-cat-title {
@@ -265,6 +277,9 @@
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.3;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -275,11 +290,14 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--electric);
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .tr-cat-sub {
       font-size: 11.5px;
       color: #64748b;
+      min-width: 0;
     }
 
     .tr-cat-btn {
@@ -337,15 +355,6 @@
       border-radius: 14px;
       padding: 14px;
       background: #f8fbff;
-    }
-
-    .acc-detail-img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 11px;
-      margin-bottom: 10px;
-      background: #dbeafe;
     }
 
     .admin-img-box {
@@ -462,7 +471,6 @@
       box-shadow: 0 6px 14px rgba(220, 38, 38, 0.22);
     }
 
-    /* Ô MẬT KHẨU + NÚT CON MẮT + QUÊN MẬT KHẨU */
     .pass-wrap {
       position: relative;
       display: flex;
@@ -534,7 +542,6 @@
       color: #ffffff;
     }
 
-    /* HỒ SƠ & ADMIN */
     .pf-meta-row {
       display: flex;
       flex-wrap: wrap;
@@ -666,7 +673,6 @@
       color: #15803d;
     }
 
-    /* NÚT LIÊN HỆ MESSENGER NỔI GÓC DƯỚI */
     .mess-float-btn {
       position: fixed;
       right: 14px;
@@ -686,7 +692,6 @@
       box-shadow: 0 8px 20px rgba(0, 102, 255, 0.35);
     }
 
-    /* POPUP THÔNG BÁO KHI VÀO SHOP */
     .tr-welcome-overlay {
       position: fixed;
       inset: 0;
@@ -757,7 +762,6 @@
       gap: 10px;
     }
 
-    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -793,7 +797,6 @@
       height: 22px;
     }
 
-    /* POPUP THÀNH CÔNG */
     .tr-success-overlay {
       position: fixed;
       inset: 0;
@@ -1005,10 +1008,8 @@
       <div id="trCategorySection" class="card">
         <div class="selector-banner">DANH MỤC TÀI KHOẢN</div>
 
-        <!-- LƯỚI DANH MỤC 2 CỘT -->
         <div id="trCategoryGrid" class="tr-cat-grid"></div>
 
-        <!-- KHI BẤM VÀO 1 DANH MỤC (VD: ACC TỰ CHỌN) SẼ MỞ KHUNG NÀY -->
         <div id="trCategoryDetailSection" class="acc-detail-box hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <button type="button" class="tr-mini-btn" onclick="backToCategories()">← Quay lại</button>
@@ -1016,11 +1017,21 @@
           </div>
           <h3 id="trSelectedCatTitle" style="font-size:16px; color:#0f172a; margin-bottom:10px;"></h3>
 
-          <div id="trAccListGrid" class="tr-cat-grid"></div>
+          <div id="adminEditCatImgBox" class="admin-img-box hidden" style="margin-bottom:12px;">
+            <div style="font-weight:800; font-size:12.5px; color:#0047b3; margin-bottom:6px;">
+              🖼️ Admin đổi / tải ảnh cho danh mục này:
+            </div>
+            <input id="editCatImgFile" type="file" accept="image/*" style="margin-bottom:6px; font-size:12px; width:100%;" />
+            <input id="editCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh mới https://..." style="margin-bottom:8px; padding:8px 10px;" />
+            <button type="button" class="tr-mini-btn" style="background:#0066ff; color:#fff; border-color:#0066ff;" onclick="adminUpdateCategoryImage()">
+              Lưu ảnh danh mục
+            </button>
+          </div>
+
+          <div id="trAccListGrid" class="tr-acc-grid"></div>
           <div id="trAccPagination" class="tr-pagination"></div>
         </div>
 
-        <!-- KHUNG DÀNH RIÊNG CHO ADMIN: THÊM MỤC (CÓ TẢI ẢNH LÊN) & CỘNG THÊM ACC -->
         <div id="adminCatAccPanel" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
           <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
             🛠️ ADMIN: THÊM DANH MỤC &amp; CỘNG THÊM ACC
@@ -1029,8 +1040,9 @@
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
             <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Tạo danh mục mới</div>
             <input id="newCatName" type="text" class="form-control" placeholder="Tên danh mục (vd: Acc tự chọn, Túi 40 Cá...)" style="margin-bottom:8px; padding:8px 10px;" />
+            <input id="newCatPrice" type="number" class="form-control" placeholder="Giá mặc định của mục (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
             <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Tải ảnh danh mục từ máy (hoặc dán link):</div>
-            <input id="newCatFile" type="file" accept="image/*" onchange="previewNewCatFile(this)" style="margin-bottom:6px; font-size:12px;" />
+            <input id="newCatFile" type="file" accept="image/*" onchange="previewNewCatFile(this)" style="margin-bottom:6px; font-size:12px; width:100%;" />
             <input id="newCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh https://..." style="margin-bottom:8px; padding:8px 10px;" />
             <img id="newCatPreview" alt="Xem trước" style="display:none; width:96px; height:96px; object-fit:cover; border-radius:8px; margin-bottom:8px; border:1px solid #cbd5e1;" />
             <button type="button" class="btn-primary" style="padding:9px; font-size:13px;" onclick="adminCreateCategory()">Lưu danh mục</button>
@@ -1084,7 +1096,6 @@
         <button type="button" class="btn-primary" onclick="submitTopup()">GỬI THẺ NẠP NGAY</button>
       </div>
 
-      <!-- LỊCH SỬ NẠP THẺ (USER CHỈ THẤY CỦA MÌNH, ADMIN THẤY TẤT CẢ) -->
       <div id="cardHistoryBox" class="card">
         <div class="selector-banner" id="cardHistoryBanner">LỊCH SỬ NẠP THẺ CỦA BẠN</div>
         <div id="cardHistoryFilterWrap" class="form-group hidden">
@@ -1096,7 +1107,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: ĐƠN HÀNG (ADMIN THẤY TOÀN BỘ ĐƠN KHÁCH CẦN CÀY, USER THẤY ĐƠN CỦA MÌNH) -->
+    <!-- TAB 3: ĐƠN HÀNG -->
     <section id="tab-orders" class="hidden">
       <div id="ordersCardBox" class="card">
         <div class="selector-banner" id="ordersBannerTitle">LỊCH SỬ ĐƠN HÀNG</div>
@@ -1233,7 +1244,7 @@
 
   </main>
 
-  <!-- POPUP THÀNH CÔNG XANH BIỂN NHẠT -->
+  <!-- POPUP THÀNH CÔNG -->
   <div id="trSuccessModal" class="tr-success-overlay" onclick="closeTrSuccess()">
     <div class="tr-success-box" onclick="event.stopPropagation()">
       <div class="tr-check-circle">
@@ -1418,7 +1429,6 @@
     const formatVND = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
     const isAdmin = () => currentProfile?.role === "admin";
 
-    // MENU 3 GẠCH GÓC TRÊN PHẢI
     function openNavDrawer() {
       document.getElementById("trNavDrawerOverlay").classList.add("show");
     }
@@ -1447,7 +1457,6 @@
       panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    // POPUP VÀO SHOP
     const WELCOME_1H_KEY = "tr_welcome_hide_until";
     function closeWelcomeModal(oneHour) {
       if (oneHour) {
@@ -1521,7 +1530,6 @@
       document.getElementById("orderTotalPrice").textContent = formatVND(price);
     }
 
-    // DANH MỤC ACC NHỎ GỌN 2 CỘT + PHÂN TRANG 10 ACC/TRANG + ADMIN THÊM MỤC & CỘNG ACC
     function getLocalCategories() {
       try {
         const raw = localStorage.getItem("tr_local_categories_v1");
@@ -1548,6 +1556,13 @@
       localStorage.setItem("tr_local_accounts_v1", JSON.stringify(list));
     }
 
+    function mergeByKey(primaryList, secondaryList, keyFn) {
+      const map = new Map();
+      (secondaryList || []).forEach((item) => map.set(keyFn(item), item));
+      (primaryList || []).forEach((item) => map.set(keyFn(item), item));
+      return Array.from(map.values());
+    }
+
     async function loadCategoriesAndAccounts() {
       let cats = getLocalCategories() || [...FALLBACK_CATEGORIES];
       let accs = getLocalAccounts();
@@ -1558,7 +1573,7 @@
           .select("*")
           .order("created_at", { ascending: true });
         if (!catErr && Array.isArray(dbCats) && dbCats.length > 0) {
-          cats = dbCats;
+          cats = mergeByKey(dbCats, cats, (c) => String(c.name || "").trim().toLowerCase());
           saveLocalCategories(cats);
         }
       } catch (_) {}
@@ -1569,7 +1584,7 @@
           .select("*")
           .order("created_at", { ascending: false });
         if (!accErr && Array.isArray(dbAccs)) {
-          accs = dbAccs;
+          accs = mergeByKey(dbAccs, accs, (a) => `${a.category_id}::${a.credentials || a.id}`);
           saveLocalAccounts(accs);
         }
       } catch (_) {}
@@ -1593,17 +1608,22 @@
       grid.innerHTML = categoriesCache.map((cat) => {
         const count = getAvailableAccsByCat(cat.id).length;
         const imgSrc = cat.image || cat.image_url || "https://placehold.co/600x600/dbeafe/0047b3?text=TRIỀU+ROBLOX";
+        const safeId = String(cat.id).replace(/'/g, "\\'");
+        const delBtn = isAdmin()
+          ? `<button type="button" class="tr-mini-btn" style="margin-top:4px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="event.stopPropagation(); adminDeleteCategory('${safeId}')">🗑️ Xóa mục</button>`
+          : "";
         return `
           <div class="tr-cat-card">
             <img class="tr-cat-thumb" src="${imgSrc}" alt="${cat.name}" onerror="this.src='https://placehold.co/600x600/dbeafe/0047b3?text=TRIỀU+ROBLOX';" />
             <div class="tr-cat-body">
               <div class="tr-cat-title">${cat.name}</div>
               <div class="tr-cat-sub">${count} acc đang bán</div>
-              <button type="button" class="tr-cat-btn" onclick="openCategoryDetail('${String(cat.id).replace(/'/g, "\\'")}')">
+              <button type="button" class="tr-cat-btn" onclick="openCategoryDetail('${safeId}')">
                 <span>Xem danh sách</span>
                 <span>›</span>
               </button>
-            ${isAdmin() ? `<button type="button" class="tr-mini-btn" style="margin-top:4px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="event.stopPropagation(); adminDeleteCategory('${String(cat.id).replace(/'/g, "\\'")}')">🗑️ Xóa mục</button>` : ""}
+              ${delBtn}
+            </div>
           </div>
         `;
       }).join("");
@@ -1620,6 +1640,14 @@
       document.getElementById("trCategoryGrid").classList.add("hidden");
       document.getElementById("trCategoryDetailSection").classList.remove("hidden");
       document.getElementById("trSelectedCatTitle").textContent = cat.name;
+
+      const editBox = document.getElementById("adminEditCatImgBox");
+      if (editBox) {
+        editBox.classList.toggle("hidden", !isAdmin());
+        document.getElementById("editCatImgUrl").value = cat.image || "";
+        document.getElementById("editCatImgFile").value = "";
+      }
+
       renderAccPage(1);
     }
 
@@ -1628,6 +1656,64 @@
       activeCatAccounts = [];
       document.getElementById("trCategoryDetailSection").classList.add("hidden");
       document.getElementById("trCategoryGrid").classList.remove("hidden");
+    }
+
+    async function adminUpdateCategoryImage() {
+      if (!isAdmin() || !activeCategory) return;
+      const fileInput = document.getElementById("editCatImgFile");
+      const urlInput = document.getElementById("editCatImgUrl");
+      let nextImg = (urlInput.value || "").trim();
+
+      const file = fileInput.files?.[0];
+      if (file) {
+        const uploaded = await uploadCategoryImageFile(file, activeCategory.name);
+        if (uploaded) nextImg = uploaded;
+      }
+
+      if (!nextImg) {
+        alert("Hãy chọn file ảnh hoặc dán link ảnh mới!");
+        return;
+      }
+
+      activeCategory.image = nextImg;
+      categoriesCache = categoriesCache.map((c) =>
+        String(c.id) === String(activeCategory.id) ? { ...c, image: nextImg } : c
+      );
+      saveLocalCategories(categoriesCache);
+
+      try {
+        await sb.from("acc_categories").update({ image: nextImg }).eq("id", activeCategory.id);
+      } catch (_) {}
+
+      urlInput.value = nextImg;
+      fileInput.value = "";
+      renderCategoryGrid();
+      renderAccPage(currentCatPage);
+      showTrSuccess("Đã cập nhật ảnh cho danh mục " + activeCategory.name);
+    }
+
+    async function adminDeleteCategory(catId) {
+      if (!isAdmin()) return;
+      const cat = categoriesCache.find((c) => String(c.id) === String(catId));
+      if (!cat) return;
+      if (!confirm(`Xóa danh mục "${cat.name}" và toàn bộ acc thuộc mục này?`)) return;
+
+      categoriesCache = categoriesCache.filter((c) => String(c.id) !== String(catId));
+      accountsCache = accountsCache.filter((a) => String(a.category_id) !== String(catId));
+      saveLocalCategories(categoriesCache);
+      saveLocalAccounts(accountsCache);
+
+      try {
+        await sb.from("accounts").delete().eq("category_id", catId);
+        await sb.from("acc_categories").delete().eq("id", catId);
+      } catch (_) {}
+
+      if (activeCategory && String(activeCategory.id) === String(catId)) {
+        backToCategories();
+      }
+      renderCategoryGrid();
+      fillAdminCategorySelect();
+      showTrSuccess("Đã xóa danh mục " + cat.name);
     }
 
     function renderAccPage(page) {
@@ -1693,7 +1779,10 @@
       }
 
       const acc = accountsCache.find((a) => String(a.id) === String(accId));
-      if (!acc) return;
+      if (!acc) {
+        alert("Không tìm thấy acc này (có thể vừa có người mua).");
+        return;
+      }
 
       const price = Number(acc.price ?? activeCategory?.price ?? 0);
       if (userBalance < price) {
@@ -1704,13 +1793,14 @@
 
       if (!confirm(`Xác nhận mua "${acc.title || activeCategory?.name}" với giá ${formatVND(price)}?`)) return;
 
+      const credText = acc.credentials || "Liên hệ shop nhận acc";
       const { error: orderErr } = await sb.from("orders").insert({
         user_id: currentUser.id,
         service_name: `Mua acc: ${acc.title || activeCategory?.name}`,
-        roblox_user: acc.credentials || "Đã giao acc",
+        roblox_user: credText,
         price,
         status: "Hoàn thành",
-        admin_note: `Thông tin acc: ${acc.credentials || ""}`
+        admin_note: `Thông tin acc: ${credText}`
       });
 
       if (orderErr) {
@@ -1726,11 +1816,18 @@
         note: `Mua acc: ${acc.title || activeCategory?.name}`
       });
 
-      // Đánh dấu acc đã bán
       acc.status = "sold";
+      accountsCache = accountsCache.map((item) =>
+        String(item.id) === String(accId) ? { ...item, status: "sold" } : item
+      );
       saveLocalAccounts(accountsCache);
+
       try {
-        await sb.from("accounts").update({ status: "sold" }).eq("id", acc.id);
+        if (acc.db_id) {
+          await sb.from("accounts").update({ status: "sold" }).eq("id", acc.db_id);
+        } else {
+          await sb.from("accounts").update({ status: "sold" }).eq("credentials", credText);
+        }
       } catch (_) {}
 
       updateUserUI();
@@ -1739,7 +1836,7 @@
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
         renderAccPage(currentCatPage);
       }
-      showTrSuccess(`Mua acc thành công! Thông tin acc: ${acc.credentials || "Xem trong Đơn hàng"}`);
+      showTrSuccess(`Mua acc thành công! Thông tin acc: ${credText}`);
     }
 
     function previewNewCatFile(input) {
@@ -1787,9 +1884,11 @@
     async function adminCreateCategory() {
       if (!isAdmin()) return;
       const nameEl = document.getElementById("newCatName");
+      const priceEl = document.getElementById("newCatPrice");
       const fileEl = document.getElementById("newCatFile");
       const urlEl = document.getElementById("newCatImgUrl");
       const name = (nameEl.value || "").trim();
+      const price = Number(priceEl.value || 0);
 
       if (!name) {
         alert("Vui lòng nhập tên danh mục!");
@@ -1809,6 +1908,7 @@
       const newCat = {
         id: "cat_" + Date.now(),
         name,
+        price,
         image: finalImg,
         created_at: new Date().toISOString()
       };
@@ -1819,7 +1919,7 @@
           .insert([{ name, image: finalImg }])
           .select()
           .single();
-        if (!error && data) {
+        if (!error && data?.id) {
           newCat.id = data.id;
         }
       } catch (_) {}
@@ -1830,6 +1930,7 @@
       fillAdminCategorySelect();
 
       nameEl.value = "";
+      priceEl.value = "";
       fileEl.value = "";
       urlEl.value = "";
       document.getElementById("newCatPreview").style.display = "none";
@@ -1839,9 +1940,10 @@
     async function adminAddAccounts() {
       if (!isAdmin()) return;
       const catId = document.getElementById("adminAccCatSelect").value;
-      const title = (document.getElementById("adminAccTitle").value || "").trim() || "Acc Roblox";
-      const price = Number(document.getElementById("adminAccPrice").value || 0);
-      const thumb = (document.getElementById("adminAccThumb").value || "").trim();
+      const catObj = categoriesCache.find((c) => String(c.id) === String(catId));
+      const title = (document.getElementById("adminAccTitle").value || "").trim() || (catObj?.name || "Acc Roblox");
+      const price = Number(document.getElementById("adminAccPrice").value || catObj?.price || 0);
+      const thumb = (document.getElementById("adminAccThumb").value || "").trim() || (catObj?.image || "");
       const lines = (document.getElementById("adminAccListInput").value || "")
         .split("\n")
         .map((l) => l.trim())
@@ -1867,15 +1969,23 @@
         created_at: new Date().toISOString()
       }));
 
-      try {
-        const dbPayload = newRows.map(({ id, ...rest }) => rest);
-        const { data, error } = await sb.from("accounts").insert(dbPayload).select();
-        if (!error && Array.isArray(data) && data.length === newRows.length) {
-          data.forEach((row, i) => {
-            newRows[i].id = row.id;
-          });
-        }
-      } catch (_) {}
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(catId));
+      if (isUuid) {
+        try {
+          const payload = newRows.map(({ credentials, price: p, status }) => ({
+            category_id: catId,
+            credentials,
+            price: p,
+            status
+          }));
+          const { data, error } = await sb.from("accounts").insert(payload).select();
+          if (!error && Array.isArray(data) && data.length === newRows.length) {
+            data.forEach((row, i) => {
+              newRows[i].db_id = row.id;
+            });
+          }
+        } catch (_) {}
+      }
 
       accountsCache = [...newRows, ...accountsCache];
       saveLocalAccounts(accountsCache);
@@ -1982,7 +2092,6 @@
       showTrSuccess("Gửi thẻ thành công! Vui lòng chờ shop kiểm tra và cộng tiền.");
     }
 
-    // LỊCH SỬ NẠP THẺ: THÀNH VIÊN CHỈ THẤY CỦA MÌNH, ADMIN THẤY TẤT CẢ
     async function loadCardHistory() {
       const box = document.getElementById("cardHistoryList");
       const banner = document.getElementById("cardHistoryBanner");
@@ -2019,7 +2128,6 @@
       }
 
       const allTx = data || [];
-      // Lọc các giao dịch liên quan tới nạp thẻ
       cardHistoryCache = allTx.filter((tx) => {
         const note = (tx.note || "").toLowerCase();
         return note.includes("nạp thẻ") || note.includes("seri") || note.includes("pin") || note.includes("viettel") || note.includes("vinaphone") || note.includes("mobifone");
@@ -2063,7 +2171,6 @@
       }).join("");
     }
 
-    // TAB ĐƠN HÀNG: ADMIN THẤY TOÀN BỘ ĐƠN KHÁCH CẦN CÀY, USER THẤY ĐƠN CỦA MÌNH
     async function loadOrders() {
       const box = document.getElementById("ordersList");
       const banner = document.getElementById("ordersBannerTitle");
@@ -2222,6 +2329,7 @@
       userBalance = 0;
       document.getElementById("adminPanelCard").classList.add("hidden");
       updateUserUI();
+      renderCategoryGrid();
       showTrSuccess("Đã đăng xuất khỏi tài khoản.");
     }
 
@@ -2258,6 +2366,7 @@
       }
 
       updateUserUI();
+      renderCategoryGrid();
       if (currentUser) {
         if (isAdmin()) await loadAdminUsers();
         loadProfileTransactions();
