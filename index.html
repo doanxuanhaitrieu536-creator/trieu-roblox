@@ -1913,17 +1913,28 @@
         created_at: new Date().toISOString()
       };
 
-      try {
-        const { data, error } = await sb
-          .from("acc_categories")
-          .insert([{ name, image: finalImg }])
-          .select()
-          .single();
-        if (!error && data?.id) {
-          newCat.id = data.id;
-        }
-      } catch (_) {}
+    try {
+  const { data, error } = await sb
+    .from("acc_categories")
+    .insert([{ name, price, image: finalImg }])
+    .select()
+    .single();
 
+  if (error) {
+    console.error("Lỗi lưu acc_categories:", error);
+    alert("Chưa lưu được danh mục lên Supabase: " + error.message);
+    return;
+  }
+
+  if (data) {
+    newCat.id = data.id ?? newCat.id;
+    newCat.image = data.image ?? finalImg;
+  }
+} catch (err) {
+  console.error("Lỗi hệ thống khi lưu danh mục:", err);
+  alert("Lỗi kết nối khi lưu danh mục lên Supabase.");
+  return;
+}
       categoriesCache.push(newCat);
       saveLocalCategories(categoriesCache);
       renderCategoryGrid();
