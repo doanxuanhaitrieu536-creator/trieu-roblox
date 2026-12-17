@@ -27,7 +27,7 @@
     body {
       background: #f2f7ff;
       color: var(--text-main);
-      padding-bottom: 84px;
+      padding-bottom: 92px;
       min-height: 100vh;
     }
 
@@ -139,6 +139,74 @@
       background: #f8fbff;
       margin-bottom: 16px;
       text-transform: uppercase;
+    }
+
+    /* 3 PHẦN MENU MỚI */
+    .acc-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .acc-menu-card {
+      border: 1.5px solid #dbeafe;
+      border-radius: 14px;
+      background: #f8fbff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .acc-menu-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #dbeafe;
+    }
+
+    .acc-menu-body {
+      padding: 11px;
+    }
+
+    .acc-menu-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .acc-menu-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--electric);
+      margin-bottom: 8px;
+    }
+
+    .acc-detail-box {
+      margin-top: 14px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fbff;
+    }
+
+    .acc-detail-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: #dbeafe;
+    }
+
+    .admin-img-box {
+      background: #eff6ff;
+      border: 1.5px dashed #3b82f6;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
     }
 
     .form-row {
@@ -451,6 +519,97 @@
       color: #15803d;
     }
 
+    /* NÚT LIÊN HỆ MESSENGER NỔI GÓC DƯỚI */
+    .mess-float-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 74px;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0052d4 0%, #0066ff 60%, #00a3ff 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 102, 255, 0.35);
+    }
+
+    /* POPUP THÔNG BÁO KHI VÀO SHOP (CÓ NÚT X & ĐÓNG TRONG 1H) */
+    .tr-welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 16px;
+    }
+
+    .tr-welcome-overlay.show {
+      display: flex;
+    }
+
+    .tr-welcome-box {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.3);
+    }
+
+    .tr-welcome-head {
+      background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #0099ff 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .tr-welcome-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .tr-welcome-body {
+      padding: 16px;
+    }
+
+    .tr-welcome-note {
+      background: var(--electric-soft);
+      border: 1px solid var(--electric-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #0047b3;
+      font-weight: 600;
+      margin: 10px 0 14px;
+    }
+
+    .tr-welcome-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
@@ -584,6 +743,34 @@
 </head>
 <body>
 
+  <!-- POPUP THÔNG BÁO KHI VÀO SHOP -->
+  <div id="trWelcomeModal" class="tr-welcome-overlay">
+    <div class="tr-welcome-box">
+      <div class="tr-welcome-head">
+        <span>THÔNG BÁO TRIỀU ROBLOX</span>
+        <button type="button" class="tr-welcome-x" onclick="closeWelcomeModal(false)">✕</button>
+      </div>
+      <div class="tr-welcome-body">
+        <h3 style="font-size:16px; color:#0047b3; margin-bottom:6px;">CHÀO MỪNG ĐẾN VỚI TRIỀU ROBLOX</h3>
+        <p style="font-size:13.5px; color:#334155;">
+          Dịch vụ cày thuê Blox Fruits, mua acc Blox Fruits, acc tự chọn và acc có tộc V4 full gear 100%.
+        </p>
+        <div class="tr-welcome-note">
+          Đơn hàng sẽ được xử lý sớm nhất. Cần hỗ trợ nhanh hãy bấm Liên hệ hỗ trợ (Mess).
+        </div>
+        <div class="tr-welcome-actions">
+          <button type="button" class="btn-outline" style="margin:0;" onclick="closeWelcomeModal(true)">Đóng trong 1h</button>
+          <button type="button" class="btn-primary" style="padding:11px; font-size:13.5px;" onclick="closeWelcomeModal(false)">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NÚT LIÊN HỆ HỖ TRỢ MESSENGER NỔI GÓC DƯỚI -->
+  <a id="messFloatLink" class="mess-float-btn" href="https://m.me/your-fanpage-username" target="_blank" rel="noopener noreferrer">
+    <span>💬 Liên hệ hỗ trợ (Mess)</span>
+  </a>
+
   <!-- HEADER -->
   <header class="header">
     <div class="brand">
@@ -643,6 +830,60 @@
         </div>
 
         <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
+      </div>
+
+      <!-- 3 PHẦN MENU MỚI + XEM CHI TIẾT + ADMIN ĐỔI ẢNH -->
+      <div class="card">
+        <div class="selector-banner">DANH MỤC TÀI KHOẢN</div>
+        <div class="acc-menu-grid">
+          <div class="acc-menu-card">
+            <img id="img_acc_bf" class="acc-menu-img" src="https://placehold.co/600x375/dbeafe/0047b3?text=Mua+acc+blox+fruit+%3A+45k" alt="Mua acc blox fruit : 45k" />
+            <div class="acc-menu-body">
+              <div class="acc-menu-title">Mua acc blox fruit : 45k</div>
+              <div class="acc-menu-price">Giá : 45.000đ</div>
+              <button type="button" class="btn-primary" style="padding:9px; font-size:12.5px;" onclick="openAccCategory('acc_bf')">Xem chi tiết</button>
+            </div>
+          </div>
+
+          <div class="acc-menu-card">
+            <img id="img_acc_tuchon" class="acc-menu-img" src="https://placehold.co/600x375/dbeafe/0047b3?text=Mua+acc+tu+chon+%3A+20k" alt="Mua acc tự chọn : 20k" />
+            <div class="acc-menu-body">
+              <div class="acc-menu-title">Mua acc tự chọn : 20k</div>
+              <div class="acc-menu-price">Giá : 20.000đ</div>
+              <button type="button" class="btn-primary" style="padding:9px; font-size:12.5px;" onclick="openAccCategory('acc_tuchon')">Xem chi tiết</button>
+            </div>
+          </div>
+
+          <div class="acc-menu-card">
+            <img id="img_acc_v4" class="acc-menu-img" src="https://placehold.co/600x375/dbeafe/0047b3?text=Acc+toc+v4+full+gear100%25+%3A+90k" alt="Acc có tộc v4 full gear100% : 90k" />
+            <div class="acc-menu-body">
+              <div class="acc-menu-title">Acc có tộc v4 full gear100% : 90k</div>
+              <div class="acc-menu-price">Giá : 90.000đ</div>
+              <button type="button" class="btn-primary" style="padding:9px; font-size:12.5px;" onclick="openAccCategory('acc_v4')">Xem chi tiết</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="accDetailPanel" class="acc-detail-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <button type="button" class="tr-mini-btn" onclick="closeAccCategory()">← Quay lại</button>
+            <span id="accDetailPrice" style="font-weight:900; color:#0066ff; font-size:14px;"></span>
+          </div>
+          <img id="accDetailImg" class="acc-detail-img" src="" alt="Ảnh gói tài khoản" />
+          <h3 id="accDetailTitle" style="font-size:16px; margin-bottom:4px;"></h3>
+          <p id="accDetailDesc" style="font-size:13px; color:#475569; margin-bottom:12px;"></p>
+
+          <div id="adminCatImgBox" class="admin-img-box hidden">
+            <label for="adminCatImgInput">Admin đổi ảnh phần này (dán link URL ảnh):</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="url" id="adminCatImgInput" class="form-control" placeholder="https://..." style="flex:1; min-width:180px;" />
+              <button type="button" class="tr-mini-btn" style="background:#0066ff; color:#fff; border-color:#0066ff;" onclick="saveAdminCatImg()">Lưu ảnh</button>
+            </div>
+            <div id="adminCatImgMsg" class="pf-msg"></div>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="buyAccCategoryOrder()">MUA GÓI NÀY</button>
+        </div>
       </div>
     </section>
 
@@ -857,7 +1098,10 @@
     const SUPABASE_URL = "https://dhtkegrpzaefawsfvfsl.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_Yoh2VFg6YFq6pXaLJ9c7hQ_7QnKzupu";
     const RESET_PAGE_URL = "https://doanxuanhaitrieu536-creator.github.io/trieu-roblox/reset.html";
+    const MESSENGER_URL = "https://m.me/your-fanpage-username";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById("messFloatLink").href = MESSENGER_URL;
 
     const FALLBACK_SERVICES = [
       { id: "fb-level", name: "Cày Level" },
@@ -947,13 +1191,55 @@
       { id: "pkg-hk4", service_id: "fb-haki", name: "1000 điểm Haki", price: 3000 }
     ];
 
+    const ACC_CATEGORIES = {
+      acc_bf: {
+        title: "Mua acc blox fruit : 45k",
+        price: 45000,
+        priceText: "45.000đ",
+        desc: "Tài khoản Blox Fruits giao dịch nhanh, thông tin rõ ràng.",
+        defaultImg: "https://placehold.co/800x450/dbeafe/0047b3?text=Mua+acc+blox+fruit+%3A+45k"
+      },
+      acc_tuchon: {
+        title: "Mua acc tự chọn : 20k",
+        price: 20000,
+        priceText: "20.000đ",
+        desc: "Tài khoản tự chọn giá rẻ, phù hợp cày phụ hoặc trải nghiệm.",
+        defaultImg: "https://placehold.co/800x450/dbeafe/0047b3?text=Mua+acc+tu+chon+%3A+20k"
+      },
+      acc_v4: {
+        title: "Acc có tộc v4 full gear100% : 90k",
+        price: 90000,
+        priceText: "90.000đ",
+        desc: "Tài khoản sở hữu tộc V4 full gear 100%, sẵn sàng sử dụng.",
+        defaultImg: "https://placehold.co/800x450/dbeafe/0047b3?text=Acc+toc+v4+full+gear100%25+%3A+90k"
+      }
+    };
+
     let currentUser = null;
     let currentProfile = null;
     let userBalance = 0;
     let authMode = "login";
     let adminUsersCache = [];
+    let activeAccKey = null;
 
     const formatVND = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+
+    // POPUP VÀO SHOP CÓ NÚT X VÀ NÚT ĐÓNG TRONG 1H
+    const WELCOME_1H_KEY = "tr_welcome_hide_until";
+    function closeWelcomeModal(oneHour) {
+      if (oneHour) {
+        localStorage.setItem(WELCOME_1H_KEY, String(Date.now() + 60 * 60 * 1000));
+      }
+      document.getElementById("trWelcomeModal").classList.remove("show");
+    }
+    function initWelcomeModal() {
+      const until = Number(localStorage.getItem(WELCOME_1H_KEY) || 0);
+      if (Date.now() < until) {
+        document.getElementById("trWelcomeModal").classList.remove("show");
+      } else {
+        document.getElementById("trWelcomeModal").classList.add("show");
+      }
+    }
 
     function showTrSuccess(subText = "Thao tác đã hoàn tất!", titleText = "Thành công") {
       document.getElementById("trSuccessTitle").textContent = titleText;
@@ -999,7 +1285,7 @@
       const svcId = document.getElementById("serviceSelect").value;
       const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === svcId);
       const pkgSel = document.getElementById("packageSelect");
-      pkgSel.innerHTML = pkgs.map((p) => `<option value="${p.id}" data-price="${p.price}">${p.name} — ${formatVND(p.price)}</option>`).join("");
+      pkgSel.innerHTML = pkgs.map((p) => `<option value="${p.id}" data-price="${p.price}">${p.name} : ${formatVND(p.price)}</option>`).join("");
       updateOrderPrice();
     }
 
@@ -1008,6 +1294,119 @@
       const opt = pkgSel.options[pkgSel.selectedIndex];
       const price = opt ? opt.getAttribute("data-price") : 0;
       document.getElementById("orderTotalPrice").textContent = formatVND(price);
+    }
+
+    // 3 PHẦN MENU MỚI + ADMIN ĐỔI ẢNH
+    function getAccCatImg(key) {
+      return localStorage.getItem("tr_acc_img_" + key) || ACC_CATEGORIES[key].defaultImg;
+    }
+
+    async function loadAccCategoryImages() {
+      try {
+        const { data } = await sb.from("category_images").select("category_key, image_url");
+        (data || []).forEach((row) => {
+          if (ACC_CATEGORIES[row.category_key] && row.image_url) {
+            localStorage.setItem("tr_acc_img_" + row.category_key, row.image_url);
+          }
+        });
+      } catch (_) {}
+
+      Object.keys(ACC_CATEGORIES).forEach((k) => {
+        const url = getAccCatImg(k);
+        const imgEl = document.getElementById("img_" + k);
+        if (imgEl) imgEl.src = url;
+        if (activeAccKey === k) {
+          document.getElementById("accDetailImg").src = url;
+          document.getElementById("adminCatImgInput").value = url;
+        }
+      });
+    }
+
+    function openAccCategory(key) {
+      const item = ACC_CATEGORIES[key];
+      if (!item) return;
+      activeAccKey = key;
+      const url = getAccCatImg(key);
+      document.getElementById("accDetailTitle").textContent = item.title;
+      document.getElementById("accDetailPrice").textContent = "Giá : " + item.priceText;
+      document.getElementById("accDetailDesc").textContent = item.desc;
+      document.getElementById("accDetailImg").src = url;
+      document.getElementById("adminCatImgInput").value = url;
+      document.getElementById("adminCatImgMsg").textContent = "";
+      document.getElementById("adminCatImgBox").classList.toggle("hidden", currentProfile?.role !== "admin");
+      document.getElementById("accDetailPanel").classList.remove("hidden");
+    }
+
+    function closeAccCategory() {
+      activeAccKey = null;
+      document.getElementById("accDetailPanel").classList.add("hidden");
+    }
+
+    async function saveAdminCatImg() {
+      if (!activeAccKey || currentProfile?.role !== "admin") return;
+      const url = document.getElementById("adminCatImgInput").value.trim();
+      const msg = document.getElementById("adminCatImgMsg");
+      if (!url) {
+        msg.style.color = "#dc2626";
+        msg.textContent = "Vui lòng dán link URL ảnh hợp lệ.";
+        return;
+      }
+      localStorage.setItem("tr_acc_img_" + activeAccKey, url);
+      document.getElementById("img_" + activeAccKey).src = url;
+      document.getElementById("accDetailImg").src = url;
+
+      try {
+        const { error } = await sb.from("category_images").upsert({
+          category_key: activeAccKey,
+          image_url: url,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "category_key" });
+        msg.style.color = "#15803d";
+        msg.textContent = error ? "Đã cập nhật ảnh trên trình duyệt." : "Đã lưu ảnh mới thành công!";
+      } catch (_) {
+        msg.style.color = "#15803d";
+        msg.textContent = "Đã lưu ảnh mới thành công!";
+      }
+    }
+
+    async function buyAccCategoryOrder() {
+      if (!activeAccKey) return;
+      if (!currentUser) {
+        switchTab("account");
+        alert("Vui lòng đăng nhập tài khoản shop trước khi mua gói!");
+        return;
+      }
+      const item = ACC_CATEGORIES[activeAccKey];
+      if (userBalance < item.price) {
+        alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
+        switchTab("topup");
+        return;
+      }
+
+      const { error } = await sb.from("orders").insert({
+        user_id: currentUser.id,
+        service_name: item.title,
+        roblox_user: currentProfile?.roblox_username || currentUser.email,
+        price: item.price,
+        status: "Chờ xử lý",
+        admin_note: "Mua gói tài khoản: " + item.title
+      });
+
+      if (error) {
+        alert("Lỗi đặt đơn: " + error.message);
+        return;
+      }
+
+      userBalance -= item.price;
+      await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
+      await sb.from("transactions").insert({
+        user_id: currentUser.id,
+        amount: -item.price,
+        note: "Mua gói: " + item.title
+      });
+
+      updateUserUI();
+      showTrSuccess("Đặt mua gói thành công! Vui lòng liên hệ Mess để nhận thông tin tài khoản.");
     }
 
     async function submitServiceOrder() {
@@ -1128,7 +1527,7 @@
             </div>
             <div style="font-size:13px; color:#475569;">Roblox: <strong>${o.roblox_user || "-"}</strong></div>
             ${o.admin_note ? `<div style="font-size:12.5px; color:#0369a1; margin-top:4px;">Ghi chú: ${o.admin_note}</div>` : ""}
-            <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:4px;">Giá: ${formatVND(o.price)}</div>
+            <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:4px;">Giá : ${formatVND(o.price)}</div>
           </div>
         `;
       }).join("");
@@ -1296,16 +1695,19 @@
         if (currentProfile?.role === "admin") {
           roleBadge.classList.remove("hidden");
           adminBtn.classList.remove("hidden");
+          if (activeAccKey) document.getElementById("adminCatImgBox").classList.remove("hidden");
         } else {
           roleBadge.classList.add("hidden");
           adminBtn.classList.add("hidden");
           document.getElementById("adminPanelCard").classList.add("hidden");
+          document.getElementById("adminCatImgBox").classList.add("hidden");
         }
       } else {
         headerRight.innerHTML = `<button class="btn-header" onclick="switchTab('account')">Đăng nhập</button>`;
         authSec.classList.remove("hidden");
         profSec.classList.add("hidden");
         document.getElementById("adminPanelCard").classList.add("hidden");
+        document.getElementById("adminCatImgBox").classList.add("hidden");
       }
     }
 
@@ -1411,7 +1813,6 @@
       `).join("");
     }
 
-    /* ================= BẢNG ĐIỀU KHIỂN ADMIN ================= */
     function toggleAdminPanel() {
       if (currentProfile?.role !== "admin") return;
       const panel = document.getElementById("adminPanelCard");
@@ -1573,7 +1974,9 @@
     }
 
     (async function init() {
+      initWelcomeModal();
       initServiceDropdowns();
+      await loadAccCategoryImages();
       await checkUserSession();
     })();
   </script>
