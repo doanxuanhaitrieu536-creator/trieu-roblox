@@ -1958,20 +1958,53 @@
       `).join("");
     }
 
-    async function adminUpdateOrderStatus(orderId, curStatus, curNote) {
-      const status = prompt("Trạng thái (Chờ xử lý / Đang cày / Hoàn thành / Đã hủy):", curStatus);
-      if (!status) return;
-      const admin_note = prompt("Ghi chú cho khách xem:", curNote) ?? curNote;
+    let pendingOrderUpdate = null;
 
-      const { error } = await sb.from("orders").update({ status, admin_note }).eq("id", orderId);
-      if (error) {
-        alert("Lỗi cập nhật đơn: " + error.message);
-        return;
-      }
-      await loadAdminOrders();
-      if (currentUser) loadOrders();
-      showTrSuccess("Đã cập nhật trạng thái đơn hàng!");
+function openStatusPicker(currentStatus, onConfirm) {
+  const modal = document.getElementById("statusPickerModal");
+  const select = document.getElementById("statusPickerSelect");
+  const confirmBtn = document.getElementById("confirmStatusPickerBtn");
+  const allowed = ["Chờ Xử Lý", "Đang tiến hành", "Hoàn Thành"];
+
+  select.value = allowed.includes(currentStatus) ? currentStatus : "Chờ Xử Lý";
+  pendingOrderUpdate = onConfirm;
+  modal.style.display = "flex";
+
+  confirmBtn.onclick = async () => {
+    const chosenStatus = select.value;
+    const fn = pendingOrderUpdate;
+    closeStatusPicker();
+    if (typeof fn === "function") {
+      await fn(chosenStatus);
     }
+  };
+}
+
+function closeStatusPicker() {
+  document.getElementById("statusPickerModal").style.display = "none";
+  pendingOrderUpdate = null;
+}
+
+function adminUpdateOrderStatus(orderId, curStatus, curNote) {
+  openStatusPicker(curStatus, async (status) => {
+    const admin_note = prompt("Ghi chú cho khách xem:", curNote) ?? curNote;
+
+    const { error } = await sb
+      .from("orders")
+      .update({ status, admin_note })
+      .eq("id", orderId);
+
+    if (error) {
+      alert("Lỗi cập nhật đơn: " + error.message);
+      return;
+    }
+
+    await loadAdminOrders();
+    if (currentUser) loadOrders();
+    showTrSuccess("Đã cập nhật trạng thái đơn hàng!");
+  });
+}
+
 
     (async function init() {
       initWelcomeModal();
@@ -1980,5 +2013,19 @@
       await checkUserSession();
     })();
   </script>
+<div id="statusPickerModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.6);z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#ffffff;color:#0f172a;width:100%;max-width:340px;border-radius:14px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,0.25);font-family:inherit;">
+    <div style="font-weight:700;font-size:16px;margin-bottom:10px;">Chọn trạng thái đơn hàng</div>
+    <select id="statusPickerSelect" style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#f8fafc;color:#0f172a;margin-bottom:14px;">
+      <option value="Chờ Xử Lý">Chờ Xử Lý</option>
+      <option value="Đang tiến hành">Đang tiến hành</option>
+      <option value="Hoàn Thành">Hoàn Thành</option>
+    </select>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button type="button" onclick="closeStatusPicker()" style="padding:8px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:600;cursor:pointer;">Hủy</button>
+      <button type="button" id="confirmStatusPickerBtn" style="padding:8px 16px;border-radius:8px;border:none;background:#1d4ed8;color:#fff;font-weight:600;cursor:pointer;">Lưu</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
