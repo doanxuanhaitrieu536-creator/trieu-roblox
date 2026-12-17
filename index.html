@@ -1603,7 +1603,7 @@
                 <span>Xem danh sách</span>
                 <span>›</span>
               </button>
-            </div>
+            ${isAdmin() ? `<button type="button" class="tr-mini-btn" style="margin-top:4px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="event.stopPropagation(); adminDeleteCategory('${String(cat.id).replace(/'/g, "\\'")}')">🗑️ Xóa mục</button>` : ""}
           </div>
         `;
       }).join("");
