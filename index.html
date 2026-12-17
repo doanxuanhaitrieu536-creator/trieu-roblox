@@ -1568,14 +1568,19 @@
       let accs = getLocalAccounts();
 
       try {
-        const { data: dbCats, error: catErr } = await sb
-          .from("acc_categories")
-          .select("*")
-          .order("created_at", { ascending: true });
-        if (!catErr && Array.isArray(dbCats) && dbCats.length > 0) {
-          cats = mergeByKey(dbCats, cats, (c) => String(c.name || "").trim().toLowerCase());
-          saveLocalCategories(cats);
-        }
+      try {
+  const { data: dbCats, error: catErr } = await sb
+    .from("acc_categories")
+    .select("*")
+    .order("created_at", { ascending: true });
+
+  if (!catErr && Array.isArray(dbCats) && dbCats.length > 0) {
+    cats = dbCats;
+    saveLocalCategories(cats);
+  }
+} catch (e) {
+  console.error("Lỗi tải acc_categories:", e);
+}
       } catch (_) {}
 
       try {
@@ -1682,9 +1687,21 @@
       saveLocalCategories(categoriesCache);
 
       try {
-        await sb.from("acc_categories").update({ image: nextImg }).eq("id", activeCategory.id);
-      } catch (_) {}
+  const { error } = await sb
+    .from("acc_categories")
+    .update({ image: nextImg })
+    .eq("id", activeCategory.id);
 
+  if (error) {
+    console.error("Lỗi cập nhật ảnh danh mục:", error);
+    alert("Chưa cập nhật được ảnh lên Supabase: " + error.message);
+    return;
+  }
+} catch (err) {
+  console.error("Lỗi kết nối khi cập nhật ảnh:", err);
+  alert("Lỗi kết nối khi cập nhật ảnh danh mục.");
+  return;
+}
       urlInput.value = nextImg;
       fileInput.value = "";
       renderCategoryGrid();
