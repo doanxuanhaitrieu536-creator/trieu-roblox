@@ -2974,12 +2974,9 @@
         const note = (tx.note || "").toLowerCase();
         return (
           tx.transaction_type === "card_topup" ||
-          note.includes("nạp thẻ") ||
-          note.includes("seri") ||
-          note.includes("pin") ||
-          note.includes("viettel") ||
-          note.includes("vinaphone") ||
-          note.includes("mobifone")
+          note.includes("seri:") ||
+          note.includes("pin:") ||
+          note.startsWith("nạp thẻ ")
         );
       });
 
@@ -3016,11 +3013,10 @@
           : "";
         const noteStr = String(tx.note || "Nạp thẻ");
         const isPending = noteStr.includes("(Chờ duyệt)");
-        const isApproved = noteStr.includes("(Đã duyệt");
         const isRejected = noteStr.includes("(Từ chối");
 
-        let statusBadge = `<span class="badge-pending-red">Chưa duyệt</span>`;
-        if (isApproved) statusBadge = `<span class="badge-approved-green">Đã duyệt</span>`;
+        let statusBadge = `<span class="badge-approved-green">Đã duyệt</span>`;
+        if (isPending) statusBadge = `<span class="badge-pending-red">Chưa duyệt</span>`;
         else if (isRejected) statusBadge = `<span class="badge-rejected-gray">Từ chối</span>`;
 
         const adminBtns = isAdmin() && isPending
@@ -3089,12 +3085,6 @@
 
       const cleanedNote = String(tx.note || "Nạp thẻ").replace("(Chờ duyệt)", `(Đã duyệt +${formatVND(creditAmt)})`);
       await sb.from("transactions").update({ note: cleanedNote }).eq("id", tx.id);
-      await sb.from("transactions").insert({
-        user_id: tx.user_id,
-        transaction_type: "card_approved",
-        amount: creditAmt,
-        note: `Duyệt nạp thẻ +${formatVND(creditAmt)}`
-      });
 
       await checkUserSession();
       await loadCardHistory();
