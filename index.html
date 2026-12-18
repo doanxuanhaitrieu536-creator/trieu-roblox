@@ -1458,7 +1458,7 @@
         <button type="button" class="btn-primary" onclick="switchTab('topup')">NẠP THÊM TIỀN</button>
 
         <div class="pf-subtabs">
-          <button type="button" class="pf-subtab active" id="subBtn-security" onclick="switchProfileSubtab('security')">Bảo mật &amp; Roblox</button>
+          <button type="button" class="pf-subtab active" id="subBtn-security" onclick="switchProfileSubtab('security')">Bảo mật</button>
           <button type="button" class="pf-subtab" id="subBtn-tx" onclick="switchProfileSubtab('tx')">Lịch sử số dư</button>
           <button type="button" class="pf-subtab" id="subBtn-myorders" onclick="switchProfileSubtab('myorders')">Đơn của tôi</button>
         </div>
@@ -1468,14 +1468,6 @@
             <label for="profDisplayName">Tên hiển thị (không lộ Gmail)</label>
             <input type="text" id="profDisplayName" class="form-control" placeholder="Nhập biệt danh muốn hiển thị..." />
             <button type="button" class="btn-outline" onclick="saveDisplayName()">Lưu tên hiển thị</button>
-          </div>
-
-          <hr class="pf-divider" />
-
-          <div class="form-group">
-            <label for="profRobloxDefault">Tên nhân vật Roblox mặc định</label>
-            <input type="text" id="profRobloxDefault" class="form-control" placeholder="Lưu sẵn tên Roblox để đặt đơn nhanh..." />
-            <button type="button" class="btn-outline" onclick="saveDefaultRoblox()">Lưu tên Roblox</button>
           </div>
 
           <hr class="pf-divider" />
@@ -3313,10 +3305,6 @@
 
         currentProfile = prof || null;
         userBalance = prof ? Number(prof.balance || 0) : 0;
-
-        if (prof?.roblox_username && !document.getElementById("robloxUser").value) {
-          document.getElementById("robloxUser").value = prof.roblox_username;
-        }
       } else {
         userBalance = 0;
       }
@@ -3360,7 +3348,6 @@
 
         const totalDep = Number(currentProfile?.total_deposited || 0);
         document.getElementById("profTotalDeposit").textContent = formatVND(totalDep);
-        document.getElementById("profRobloxDefault").value = currentProfile?.roblox_username || "";
 
         const rankBadge = document.getElementById("profRankBadge");
         rankBadge.classList.remove("vip");
@@ -3404,21 +3391,6 @@
       });
       if (tab === "tx" && currentUser) loadProfileTransactions();
       if (tab === "myorders" && currentUser) loadProfileOrders();
-    }
-
-    async function saveDefaultRoblox() {
-      const msg = document.getElementById("profActionMsg");
-      const val = document.getElementById("profRobloxDefault").value.trim();
-      const { error } = await sb.from("profiles").update({ roblox_username: val }).eq("id", currentUser.id);
-      if (error) {
-        msg.style.color = "#dc2626";
-        msg.textContent = "Lỗi lưu tên Roblox: " + error.message;
-      } else {
-        if (currentProfile) currentProfile.roblox_username = val;
-        document.getElementById("robloxUser").value = val;
-        msg.style.color = "#15803d";
-        msg.textContent = "Đã lưu tên nhân vật Roblox mặc định!";
-      }
     }
 
     async function updatePasswordNow() {
@@ -3557,7 +3529,7 @@
               ${u.is_banned ? `<span class="tr-badge banned">ĐÃ KHÓA</span>` : ""}
             </div>
             <div style="font-size:12px; color:#475569; margin-top:2px;">
-              UID: <code>${u.id.slice(0, 8).toUpperCase()}</code> • Roblox: <strong>${u.roblox_username || "-"}</strong>
+              UID: <code>${u.id.slice(0, 8).toUpperCase()}</code>
             </div>
             <div style="margin-top:4px;">
               Số dư: <strong style="color:#0066ff;">${formatVND(u.balance)}</strong> • Tổng nạp: <strong>${formatVND(u.total_deposited)}</strong>
