@@ -39,7 +39,7 @@
       z-index: 100;
       background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #0099ff 100%);
       color: #ffffff;
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -50,7 +50,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-weight: 800;
       font-size: 16px;
       white-space: nowrap;
@@ -61,23 +61,24 @@
       background: #ffffff;
       color: var(--electric);
       font-weight: 900;
-      font-size: 13px;
-      padding: 6px 8px;
-      border-radius: 10px;
+      font-size: 15px;
+      padding: 3px;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 30px;
+      width: 46px;
+      height: 46px;
       overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
     }
 
     .brand-logo img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 8px;
+      object-fit: contain;
+      border-radius: 0;
       display: block;
     }
 
@@ -89,12 +90,12 @@
     }
 
     .brand-shop-img {
-      height: 26px;
-      max-width: 120px;
+      height: 32px;
+      max-width: 130px;
       object-fit: contain;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 2px 5px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 2px 6px;
       display: none;
     }
 
@@ -225,16 +226,20 @@
       padding: 14px;
     }
 
-    /* BANNER XANH ĐIỆN + NÚT ĐỔI ẢNH Ở GÓC */
+    /* BANNER XANH ĐIỆN + ĐẶT ẢNH SẠCH CHỮ */
     .hero-box {
       position: relative;
       overflow: hidden;
+      min-height: 170px;
       background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #00a3ff 100%);
       color: #ffffff;
       border-radius: 18px;
       padding: 20px 18px;
       margin-bottom: 14px;
       box-shadow: 0 8px 22px rgba(0, 102, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .custom-bg-layer {
@@ -253,22 +258,17 @@
     }
 
     .hero-overlay-tint {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0, 56, 148, 0.72) 0%, rgba(0, 102, 255, 0.58) 100%);
-      pointer-events: none;
-      z-index: 1;
-      display: none;
-    }
-
-    .hero-overlay-tint.active {
-      display: block;
+      display: none !important;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
       padding-right: 78px;
+    }
+
+    .hero-box.has-custom-bg .hero-content {
+      display: none;
     }
 
     .hero-box h1 {
@@ -345,7 +345,7 @@
     .service-bg-tint {
       position: absolute;
       inset: 0;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(2px);
       pointer-events: none;
       z-index: 1;
@@ -1560,6 +1560,7 @@
       const isVid = Boolean(cleanUrl) && isVideoMediaUrl(cleanUrl);
 
       if (sectionKey === "hero") {
+        const heroBox = document.getElementById("heroBox");
         const imgEl = document.getElementById("heroBgImg");
         const vidEl = document.getElementById("heroBgVideo");
         const tintEl = document.getElementById("heroBgTint");
@@ -1567,12 +1568,13 @@
         if (urlInput) urlInput.value = cleanUrl;
 
         if (!cleanUrl) {
+          if (heroBox) heroBox.classList.remove("has-custom-bg");
           if (imgEl) { imgEl.removeAttribute("src"); imgEl.classList.remove("active"); }
           if (vidEl) { vidEl.pause(); vidEl.removeAttribute("src"); vidEl.classList.remove("active"); }
           if (tintEl) tintEl.classList.remove("active");
           return;
         }
-        if (tintEl) tintEl.classList.add("active");
+        if (heroBox) heroBox.classList.add("has-custom-bg");
         if (isVid) {
           if (imgEl) { imgEl.removeAttribute("src"); imgEl.classList.remove("active"); }
           if (vidEl) { vidEl.src = cleanUrl; vidEl.classList.add("active"); }
