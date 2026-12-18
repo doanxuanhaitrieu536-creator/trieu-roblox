@@ -225,8 +225,10 @@
       padding: 14px;
     }
 
-    /* BANNER XANH ĐIỆN */
+    /* BANNER XANH ĐIỆN + NÚT ĐỔI ẢNH Ở GÓC */
     .hero-box {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #00a3ff 100%);
       color: #ffffff;
       border-radius: 18px;
@@ -235,21 +237,94 @@
       box-shadow: 0 8px 22px rgba(0, 102, 255, 0.22);
     }
 
+    .custom-bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+
+    .custom-bg-layer.active {
+      display: block;
+    }
+
+    .hero-overlay-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 56, 148, 0.72) 0%, rgba(0, 102, 255, 0.58) 100%);
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+    }
+
+    .hero-overlay-tint.active {
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-right: 78px;
+    }
+
     .hero-box h1 {
       font-size: 19px;
       font-weight: 800;
       margin-bottom: 6px;
       text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
 
     .hero-box p {
       font-size: 13.5px;
       line-height: 1.45;
-      opacity: 0.96;
+      opacity: 0.98;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .corner-img-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0047b3;
+      border: 1.5px solid #93c5fd;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .corner-img-btn:hover {
+      background: #ffffff;
+      border-color: var(--electric);
+    }
+
+    .corner-editor-popover {
+      position: relative;
+      z-index: 20;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.97);
+      color: #0f172a;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 11px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
     }
 
     /* KHUNG CHỌN DỊCH VỤ & GÓI */
     .card {
+      position: relative;
       background: #ffffff;
       border: 1.5px solid #dbeafe;
       border-radius: var(--radius);
@@ -258,11 +333,34 @@
       box-shadow: 0 4px 14px rgba(0, 102, 255, 0.06);
     }
 
+    #serviceCardBox.has-custom-bg {
+      overflow: hidden;
+    }
+
+    #serviceCardBox.has-custom-bg > *:not(.custom-bg-layer):not(.service-bg-tint):not(.corner-img-btn):not(.corner-editor-popover) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .service-bg-tint {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+    }
+
+    .service-bg-tint.active {
+      display: block;
+    }
+
     .selector-banner {
       border: 1.5px solid #93c5fd;
       border-left: 5px solid var(--electric);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 12px 46px 12px 14px;
       text-align: center;
       font-weight: 800;
       font-size: 14px;
@@ -1036,12 +1134,52 @@
     <!-- TAB 1: DỊCH VỤ & DANH MỤC ACC -->
     <section id="tab-services">
       <div id="heroBox" class="hero-box">
-        <h1>TRIỀU ROBLOX — DỊCH VỤ CÀY THUÊ UY TÍN 24/7</h1>
-        <p>Chọn đúng Dịch vụ (Cày Level, Cày Mastery, Lấy Melee, Lấy Item, Race V4, Draco, Haki V2...) hoặc chọn Danh mục tài khoản bên dưới.</p>
+        <img id="heroBgImg" class="custom-bg-layer" alt="" />
+        <video id="heroBgVideo" class="custom-bg-layer" autoplay loop muted playsinline preload="metadata"></video>
+        <div id="heroBgTint" class="hero-overlay-tint"></div>
+
+        <button type="button" id="heroCornerBtn" class="corner-img-btn hidden" onclick="toggleCornerEditor('hero')">
+          🖼️ Đổi ảnh
+        </button>
+
+        <div class="hero-content">
+          <h1>TRIỀU ROBLOX — DỊCH VỤ CÀY THUÊ UY TÍN 24/7</h1>
+          <p>Chọn đúng Dịch vụ (Cày Level, Cày Mastery, Lấy Melee, Lấy Item, Race V4, Draco, Haki V2...) hoặc chọn Danh mục tài khoản bên dưới.</p>
+        </div>
+
+        <div id="heroCornerPopover" class="corner-editor-popover hidden" onclick="event.stopPropagation()">
+          <div style="font-size:12.5px; font-weight:800; color:#0047b3; margin-bottom:6px;">Đổi ảnh / video nền banner:</div>
+          <input id="heroBgFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" style="margin-bottom:6px; font-size:12px; width:100%;" />
+          <input id="heroBgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video https://..." style="margin-bottom:8px; padding:8px 10px;" />
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tr-mini-btn" style="background:#0066ff; color:#fff; border-color:#0066ff;" onclick="saveSectionBackground('hero')">Lưu ảnh</button>
+            <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="clearSectionBackground('hero')">Xóa ảnh</button>
+            <button type="button" class="tr-mini-btn" onclick="toggleCornerEditor('hero', false)">Đóng</button>
+          </div>
+        </div>
       </div>
 
       <div id="serviceCardBox" class="card">
+        <img id="serviceBgImg" class="custom-bg-layer" alt="" />
+        <video id="serviceBgVideo" class="custom-bg-layer" autoplay loop muted playsinline preload="metadata"></video>
+        <div id="serviceBgTint" class="service-bg-tint"></div>
+
+        <button type="button" id="serviceCornerBtn" class="corner-img-btn hidden" onclick="toggleCornerEditor('service')">
+          🖼️ Đổi ảnh
+        </button>
+
         <div class="selector-banner">DỊCH VỤ TR — CHỌN DỊCH VỤ &amp; GÓI</div>
+
+        <div id="serviceCornerPopover" class="corner-editor-popover hidden" style="margin-bottom:12px; margin-top:0;" onclick="event.stopPropagation()">
+          <div style="font-size:12.5px; font-weight:800; color:#0047b3; margin-bottom:6px;">Đổi ảnh / video nền bảng dịch vụ:</div>
+          <input id="serviceBgFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" style="margin-bottom:6px; font-size:12px; width:100%;" />
+          <input id="serviceBgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video https://..." style="margin-bottom:8px; padding:8px 10px;" />
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tr-mini-btn" style="background:#0066ff; color:#fff; border-color:#0066ff;" onclick="saveSectionBackground('service')">Lưu ảnh</button>
+            <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="clearSectionBackground('service')">Xóa ảnh</button>
+            <button type="button" class="tr-mini-btn" onclick="toggleCornerEditor('service', false)">Đóng</button>
+          </div>
+        </div>
 
         <div class="form-row">
           <label class="row-label" for="serviceSelect">Dịch vụ</label>
@@ -1407,6 +1545,199 @@
 
     const BRAND_STORAGE_KEY = "tr_brand_images_v1";
     let brandImagesCache = { logoUrl: "", shopNameUrl: "" };
+
+    const SECTION_BG_KEY = "tr_section_backgrounds_v1";
+    const HERO_BG_CAT_ID = "__tr_bg_hero__";
+    const SERVICE_BG_CAT_ID = "__tr_bg_service__";
+    let sectionBgCache = { heroUrl: "", serviceUrl: "" };
+
+    function isVideoMediaUrl(url = "") {
+      return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(url || "").trim());
+    }
+
+    function applySectionBackground(sectionKey, url = "") {
+      const cleanUrl = String(url || "").trim();
+      const isVid = Boolean(cleanUrl) && isVideoMediaUrl(cleanUrl);
+
+      if (sectionKey === "hero") {
+        const imgEl = document.getElementById("heroBgImg");
+        const vidEl = document.getElementById("heroBgVideo");
+        const tintEl = document.getElementById("heroBgTint");
+        const urlInput = document.getElementById("heroBgUrl");
+        if (urlInput) urlInput.value = cleanUrl;
+
+        if (!cleanUrl) {
+          if (imgEl) { imgEl.removeAttribute("src"); imgEl.classList.remove("active"); }
+          if (vidEl) { vidEl.pause(); vidEl.removeAttribute("src"); vidEl.classList.remove("active"); }
+          if (tintEl) tintEl.classList.remove("active");
+          return;
+        }
+        if (tintEl) tintEl.classList.add("active");
+        if (isVid) {
+          if (imgEl) { imgEl.removeAttribute("src"); imgEl.classList.remove("active"); }
+          if (vidEl) { vidEl.src = cleanUrl; vidEl.classList.add("active"); }
+        } else {
+          if (vidEl) { vidEl.pause(); vidEl.removeAttribute("src"); vidEl.classList.remove("active"); }
+          if (imgEl) { imgEl.src = cleanUrl; imgEl.classList.add("active"); }
+        }
+      } else if (sectionKey === "service") {
+        const cardEl = document.getElementById("serviceCardBox");
+        const imgEl = document.getElementById("serviceBgImg");
+        const vidEl = document.getElementById("serviceBgVideo");
+        const tintEl = document.getElementById("serviceBgTint");
+        const urlInput = document.getElementById("serviceBgUrl");
+        if (urlInput) urlInput.value = cleanUrl;
+
+        if (!cleanUrl) {
+          if (cardEl) cardEl.classList.remove("has-custom-bg");
+          if (imgEl) { imgEl.removeAttribute("src"); imgEl.classList.remove("active"); }
+          if (vidEl) { vidEl.pause(); vidEl.removeAttribute("src"); vidEl.classList.remove("active"); }
+          if (tintEl) tintEl.classList.remove("active");
+          return;
+        }
+        if (cardEl) cardEl.classList.add("has-custom-bg");
+        if (tintEl) tintEl.classList.add("active");
+        if (isVid) {
+          if (imgEl) { imgEl.removeAttribute("src"); imgEl.classList.remove("active"); }
+          if (vidEl) { vidEl.src = cleanUrl; vidEl.classList.add("active"); }
+        } else {
+          if (vidEl) { vidEl.pause(); vidEl.removeAttribute("src"); vidEl.classList.remove("active"); }
+          if (imgEl) { imgEl.src = cleanUrl; imgEl.classList.add("active"); }
+        }
+      }
+    }
+
+    function loadSectionBackgrounds(dbRows = []) {
+      try {
+        const raw = localStorage.getItem(SECTION_BG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          sectionBgCache = {
+            heroUrl: parsed?.heroUrl || "",
+            serviceUrl: parsed?.serviceUrl || ""
+          };
+        }
+      } catch (_) {}
+
+      const dbHero = (dbRows || []).find((r) => String(r.id) === HERO_BG_CAT_ID);
+      const dbService = (dbRows || []).find((r) => String(r.id) === SERVICE_BG_CAT_ID);
+      if (dbHero) sectionBgCache.heroUrl = String(dbHero.image || "").trim();
+      if (dbService) sectionBgCache.serviceUrl = String(dbService.image || "").trim();
+      saveSectionBackgroundsStore();
+
+      applySectionBackground("hero", sectionBgCache.heroUrl);
+      applySectionBackground("service", sectionBgCache.serviceUrl);
+    }
+
+    function saveSectionBackgroundsStore() {
+      localStorage.setItem(SECTION_BG_KEY, JSON.stringify(sectionBgCache));
+    }
+
+    async function persistSectionBackgroundToDb(sectionKey, url) {
+      const bgId = sectionKey === "hero" ? HERO_BG_CAT_ID : SERVICE_BG_CAT_ID;
+      const bgName = sectionKey === "hero" ? "TR_BG_HERO" : "TR_BG_SERVICE";
+      const cleanUrl = String(url || "").trim();
+
+      if (!cleanUrl) {
+        const { error } = await sb.from("acc_categories").delete().eq("id", bgId);
+        if (error) throw error;
+        return;
+      }
+
+      const { error } = await sb
+        .from("acc_categories")
+        .upsert([{ id: bgId, name: bgName, price: 0, image: cleanUrl }], { onConflict: "id" });
+      if (error) throw error;
+    }
+
+    function syncCornerButtonsVisibility() {
+      const adminOk = isAdmin();
+      const heroBtn = document.getElementById("heroCornerBtn");
+      const serviceBtn = document.getElementById("serviceCornerBtn");
+      const heroPop = document.getElementById("heroCornerPopover");
+      const servicePop = document.getElementById("serviceCornerPopover");
+
+      if (heroBtn) heroBtn.classList.toggle("hidden", !adminOk);
+      if (serviceBtn) serviceBtn.classList.toggle("hidden", !adminOk);
+      if (!adminOk) {
+        if (heroPop) heroPop.classList.add("hidden");
+        if (servicePop) servicePop.classList.add("hidden");
+      }
+    }
+
+    function toggleCornerEditor(sectionKey, forceState) {
+      if (!isAdmin()) return;
+      const popId = sectionKey === "hero" ? "heroCornerPopover" : "serviceCornerPopover";
+      const pop = document.getElementById(popId);
+      if (!pop) return;
+      const nextShow = typeof forceState === "boolean" ? forceState : pop.classList.contains("hidden");
+      pop.classList.toggle("hidden", !nextShow);
+    }
+
+    async function saveSectionBackground(sectionKey) {
+      if (!isAdmin()) return;
+      const fileEl = document.getElementById(sectionKey === "hero" ? "heroBgFile" : "serviceBgFile");
+      const urlEl = document.getElementById(sectionKey === "hero" ? "heroBgUrl" : "serviceBgUrl");
+      let nextUrl = (urlEl?.value || "").trim();
+
+      const file = fileEl?.files?.[0];
+      if (file) {
+        const uploaded = await uploadCategoryImageFile(file, sectionKey === "hero" ? "banner_hero" : "banner_service");
+        if (uploaded) {
+          nextUrl = uploaded;
+        } else if (!nextUrl) {
+          return;
+        }
+      }
+
+      if (!nextUrl) {
+        alert("Hãy chọn file ảnh/video hoặc dán link ảnh/video!");
+        return;
+      }
+
+      try {
+        await persistSectionBackgroundToDb(sectionKey, nextUrl);
+      } catch (err) {
+        console.error("Lỗi lưu ảnh nền lên Supabase:", err);
+        alert("Chưa lưu được ảnh nền lên Supabase: " + (err?.message || "Lỗi kết nối"));
+        return;
+      }
+
+      if (sectionKey === "hero") {
+        sectionBgCache.heroUrl = nextUrl;
+      } else {
+        sectionBgCache.serviceUrl = nextUrl;
+      }
+      saveSectionBackgroundsStore();
+      applySectionBackground(sectionKey, nextUrl);
+      if (fileEl) fileEl.value = "";
+      toggleCornerEditor(sectionKey, false);
+      showTrSuccess("Đã cập nhật ảnh nền thành công!");
+    }
+
+    async function clearSectionBackground(sectionKey) {
+      if (!isAdmin()) return;
+      const fileEl = document.getElementById(sectionKey === "hero" ? "heroBgFile" : "serviceBgFile");
+      if (fileEl) fileEl.value = "";
+
+      try {
+        await persistSectionBackgroundToDb(sectionKey, "");
+      } catch (err) {
+        console.error("Lỗi xóa ảnh nền trên Supabase:", err);
+        alert("Chưa xóa được ảnh nền trên Supabase: " + (err?.message || "Lỗi kết nối"));
+        return;
+      }
+
+      if (sectionKey === "hero") {
+        sectionBgCache.heroUrl = "";
+      } else {
+        sectionBgCache.serviceUrl = "";
+      }
+      saveSectionBackgroundsStore();
+      applySectionBackground(sectionKey, "");
+      toggleCornerEditor(sectionKey, false);
+      showTrSuccess("Đã xóa ảnh nền, trả về nền mặc định.");
+    }
 
     function loadBrandImages() {
       try {
@@ -1777,6 +2108,7 @@
     async function loadCategoriesAndAccounts() {
       let cats = getLocalCategories() || [...FALLBACK_CATEGORIES];
       let accs = getLocalAccounts();
+      let dbAllRows = [];
 
       try {
         const { data: dbCats, error: catErr } = await sb
@@ -1784,13 +2116,21 @@
           .select("*")
           .order("created_at", { ascending: true });
 
-        if (!catErr && Array.isArray(dbCats) && dbCats.length > 0) {
-          cats = dbCats;
-          saveLocalCategories(cats);
+        if (!catErr && Array.isArray(dbCats)) {
+          dbAllRows = dbCats;
+          const visibleDbCats = dbCats.filter(
+            (r) => String(r.id) !== HERO_BG_CAT_ID && String(r.id) !== SERVICE_BG_CAT_ID
+          );
+          if (visibleDbCats.length > 0) {
+            cats = visibleDbCats;
+            saveLocalCategories(cats);
+          }
         }
       } catch (e) {
         console.error("Lỗi tải acc_categories:", e);
       }
+
+      loadSectionBackgrounds(dbAllRows);
 
       try {
         const { data: dbAccs, error: accErr } = await sb
@@ -1813,10 +2153,6 @@
       return accountsCache.filter(
         (a) => String(a.category_id) === String(catId) && (a.status || "available") === "available"
       );
-    }
-
-    function isVideoMediaUrl(url = "") {
-      return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(url || "").trim());
     }
 
     function renderMediaThumb(src, altText, fallbackSrc, extraAttr = "") {
@@ -2730,6 +3066,8 @@
       const menuAdminBtn = document.getElementById("menuAdminBtn");
       const adminCatPanel = document.getElementById("adminCatAccPanel");
 
+      syncCornerButtonsVisibility();
+
       if (currentUser) {
         const displayName = currentUser.email.replace("@trieuroblox.shop", "");
         headerRight.innerHTML = `
@@ -3077,6 +3415,7 @@
 
     (async function init() {
       loadBrandImages();
+      loadSectionBackgrounds();
       initWelcomeModal();
       initServiceDropdowns();
       await loadCategoriesAndAccounts();
