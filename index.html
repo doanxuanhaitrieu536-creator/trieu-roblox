@@ -400,9 +400,10 @@
       text-transform: uppercase;
     }
 
+    /* 2 mục trên trang chính xếp 1 cột gọn gàng, Cày thuê đứng đầu tiên */
     .main-hub-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
     }
 
@@ -462,6 +463,14 @@
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 700;
+    }
+
+    /* Bảng chọn gói cày thuê và form đặt đơn 1 cột như cũ */
+    .cay-single-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .tr-cat-grid,
@@ -579,46 +588,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .svc-pkg-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .svc-pkg-item {
-      width: 100%;
-      text-align: left;
-      border: 1.5px solid #dbeafe;
-      background: #f8fbff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .svc-pkg-item.active {
-      border-color: var(--electric);
-      background: #eef5ff;
-      box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.12);
-    }
-
-    .svc-pkg-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .svc-pkg-price {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--electric);
-      white-space: nowrap;
     }
 
     .tr-pagination {
@@ -1267,7 +1236,7 @@
           <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <!-- CÀY THUÊ ĐỨNG ĐẦU TIÊN -->
+      <!-- Cày thuê đứng đầu tiên -->
       <button type="button" class="tr-menu-item" onclick="menuGo('services', 'serviceCardBox', 'cay-thue')">
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span>Cày thuê</span>
@@ -1314,7 +1283,7 @@
       <div class="tr-welcome-body">
         <h3 style="font-size:16px; color:#0047b3; margin-bottom:6px;">CHÀO MỪNG ĐẾN VỚI TRIỀU ROBLOX</h3>
         <p style="font-size:13.5px; color:#334155;">
-          Chọn mục Cày thuê hoặc Mua acc để bắt đầu. Mã giảm giá chỉ áp dụng khi Mua acc.
+          Bắt đầu với dịch vụ cày thuê hoặc mục tài khoản. Mã giảm giá chỉ áp dụng khi Mua acc.
         </p>
         <div class="tr-welcome-note">
           Đơn hàng sẽ được xử lý sớm nhất. Cần hỗ trợ nhanh hãy bấm Liên hệ hỗ trợ.
@@ -1364,7 +1333,7 @@
     </div>
   </div>
 
-  <!-- Nút Liên hệ hỗ trợ Facebook (đã xóa chữ Mess) -->
+  <!-- Nút Liên hệ hỗ trợ Facebook -->
   <a id="messFloatLink" class="mess-float-btn" href="https://www.facebook.com/profile.php?id=61579985000163" target="_blank" rel="noopener noreferrer">
     <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Liên hệ hỗ trợ</span>
@@ -1403,7 +1372,7 @@
 
         <div class="hero-content">
           <h1>TRIỀU ROBLOX — CÀY THUÊ &amp; MUA ACC 24/7</h1>
-          <p>Mục Cày thuê và mục Mua acc tách riêng độc lập. Mã giảm giá chỉ áp dụng khi Mua acc.</p>
+          <p>Dịch vụ cày thuê Blox Fruits và danh mục tài khoản. Mã giảm giá chỉ áp dụng khi Mua acc.</p>
         </div>
 
         <div id="heroCornerPopover" class="corner-editor-popover hidden" onclick="event.stopPropagation()">
@@ -1418,7 +1387,7 @@
         </div>
       </div>
 
-      <!-- 2 MỤC RIÊNG TRÊN TRANG CHÍNH: CÀY THUÊ ĐỨNG ĐẦU TIÊN, SAU ĐÓ ĐẾN MUA ACC -->
+      <!-- MỤC CHÍNH: CÀY THUÊ ĐỨNG ĐẦU TIÊN, SAU ĐÓ ĐẾN MUA ACC -->
       <div id="homeHubCard" class="card">
         <div class="selector-banner">DANH MỤC DỊCH VỤ</div>
         <div class="main-hub-grid">
@@ -1427,11 +1396,11 @@
               <div class="main-hub-icon">
                 <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
-              <div class="main-hub-title" style="margin-top:10px;">CÀY THUÊ</div>
-              <div class="main-hub-desc">Bấm để mở các mục cày thuê Blox Fruits và chọn gói dịch vụ.</div>
+              <div class="main-hub-title" style="margin-top:10px;">DỊCH VỤ CÀY THUÊ BLOX FRUIT</div>
+              <div class="main-hub-desc">Bấm để mở bảng chọn gói cày thuê và đặt đơn cày nhanh chóng.</div>
             </div>
             <span class="main-hub-cta">
-              <span>Mở bảng cày thuê</span>
+              <span>Mở bảng chọn đơn cày</span>
               <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
           </button>
@@ -1441,18 +1410,18 @@
               <div class="main-hub-icon">
                 <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
               </div>
-              <div class="main-hub-title" style="margin-top:10px;">MUA ACC</div>
-              <div class="main-hub-desc">Xem danh mục tài khoản và thanh toán có hỗ trợ mã giảm giá.</div>
+              <div class="main-hub-title" style="margin-top:10px;">MUA ACC — DANH MỤC TÀI KHOẢN</div>
+              <div class="main-hub-desc">Xem tài khoản tự chọn, tài khoản level max và thanh toán có mã giảm giá.</div>
             </div>
             <span class="main-hub-cta">
-              <span>Mở mục Mua acc</span>
+              <span>Mở danh mục tài khoản</span>
               <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
           </button>
         </div>
       </div>
 
-      <!-- BẢNG CÀY THUÊ DẠNG THẺ DANH MỤC GIỐNG MỤC MUA ACC -->
+      <!-- BẢNG CHỌN ĐƠN CÀY THUÊ (1 CỘT NHƯ CŨ, KHÔNG CHIA 2 CỘT) -->
       <div id="serviceCardBox" class="card hidden">
         <img id="serviceBgImg" class="custom-bg-layer" alt="" />
         <video id="serviceBgVideo" class="custom-bg-layer" autoplay loop muted playsinline preload="metadata"></video>
@@ -1470,7 +1439,7 @@
           </button>
         </div>
 
-        <div class="selector-banner">DỊCH VỤ CÀY THUÊ — CHỌN MỤC</div>
+        <div class="selector-banner">DỊCH VỤ CÀY THUÊ BLOX FRUIT</div>
 
         <div id="serviceCornerPopover" class="corner-editor-popover hidden" style="margin-bottom:12px; margin-top:0;" onclick="event.stopPropagation()">
           <div style="font-size:12.5px; font-weight:800; color:#0047b3; margin-bottom:6px;">Đổi ảnh / video nền bảng cày thuê:</div>
@@ -1483,26 +1452,80 @@
           </div>
         </div>
 
-        <div id="serviceCategoryGrid" class="tr-cat-grid"></div>
-
-        <div id="serviceDetailBox" class="acc-detail-box hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <button type="button" class="tr-mini-btn" onclick="backToServiceCategories()">
-              <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>Quay lại mục cày thuê</span>
-            </button>
+        <div class="cay-single-col">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="serviceType">Chọn gói cày thuê Blox Fruits *</label>
+            <select id="serviceType" class="form-control" onchange="updateServicePrice()">
+              <option value="Cày Level 1 - 700 (Sea 1)" data-price="10000">Cày Level 1 - 700 (Sea 1) — 10.000đ</option>
+              <option value="Cày Level 700 - 1500 (Sea 2)" data-price="15000">Cày Level 700 - 1500 (Sea 2) — 15.000đ</option>
+              <option value="Cày Level 1500 - 2800 (Sea 3)" data-price="20000">Cày Level 1500 - 2800 (Sea 3) — 20.000đ</option>
+              <option value="Cày Level 1 - 2800" data-price="45000">Cày Level 1 - 2800 — 45.000đ</option>
+              <option value="Làm 39 nhiệm vụ ẩn" data-price="35000">Làm 39 nhiệm vụ ẩn — 35.000đ</option>
+              <option value="Cày Level 1 - 3000 Max" data-price="75000">Cày Level 1 - 3000 Max — 75.000đ</option>
+              <option value="Cày Mastery Võ, Kiếm 1 - 300" data-price="10000">Cày Mastery Võ, Kiếm 1 - 300 — 10.000đ</option>
+              <option value="Cày Mastery Võ, Kiếm 300 - 600" data-price="10000">Cày Mastery Võ, Kiếm 300 - 600 — 10.000đ</option>
+              <option value="Cày Mastery Võ, Kiếm 1 - 600" data-price="15000">Cày Mastery Võ, Kiếm 1 - 600 — 15.000đ</option>
+              <option value="Cày Mastery Trái, Súng 1 - 300" data-price="10000">Cày Mastery Trái, Súng 1 - 300 — 10.000đ</option>
+              <option value="Cày Mastery Trái, Súng 300 - 600" data-price="10000">Cày Mastery Trái, Súng 300 - 600 — 10.000đ</option>
+              <option value="Cày Mastery Trái, Súng 1 - 600" data-price="20000">Cày Mastery Trái, Súng 1 - 600 — 20.000đ</option>
+              <option value="Lấy Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn)" data-price="10000">Lấy Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn) — 10.000đ</option>
+              <option value="Lấy Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn)" data-price="45000">Lấy Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn) — 45.000đ</option>
+              <option value="Lấy Chân Đen V2" data-price="10000">Lấy Chân Đen V2 — 10.000đ</option>
+              <option value="Lấy Lôi Trảo V2" data-price="10000">Lấy Lôi Trảo V2 — 10.000đ</option>
+              <option value="Lấy Long Trảo V2" data-price="10000">Lấy Long Trảo V2 — 10.000đ</option>
+              <option value="Lấy Karate Cá Mập" data-price="10000">Lấy Karate Cá Mập — 10.000đ</option>
+              <option value="Lấy Super Human" data-price="10000">Lấy Super Human — 10.000đ</option>
+              <option value="Lấy Super Human (chưa đủ 4 võ)" data-price="15000">Lấy Super Human (chưa đủ 4 võ) — 15.000đ</option>
+              <option value="Lấy God Human" data-price="10000">Lấy God Human — 10.000đ</option>
+              <option value="Lấy God Human (chưa đủ 4 võ)" data-price="15000">Lấy God Human (chưa đủ 4 võ) — 15.000đ</option>
+              <option value="Lấy God Human (chưa đủ 8 võ)" data-price="20000">Lấy God Human (chưa đủ 8 võ) — 20.000đ</option>
+              <option value="Lấy Sanguine Art" data-price="15000">Lấy Sanguine Art — 15.000đ</option>
+              <option value="Lấy Sanguine Art (chưa đánh Levi)" data-price="40000">Lấy Sanguine Art (chưa đánh Levi) — 40.000đ</option>
+              <option value="Lấy Full Võ" data-price="150000">Lấy Full Võ — 150.000đ</option>
+              <option value="Race V4 - Lấy tộc Quỷ" data-price="10000">Race V4 - Lấy tộc Quỷ — 10.000đ</option>
+              <option value="Race V4 - Lấy tộc Máy" data-price="15000">Race V4 - Lấy tộc Máy — 15.000đ</option>
+              <option value="Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương)" data-price="45000">Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương) — 45.000đ</option>
+              <option value="Race V4 - V4 Full Gear (chưa có mũ và mảnh gương)" data-price="55000">Race V4 - V4 Full Gear (chưa có mũ và mảnh gương) — 55.000đ</option>
+              <option value="Race V4 - Nâng 1 Gear" data-price="10000">Race V4 - Nâng 1 Gear — 10.000đ</option>
+              <option value="Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương)" data-price="20000">Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương) — 20.000đ</option>
+              <option value="Lấy Mảnh gương" data-price="5000">Lấy Mảnh gương — 5.000đ</option>
+              <option value="Lấy Mũ Rip" data-price="5000">Lấy Mũ Rip — 5.000đ</option>
+              <option value="Lấy Nguyên thạch bóng tối" data-price="9000">Lấy Nguyên thạch bóng tối — 9.000đ</option>
+              <option value="Lấy CDK" data-price="35000">Lấy CDK — 35.000đ</option>
+              <option value="Lấy Tam Kiếm" data-price="35000">Lấy Tam Kiếm — 35.000đ</option>
+              <option value="Lấy Lưỡi Hái Bóng Tối" data-price="25000">Lấy Lưỡi Hái Bóng Tối — 25.000đ</option>
+              <option value="Lấy Soul Guitar" data-price="25000">Lấy Soul Guitar — 25.000đ</option>
+              <option value="Lấy Kiếm Rồng" data-price="25000">Lấy Kiếm Rồng — 25.000đ</option>
+              <option value="Lấy Súng Rồng" data-price="35000">Lấy Súng Rồng — 35.000đ</option>
+              <option value="Lấy Yama" data-price="10000">Lấy Yama — 10.000đ</option>
+              <option value="Lấy Tusita" data-price="15000">Lấy Tusita — 15.000đ</option>
+              <option value="Cày 10k Beli" data-price="10000">Cày 10k Beli — 10.000đ</option>
+              <option value="Cày 10k Frags" data-price="15000">Cày 10k Frags — 15.000đ</option>
+              <option value="Cày 5k Bone" data-price="10000">Cày 5k Bone — 10.000đ</option>
+              <option value="Sea Event - Tìm Levi" data-price="30000">Sea Event - Tìm Levi — 30.000đ</option>
+              <option value="Sea Event - Levi - Hydra" data-price="30000">Sea Event - Levi - Hydra — 30.000đ</option>
+              <option value="Sea Event - Đảo Rồng" data-price="10000">Sea Event - Đảo Rồng — 10.000đ</option>
+              <option value="Draco V1" data-price="5000">Draco V1 — 5.000đ</option>
+              <option value="Draco V2" data-price="5000">Draco V2 — 5.000đ</option>
+              <option value="Draco V3" data-price="10000">Draco V3 — 10.000đ</option>
+              <option value="Draco V4 Full Gear (chưa mở cổng)" data-price="70000">Draco V4 Full Gear (chưa mở cổng) — 70.000đ</option>
+              <option value="Draco V4 Full Gear (đã mở cổng)" data-price="45000">Draco V4 Full Gear (đã mở cổng) — 45.000đ</option>
+              <option value="Draco 8 Đai" data-price="15000">Draco 8 Đai — 15.000đ</option>
+              <option value="Draco Gear Draco lẻ" data-price="10000">Draco Gear Draco lẻ — 10.000đ</option>
+              <option value="Draco Mở cổng" data-price="25000">Draco Mở cổng — 25.000đ</option>
+              <option value="Lấy Haki V2 (chưa đủ 5000 điểm)" data-price="20000">Lấy Haki V2 (chưa đủ 5000 điểm) — 20.000đ</option>
+              <option value="Lấy Haki V2 (đủ 5000 điểm)" data-price="5000">Lấy Haki V2 (đủ 5000 điểm) — 5.000đ</option>
+              <option value="Cày 5000 điểm Haki" data-price="15000">Cày 5000 điểm Haki — 15.000đ</option>
+              <option value="Cày 1000 điểm Haki" data-price="3000">Cày 1000 điểm Haki — 3.000đ</option>
+            </select>
           </div>
 
-          <h3 id="selectedServiceTitle" style="font-size:16px; color:#0f172a; margin-bottom:10px;"></h3>
-          <div style="font-size:12.5px; font-weight:700; color:#475569; margin-bottom:8px;">Chọn gói dịch vụ:</div>
-          <div id="servicePackageList" class="svc-pkg-grid"></div>
-
-          <div class="form-group">
+          <div class="form-group" style="margin-bottom:0;">
             <label for="robloxUser">Tài khoản / Tên nhân vật Roblox *</label>
             <input type="text" id="robloxUser" class="form-control" placeholder="Nhập tài khoản / tên nhân vật Roblox..." required />
           </div>
 
-          <div class="form-group">
+          <div class="form-group" style="margin-bottom:0;">
             <label for="robloxPass">Mật khẩu Roblox *</label>
             <div class="pass-wrap">
               <input type="password" id="robloxPass" class="form-control" placeholder="Nhập mật khẩu Roblox..." required />
@@ -1510,18 +1533,18 @@
             </div>
           </div>
 
-          <div class="form-group">
+          <div class="form-group" style="margin-bottom:0;">
             <label for="orderNote">Liên hệ / Ghi chú</label>
             <input type="text" id="orderNote" class="form-control" placeholder="Nhập link FB/Zalo hoặc ghi chú thêm..." />
           </div>
-
-          <div class="price-summary">
-            <span>Thành tiền gói cày thuê:</span>
-            <strong id="orderTotalPrice">0đ</strong>
-          </div>
-
-          <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
         </div>
+
+        <div class="price-summary">
+          <span>Thành tiền:</span>
+          <strong id="orderTotalPrice">10.000đ</strong>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
       </div>
 
       <!-- MỤC MUA ACC RIÊNG: CHỈ HIỆN KHI BẤM VÀO MỤC MUA ACC -->
@@ -1586,7 +1609,7 @@
 
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
             <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Tạo danh mục mới</div>
-            <input id="newCatName" type="text" class="form-control" placeholder="Tên danh mục (vd: Acc tự chọn, Túi 40 Cá...)" style="margin-bottom:8px; padding:8px 10px;" />
+            <input id="newCatName" type="text" class="form-control" placeholder="Tên danh mục (vd: tài khoản tự chọn, tài khoản lever max...)" style="margin-bottom:8px; padding:8px 10px;" />
             <input id="newCatPrice" type="number" class="form-control" placeholder="Giá mặc định của mục (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
             <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Tải ảnh hoặc video động từ máy (tối đa 10MB: JPG, PNG, WEBP, MP4, WEBM, MOV):</div>
             <input id="newCatFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" onchange="previewNewCatFile(this)" style="margin-bottom:6px; font-size:12px; width:100%;" />
@@ -1605,7 +1628,7 @@
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px;">
             <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Cộng thêm acc vào danh mục</div>
             <select id="adminAccCatSelect" class="form-control" style="margin-bottom:8px; padding:8px 10px;"></select>
-            <input id="adminAccTitle" type="text" class="form-control" placeholder="Tên acc (vd: Acc tự chọn #1)" style="margin-bottom:8px; padding:8px 10px;" />
+            <input id="adminAccTitle" type="text" class="form-control" placeholder="Tên acc (vd: tài khoản tự chọn #1)" style="margin-bottom:8px; padding:8px 10px;" />
             <input id="adminAccPrice" type="number" class="form-control" placeholder="Giá tiền VNĐ (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
             <input id="adminAccThumb" type="url" class="form-control" placeholder="Link ảnh / video acc (tuỳ chọn, để trống lấy ảnh danh mục)" style="margin-bottom:8px; padding:8px 10px;" />
             <textarea id="adminAccListInput" rows="4" class="form-control" placeholder="Mỗi dòng 1 acc: tai_khoan|mat_khau (vd: acc01|pass123)" style="margin-bottom:8px; padding:8px 10px;"></textarea>
@@ -2488,98 +2511,9 @@
       showTrSuccess("Đã khôi phục chữ mặc định cho Avatar shop & Logo shop.");
     }
 
-    const FALLBACK_SERVICES = [
-      { id: "fb-level", name: "Cày Level", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Cay+Level" },
-      { id: "fb-mastery-vk", name: "Cày Mastery Võ, Kiếm", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Mastery+Vo+Kiem" },
-      { id: "fb-mastery-ts", name: "Cày Mastery Trái, Súng", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Mastery+Trai+Sung" },
-      { id: "fb-melee", name: "Lấy Melee", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Lay+Melee" },
-      { id: "fb-v4", name: "Race V4", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Race+V4" },
-      { id: "fb-material", name: "Lấy Vật Phẩm", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Lay+Vat+Pham" },
-      { id: "fb-item", name: "Lấy Item", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Lay+Item" },
-      { id: "fb-resource", name: "Beli - Frags - Bone", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Beli+Frags+Bone" },
-      { id: "fb-sea", name: "Sea Event", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Sea+Event" },
-      { id: "fb-draco", name: "Draco", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Draco" },
-      { id: "fb-haki", name: "Haki V2", image: "https://placehold.co/600x400/dbeafe/0047b3?text=Haki+V2" }
-    ];
-
-    const FALLBACK_PACKAGES = [
-      { id: "pkg-lv1", service_id: "fb-level", name: "1 - 700", price: 10000 },
-      { id: "pkg-lv2", service_id: "fb-level", name: "700 - 1500", price: 15000 },
-      { id: "pkg-lv3", service_id: "fb-level", name: "1500 - 2800", price: 20000 },
-      { id: "pkg-lv4", service_id: "fb-level", name: "1 - 2800", price: 45000 },
-      { id: "pkg-lv5", service_id: "fb-level", name: "Làm 39 nhiệm vụ ẩn", price: 35000 },
-      { id: "pkg-lv6", service_id: "fb-level", name: "1 - 3000 Max", price: 75000 },
-
-      { id: "pkg-mvk1", service_id: "fb-mastery-vk", name: "1 - 300", price: 10000 },
-      { id: "pkg-mvk2", service_id: "fb-mastery-vk", name: "300 - 600", price: 10000 },
-      { id: "pkg-mvk3", service_id: "fb-mastery-vk", name: "1 - 600", price: 15000 },
-
-      { id: "pkg-mts1", service_id: "fb-mastery-ts", name: "1 - 300", price: 10000 },
-      { id: "pkg-mts2", service_id: "fb-mastery-ts", name: "300 - 600", price: 10000 },
-      { id: "pkg-mts3", service_id: "fb-mastery-ts", name: "1 - 600", price: 20000 },
-
-      { id: "pkg-ml1", service_id: "fb-melee", name: "Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn)", price: 10000 },
-      { id: "pkg-ml2", service_id: "fb-melee", name: "Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn)", price: 45000 },
-      { id: "pkg-ml3", service_id: "fb-melee", name: "Chân Đen V2", price: 10000 },
-      { id: "pkg-ml4", service_id: "fb-melee", name: "Lôi Trảo V2", price: 10000 },
-      { id: "pkg-ml5", service_id: "fb-melee", name: "Long Trảo V2", price: 10000 },
-      { id: "pkg-ml6", service_id: "fb-melee", name: "Karate Cá Mập", price: 10000 },
-      { id: "pkg-ml7", service_id: "fb-melee", name: "Super Human", price: 10000 },
-      { id: "pkg-ml8", service_id: "fb-melee", name: "Super Human (chưa đủ 4 võ)", price: 15000 },
-      { id: "pkg-ml9", service_id: "fb-melee", name: "God Human", price: 10000 },
-      { id: "pkg-ml10", service_id: "fb-melee", name: "God Human (chưa đủ 4 võ)", price: 15000 },
-      { id: "pkg-ml11", service_id: "fb-melee", name: "God Human (chưa đủ 8 võ)", price: 20000 },
-      { id: "pkg-ml12", service_id: "fb-melee", name: "Sanguine Art", price: 15000 },
-      { id: "pkg-ml13", service_id: "fb-melee", name: "Sanguine Art (chưa đánh Levi)", price: 40000 },
-      { id: "pkg-ml14", service_id: "fb-melee", name: "Full Võ", price: 150000 },
-
-      { id: "pkg-v4-1", service_id: "fb-v4", name: "Lấy tộc Quỷ", price: 10000 },
-      { id: "pkg-v4-2", service_id: "fb-v4", name: "Lấy tộc Máy", price: 15000 },
-      { id: "pkg-v4-3", service_id: "fb-v4", name: "V4 Full Gear (đã có mũ Rip và mảnh gương)", price: 45000 },
-      { id: "pkg-v4-4", service_id: "fb-v4", name: "V4 Full Gear (chưa có mũ và mảnh gương)", price: 55000 },
-      { id: "pkg-v4-5", service_id: "fb-v4", name: "Nâng 1 Gear", price: 10000 },
-      { id: "pkg-v4-6", service_id: "fb-v4", name: "Nâng 1 Gear (chưa có mũ Rip và mảnh gương)", price: 20000 },
-
-      { id: "pkg-mat1", service_id: "fb-material", name: "Mảnh gương", price: 5000 },
-      { id: "pkg-mat2", service_id: "fb-material", name: "Mũ Rip", price: 5000 },
-      { id: "pkg-mat3", service_id: "fb-material", name: "Nguyên thạch bóng tối", price: 9000 },
-
-      { id: "pkg-it1", service_id: "fb-item", name: "CDK", price: 35000 },
-      { id: "pkg-it2", service_id: "fb-item", name: "Tam Kiếm", price: 35000 },
-      { id: "pkg-it3", service_id: "fb-item", name: "Lưỡi Hái Bóng Tối", price: 25000 },
-      { id: "pkg-it4", service_id: "fb-item", name: "Soul Guitar", price: 25000 },
-      { id: "pkg-it5", service_id: "fb-item", name: "Kiếm Rồng", price: 25000 },
-      { id: "pkg-it6", service_id: "fb-item", name: "Súng Rồng", price: 35000 },
-      { id: "pkg-it7", service_id: "fb-item", name: "Yama", price: 10000 },
-      { id: "pkg-it8", service_id: "fb-item", name: "Tusita", price: 15000 },
-
-      { id: "pkg-res1", service_id: "fb-resource", name: "10k Beli", price: 10000 },
-      { id: "pkg-res2", service_id: "fb-resource", name: "10k Frags", price: 15000 },
-      { id: "pkg-res3", service_id: "fb-resource", name: "5k Bone", price: 10000 },
-
-      { id: "pkg-sea1", service_id: "fb-sea", name: "Tìm Levi", price: 30000 },
-      { id: "pkg-sea2", service_id: "fb-sea", name: "Levi - Hydra", price: 30000 },
-      { id: "pkg-sea3", service_id: "fb-sea", name: "Đảo Rồng", price: 10000 },
-
-      { id: "pkg-dr1", service_id: "fb-draco", name: "V1", price: 5000 },
-      { id: "pkg-dr2", service_id: "fb-draco", name: "V2", price: 5000 },
-      { id: "pkg-dr3", service_id: "fb-draco", name: "V3", price: 10000 },
-      { id: "pkg-dr4", service_id: "fb-draco", name: "V4 Full Gear (chưa mở cổng)", price: 70000 },
-      { id: "pkg-dr5", service_id: "fb-draco", name: "V4 Full Gear (đã mở cổng)", price: 45000 },
-      { id: "pkg-dr6", service_id: "fb-draco", name: "8 Đai", price: 15000 },
-      { id: "pkg-dr7", service_id: "fb-draco", name: "Gear Draco lẻ", price: 10000 },
-      { id: "pkg-dr8", service_id: "fb-draco", name: "Mở cổng", price: 25000 },
-
-      { id: "pkg-hk1", service_id: "fb-haki", name: "Lấy Haki V2 (chưa đủ 5000 điểm)", price: 20000 },
-      { id: "pkg-hk2", service_id: "fb-haki", name: "Lấy Haki V2 (đủ 5000 điểm)", price: 5000 },
-      { id: "pkg-hk3", service_id: "fb-haki", name: "5000 điểm Haki", price: 15000 },
-      { id: "pkg-hk4", service_id: "fb-haki", name: "1000 điểm Haki", price: 3000 }
-    ];
-
     const FALLBACK_CATEGORIES = [
-      { id: "acc_tuchon", name: "Acc tự chọn : 20k", price: 20000, image: "https://placehold.co/600x600/dbeafe/0047b3?text=Acc+Tu+Chon+20k" },
-      { id: "acc_bf", name: "Mua acc blox fruit : 45k", price: 45000, image: "https://placehold.co/600x600/dbeafe/0047b3?text=Acc+Blox+Fruit+45k" },
-      { id: "acc_v4", name: "Acc tộc V4 full gear : 90k", price: 90000, image: "https://placehold.co/600x600/dbeafe/0047b3?text=Acc+Toc+V4+90k" }
+      { id: "acc_tuchon", name: "tài khoản tự chọn", price: 20000, image: "https://placehold.co/600x600/0f172a/38bdf8?text=TAI+KHOAN+TU+CHON" },
+      { id: "acc_lvmax", name: "tài khoản lever max", price: 45000, image: "https://placehold.co/600x600/0f172a/38bdf8?text=TAI+KHOAN+LEVEL+MAX" }
     ];
 
     const ACC_PER_PAGE = 10;
@@ -2588,8 +2522,6 @@
     let userBalance = 0;
     let authMode = "login";
     let serviceScreenMode = "hub";
-    let selectedServiceObj = null;
-    let selectedPackageObj = null;
     let adminUsersCache = [];
     let categoriesCache = [...FALLBACK_CATEGORIES];
     let accountsCache = [];
@@ -2621,12 +2553,8 @@
       serviceScreenMode = "hub";
       activeCategory = null;
       activeCatAccounts = [];
-      selectedServiceObj = null;
-      selectedPackageObj = null;
       document.getElementById("trCategoryDetailSection").classList.add("hidden");
       document.getElementById("trCategoryGrid").classList.remove("hidden");
-      document.getElementById("serviceDetailBox").classList.add("hidden");
-      document.getElementById("serviceCategoryGrid").classList.remove("hidden");
       syncServiceScreen();
     }
 
@@ -2636,83 +2564,21 @@
       activeCatAccounts = [];
       document.getElementById("trCategoryDetailSection").classList.add("hidden");
       document.getElementById("trCategoryGrid").classList.remove("hidden");
+      renderCategoryGrid();
       syncServiceScreen();
     }
 
     function openCayThueBoard() {
       serviceScreenMode = "cay-thue";
-      selectedServiceObj = null;
-      selectedPackageObj = null;
-      document.getElementById("serviceDetailBox").classList.add("hidden");
-      document.getElementById("serviceCategoryGrid").classList.remove("hidden");
-      renderServiceCategoryGrid();
+      updateServicePrice();
       syncServiceScreen();
     }
 
-    function renderServiceCategoryGrid() {
-      const grid = document.getElementById("serviceCategoryGrid");
-      if (!grid) return;
-      grid.innerHTML = FALLBACK_SERVICES.map((svc) => {
-        const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === svc.id);
-        const minPrice = pkgs.length ? Math.min(...pkgs.map((p) => p.price)) : 0;
-        const safeId = String(svc.id).replace(/'/g, "\\'");
-        return `
-          <div class="tr-cat-card">
-            ${renderMediaThumb(svc.image, svc.name, svc.image)}
-            <div class="tr-cat-body">
-              <div class="tr-cat-title">${escapeHtml(svc.name)}</div>
-              <div class="tr-cat-meta">Từ ${formatVND(minPrice)}</div>
-              <div class="tr-cat-sub">${pkgs.length} gói dịch vụ</div>
-              <button type="button" class="tr-cat-btn" onclick="openServiceDetail('${safeId}')">
-                <span>Chọn gói</span>
-                ${CHEVRON_RIGHT_SVG}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openServiceDetail(svcId) {
-      const svc = FALLBACK_SERVICES.find((s) => s.id === svcId);
-      if (!svc) return;
-      selectedServiceObj = svc;
-      const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === svcId);
-      selectedPackageObj = pkgs[0] || null;
-
-      document.getElementById("serviceCategoryGrid").classList.add("hidden");
-      document.getElementById("serviceDetailBox").classList.remove("hidden");
-      document.getElementById("selectedServiceTitle").textContent = svc.name;
-      renderServicePackages(pkgs);
-    }
-
-    function backToServiceCategories() {
-      selectedServiceObj = null;
-      selectedPackageObj = null;
-      document.getElementById("serviceDetailBox").classList.add("hidden");
-      document.getElementById("serviceCategoryGrid").classList.remove("hidden");
-    }
-
-    function renderServicePackages(pkgs) {
-      const box = document.getElementById("servicePackageList");
-      if (!box) return;
-      box.innerHTML = pkgs.map((p) => {
-        const isActive = selectedPackageObj && selectedPackageObj.id === p.id;
-        return `
-          <button type="button" class="svc-pkg-item ${isActive ? "active" : ""}" onclick="selectServicePackage('${p.id}')">
-            <span class="svc-pkg-name">${escapeHtml(p.name)}</span>
-            <span class="svc-pkg-price">${formatVND(p.price)}</span>
-          </button>
-        `;
-      }).join("");
-      document.getElementById("orderTotalPrice").textContent = formatVND(selectedPackageObj?.price || 0);
-    }
-
-    function selectServicePackage(pkgId) {
-      if (!selectedServiceObj) return;
-      const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === selectedServiceObj.id);
-      selectedPackageObj = pkgs.find((p) => p.id === pkgId) || pkgs[0] || null;
-      renderServicePackages(pkgs);
+    function updateServicePrice() {
+      const sel = document.getElementById("serviceType");
+      const opt = sel?.options?.[sel.selectedIndex];
+      const price = Number(opt?.getAttribute("data-price") || 0);
+      document.getElementById("orderTotalPrice").textContent = formatVND(price);
     }
 
     function openNavDrawer() {
@@ -3160,13 +3026,10 @@
         alert("Vui lòng đăng nhập tài khoản shop trước khi đặt đơn!");
         return;
       }
-      if (!selectedServiceObj || !selectedPackageObj) {
-        alert("Vui lòng chọn mục dịch vụ và gói cày thuê!");
-        return;
-      }
-      const svcName = selectedServiceObj.name;
-      const pkgName = selectedPackageObj.name;
-      const price = Number(selectedPackageObj.price || 0);
+      const sel = document.getElementById("serviceType");
+      const opt = sel.options[sel.selectedIndex];
+      const serviceName = opt.value;
+      const price = Number(opt.getAttribute("data-price") || 0);
       const robloxUser = document.getElementById("robloxUser").value.trim();
       const robloxPass = document.getElementById("robloxPass").value.trim();
       const note = document.getElementById("orderNote").value.trim();
@@ -3184,7 +3047,7 @@
       const fullNote = note ? `${note} | Pass: ${robloxPass}` : `Pass: ${robloxPass}`;
       const { error } = await sb.from("orders").insert({
         user_id: currentUser.id,
-        service_name: `${svcName} - ${pkgName}`,
+        service_name: serviceName,
         roblox_user: robloxUser,
         price: price,
         status: "Chờ xử lý",
@@ -3198,7 +3061,7 @@
         user_id: currentUser.id,
         transaction_type: "order_spend",
         amount: -price,
-        note: `Đặt đơn cày thuê: ${svcName} (${robloxUser})`
+        note: `Đặt đơn cày thuê: ${serviceName} (${robloxUser})`
       });
       updateUserUI();
       document.getElementById("robloxPass").value = "";
@@ -3670,7 +3533,7 @@
       loadSectionBackgrounds();
       loadPromoCodes();
       initWelcomeModal();
-      renderServiceCategoryGrid();
+      updateServicePrice();
       syncServiceScreen();
       await loadCategoriesAndAccounts();
       await checkUserSession();
