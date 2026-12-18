@@ -1193,6 +1193,31 @@
     </div>
   </div>
 
+  <div id="buyCheckoutModal" class="tr-success-overlay" onclick="closeBuyCheckout()">
+    <div class="tr-success-box" style="text-align:left; max-width:380px; background:#ffffff; border-color:#93c5fd;" onclick="event.stopPropagation()">
+      <h3 class="tr-success-title" style="text-align:center; color:#0047b3; font-size:18px;">XÁC NHẬN MUA ACC</h3>
+      <p id="buyCheckoutTitle" style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:8px; text-align:center;"></p>
+      <div style="font-size:13px; color:#334155; margin-bottom:6px; display:flex; justify-content:space-between;">
+        <span>Giá gốc:</span>
+        <strong id="buyCheckoutBasePrice">0đ</strong>
+      </div>
+      <div class="form-group" style="margin-top:8px;">
+        <label for="buyCheckoutPromoInput">Mã giảm giá (nếu có)</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="buyCheckoutPromoInput" class="form-control" placeholder="Nhập mã giảm giá..." style="text-transform:uppercase;" />
+          <button type="button" class="tr-mini-btn" onclick="applyCheckoutPromo()">Áp dụng</button>
+        </div>
+        <div id="buyCheckoutPromoMsg" style="font-size:12px; color:#475569; margin-top:5px;">Không có mã thì bấm Đóng hoặc Xác nhận thanh toán ngay.</div>
+      </div>
+      <div class="price-summary" style="margin-bottom:10px;">
+        <span>Thanh toán:</span>
+        <strong id="buyCheckoutFinalPrice">0đ</strong>
+      </div>
+      <button type="button" class="btn-primary" onclick="confirmBuyCheckout()">Xác nhận thanh toán</button>
+      <button type="button" class="btn-outline" onclick="closeBuyCheckout()">Đóng</button>
+    </div>
+  </div>
+
   <a id="messFloatLink" class="mess-float-btn" href="https://m.me/your-fanpage-username" target="_blank" rel="noopener noreferrer">
     <span>💬 Liên hệ hỗ trợ (Mess)</span>
   </a>
@@ -1272,6 +1297,56 @@
         <div class="form-row">
           <label class="row-label" for="packageSelect">Gói</label>
           <select id="packageSelect" class="form-control" onchange="updateOrderPrice()"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="directServiceType">Hoặc chọn gói cày thuê nhanh</label>
+          <select id="directServiceType" class="form-control" onchange="updateDirectServicePrice()">
+            <option value="">-- Dùng lựa chọn Dịch vụ &amp; Gói ở trên --</option>
+            <option value="Lấy Super Human" data-price="10000">Lấy Super Human — 10.000đ</option>
+            <option value="Lấy Super Human (chưa đủ 4 võ)" data-price="15000">Lấy Super Human (chưa đủ 4 võ) — 15.000đ</option>
+            <option value="Lấy God Human" data-price="10000">Lấy God Human — 10.000đ</option>
+            <option value="Lấy God Human (chưa đủ 4 võ)" data-price="15000">Lấy God Human (chưa đủ 4 võ) — 15.000đ</option>
+            <option value="Lấy God Human (chưa đủ 8 võ)" data-price="20000">Lấy God Human (chưa đủ 8 võ) — 20.000đ</option>
+            <option value="Lấy Sanguine Art" data-price="15000">Lấy Sanguine Art — 15.000đ</option>
+            <option value="Lấy Sanguine Art (chưa đánh Levi)" data-price="40000">Lấy Sanguine Art (chưa đánh Levi) — 40.000đ</option>
+            <option value="Lấy Full Võ" data-price="150000">Lấy Full Võ — 150.000đ</option>
+            <option value="Race V4 - Lấy tộc Quỷ" data-price="10000">Race V4 - Lấy tộc Quỷ — 10.000đ</option>
+            <option value="Race V4 - Lấy tộc Máy" data-price="15000">Race V4 - Lấy tộc Máy — 15.000đ</option>
+            <option value="Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương)" data-price="45000">Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương) — 45.000đ</option>
+            <option value="Race V4 - V4 Full Gear (chưa có mũ và mảnh gương)" data-price="55000">Race V4 - V4 Full Gear (chưa có mũ và mảnh gương) — 55.000đ</option>
+            <option value="Race V4 - Nâng 1 Gear" data-price="10000">Race V4 - Nâng 1 Gear — 10.000đ</option>
+            <option value="Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương)" data-price="20000">Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương) — 20.000đ</option>
+            <option value="Lấy Mảnh gương" data-price="5000">Lấy Mảnh gương — 5.000đ</option>
+            <option value="Lấy Mũ Rip" data-price="5000">Lấy Mũ Rip — 5.000đ</option>
+            <option value="Lấy Nguyên thạch bóng tối" data-price="9000">Lấy Nguyên thạch bóng tối — 9.000đ</option>
+            <option value="Lấy CDK" data-price="35000">Lấy CDK — 35.000đ</option>
+            <option value="Lấy Tam Kiếm" data-price="35000">Lấy Tam Kiếm — 35.000đ</option>
+            <option value="Lấy Lưỡi Hái Bóng Tối" data-price="25000">Lấy Lưỡi Hái Bóng Tối — 25.000đ</option>
+            <option value="Lấy Soul Guitar" data-price="25000">Lấy Soul Guitar — 25.000đ</option>
+            <option value="Lấy Kiếm Rồng" data-price="25000">Lấy Kiếm Rồng — 25.000đ</option>
+            <option value="Lấy Súng Rồng" data-price="35000">Lấy Súng Rồng — 35.000đ</option>
+            <option value="Lấy Yama" data-price="10000">Lấy Yama — 10.000đ</option>
+            <option value="Lấy Tusita" data-price="15000">Lấy Tusita — 15.000đ</option>
+            <option value="Cày 10k Beli" data-price="10000">Cày 10k Beli — 10.000đ</option>
+            <option value="Cày 10k Frags" data-price="15000">Cày 10k Frags — 15.000đ</option>
+            <option value="Cày 5k Bone" data-price="10000">Cày 5k Bone — 10.000đ</option>
+            <option value="Sea Event - Tìm Levi" data-price="30000">Sea Event - Tìm Levi — 30.000đ</option>
+            <option value="Sea Event - Levi - Hydra" data-price="30000">Sea Event - Levi - Hydra — 30.000đ</option>
+            <option value="Sea Event - Đảo Rồng" data-price="10000">Sea Event - Đảo Rồng — 10.000đ</option>
+            <option value="Draco V1" data-price="5000">Draco V1 — 5.000đ</option>
+            <option value="Draco V2" data-price="5000">Draco V2 — 5.000đ</option>
+            <option value="Draco V3" data-price="10000">Draco V3 — 10.000đ</option>
+            <option value="Draco V4 Full Gear (chưa mở cổng)" data-price="70000">Draco V4 Full Gear (chưa mở cổng) — 70.000đ</option>
+            <option value="Draco V4 Full Gear (đã mở cổng)" data-price="45000">Draco V4 Full Gear (đã mở cổng) — 45.000đ</option>
+            <option value="Draco 8 Đai" data-price="15000">Draco 8 Đai — 15.000đ</option>
+            <option value="Draco Gear Draco lẻ" data-price="10000">Draco Gear Draco lẻ — 10.000đ</option>
+            <option value="Draco Mở cổng" data-price="25000">Draco Mở cổng — 25.000đ</option>
+            <option value="Lấy Haki V2 (chưa đủ 5000 điểm)" data-price="20000">Lấy Haki V2 (chưa đủ 5000 điểm) — 20.000đ</option>
+            <option value="Lấy Haki V2 (đủ 5000 điểm)" data-price="5000">Lấy Haki V2 (đủ 5000 điểm) — 5.000đ</option>
+            <option value="Cày 5000 điểm Haki" data-price="15000">Cày 5000 điểm Haki — 15.000đ</option>
+            <option value="Cày 1000 điểm Haki" data-price="3000">Cày 1000 điểm Haki — 3.000đ</option>
+          </select>
         </div>
 
         <div class="form-group">
@@ -1556,6 +1631,32 @@
         <div id="admSec-orders" class="hidden">
           <div id="admOrdersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải toàn bộ đơn hàng...</p></div>
         </div>
+
+        <hr class="pf-divider" />
+
+        <div class="admin-img-box" style="border-style:solid; background:#f8fafc; margin-bottom:0;">
+          <div style="font-weight:800; font-size:13.5px; color:#0047b3; margin-bottom:8px;">
+            🎟️ MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%, CHỈ ÁP DỤNG KHI MUA ACC)
+          </div>
+          <div class="form-group">
+            <label for="newPromoCode">Tên mã giảm giá *</label>
+            <input type="text" id="newPromoCode" class="form-control" placeholder="VD: TRIEU20 hoặc SALE50" style="text-transform:uppercase;" />
+          </div>
+          <div class="form-group">
+            <label for="newPromoPercent">Phần trăm giảm (1% – 100%) *</label>
+            <input type="number" id="newPromoPercent" class="form-control" min="1" max="100" placeholder="Nhập số từ 1 đến 100..." />
+          </div>
+          <div class="form-group">
+            <label for="newPromoExpires">Thời hạn hiệu lực đến (Ngày &amp; Giờ) *</label>
+            <input type="datetime-local" id="newPromoExpires" class="form-control" />
+          </div>
+          <button type="button" class="btn-primary" style="padding:10px; font-size:13.5px;" onclick="adminCreatePromoCode()">Lưu mã giảm giá</button>
+
+          <div style="margin-top:12px;">
+            <div style="font-weight:700; font-size:12.5px; margin-bottom:6px; color:#0f172a;">Danh sách mã giảm giá đã tạo:</div>
+            <div id="adminPromoList"><p style="font-size:12.5px; color:#64748b;">Chưa có mã nào.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1700,11 +1801,18 @@
     const SERVICE_BG_CAT_ID = "__tr_bg_service__";
     let sectionBgCache = { heroUrl: "", serviceUrl: "" };
 
+    const PROMO_STORAGE_KEY = "tr_promo_codes_v1";
+    const PROMO_CAT_ID = "__tr_promo_codes__";
+    let promoCodesCache = [];
+    let pendingBuyAcc = null;
+    let checkoutPromo = null;
+
     const SYSTEM_CONFIG_IDS = new Set([
       BRAND_AVATAR_CAT_ID,
       BRAND_LOGO_CAT_ID,
       HERO_BG_CAT_ID,
-      SERVICE_BG_CAT_ID
+      SERVICE_BG_CAT_ID,
+      PROMO_CAT_ID
     ]);
 
     function maskEmail(email = "") {
@@ -1758,6 +1866,268 @@
 
       msg.style.color = "#15803d";
       msg.textContent = "Đã lưu tên hiển thị!";
+    }
+
+    function normalizePromoList(list) {
+      if (!Array.isArray(list)) return [];
+      return list
+        .map((item) => ({
+          code: String(item.code || "").trim().toUpperCase(),
+          percent: Math.min(100, Math.max(1, Number(item.percent || 0))),
+          expiresAt: Number(item.expiresAt || 0)
+        }))
+        .filter((item) => item.code && item.percent >= 1 && item.percent <= 100 && item.expiresAt > 0);
+    }
+
+    function loadPromoCodes(dbRows = []) {
+      try {
+        const raw = localStorage.getItem(PROMO_STORAGE_KEY);
+        if (raw) promoCodesCache = normalizePromoList(JSON.parse(raw));
+      } catch (_) {}
+
+      const dbRow = (dbRows || []).find((r) => String(r.id) === PROMO_CAT_ID);
+      if (dbRow && dbRow.image) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(String(dbRow.image)));
+          promoCodesCache = normalizePromoList(decoded);
+          localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(promoCodesCache));
+        } catch (_) {}
+      }
+
+      if (checkoutPromo) {
+        const fresh = promoCodesCache.find((p) => p.code === checkoutPromo.code);
+        checkoutPromo = fresh && Date.now() <= fresh.expiresAt ? fresh : null;
+      }
+
+      renderAdminPromoList();
+      if (pendingBuyAcc) refreshCheckoutPrice();
+    }
+
+    async function savePromoCodesStore() {
+      promoCodesCache = normalizePromoList(promoCodesCache);
+      localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(promoCodesCache));
+      try {
+        const encoded = encodeURIComponent(JSON.stringify(promoCodesCache));
+        await sb
+          .from("acc_categories")
+          .upsert([{ id: PROMO_CAT_ID, name: "TR_PROMO_CODES", price: 0, image: encoded }], { onConflict: "id" });
+      } catch (_) {}
+    }
+
+    function renderAdminPromoList() {
+      const box = document.getElementById("adminPromoList");
+      if (!box || !canManageOrders()) return;
+      if (!promoCodesCache.length) {
+        box.innerHTML = `<p style="font-size:12.5px; color:#64748b;">Chưa có mã nào.</p>`;
+        return;
+      }
+      const now = Date.now();
+      box.innerHTML = promoCodesCache.map((item) => {
+        const expired = now > item.expiresAt;
+        return `
+          <div class="tr-list-item">
+            <div class="order-top" style="margin-bottom:4px;">
+              <strong>${escapeHtml(item.code)} (-${item.percent}%)</strong>
+              <span class="${expired ? "badge-pending-red" : "badge-approved-green"}">${expired ? "Hết hạn" : "Còn hạn"}</span>
+            </div>
+            <div style="font-size:12px; color:#475569;">Hết hạn lúc: ${new Date(item.expiresAt).toLocaleString("vi-VN")}</div>
+            <div class="tr-action-row">
+              <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="adminDeletePromoCode('${escapeHtml(item.code)}')">Xóa mã</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function adminCreatePromoCode() {
+      if (!canManageOrders()) return;
+      const code = String(document.getElementById("newPromoCode")?.value || "").trim().toUpperCase();
+      const percent = Number(document.getElementById("newPromoPercent")?.value || 0);
+      const expRaw = document.getElementById("newPromoExpires")?.value || "";
+      const expiresAt = expRaw ? new Date(expRaw).getTime() : 0;
+
+      if (!code) return alert("Vui lòng nhập tên mã giảm giá!");
+      if (!Number.isFinite(percent) || percent < 1 || percent > 100) return alert("Mức giảm giá phải từ 1% đến 100%!");
+      if (!expiresAt || expiresAt <= Date.now()) return alert("Vui lòng chọn thời hạn hết hạn ở tương lai!");
+
+      promoCodesCache = [
+        { code, percent: Math.round(percent), expiresAt },
+        ...promoCodesCache.filter((p) => p.code !== code)
+      ];
+      await savePromoCodesStore();
+
+      document.getElementById("newPromoCode").value = "";
+      document.getElementById("newPromoPercent").value = "";
+      document.getElementById("newPromoExpires").value = "";
+      renderAdminPromoList();
+      showTrSuccess(`Đã tạo mã ${code} giảm ${Math.round(percent)}% đến ${new Date(expiresAt).toLocaleString("vi-VN")}!`);
+    }
+
+    async function adminDeletePromoCode(code) {
+      if (!canManageOrders()) return;
+      promoCodesCache = promoCodesCache.filter((p) => p.code !== code);
+      if (checkoutPromo && checkoutPromo.code === code) checkoutPromo = null;
+      await savePromoCodesStore();
+      renderAdminPromoList();
+      if (pendingBuyAcc) refreshCheckoutPrice();
+    }
+
+    function openBuyCheckout(accId) {
+      if (!currentUser) {
+        switchTab("account");
+        alert("Vui lòng đăng nhập tài khoản shop trước khi mua acc!");
+        return;
+      }
+      const acc = accountsCache.find((a) => String(a.id) === String(accId));
+      if (!acc) {
+        alert("Không tìm thấy acc này (có thể vừa có người mua).");
+        return;
+      }
+
+      const basePrice = Number(acc.price ?? activeCategory?.price ?? 0);
+      const accLabel = acc.title || activeCategory?.name || "Acc Roblox";
+      pendingBuyAcc = { acc, basePrice, accLabel };
+      checkoutPromo = null;
+
+      document.getElementById("buyCheckoutTitle").textContent = accLabel;
+      document.getElementById("buyCheckoutBasePrice").textContent = formatVND(basePrice);
+      document.getElementById("buyCheckoutPromoInput").value = "";
+      const msgEl = document.getElementById("buyCheckoutPromoMsg");
+      msgEl.style.color = "#475569";
+      msgEl.textContent = "Không có mã thì bấm Đóng hoặc Xác nhận thanh toán ngay.";
+
+      refreshCheckoutPrice();
+      document.getElementById("buyCheckoutModal").classList.add("show");
+    }
+
+    function closeBuyCheckout() {
+      pendingBuyAcc = null;
+      checkoutPromo = null;
+      document.getElementById("buyCheckoutModal").classList.remove("show");
+    }
+
+    function refreshCheckoutPrice() {
+      if (!pendingBuyAcc) return;
+      const basePrice = pendingBuyAcc.basePrice;
+      let finalPrice = basePrice;
+      if (checkoutPromo && Date.now() <= checkoutPromo.expiresAt) {
+        finalPrice = Math.max(0, basePrice - Math.round((basePrice * checkoutPromo.percent) / 100));
+      }
+      const finalEl = document.getElementById("buyCheckoutFinalPrice");
+      if (checkoutPromo && finalPrice !== basePrice) {
+        finalEl.innerHTML = `<span style="font-size:12px; color:#64748b; text-decoration:line-through; margin-right:6px;">${formatVND(basePrice)}</span>${formatVND(finalPrice)}`;
+      } else {
+        finalEl.textContent = formatVND(finalPrice);
+      }
+    }
+
+    function applyCheckoutPromo() {
+      if (!pendingBuyAcc) return;
+      const code = String(document.getElementById("buyCheckoutPromoInput")?.value || "").trim().toUpperCase();
+      const msgEl = document.getElementById("buyCheckoutPromoMsg");
+      if (!code) {
+        checkoutPromo = null;
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "Vui lòng nhập mã giảm giá hoặc bấm Đóng nếu không có mã.";
+        refreshCheckoutPrice();
+        return;
+      }
+      const found = promoCodesCache.find((p) => p.code === code);
+      if (!found) {
+        checkoutPromo = null;
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = `Mã "${code}" không tồn tại.`;
+        refreshCheckoutPrice();
+        return;
+      }
+      if (Date.now() > found.expiresAt) {
+        checkoutPromo = null;
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = `Mã "${code}" đã hết hiệu lực (${new Date(found.expiresAt).toLocaleString("vi-VN")}).`;
+        refreshCheckoutPrice();
+        return;
+      }
+      checkoutPromo = found;
+      msgEl.style.color = "#15803d";
+      msgEl.textContent = `Áp dụng mã ${found.code} thành công (-${found.percent}%).`;
+      refreshCheckoutPrice();
+    }
+
+    async function confirmBuyCheckout() {
+      if (!pendingBuyAcc || !currentUser) return;
+      const { acc, basePrice, accLabel } = pendingBuyAcc;
+
+      let activeCode = null;
+      if (checkoutPromo) {
+        const fresh = promoCodesCache.find((p) => p.code === checkoutPromo.code);
+        if (!fresh || Date.now() > fresh.expiresAt) {
+          checkoutPromo = null;
+          refreshCheckoutPrice();
+          alert("Mã giảm giá đã hết hiệu lực! Vui lòng kiểm tra lại.");
+          return;
+        }
+        activeCode = fresh;
+      }
+
+      const finalPrice = activeCode
+        ? Math.max(0, basePrice - Math.round((basePrice * activeCode.percent) / 100))
+        : basePrice;
+
+      if (userBalance < finalPrice) {
+        alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
+        closeBuyCheckout();
+        switchTab("topup");
+        return;
+      }
+
+      const promoNote = activeCode ? ` [Mã ${activeCode.code} -${activeCode.percent}%]` : "";
+      const credText = acc.credentials || "Liên hệ shop nhận acc";
+
+      const { error: orderErr } = await sb.from("orders").insert({
+        user_id: currentUser.id,
+        service_name: `Mua acc: ${accLabel}${promoNote}`,
+        roblox_user: credText,
+        price: finalPrice,
+        status: "Hoàn thành",
+        admin_note: `Thông tin acc: ${credText}`
+      });
+
+      if (orderErr) {
+        alert("Lỗi tạo đơn mua acc: " + orderErr.message);
+        return;
+      }
+
+      userBalance -= finalPrice;
+      await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
+      await sb.from("transactions").insert({
+        user_id: currentUser.id,
+        transaction_type: "acc_purchase",
+        amount: -finalPrice,
+        note: `Mua acc: ${accLabel}${promoNote}`
+      });
+
+      acc.status = "sold";
+      accountsCache = accountsCache.map((item) =>
+        String(item.id) === String(acc.id) ? { ...item, status: "sold" } : item
+      );
+      saveLocalAccounts(accountsCache);
+
+      try {
+        if (acc.db_id) {
+          await sb.from("accounts").update({ status: "sold" }).eq("id", acc.db_id);
+        } else {
+          await sb.from("accounts").update({ status: "sold" }).eq("credentials", credText);
+        }
+      } catch (_) {}
+
+      closeBuyCheckout();
+      updateUserUI();
+      renderCategoryGrid();
+      if (activeCategory) {
+        activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
+        renderAccPage(currentCatPage);
+      }
+      showTrSuccess(`Mua acc thành công! Thông tin acc: ${credText}`);
     }
 
     function isVideoMediaUrl(url = "") {
@@ -2248,6 +2618,7 @@
       switchTab("account");
       const panel = document.getElementById("adminPanelCard");
       panel.classList.remove("hidden");
+      renderAdminPromoList();
       if (isMainAdmin()) {
         switchAdminSubtab("users");
         loadAdminUsers();
@@ -2316,13 +2687,38 @@
       const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === svcId);
       const pkgSel = document.getElementById("packageSelect");
       pkgSel.innerHTML = pkgs.map((p) => `<option value="${p.id}" data-price="${p.price}">${p.name} : ${formatVND(p.price)}</option>`).join("");
+      const directSel = document.getElementById("directServiceType");
+      if (directSel) directSel.value = "";
       updateOrderPrice();
     }
 
-    function updateOrderPrice() {
+    function updateDirectServicePrice() {
+      updateOrderPrice();
+    }
+
+    function getSelectedServiceOrderInfo() {
+      const directSel = document.getElementById("directServiceType");
+      const directOpt = directSel?.options?.[directSel.selectedIndex];
+      if (directOpt && directOpt.value) {
+        return {
+          serviceName: directOpt.value,
+          price: Number(directOpt.getAttribute("data-price") || 0)
+        };
+      }
+      const svcSel = document.getElementById("serviceSelect");
       const pkgSel = document.getElementById("packageSelect");
-      const opt = pkgSel.options[pkgSel.selectedIndex];
-      const price = opt ? opt.getAttribute("data-price") : 0;
+      const svcName = svcSel.options[svcSel.selectedIndex]?.textContent || "";
+      const pkgOpt = pkgSel.options[pkgSel.selectedIndex];
+      const pkgName = pkgOpt?.textContent || "";
+      const price = Number(pkgOpt?.getAttribute("data-price") || 0);
+      return {
+        serviceName: `${svcName} - ${pkgName}`,
+        price
+      };
+    }
+
+    function updateOrderPrice() {
+      const { price } = getSelectedServiceOrderInfo();
       document.getElementById("orderTotalPrice").textContent = formatVND(price);
     }
 
@@ -2384,6 +2780,7 @@
 
       loadBrandImages(dbAllRows);
       loadSectionBackgrounds(dbAllRows);
+      loadPromoCodes(dbAllRows);
 
       try {
         const { data: dbAccs, error: accErr } = await sb
@@ -2590,7 +2987,7 @@
               <div class="tr-cat-body">
                 <div class="tr-cat-title">${escapeHtml(accLabel)}</div>
                 <div class="tr-cat-meta">${formatVND(price)}</div>
-                <button type="button" class="tr-cat-btn" onclick="buySingleAccount('${String(acc.id).replace(/'/g, "\\'")}')">
+                <button type="button" class="tr-cat-btn" onclick="openBuyCheckout('${String(acc.id).replace(/'/g, "\\'")}')">
                   <span>Mua ngay</span>
                   <span>›</span>
                 </button>
@@ -2617,75 +3014,6 @@
       }
       html += `<button type="button" class="tr-page-btn" ${currentCatPage === totalPages ? "disabled" : ""} onclick="renderAccPage(${currentCatPage + 1})">›</button>`;
       pag.innerHTML = html;
-    }
-
-    async function buySingleAccount(accId) {
-      if (!currentUser) {
-        switchTab("account");
-        alert("Vui lòng đăng nhập tài khoản shop trước khi mua acc!");
-        return;
-      }
-
-      const acc = accountsCache.find((a) => String(a.id) === String(accId));
-      if (!acc) {
-        alert("Không tìm thấy acc này (có thể vừa có người mua).");
-        return;
-      }
-
-      const price = Number(acc.price ?? activeCategory?.price ?? 0);
-      if (userBalance < price) {
-        alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
-        switchTab("topup");
-        return;
-      }
-
-      if (!confirm(`Xác nhận mua "${acc.title || activeCategory?.name}" với giá ${formatVND(price)}?`)) return;
-
-      const credText = acc.credentials || "Liên hệ shop nhận acc";
-      const { error: orderErr } = await sb.from("orders").insert({
-        user_id: currentUser.id,
-        service_name: `Mua acc: ${acc.title || activeCategory?.name}`,
-        roblox_user: credText,
-        price,
-        status: "Hoàn thành",
-        admin_note: `Thông tin acc: ${credText}`
-      });
-
-      if (orderErr) {
-        alert("Lỗi tạo đơn mua acc: " + orderErr.message);
-        return;
-      }
-
-      userBalance -= price;
-      await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
-      await sb.from("transactions").insert({
-        user_id: currentUser.id,
-        transaction_type: "acc_purchase",
-        amount: -price,
-        note: `Mua acc: ${acc.title || activeCategory?.name}`
-      });
-
-      acc.status = "sold";
-      accountsCache = accountsCache.map((item) =>
-        String(item.id) === String(accId) ? { ...item, status: "sold" } : item
-      );
-      saveLocalAccounts(accountsCache);
-
-      try {
-        if (acc.db_id) {
-          await sb.from("accounts").update({ status: "sold" }).eq("id", acc.db_id);
-        } else {
-          await sb.from("accounts").update({ status: "sold" }).eq("credentials", credText);
-        }
-      } catch (_) {}
-
-      updateUserUI();
-      renderCategoryGrid();
-      if (activeCategory) {
-        activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        renderAccPage(currentCatPage);
-      }
-      showTrSuccess(`Mua acc thành công! Thông tin acc: ${credText}`);
     }
 
     function previewNewCatFile(input) {
@@ -2946,12 +3274,7 @@
         return;
       }
 
-      const svcSel = document.getElementById("serviceSelect");
-      const pkgSel = document.getElementById("packageSelect");
-      const svcName = svcSel.options[svcSel.selectedIndex]?.textContent || "";
-      const pkgOpt = pkgSel.options[pkgSel.selectedIndex];
-      const pkgName = pkgOpt?.textContent || "";
-      const price = Number(pkgOpt?.getAttribute("data-price") || 0);
+      const { serviceName, price } = getSelectedServiceOrderInfo();
 
       const robloxUser = document.getElementById("robloxUser").value.trim();
       const robloxPass = document.getElementById("robloxPass").value.trim();
@@ -2971,7 +3294,7 @@
       const fullNote = note ? `${note} | Pass: ${robloxPass}` : `Pass: ${robloxPass}`;
       const { error } = await sb.from("orders").insert({
         user_id: currentUser.id,
-        service_name: `${svcName} - ${pkgName}`,
+        service_name: serviceName,
         roblox_user: robloxUser,
         price: price,
         status: "Chờ xử lý",
@@ -2989,7 +3312,7 @@
         user_id: currentUser.id,
         transaction_type: "order_spend",
         amount: -price,
-        note: `Đặt đơn: ${svcName} (${robloxUser})`
+        note: `Đặt đơn: ${serviceName} (${robloxUser})`
       });
 
       updateUserUI();
@@ -3394,6 +3717,7 @@
       document.getElementById("adminPanelCard").classList.add("hidden");
       updateUserUI();
       renderCategoryGrid();
+      renderAdminPromoList();
       showTrSuccess("Đã đăng xuất khỏi tài khoản.");
     }
 
@@ -3427,6 +3751,7 @@
 
       updateUserUI();
       renderCategoryGrid();
+      renderAdminPromoList();
       if (currentUser) {
         if (isMainAdmin()) await loadAdminUsers();
         loadProfileTransactions();
@@ -3480,6 +3805,7 @@
       const adminCatPanel = document.getElementById("adminCatAccPanel");
 
       syncCornerButtonsVisibility();
+      renderAdminPromoList();
 
       if (currentUser) {
         const savedName = currentProfile?.display_name || getLocalDisplayName(currentUser.id);
@@ -3656,6 +3982,7 @@
       panel.classList.toggle("hidden", !willShow);
       if (willShow) {
         applyAdminPanelRoleLayout();
+        renderAdminPromoList();
         if (isMainAdmin()) {
           switchAdminSubtab("users");
           loadAdminUsers();
@@ -3902,6 +4229,7 @@
       initEyeButtons();
       loadBrandImages();
       loadSectionBackgrounds();
+      loadPromoCodes();
       initWelcomeModal();
       initServiceDropdowns();
       await loadCategoriesAndAccounts();
