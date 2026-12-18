@@ -39,7 +39,7 @@
       z-index: 100;
       background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #0099ff 100%);
       color: #ffffff;
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -50,7 +50,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
       font-size: 16px;
       white-space: nowrap;
@@ -61,17 +61,23 @@
       background: #ffffff;
       color: var(--electric);
       font-weight: 900;
-      font-size: 15px;
-      padding: 3px;
+      font-size: 16px;
+      padding: 0;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 46px;
-      height: 46px;
+      width: 54px;
+      height: 54px;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand-logo.has-img {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
     }
 
     .brand-logo img {
@@ -90,12 +96,12 @@
     }
 
     .brand-shop-img {
-      height: 32px;
-      max-width: 130px;
+      height: 42px;
+      max-width: 165px;
       object-fit: contain;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.96);
-      padding: 2px 6px;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
       display: none;
     }
 
@@ -1117,7 +1123,7 @@
     <div class="brand">
       <span id="brandLogoBox" class="brand-logo">TR</span>
       <span class="brand-title-wrap">
-        <img id="brandShopImg" class="brand-shop-img" alt="Ảnh tên shop" />
+        <img id="brandShopImg" class="brand-shop-img" alt="Logo shop" />
         <span id="brandShopText" class="brand-shop-text">TRIỀU ROBLOX</span>
       </span>
     </div>
@@ -1249,23 +1255,23 @@
 
         <div id="adminCatAccPanel" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
           <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
-            🛠️ ADMIN: ẢNH LOGO/TÊN SHOP, THÊM DANH MỤC &amp; CỘNG ACC
+            🛠️ ADMIN: AVATAR SHOP &amp; LOGO SHOP, THÊM DANH MỤC &amp; CỘNG ACC
           </div>
 
-          <!-- ĐẶT ẢNH CHO Ô LOGO VÀ TÊN SHOP -->
+          <!-- ĐẶT AVATAR SHOP VÀ LOGO SHOP -->
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">🖼️ Ảnh ô cạnh logo &amp; ảnh tên shop</div>
+            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">🖼️ Avatar shop &amp; Logo shop</div>
 
-            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Ảnh ô bên cạnh logo (thay chữ TR):</div>
+            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Avatar shop:</div>
             <input id="brandLogoFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
-            <input id="brandLogoUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh ô logo https://..." style="margin-bottom:8px; padding:8px 10px;" />
+            <input id="brandLogoUrl" type="url" class="form-control" placeholder="Hoặc dán link Avatar shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
 
-            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Ảnh tên shop (hiện bên cạnh logo):</div>
+            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Logo shop:</div>
             <input id="brandShopFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
-            <input id="brandShopUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh tên shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
+            <input id="brandShopUrl" type="url" class="form-control" placeholder="Hoặc dán link Logo shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-primary" style="flex:1; min-width:140px; padding:9px; font-size:13px;" onclick="adminSaveBrandImages()">Lưu ảnh logo &amp; tên shop</button>
+              <button type="button" class="btn-primary" style="flex:1; min-width:140px; padding:9px; font-size:13px;" onclick="adminSaveBrandImages()">Lưu Avatar &amp; Logo shop</button>
               <button type="button" class="tr-mini-btn" style="padding:9px 12px;" onclick="adminResetBrandImages()">Dùng chữ mặc định</button>
             </div>
           </div>
@@ -1780,8 +1786,10 @@
 
       if (logoBox) {
         if (brandImagesCache.logoUrl) {
-          logoBox.innerHTML = `<img src="${brandImagesCache.logoUrl}" alt="Logo" onerror="this.parentElement.textContent='TR';" />`;
+          logoBox.classList.add("has-img");
+          logoBox.innerHTML = `<img src="${brandImagesCache.logoUrl}" alt="Avatar shop" onerror="this.parentElement.classList.remove('has-img'); this.parentElement.textContent='TR';" />`;
         } else {
+          logoBox.classList.remove("has-img");
           logoBox.textContent = "TR";
         }
       }
@@ -1811,13 +1819,13 @@
       let shopNameUrl = (document.getElementById("brandShopUrl")?.value || "").trim();
 
       if (logoFile) {
-        const up = await uploadCategoryImageFile(logoFile, "brand_logo");
+        const up = await uploadCategoryImageFile(logoFile, "avatar_shop");
         if (up) logoUrl = up;
         else if (!logoUrl) return;
       }
 
       if (shopFile) {
-        const up = await uploadCategoryImageFile(shopFile, "brand_shop");
+        const up = await uploadCategoryImageFile(shopFile, "logo_shop");
         if (up) shopNameUrl = up;
         else if (!shopNameUrl) return;
       }
@@ -1825,7 +1833,7 @@
       saveBrandImages({ logoUrl, shopNameUrl });
       if (document.getElementById("brandLogoFile")) document.getElementById("brandLogoFile").value = "";
       if (document.getElementById("brandShopFile")) document.getElementById("brandShopFile").value = "";
-      showTrSuccess("Đã lưu ảnh cho ô cạnh logo và tên shop!");
+      showTrSuccess("Đã lưu Avatar shop & Logo shop!");
     }
 
     function adminResetBrandImages() {
@@ -1833,7 +1841,7 @@
       saveBrandImages({ logoUrl: "", shopNameUrl: "" });
       if (document.getElementById("brandLogoFile")) document.getElementById("brandLogoFile").value = "";
       if (document.getElementById("brandShopFile")) document.getElementById("brandShopFile").value = "";
-      showTrSuccess("Đã khôi phục chữ mặc định cho logo và tên shop.");
+      showTrSuccess("Đã khôi phục chữ mặc định cho Avatar shop & Logo shop.");
     }
 
     const FALLBACK_SERVICES = [
