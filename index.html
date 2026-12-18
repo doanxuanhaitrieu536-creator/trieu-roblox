@@ -1,134 +1,759 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIỀU ROBLOX — Dịch vụ cày thuê</title>
+  <style>
+    :root {
+      --bg-page: #eef3fb;
+      --card-bg: #ffffff;
+      --primary: #1677ff;
+      --primary-dark: #0958d9;
+      --accent-red: #dc2626;
+      --accent-red-dark: #b91c1c;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #dbe4f0;
 
-// Thay bằng URL và Anon Key dự án Supabase của bạn
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+      --role-admin-bg: #fee2e2;
+      --role-admin-text: #b91c1c;
+      --role-sub-bg: #fef3c7;
+      --role-sub-text: #b45309;
+      --role-member-bg: #dcfce7;
+      --role-member-text: #15803d;
+    }
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    * {
+      box-sizing: border-box;
+    }
 
-const ROLE_CONFIG = {
-  admin: { label: "Admin", cssClass: "admin", showAdminBtn: true },
-  sub_admin: { label: "Sub-Admin", cssClass: "sub_admin", showAdminBtn: false },
-  member: { label: "Thành viên", cssClass: "member", showAdminBtn: false },
-};
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      padding: 0 0 112px 0;
+    }
 
-function formatVND(amount = 0) {
-  return `${Number(amount || 0).toLocaleString("vi-VN")}đ`;
-}
+    .topbar {
+      background: linear-gradient(90deg, #0b5ed7 0%, #1d8cf8 100%);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(11, 94, 215, 0.2);
+    }
 
-function maskEmail(email = "") {
-  const [name, domain] = email.split("@");
-  if (!name || !domain) return "Người dùng";
-  return `${name.slice(0, 3)}***@${domain}`;
-}
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
 
-function applyRoleUI(rawRole) {
-  const normalizedRole = Object.prototype.hasOwnProperty.call(ROLE_CONFIG, rawRole)
-    ? rawRole
-    : "member";
+    .brand-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
-  const config = ROLE_CONFIG[normalizedRole];
-  const badgeEl = document.getElementById("role-badge");
-  const adminBtnEl = document.getElementById("btn-admin-panel");
+    .topup-chip {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
-  badgeEl.textContent = config.label;
-  badgeEl.className = `role-badge ${config.cssClass}`;
+    .container {
+      max-width: 600px;
+      margin: 14px auto 0 auto;
+      padding: 0 12px;
+    }
 
-  // Luôn ẩn nút Admin nếu role không phải 'admin'
-  adminBtnEl.classList.toggle("hidden", !config.showAdminBtn);
-}
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
 
-async function loadAccountProfile() {
-  const { data: authData, error: authError } = await supabase.auth.getUser();
-  if (authError || !authData?.user) {
-    applyRoleUI("member");
-    document.getElementById("account-identity").textContent = "Chưa đăng nhập";
-    return;
-  }
+    .section-title {
+      margin: 0 0 14px 0;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+    }
 
-  const user = authData.user;
-  const { data: profile, error: profileError } = await supabase
-    .from("profiles")
-    .select("role, display_name, balance, total_topup")
-    .eq("id", user.id)
-    .single();
+    .form-group {
+      margin-bottom: 12px;
+    }
 
-  const displayIdentity =
-    !profileError && profile?.display_name
-      ? profile.display_name
-      : maskEmail(user.email);
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
 
-  document.getElementById("account-identity").textContent = displayIdentity;
-  document.getElementById("user-uid").textContent = user.id.slice(0, 8).toUpperCase();
-  document.getElementById("current-balance").textContent = formatVND(profile?.balance ?? 0);
-  document.getElementById("total-topup").textContent = formatVND(profile?.total_topup ?? 0);
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #fff;
+    }
 
-  if (profile?.display_name) {
-    document.getElementById("display-name-input").value = profile.display_name;
-  }
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
 
-  // Lấy trực tiếp role từ DB ('admin' | 'sub_admin' | 'member')
-  applyRoleUI(profile?.role);
-}
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
 
-// Bật/tắt ẩn hiện mật khẩu (nút con mắt)
-document.querySelectorAll(".eye-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const targetId = btn.getAttribute("data-toggle-target");
-    const input = document.getElementById(targetId);
-    if (!input) return;
-    input.type = input.type === "password" ? "text" : "password";
-  });
-});
+    .input-wrap .form-input {
+      padding-right: 42px;
+    }
 
-// Lưu tên hiển thị
-document.getElementById("btn-save-display-name").addEventListener("click", async () => {
-  const displayName = document.getElementById("display-name-input").value.trim();
-  if (!displayName) {
-    alert("Vui lòng nhập tên hiển thị.");
-    return;
-  }
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 6px;
+      color: var(--text-muted);
+    }
 
-  const { data: authData } = await supabase.auth.getUser();
-  if (!authData?.user) return;
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
 
-  const { error } = await supabase
-    .from("profiles")
-    .update({ display_name: displayName })
-    .eq("id", authData.user.id);
+    .btn:active {
+      transform: scale(0.99);
+    }
 
-  if (error) {
-    alert(`Lỗi lưu tên hiển thị: ${error.message}`);
-    return;
-  }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
 
-  document.getElementById("account-identity").textContent = displayName;
-  alert("Đã cập nhật tên hiển thị.");
-});
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
 
-// Đổi mật khẩu trực tiếp
-document.getElementById("btn-change-password").addEventListener("click", async () => {
-  const newPass = document.getElementById("new-password").value;
-  const confirmPass = document.getElementById("confirm-password").value;
+    .btn-admin {
+      background: var(--accent-red);
+      color: #fff;
+      margin-bottom: 10px;
+    }
 
-  if (newPass.length < 6) {
-    alert("Mật khẩu mới cần ít nhất 6 ký tự.");
-    return;
-  }
-  if (newPass !== confirmPass) {
-    alert("Mật khẩu nhập lại không khớp.");
-    return;
-  }
+    .btn-admin:hover {
+      background: var(--accent-red-dark);
+    }
 
-  const { error } = await supabase.auth.updateUser({ password: newPass });
-  if (error) {
-    alert(`Đổi mật khẩu thất bại: ${error.message}`);
-    return;
-  }
+    .btn-secondary {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+    }
 
-  document.getElementById("new-password").value = "";
-  document.getElementById("confirm-password").value = "";
-  alert("Đã đổi mật khẩu thành công.");
-});
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
 
-loadAccountProfile();
+    .role-badge.admin {
+      background: var(--role-admin-bg);
+      color: var(--role-admin-text);
+    }
+
+    .role-badge.sub_admin {
+      background: var(--role-sub-bg);
+      color: var(--role-sub-text);
+    }
+
+    .role-badge.member {
+      background: var(--role-member-bg);
+      color: var(--role-member-text);
+    }
+
+    .profile-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .meta-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .sub-tabs .btn {
+      padding: 10px 8px;
+      font-size: 13px;
+    }
+
+    .notice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mess-float {
+      position: fixed;
+      right: 12px;
+      bottom: 74px;
+      z-index: 35;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-box">
+      <span>TRIỀU ROBLOX</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="header-balance" class="brand-pill">0đ</span>
+      <button id="header-topup-btn" type="button" class="topup-chip">+ Nạp</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: DỊCH VỤ -->
+    <section id="view-services" class="card">
+      <h2 class="section-title">DỊCH VỤ CÀY THUÊ — CHỌN DỊCH VỤ & GÓI</h2>
+
+      <div class="form-group">
+        <label for="service-select" class="form-label">Dịch vụ</label>
+        <select id="service-select" class="form-select">
+          <option value="level" selected>Cày Level</option>
+          <option value="mastery">Cày Mastery / Thành thạo</option>
+          <option value="raid">Đi Raid / Thức tỉnh trái</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="package-select" class="form-label">Gói</label>
+        <select id="package-select" class="form-select">
+          <option value="1-700" data-price="10000" selected>1 - 700 : 10.000đ</option>
+          <option value="700-1500" data-price="20000">700 - 1500 : 20.000đ</option>
+          <option value="1500-2550" data-price="30000">1500 - 2550 : 30.000đ</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="roblox-user" class="form-label">Tài khoản / Tên nhân vật Roblox *</label>
+        <input
+          id="roblox-user"
+          type="text"
+          class="form-input"
+          placeholder="Nhập tài khoản / tên nhân vật Roblox..."
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="roblox-pass" class="form-label">Mật khẩu Roblox *</label>
+        <div class="input-wrap">
+          <input
+            id="roblox-pass"
+            type="password"
+            class="form-input"
+            placeholder="Nhập mật khẩu Roblox..."
+          />
+          <button type="button" class="eye-btn" data-toggle="roblox-pass" aria-label="Hiện/ẩn mật khẩu">👁</button>
+        </div>
+      </div>
+
+      <button id="btn-submit-order" type="button" class="btn btn-primary">
+        ĐẶT ĐƠN NGAY
+      </button>
+
+      <div id="order-feedback" class="notice hidden"></div>
+    </section>
+
+    <!-- TAB 2: NẠP TIỀN -->
+    <section id="view-topup" class="card hidden">
+      <h2 class="section-title">NẠP TIỀN VÀO TÀI KHOẢN</h2>
+      <div class="form-group">
+        <label for="topup-amount" class="form-label">Chọn mệnh giá (VNĐ)</label>
+        <select id="topup-amount" class="form-select">
+          <option value="10000">10.000đ</option>
+          <option value="20000">20.000đ</option>
+          <option value="50000">50.000đ</option>
+          <option value="100000">100.000đ</option>
+        </select>
+      </div>
+      <button id="btn-create-topup" type="button" class="btn btn-primary">TẠO YÊU CẦU NẠP</button>
+      <div id="topup-feedback" class="notice hidden"></div>
+    </section>
+
+    <!-- TAB 3: ĐƠN HÀNG -->
+    <section id="view-orders" class="card hidden">
+      <h2 class="section-title">ĐƠN HÀNG CỦA TÔI</h2>
+      <div id="orders-list" class="notice">Chưa có đơn hàng nào được tạo trong phiên này.</div>
+    </section>
+
+    <!-- TAB 4: TÀI KHOẢN -->
+    <section id="view-account" class="card hidden">
+      <h2 class="section-title">THÔNG TIN TÀI KHOẢN</h2>
+
+      <div class="profile-row">
+        <span>Tài khoản: <strong id="account-identity">Khách / Chưa đăng nhập</strong></span>
+        <span id="role-badge" class="role-badge member">Thành viên</span>
+      </div>
+
+      <div class="meta-text">
+        UID: <span id="account-uid">GUEST01</span> • Tổng nạp: <span id="account-total-topup">0đ</span>
+      </div>
+
+      <div class="profile-row" style="font-weight:800;">
+        <span>Số dư hiện tại: <span id="account-balance" style="color:var(--primary);">0đ</span></span>
+      </div>
+
+      <button id="btn-admin-panel" type="button" class="btn btn-admin hidden">
+        ⚙ BẢNG ĐIỀU KHIỂN ADMIN
+      </button>
+
+      <button id="btn-go-topup" type="button" class="btn btn-primary">
+        NẠP THÊM TIỀN
+      </button>
+
+      <div class="sub-tabs">
+        <button id="subtab-security" type="button" class="btn btn-primary">Bảo mật</button>
+        <button id="subtab-history" type="button" class="btn btn-secondary">Lịch sử số dư</button>
+        <button id="subtab-my-orders" type="button" class="btn btn-secondary">Đơn của tôi</button>
+      </div>
+
+      <div id="panel-security">
+        <div class="form-group">
+          <label for="display-name-input" class="form-label">Tên hiển thị (không lộ Gmail)</label>
+          <input
+            id="display-name-input"
+            type="text"
+            class="form-input"
+            placeholder="Nhập biệt danh muốn hiển thị..."
+          />
+        </div>
+        <button id="btn-save-display-name" type="button" class="btn btn-primary" style="margin-bottom:14px;">
+          Lưu tên hiển thị
+        </button>
+
+        <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:800;">Đổi mật khẩu trực tiếp</h3>
+
+        <div class="form-group">
+          <label for="new-password" class="form-label">Mật khẩu mới (từ 6 ký tự)</label>
+          <div class="input-wrap">
+            <input
+              id="new-password"
+              type="password"
+              class="form-input"
+              placeholder="Nhập mật khẩu mới..."
+              minlength="6"
+            />
+            <button type="button" class="eye-btn" data-toggle="new-password" aria-label="Hiện/ẩn mật khẩu">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password" class="form-label">Nhập lại mật khẩu mới</label>
+          <div class="input-wrap">
+            <input
+              id="confirm-password"
+              type="password"
+              class="form-input"
+              placeholder="Nhập lại mật khẩu mới..."
+              minlength="6"
+            />
+            <button type="button" class="eye-btn" data-toggle="confirm-password" aria-label="Hiện/ẩn mật khẩu">👁</button>
+          </div>
+        </div>
+
+        <button id="btn-change-password" type="button" class="btn btn-primary">
+          Cập nhật mật khẩu
+        </button>
+      </div>
+
+      <div id="panel-history" class="notice hidden">Chưa có biến động số dư nào.</div>
+      <div id="panel-my-orders" class="notice hidden">Chưa có đơn hàng nào.</div>
+
+      <div id="account-feedback" class="notice hidden"></div>
+    </section>
+  </main>
+
+  <a id="mess-link" href="#support" class="mess-float">💬 Liên hệ hỗ trợ (Mess)</a>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-view="view-services">Dịch vụ</button>
+    <button type="button" class="nav-btn" data-view="view-topup">Nạp tiền</button>
+    <button type="button" class="nav-btn" data-view="view-orders">Đơn hàng</button>
+    <button type="button" class="nav-btn" data-view="view-account">Tài khoản</button>
+  </nav>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // Điền thông tin dự án Supabase của bạn tại đây
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+    const hasSupabaseConfig =
+      !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
+    const supabase = hasSupabaseConfig
+      ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const ROLE_MAP = {
+      admin: { label: "Admin", css: "admin", showAdmin: true },
+      sub_admin: { label: "Sub-Admin", css: "sub_admin", showAdmin: false },
+      member: { label: "Thành viên", css: "member", showAdmin: false },
+    };
+
+    const PACKAGES_BY_SERVICE = {
+      level: [
+        { value: "1-700", label: "1 - 700 : 10.000đ", price: 10000 },
+        { value: "700-1500", label: "700 - 1500 : 20.000đ", price: 20000 },
+        { value: "1500-2550", label: "1500 - 2550 : 30.000đ", price: 30000 },
+      ],
+      mastery: [
+        { value: "mastery-300", label: "0 - 300 Mastery : 15.000đ", price: 15000 },
+        { value: "mastery-600", label: "0 - 600 Mastery : 30.000đ", price: 30000 },
+      ],
+      raid: [
+        { value: "raid-1", label: "1 lần Raid : 5.000đ", price: 5000 },
+        { value: "raid-6", label: "Combo 6 lần Raid : 25.000đ", price: 25000 },
+      ],
+    };
+
+    let currentUser = null;
+    let currentRole = "member";
+    let balance = 0;
+    let totalTopup = 0;
+    const orders = [];
+    const balanceHistory = [];
+
+    function formatVND(num = 0) {
+      return `${Number(num || 0).toLocaleString("vi-VN")}đ`;
+    }
+
+    function maskEmail(email = "") {
+      const [userPart, domainPart] = email.split("@");
+      if (!userPart || !domainPart) return "Thành viên";
+      return `${userPart.slice(0, 3)}***@${domainPart}`;
+    }
+
+    function applyRole(role) {
+      currentRole = Object.prototype.hasOwnProperty.call(ROLE_MAP, role) ? role : "member";
+      const cfg = ROLE_MAP[currentRole];
+      const badge = document.getElementById("role-badge");
+      const adminBtn = document.getElementById("btn-admin-panel");
+      badge.textContent = cfg.label;
+      badge.className = `role-badge ${cfg.css}`;
+      adminBtn.classList.toggle("hidden", !cfg.showAdmin);
+    }
+
+    function syncMoneyUI() {
+      document.getElementById("header-balance").textContent = formatVND(balance);
+      document.getElementById("account-balance").textContent = formatVND(balance);
+      document.getElementById("account-total-topup").textContent = formatVND(totalTopup);
+    }
+
+    function switchView(viewId) {
+      ["view-services", "view-topup", "view-orders", "view-account"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === viewId);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+    });
+
+    document.getElementById("header-topup-btn").addEventListener("click", () => switchView("view-topup"));
+    document.getElementById("btn-go-topup").addEventListener("click", () => switchView("view-topup"));
+
+    // Đổi gói theo dịch vụ
+    const serviceSelect = document.getElementById("service-select");
+    const packageSelect = document.getElementById("package-select");
+    serviceSelect.addEventListener("change", () => {
+      const list = PACKAGES_BY_SERVICE[serviceSelect.value] || PACKAGES_BY_SERVICE.level;
+      packageSelect.innerHTML = list
+        .map(
+          (item, idx) =>
+            `<option value="${item.value}" data-price="${item.price}" ${idx === 0 ? "selected" : ""}>${item.label}</option>`
+        )
+        .join("");
+    });
+
+    // Nút con mắt ẩn/hiện mật khẩu
+    document.querySelectorAll(".eye-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.getAttribute("data-toggle"));
+        if (!target) return;
+        target.type = target.type === "password" ? "text" : "password";
+      });
+    });
+
+    // Đặt đơn
+    document.getElementById("btn-submit-order").addEventListener("click", () => {
+      const rbxUser = document.getElementById("roblox-user").value.trim();
+      const rbxPass = document.getElementById("roblox-pass").value;
+      const pkgText = packageSelect.options[packageSelect.selectedIndex]?.textContent || "";
+      const price = Number(packageSelect.options[packageSelect.selectedIndex]?.dataset.price || 0);
+      const feedback = document.getElementById("order-feedback");
+
+      feedback.classList.remove("hidden");
+      if (!rbxUser || !rbxPass) {
+        feedback.textContent = "Vui lòng nhập đầy đủ tài khoản và mật khẩu Roblox.";
+        return;
+      }
+
+      const newOrder = {
+        id: `DH${Date.now().toString().slice(-5)}`,
+        service: serviceSelect.options[serviceSelect.selectedIndex].textContent,
+        pkg: pkgText,
+        price,
+        rbxUser,
+        status: "Chờ xử lý",
+      };
+      orders.unshift(newOrder);
+      renderOrders();
+
+      feedback.textContent = `Đã ghi nhận đơn #${newOrder.id} (${newOrder.service} — ${newOrder.pkg}) cho tài khoản ${rbxUser}.`;
+      document.getElementById("roblox-pass").value = "";
+    });
+
+    function renderOrders() {
+      const text =
+        orders.length === 0
+          ? "Chưa có đơn hàng nào."
+          : orders
+              .map(
+                (o) =>
+                  `#${o.id} • ${o.service} (${o.pkg}) • TK: ${o.rbxUser} • ${o.status}`
+              )
+              .join("\n");
+      document.getElementById("orders-list").innerText = text;
+      document.getElementById("panel-my-orders").innerText = text;
+    }
+
+    // Tạo yêu cầu nạp tiền
+    document.getElementById("btn-create-topup").addEventListener("click", () => {
+      const amount = Number(document.getElementById("topup-amount").value || 0);
+      const feedback = document.getElementById("topup-feedback");
+      feedback.classList.remove("hidden");
+      balanceHistory.unshift(`+${formatVND(amount)} — Yêu cầu nạp tiền (Chờ duyệt)`);
+      document.getElementById("panel-history").innerText = balanceHistory.join("\n");
+      feedback.textContent = `Đã tạo yêu cầu nạp ${formatVND(amount)}. Vui lòng chuyển khoản/nạp thẻ theo hướng dẫn và chờ hệ thống xác nhận.`;
+    });
+
+    // Sub-tabs tài khoản
+    function setSubPanel(active) {
+      document.getElementById("panel-security").classList.toggle("hidden", active !== "security");
+      document.getElementById("panel-history").classList.toggle("hidden", active !== "history");
+      document.getElementById("panel-my-orders").classList.toggle("hidden", active !== "orders");
+
+      document.getElementById("subtab-security").className =
+        active === "security" ? "btn btn-primary" : "btn btn-secondary";
+      document.getElementById("subtab-history").className =
+        active === "history" ? "btn btn-primary" : "btn btn-secondary";
+      document.getElementById("subtab-my-orders").className =
+        active === "orders" ? "btn btn-primary" : "btn btn-secondary";
+    }
+
+    document.getElementById("subtab-security").addEventListener("click", () => setSubPanel("security"));
+    document.getElementById("subtab-history").addEventListener("click", () => setSubPanel("history"));
+    document.getElementById("subtab-my-orders").addEventListener("click", () => setSubPanel("orders"));
+
+    // Lưu tên hiển thị
+    document.getElementById("btn-save-display-name").addEventListener("click", async () => {
+      const name = document.getElementById("display-name-input").value.trim();
+      const fb = document.getElementById("account-feedback");
+      fb.classList.remove("hidden");
+      if (!name) {
+        fb.textContent = "Vui lòng nhập tên hiển thị.";
+        return;
+      }
+      document.getElementById("account-identity").textContent = name;
+      if (supabase && currentUser) {
+        const { error } = await supabase
+          .from("profiles")
+          .update({ display_name: name })
+          .eq("id", currentUser.id);
+        if (error) {
+          fb.textContent = `Lỗi cập nhật trên Supabase: ${error.message}`;
+          return;
+        }
+      }
+      fb.textContent = "Đã lưu tên hiển thị.";
+    });
+
+    // Đổi mật khẩu trực tiếp
+    document.getElementById("btn-change-password").addEventListener("click", async () => {
+      const p1 = document.getElementById("new-password").value;
+      const p2 = document.getElementById("confirm-password").value;
+      const fb = document.getElementById("account-feedback");
+      fb.classList.remove("hidden");
+
+      if (p1.length < 6) {
+        fb.textContent = "Mật khẩu mới cần ít nhất 6 ký tự.";
+        return;
+      }
+      if (p1 !== p2) {
+        fb.textContent = "Mật khẩu nhập lại không khớp.";
+        return;
+      }
+      if (supabase && currentUser) {
+        const { error } = await supabase.auth.updateUser({ password: p1 });
+        if (error) {
+          fb.textContent = `Đổi mật khẩu thất bại: ${error.message}`;
+          return;
+        }
+      }
+      document.getElementById("new-password").value = "";
+      document.getElementById("confirm-password").value = "";
+      fb.textContent = "Đã đổi mật khẩu thành công.";
+    });
+
+    // Nút Bảng điều khiển Admin
+    document.getElementById("btn-admin-panel").addEventListener("click", () => {
+      if (currentRole !== "admin") return;
+      const fb = document.getElementById("account-feedback");
+      fb.classList.remove("hidden");
+      fb.textContent = "Đã xác thực quyền Admin. Bạn có thể mở khu vực quản lý đơn & phân quyền người dùng.";
+    });
+
+    // Tải hồ sơ từ Supabase
+    async function initProfile() {
+      applyRole("member");
+      syncMoneyUI();
+      if (!supabase) return;
+
+      const { data: authData } = await supabase.auth.getUser();
+      if (!authData?.user) return;
+      currentUser = authData.user;
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role, display_name, balance, total_topup")
+        .eq("id", currentUser.id)
+        .single();
+
+      document.getElementById("account-uid").textContent = currentUser.id.slice(0, 8).toUpperCase();
+      document.getElementById("account-identity").textContent =
+        profile?.display_name || maskEmail(currentUser.email);
+      if (profile?.display_name) {
+        document.getElementById("display-name-input").value = profile.display_name;
+      }
+
+      balance = Number(profile?.balance ?? 0);
+      totalTopup = Number(profile?.total_topup ?? 0);
+      syncMoneyUI();
+      applyRole(profile?.role || "member");
+    }
+
+    initProfile();
+  </script>
+</body>
+</html>
