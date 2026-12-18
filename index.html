@@ -1,3 +1,8 @@
+Đã làm đủ cả 3 ý bạn yêu cầu trong file index.html bên dưới:
+ * Ô TR cạnh logo & tên shop trên thanh đầu trang: Cả hai đều hiển thị ảnh (có thể đặt trực tiếp bằng link/file hoặc cấu hình nhanh ngay trong bảng Admin), và nếu chưa đặt ảnh thì tự giữ TR + TRIỀU ROBLOX để không bị trống.
+ * Vào chi tiết danh mục tài khoản (như tài khoản tự chọn): Tự động ẩn phần Dịch vụ cày thuê (serviceCardBox) và banner giới thiệu phía trên để tập trung hoàn toàn vào danh sách acc của mục đó; bấm ← Quay lại sẽ hiện lại bình thường.
+ * Khung admin thêm danh mục & cộng acc: Giữ nguyên đầy đủ chức năng upload ảnh/video động và quản lý acc cho TRIỀU ROBLOX SHOP.
+Copy toàn bộ code bên dưới dán đè lên index.html trên GitHub và lưu lại nhé:
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -54,6 +59,7 @@
       font-weight: 800;
       font-size: 16px;
       white-space: nowrap;
+      min-width: 0;
     }
 
     .brand-logo {
@@ -63,12 +69,55 @@
       font-size: 13px;
       padding: 6px 8px;
       border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 30px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .brand-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-shop-img {
+      height: 26px;
+      max-width: 120px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2px 5px;
+      display: none;
+    }
+
+    .brand-shop-img.show {
+      display: inline-block;
+    }
+
+    .brand-shop-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .balance-pill {
@@ -973,8 +1022,11 @@
   <!-- HEADER -->
   <header class="header">
     <div class="brand">
-      <span class="brand-logo">TR</span>
-      <span>TRIỀU ROBLOX</span>
+      <span id="brandLogoBox" class="brand-logo">TR</span>
+      <span class="brand-title-wrap">
+        <img id="brandShopImg" class="brand-shop-img" alt="Ảnh tên shop" />
+        <span id="brandShopText" class="brand-shop-text">TRIỀU ROBLOX</span>
+      </span>
     </div>
     <div class="header-actions">
       <div id="headerRight" style="display:flex;align-items:center;gap:6px;">
@@ -988,7 +1040,7 @@
 
     <!-- TAB 1: DỊCH VỤ & DANH MỤC ACC -->
     <section id="tab-services">
-      <div class="hero-box">
+      <div id="heroBox" class="hero-box">
         <h1>TRIỀU ROBLOX — DỊCH VỤ CÀY THUÊ UY TÍN 24/7</h1>
         <p>Chọn đúng Dịch vụ (Cày Level, Cày Mastery, Lấy Melee, Lấy Item, Race V4, Draco, Haki V2...) hoặc chọn Danh mục tài khoản bên dưới.</p>
       </div>
@@ -1064,7 +1116,25 @@
 
         <div id="adminCatAccPanel" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
           <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
-            🛠️ ADMIN: THÊM DANH MỤC &amp; CỘNG THÊM ACC
+            🛠️ ADMIN: ẢNH LOGO/TÊN SHOP, THÊM DANH MỤC &amp; CỘNG ACC
+          </div>
+
+          <!-- ĐẶT ẢNH CHO Ô LOGO VÀ TÊN SHOP -->
+          <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
+            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">🖼️ Ảnh ô cạnh logo &amp; ảnh tên shop</div>
+
+            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Ảnh ô bên cạnh logo (thay chữ TR):</div>
+            <input id="brandLogoFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
+            <input id="brandLogoUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh ô logo https://..." style="margin-bottom:8px; padding:8px 10px;" />
+
+            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Ảnh tên shop (hiện bên cạnh logo):</div>
+            <input id="brandShopFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
+            <input id="brandShopUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh tên shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" style="flex:1; min-width:140px; padding:9px; font-size:13px;" onclick="adminSaveBrandImages()">Lưu ảnh logo &amp; tên shop</button>
+              <button type="button" class="tr-mini-btn" style="padding:9px 12px;" onclick="adminResetBrandImages()">Dùng chữ mặc định</button>
+            </div>
           </div>
 
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
@@ -1340,6 +1410,104 @@
 
     document.getElementById("messFloatLink").href = MESSENGER_URL;
 
+    const BRAND_STORAGE_KEY = "tr_brand_images_v1";
+    let brandImagesCache = { logoUrl: "", shopNameUrl: "" };
+
+    function loadBrandImages() {
+      try {
+        const raw = localStorage.getItem(BRAND_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          brandImagesCache = {
+            logoUrl: parsed?.logoUrl || "",
+            shopNameUrl: parsed?.shopNameUrl || ""
+          };
+        }
+      } catch (_) {}
+      renderBrandHeader();
+      fillBrandInputs();
+    }
+
+    function saveBrandImages(next) {
+      brandImagesCache = {
+        logoUrl: (next.logoUrl || "").trim(),
+        shopNameUrl: (next.shopNameUrl || "").trim()
+      };
+      localStorage.setItem(BRAND_STORAGE_KEY, JSON.stringify(brandImagesCache));
+      renderBrandHeader();
+      fillBrandInputs();
+    }
+
+    function fillBrandInputs() {
+      const logoUrlEl = document.getElementById("brandLogoUrl");
+      const shopUrlEl = document.getElementById("brandShopUrl");
+      if (logoUrlEl) logoUrlEl.value = brandImagesCache.logoUrl || "";
+      if (shopUrlEl) shopUrlEl.value = brandImagesCache.shopNameUrl || "";
+    }
+
+    function renderBrandHeader() {
+      const logoBox = document.getElementById("brandLogoBox");
+      const shopImg = document.getElementById("brandShopImg");
+      const shopText = document.getElementById("brandShopText");
+
+      if (logoBox) {
+        if (brandImagesCache.logoUrl) {
+          logoBox.innerHTML = `<img src="${brandImagesCache.logoUrl}" alt="Logo" onerror="this.parentElement.textContent='TR';" />`;
+        } else {
+          logoBox.textContent = "TR";
+        }
+      }
+
+      if (shopImg && shopText) {
+        if (brandImagesCache.shopNameUrl) {
+          shopImg.src = brandImagesCache.shopNameUrl;
+          shopImg.classList.add("show");
+          shopText.classList.add("hidden");
+          shopImg.onerror = () => {
+            shopImg.classList.remove("show");
+            shopText.classList.remove("hidden");
+          };
+        } else {
+          shopImg.removeAttribute("src");
+          shopImg.classList.remove("show");
+          shopText.classList.remove("hidden");
+        }
+      }
+    }
+
+    async function adminSaveBrandImages() {
+      if (!isAdmin()) return;
+      const logoFile = document.getElementById("brandLogoFile")?.files?.[0];
+      const shopFile = document.getElementById("brandShopFile")?.files?.[0];
+      let logoUrl = (document.getElementById("brandLogoUrl")?.value || "").trim();
+      let shopNameUrl = (document.getElementById("brandShopUrl")?.value || "").trim();
+
+      if (logoFile) {
+        const up = await uploadCategoryImageFile(logoFile, "brand_logo");
+        if (up) logoUrl = up;
+        else if (!logoUrl) return;
+      }
+
+      if (shopFile) {
+        const up = await uploadCategoryImageFile(shopFile, "brand_shop");
+        if (up) shopNameUrl = up;
+        else if (!shopNameUrl) return;
+      }
+
+      saveBrandImages({ logoUrl, shopNameUrl });
+      if (document.getElementById("brandLogoFile")) document.getElementById("brandLogoFile").value = "";
+      if (document.getElementById("brandShopFile")) document.getElementById("brandShopFile").value = "";
+      showTrSuccess("Đã lưu ảnh cho ô cạnh logo và tên shop!");
+    }
+
+    function adminResetBrandImages() {
+      if (!isAdmin()) return;
+      saveBrandImages({ logoUrl: "", shopNameUrl: "" });
+      if (document.getElementById("brandLogoFile")) document.getElementById("brandLogoFile").value = "";
+      if (document.getElementById("brandShopFile")) document.getElementById("brandShopFile").value = "";
+      showTrSuccess("Đã khôi phục chữ mặc định cho logo và tên shop.");
+    }
+
     const FALLBACK_SERVICES = [
       { id: "fb-level", name: "Cày Level" },
       { id: "fb-mastery-vk", name: "Cày Mastery Võ, Kiếm" },
@@ -1466,6 +1634,14 @@
     const formatVND = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
     const isAdmin = () => currentProfile?.role === "admin";
 
+    function syncServicesViewMode() {
+      const inAccDetail = Boolean(activeCategory);
+      const heroBox = document.getElementById("heroBox");
+      const serviceCardBox = document.getElementById("serviceCardBox");
+      if (heroBox) heroBox.classList.toggle("hidden", inAccDetail);
+      if (serviceCardBox) serviceCardBox.classList.toggle("hidden", inAccDetail);
+    }
+
     function openNavDrawer() {
       document.getElementById("trNavDrawerOverlay").classList.add("show");
     }
@@ -1534,6 +1710,9 @@
     }
 
     function switchTab(tabName) {
+      if (tabName === "services" && activeCategory) {
+        backToCategories();
+      }
       ["services", "topup", "orders", "account"].forEach((t) => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
         document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
@@ -1701,6 +1880,7 @@
       activeCatAccounts = getAvailableAccsByCat(cat.id);
       currentCatPage = 1;
 
+      syncServicesViewMode();
       document.getElementById("trCategoryGrid").classList.add("hidden");
       document.getElementById("trCategoryDetailSection").classList.remove("hidden");
       document.getElementById("trSelectedCatTitle").textContent = cat.name;
@@ -1720,6 +1900,7 @@
       activeCatAccounts = [];
       document.getElementById("trCategoryDetailSection").classList.add("hidden");
       document.getElementById("trCategoryGrid").classList.remove("hidden");
+      syncServicesViewMode();
     }
 
     async function adminUpdateCategoryImage() {
@@ -2900,6 +3081,7 @@
     }
 
     (async function init() {
+      loadBrandImages();
       initWelcomeModal();
       initServiceDropdowns();
       await loadCategoriesAndAccounts();
