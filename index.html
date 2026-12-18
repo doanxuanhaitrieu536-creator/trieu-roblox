@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRIỀU ROBLOX — Dịch Vụ Cày Thuê &amp; Mua Acc Blox Fruits</title>
+  <title>TRIỀU ROBLOX — Cày Thuê &amp; Mua Acc Blox Fruits</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -363,11 +363,11 @@
       box-shadow: 0 4px 14px rgba(0, 102, 255, 0.06);
     }
 
-    #serviceCardBox.has-custom-bg {
+    #combinedBoardCard.has-custom-bg {
       overflow: hidden;
     }
 
-    #serviceCardBox.has-custom-bg > *:not(.custom-bg-layer):not(.service-bg-tint):not(.corner-img-btn):not(.corner-editor-popover) {
+    #combinedBoardCard.has-custom-bg > *:not(.custom-bg-layer):not(.service-bg-tint):not(.corner-img-btn):not(.corner-editor-popover) {
       position: relative;
       z-index: 2;
     }
@@ -375,7 +375,7 @@
     .service-bg-tint {
       position: absolute;
       inset: 0;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(2px);
       pointer-events: none;
       z-index: 1;
@@ -396,12 +396,18 @@
       font-size: 14px;
       color: #0047b3;
       background: #f8fbff;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-transform: uppercase;
     }
 
-    /* 1 mục chung duy nhất ở trang chính */
-    .unified-hub-btn {
+    .combined-divider {
+      border: none;
+      border-top: 2px dashed #bfdbfe;
+      margin: 20px 0 18px;
+    }
+
+    /* 1 nút duy nhất để mở bảng gộp chung */
+    .single-entry-btn {
       width: 100%;
       border: 1.5px solid #93c5fd;
       border-radius: 14px;
@@ -416,19 +422,19 @@
       box-shadow: 0 4px 14px rgba(0, 102, 255, 0.07);
     }
 
-    .unified-hub-btn:hover {
+    .single-entry-btn:hover {
       border-color: var(--electric);
       background: #eff6ff;
     }
 
-    .unified-hub-left {
+    .single-entry-left {
       display: flex;
       align-items: center;
       gap: 12px;
       min-width: 0;
     }
 
-    .unified-hub-icon {
+    .single-entry-icon {
       width: 44px;
       height: 44px;
       border-radius: 12px;
@@ -440,20 +446,20 @@
       flex-shrink: 0;
     }
 
-    .unified-hub-title {
+    .single-entry-title {
       font-size: 14.5px;
       font-weight: 800;
       color: #0f172a;
       margin-bottom: 3px;
     }
 
-    .unified-hub-desc {
+    .single-entry-desc {
       font-size: 12px;
       color: #475569;
       line-height: 1.35;
     }
 
-    .unified-hub-arrow {
+    .single-entry-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -465,7 +471,6 @@
       flex-shrink: 0;
     }
 
-    /* Form cày thuê 1 cột như cũ */
     .cay-single-col {
       display: grid;
       grid-template-columns: 1fr;
@@ -1236,8 +1241,7 @@
           <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <!-- 1 mục chung duy nhất -->
-      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'unifiedHubCard', 'hub')">
+      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'combinedBoardCard', 'open')">
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span>Cày thuê &amp; Mua acc</span>
       </button>
@@ -1279,7 +1283,7 @@
       <div class="tr-welcome-body">
         <h3 style="font-size:16px; color:#0047b3; margin-bottom:6px;">CHÀO MỪNG ĐẾN VỚI TRIỀU ROBLOX</h3>
         <p style="font-size:13.5px; color:#334155;">
-          Bấm vào mục chung để sử dụng cả cày thuê Blox Fruits và danh mục tài khoản. Mã giảm giá chỉ áp dụng khi Mua acc.
+          Bấm vào 1 mục chung để dùng cả cày thuê Blox Fruits và danh mục tài khoản. Mã giảm giá chỉ áp dụng khi Mua acc.
         </p>
         <div class="tr-welcome-note">
           Đơn hàng sẽ được xử lý sớm nhất. Cần hỗ trợ nhanh hãy bấm Liên hệ hỗ trợ.
@@ -1383,27 +1387,27 @@
         </div>
       </div>
 
-      <!-- MỤC CHUNG DUY NHẤT Ở TRANG CHÍNH: GỘP CẢ CÀY THUÊ & MUA ACC VÀO 1 MỤC -->
-      <div id="unifiedHubCard" class="card">
+      <!-- MÀN HÌNH CHÍNH: CHỈ CÓ ĐÚNG 1 NÚT MỤC CHUNG DUY NHẤT -->
+      <div id="entryCard" class="card">
         <div class="selector-banner">DỊCH VỤ TRIỀU ROBLOX</div>
-        <button type="button" class="unified-hub-btn" onclick="openCombinedBoard()">
-          <span class="unified-hub-left">
-            <span class="unified-hub-icon">
+        <button type="button" class="single-entry-btn" onclick="openCombinedBoard()">
+          <span class="single-entry-left">
+            <span class="single-entry-icon">
               <svg class="ui-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </span>
             <span>
-              <span class="unified-hub-title" style="display:block;">Cày thuê &amp; Mua acc Blox Fruits</span>
-              <span class="unified-hub-desc" style="display:block;">Đặt đơn cày thuê và chọn danh mục tài khoản chung trong 1 mục</span>
+              <span class="single-entry-title" style="display:block;">Cày thuê &amp; Mua acc Blox Fruits</span>
+              <span class="single-entry-desc" style="display:block;">Bấm 1 lần để mở cả Cày thuê Blox Fruits lẫn Danh mục tài khoản</span>
             </span>
           </span>
-          <span class="unified-hub-arrow">
+          <span class="single-entry-arrow">
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </span>
         </button>
       </div>
 
-      <!-- KHU CÀY THUÊ (1 CỘT NHƯ CŨ) -->
-      <div id="serviceCardBox" class="card hidden">
+      <!-- BẢNG GỘP CHUNG DUY NHẤT: CHỨA CẢ CÀY THUÊ VÀ MUA ACC TRONG CÙNG 1 KHUNG -->
+      <div id="combinedBoardCard" class="card hidden">
         <img id="serviceBgImg" class="custom-bg-layer" alt="" />
         <video id="serviceBgVideo" class="custom-bg-layer" autoplay loop muted playsinline preload="metadata"></video>
         <div id="serviceBgTint" class="service-bg-tint"></div>
@@ -1420,10 +1424,8 @@
           </button>
         </div>
 
-        <div class="selector-banner">DỊCH VỤ CÀY THUÊ BLOX FRUIT</div>
-
         <div id="serviceCornerPopover" class="corner-editor-popover hidden" style="margin-bottom:12px; margin-top:0;" onclick="event.stopPropagation()">
-          <div style="font-size:12.5px; font-weight:800; color:#0047b3; margin-bottom:6px;">Đổi ảnh / video nền bảng cày thuê:</div>
+          <div style="font-size:12.5px; font-weight:800; color:#0047b3; margin-bottom:6px;">Đổi ảnh / video nền bảng chung:</div>
           <input id="serviceBgFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" style="margin-bottom:6px; font-size:12px; width:100%;" />
           <input id="serviceBgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video https://..." style="margin-bottom:8px; padding:8px 10px;" />
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1433,180 +1435,187 @@
           </div>
         </div>
 
-        <div class="cay-single-col">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="serviceType">Chọn gói cày thuê Blox Fruits *</label>
-            <select id="serviceType" class="form-control" onchange="updateServicePrice()">
-              <option value="Cày Level 1 - 700 (Sea 1)" data-price="10000">Cày Level 1 - 700 (Sea 1) — 10.000đ</option>
-              <option value="Cày Level 700 - 1500 (Sea 2)" data-price="15000">Cày Level 700 - 1500 (Sea 2) — 15.000đ</option>
-              <option value="Cày Level 1500 - 2800 (Sea 3)" data-price="20000">Cày Level 1500 - 2800 (Sea 3) — 20.000đ</option>
-              <option value="Cày Level 1 - 2800" data-price="45000">Cày Level 1 - 2800 — 45.000đ</option>
-              <option value="Làm 39 nhiệm vụ ẩn" data-price="35000">Làm 39 nhiệm vụ ẩn — 35.000đ</option>
-              <option value="Cày Level 1 - 3000 Max" data-price="75000">Cày Level 1 - 3000 Max — 75.000đ</option>
-              <option value="Cày Mastery Võ, Kiếm 1 - 300" data-price="10000">Cày Mastery Võ, Kiếm 1 - 300 — 10.000đ</option>
-              <option value="Cày Mastery Võ, Kiếm 300 - 600" data-price="10000">Cày Mastery Võ, Kiếm 300 - 600 — 10.000đ</option>
-              <option value="Cày Mastery Võ, Kiếm 1 - 600" data-price="15000">Cày Mastery Võ, Kiếm 1 - 600 — 15.000đ</option>
-              <option value="Cày Mastery Trái, Súng 1 - 300" data-price="10000">Cày Mastery Trái, Súng 1 - 300 — 10.000đ</option>
-              <option value="Cày Mastery Trái, Súng 300 - 600" data-price="10000">Cày Mastery Trái, Súng 300 - 600 — 10.000đ</option>
-              <option value="Cày Mastery Trái, Súng 1 - 600" data-price="20000">Cày Mastery Trái, Súng 1 - 600 — 20.000đ</option>
-              <option value="Lấy Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn)" data-price="10000">Lấy Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn) — 10.000đ</option>
-              <option value="Lấy Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn)" data-price="45000">Lấy Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn) — 45.000đ</option>
-              <option value="Lấy Chân Đen V2" data-price="10000">Lấy Chân Đen V2 — 10.000đ</option>
-              <option value="Lấy Lôi Trảo V2" data-price="10000">Lấy Lôi Trảo V2 — 10.000đ</option>
-              <option value="Lấy Long Trảo V2" data-price="10000">Lấy Long Trảo V2 — 10.000đ</option>
-              <option value="Lấy Karate Cá Mập" data-price="10000">Lấy Karate Cá Mập — 10.000đ</option>
-              <option value="Lấy Super Human" data-price="10000">Lấy Super Human — 10.000đ</option>
-              <option value="Lấy Super Human (chưa đủ 4 võ)" data-price="15000">Lấy Super Human (chưa đủ 4 võ) — 15.000đ</option>
-              <option value="Lấy God Human" data-price="10000">Lấy God Human — 10.000đ</option>
-              <option value="Lấy God Human (chưa đủ 4 võ)" data-price="15000">Lấy God Human (chưa đủ 4 võ) — 15.000đ</option>
-              <option value="Lấy God Human (chưa đủ 8 võ)" data-price="20000">Lấy God Human (chưa đủ 8 võ) — 20.000đ</option>
-              <option value="Lấy Sanguine Art" data-price="15000">Lấy Sanguine Art — 15.000đ</option>
-              <option value="Lấy Sanguine Art (chưa đánh Levi)" data-price="40000">Lấy Sanguine Art (chưa đánh Levi) — 40.000đ</option>
-              <option value="Lấy Full Võ" data-price="150000">Lấy Full Võ — 150.000đ</option>
-              <option value="Race V4 - Lấy tộc Quỷ" data-price="10000">Race V4 - Lấy tộc Quỷ — 10.000đ</option>
-              <option value="Race V4 - Lấy tộc Máy" data-price="15000">Race V4 - Lấy tộc Máy — 15.000đ</option>
-              <option value="Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương)" data-price="45000">Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương) — 45.000đ</option>
-              <option value="Race V4 - V4 Full Gear (chưa có mũ và mảnh gương)" data-price="55000">Race V4 - V4 Full Gear (chưa có mũ và mảnh gương) — 55.000đ</option>
-              <option value="Race V4 - Nâng 1 Gear" data-price="10000">Race V4 - Nâng 1 Gear — 10.000đ</option>
-              <option value="Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương)" data-price="20000">Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương) — 20.000đ</option>
-              <option value="Lấy Mảnh gương" data-price="5000">Lấy Mảnh gương — 5.000đ</option>
-              <option value="Lấy Mũ Rip" data-price="5000">Lấy Mũ Rip — 5.000đ</option>
-              <option value="Lấy Nguyên thạch bóng tối" data-price="9000">Lấy Nguyên thạch bóng tối — 9.000đ</option>
-              <option value="Lấy CDK" data-price="35000">Lấy CDK — 35.000đ</option>
-              <option value="Lấy Tam Kiếm" data-price="35000">Lấy Tam Kiếm — 35.000đ</option>
-              <option value="Lấy Lưỡi Hái Bóng Tối" data-price="25000">Lấy Lưỡi Hái Bóng Tối — 25.000đ</option>
-              <option value="Lấy Soul Guitar" data-price="25000">Lấy Soul Guitar — 25.000đ</option>
-              <option value="Lấy Kiếm Rồng" data-price="25000">Lấy Kiếm Rồng — 25.000đ</option>
-              <option value="Lấy Súng Rồng" data-price="35000">Lấy Súng Rồng — 35.000đ</option>
-              <option value="Lấy Yama" data-price="10000">Lấy Yama — 10.000đ</option>
-              <option value="Lấy Tusita" data-price="15000">Lấy Tusita — 15.000đ</option>
-              <option value="Cày 10k Beli" data-price="10000">Cày 10k Beli — 10.000đ</option>
-              <option value="Cày 10k Frags" data-price="15000">Cày 10k Frags — 15.000đ</option>
-              <option value="Cày 5k Bone" data-price="10000">Cày 5k Bone — 10.000đ</option>
-              <option value="Sea Event - Tìm Levi" data-price="30000">Sea Event - Tìm Levi — 30.000đ</option>
-              <option value="Sea Event - Levi - Hydra" data-price="30000">Sea Event - Levi - Hydra — 30.000đ</option>
-              <option value="Sea Event - Đảo Rồng" data-price="10000">Sea Event - Đảo Rồng — 10.000đ</option>
-              <option value="Draco V1" data-price="5000">Draco V1 — 5.000đ</option>
-              <option value="Draco V2" data-price="5000">Draco V2 — 5.000đ</option>
-              <option value="Draco V3" data-price="10000">Draco V3 — 10.000đ</option>
-              <option value="Draco V4 Full Gear (chưa mở cổng)" data-price="70000">Draco V4 Full Gear (chưa mở cổng) — 70.000đ</option>
-              <option value="Draco V4 Full Gear (đã mở cổng)" data-price="45000">Draco V4 Full Gear (đã mở cổng) — 45.000đ</option>
-              <option value="Draco 8 Đai" data-price="15000">Draco 8 Đai — 15.000đ</option>
-              <option value="Draco Gear Draco lẻ" data-price="10000">Draco Gear Draco lẻ — 10.000đ</option>
-              <option value="Draco Mở cổng" data-price="25000">Draco Mở cổng — 25.000đ</option>
-              <option value="Lấy Haki V2 (chưa đủ 5000 điểm)" data-price="20000">Lấy Haki V2 (chưa đủ 5000 điểm) — 20.000đ</option>
-              <option value="Lấy Haki V2 (đủ 5000 điểm)" data-price="5000">Lấy Haki V2 (đủ 5000 điểm) — 5.000đ</option>
-              <option value="Cày 5000 điểm Haki" data-price="15000">Cày 5000 điểm Haki — 15.000đ</option>
-              <option value="Cày 1000 điểm Haki" data-price="3000">Cày 1000 điểm Haki — 3.000đ</option>
-            </select>
-          </div>
+        <!-- PHẦN 1 TRONG BẢNG CHUNG: CÀY THUÊ BLOX FRUIT -->
+        <div id="cayThueBlock">
+          <div class="selector-banner">DỊCH VỤ CÀY THUÊ BLOX FRUIT</div>
 
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="robloxUser">Tài khoản / Tên nhân vật Roblox *</label>
-            <input type="text" id="robloxUser" class="form-control" placeholder="Nhập tài khoản / tên nhân vật Roblox..." required />
-          </div>
-
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="robloxPass">Mật khẩu Roblox *</label>
-            <div class="pass-wrap">
-              <input type="password" id="robloxPass" class="form-control" placeholder="Nhập mật khẩu Roblox..." required />
-              <button type="button" class="eye-btn" onclick="togglePass('robloxPass', this)" title="Xem / Ẩn mật khẩu"></button>
+          <div class="cay-single-col">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="serviceType">Chọn gói cày thuê Blox Fruits *</label>
+              <select id="serviceType" class="form-control" onchange="updateServicePrice()">
+                <option value="Cày Level 1 - 700 (Sea 1)" data-price="10000">Cày Level 1 - 700 (Sea 1) — 10.000đ</option>
+                <option value="Cày Level 700 - 1500 (Sea 2)" data-price="15000">Cày Level 700 - 1500 (Sea 2) — 15.000đ</option>
+                <option value="Cày Level 1500 - 2800 (Sea 3)" data-price="20000">Cày Level 1500 - 2800 (Sea 3) — 20.000đ</option>
+                <option value="Cày Level 1 - 2800" data-price="45000">Cày Level 1 - 2800 — 45.000đ</option>
+                <option value="Làm 39 nhiệm vụ ẩn" data-price="35000">Làm 39 nhiệm vụ ẩn — 35.000đ</option>
+                <option value="Cày Level 1 - 3000 Max" data-price="75000">Cày Level 1 - 3000 Max — 75.000đ</option>
+                <option value="Cày Mastery Võ, Kiếm 1 - 300" data-price="10000">Cày Mastery Võ, Kiếm 1 - 300 — 10.000đ</option>
+                <option value="Cày Mastery Võ, Kiếm 300 - 600" data-price="10000">Cày Mastery Võ, Kiếm 300 - 600 — 10.000đ</option>
+                <option value="Cày Mastery Võ, Kiếm 1 - 600" data-price="15000">Cày Mastery Võ, Kiếm 1 - 600 — 15.000đ</option>
+                <option value="Cày Mastery Trái, Súng 1 - 300" data-price="10000">Cày Mastery Trái, Súng 1 - 300 — 10.000đ</option>
+                <option value="Cày Mastery Trái, Súng 300 - 600" data-price="10000">Cày Mastery Trái, Súng 300 - 600 — 10.000đ</option>
+                <option value="Cày Mastery Trái, Súng 1 - 600" data-price="20000">Cày Mastery Trái, Súng 1 - 600 — 20.000đ</option>
+                <option value="Lấy Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn)" data-price="10000">Lấy Combat V2 (đã hoàn thành 39 nhiệm vụ ẩn) — 10.000đ</option>
+                <option value="Lấy Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn)" data-price="45000">Lấy Combat V2 (chưa hoàn thành 39 nhiệm vụ ẩn) — 45.000đ</option>
+                <option value="Lấy Chân Đen V2" data-price="10000">Lấy Chân Đen V2 — 10.000đ</option>
+                <option value="Lấy Lôi Trảo V2" data-price="10000">Lấy Lôi Trảo V2 — 10.000đ</option>
+                <option value="Lấy Long Trảo V2" data-price="10000">Lấy Long Trảo V2 — 10.000đ</option>
+                <option value="Lấy Karate Cá Mập" data-price="10000">Lấy Karate Cá Mập — 10.000đ</option>
+                <option value="Lấy Super Human" data-price="10000">Lấy Super Human — 10.000đ</option>
+                <option value="Lấy Super Human (chưa đủ 4 võ)" data-price="15000">Lấy Super Human (chưa đủ 4 võ) — 15.000đ</option>
+                <option value="Lấy God Human" data-price="10000">Lấy God Human — 10.000đ</option>
+                <option value="Lấy God Human (chưa đủ 4 võ)" data-price="15000">Lấy God Human (chưa đủ 4 võ) — 15.000đ</option>
+                <option value="Lấy God Human (chưa đủ 8 võ)" data-price="20000">Lấy God Human (chưa đủ 8 võ) — 20.000đ</option>
+                <option value="Lấy Sanguine Art" data-price="15000">Lấy Sanguine Art — 15.000đ</option>
+                <option value="Lấy Sanguine Art (chưa đánh Levi)" data-price="40000">Lấy Sanguine Art (chưa đánh Levi) — 40.000đ</option>
+                <option value="Lấy Full Võ" data-price="150000">Lấy Full Võ — 150.000đ</option>
+                <option value="Race V4 - Lấy tộc Quỷ" data-price="10000">Race V4 - Lấy tộc Quỷ — 10.000đ</option>
+                <option value="Race V4 - Lấy tộc Máy" data-price="15000">Race V4 - Lấy tộc Máy — 15.000đ</option>
+                <option value="Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương)" data-price="45000">Race V4 - V4 Full Gear (đã có mũ Rip và mảnh gương) — 45.000đ</option>
+                <option value="Race V4 - V4 Full Gear (chưa có mũ và mảnh gương)" data-price="55000">Race V4 - V4 Full Gear (chưa có mũ và mảnh gương) — 55.000đ</option>
+                <option value="Race V4 - Nâng 1 Gear" data-price="10000">Race V4 - Nâng 1 Gear — 10.000đ</option>
+                <option value="Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương)" data-price="20000">Race V4 - Nâng 1 Gear (chưa có mũ Rip và mảnh gương) — 20.000đ</option>
+                <option value="Lấy Mảnh gương" data-price="5000">Lấy Mảnh gương — 5.000đ</option>
+                <option value="Lấy Mũ Rip" data-price="5000">Lấy Mũ Rip — 5.000đ</option>
+                <option value="Lấy Nguyên thạch bóng tối" data-price="9000">Lấy Nguyên thạch bóng tối — 9.000đ</option>
+                <option value="Lấy CDK" data-price="35000">Lấy CDK — 35.000đ</option>
+                <option value="Lấy Tam Kiếm" data-price="35000">Lấy Tam Kiếm — 35.000đ</option>
+                <option value="Lấy Lưỡi Hái Bóng Tối" data-price="25000">Lấy Lưỡi Hái Bóng Tối — 25.000đ</option>
+                <option value="Lấy Soul Guitar" data-price="25000">Lấy Soul Guitar — 25.000đ</option>
+                <option value="Lấy Kiếm Rồng" data-price="25000">Lấy Kiếm Rồng — 25.000đ</option>
+                <option value="Lấy Súng Rồng" data-price="35000">Lấy Súng Rồng — 35.000đ</option>
+                <option value="Lấy Yama" data-price="10000">Lấy Yama — 10.000đ</option>
+                <option value="Lấy Tusita" data-price="15000">Lấy Tusita — 15.000đ</option>
+                <option value="Cày 10k Beli" data-price="10000">Cày 10k Beli — 10.000đ</option>
+                <option value="Cày 10k Frags" data-price="15000">Cày 10k Frags — 15.000đ</option>
+                <option value="Cày 5k Bone" data-price="10000">Cày 5k Bone — 10.000đ</option>
+                <option value="Sea Event - Tìm Levi" data-price="30000">Sea Event - Tìm Levi — 30.000đ</option>
+                <option value="Sea Event - Levi - Hydra" data-price="30000">Sea Event - Levi - Hydra — 30.000đ</option>
+                <option value="Sea Event - Đảo Rồng" data-price="10000">Sea Event - Đảo Rồng — 10.000đ</option>
+                <option value="Draco V1" data-price="5000">Draco V1 — 5.000đ</option>
+                <option value="Draco V2" data-price="5000">Draco V2 — 5.000đ</option>
+                <option value="Draco V3" data-price="10000">Draco V3 — 10.000đ</option>
+                <option value="Draco V4 Full Gear (chưa mở cổng)" data-price="70000">Draco V4 Full Gear (chưa mở cổng) — 70.000đ</option>
+                <option value="Draco V4 Full Gear (đã mở cổng)" data-price="45000">Draco V4 Full Gear (đã mở cổng) — 45.000đ</option>
+                <option value="Draco 8 Đai" data-price="15000">Draco 8 Đai — 15.000đ</option>
+                <option value="Draco Gear Draco lẻ" data-price="10000">Draco Gear Draco lẻ — 10.000đ</option>
+                <option value="Draco Mở cổng" data-price="25000">Draco Mở cổng — 25.000đ</option>
+                <option value="Lấy Haki V2 (chưa đủ 5000 điểm)" data-price="20000">Lấy Haki V2 (chưa đủ 5000 điểm) — 20.000đ</option>
+                <option value="Lấy Haki V2 (đủ 5000 điểm)" data-price="5000">Lấy Haki V2 (đủ 5000 điểm) — 5.000đ</option>
+                <option value="Cày 5000 điểm Haki" data-price="15000">Cày 5000 điểm Haki — 15.000đ</option>
+                <option value="Cày 1000 điểm Haki" data-price="3000">Cày 1000 điểm Haki — 3.000đ</option>
+              </select>
             </div>
-          </div>
 
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="orderNote">Liên hệ / Ghi chú</label>
-            <input type="text" id="orderNote" class="form-control" placeholder="Nhập link FB/Zalo hoặc ghi chú thêm..." />
-          </div>
-        </div>
-
-        <div class="price-summary">
-          <span>Thành tiền:</span>
-          <strong id="orderTotalPrice">10.000đ</strong>
-        </div>
-
-        <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
-      </div>
-
-      <!-- KHU MUA ACC (NẰM CÙNG TRONG 1 MỤC CHUNG KHI MỞ) -->
-      <div id="trCategorySection" class="card hidden">
-        <div class="selector-banner">MUA ACC — DANH MỤC TÀI KHOẢN</div>
-
-        <div id="trCategoryGrid" class="tr-cat-grid"></div>
-
-        <div id="trCategoryDetailSection" class="acc-detail-box hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <button type="button" class="tr-mini-btn" onclick="backToCategories()">
-              <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>Quay lại danh mục</span>
-            </button>
-            <span id="trSelectedCatCount" style="font-size:12.5px; font-weight:700; color:#475569;"></span>
-          </div>
-          <h3 id="trSelectedCatTitle" style="font-size:16px; color:#0f172a; margin-bottom:10px;"></h3>
-
-          <div id="adminEditCatImgBox" class="admin-img-box hidden" style="margin-bottom:12px;">
-            <div style="font-weight:800; font-size:12.5px; color:#0047b3; margin-bottom:6px;">
-              Admin đổi / tải ảnh hoặc video động cho danh mục này (tối đa 10MB):
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="robloxUser">Tài khoản / Tên nhân vật Roblox *</label>
+              <input type="text" id="robloxUser" class="form-control" placeholder="Nhập tài khoản / tên nhân vật Roblox..." required />
             </div>
-            <input id="editCatImgFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" style="margin-bottom:6px; font-size:12px; width:100%;" />
-            <input id="editCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video mới https://..." style="margin-bottom:8px; padding:8px 10px;" />
-            <button type="button" class="tr-mini-btn" style="background:#0066ff; color:#fff; border-color:#0066ff;" onclick="adminUpdateCategoryImage()">
-              Lưu ảnh / video danh mục
-            </button>
-          </div>
 
-          <div id="trAccListGrid" class="tr-acc-grid"></div>
-          <div id="trAccPagination" class="tr-pagination"></div>
-        </div>
-
-        <div id="adminCatAccPanel" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
-          <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
-            ADMIN: AVATAR SHOP &amp; LOGO SHOP, THÊM DANH MỤC &amp; CỘNG ACC
-          </div>
-
-          <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Avatar shop &amp; Logo shop</div>
-
-            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Avatar shop:</div>
-            <input id="brandLogoFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
-            <input id="brandLogoUrl" type="url" class="form-control" placeholder="Hoặc dán link Avatar shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
-
-            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Logo shop:</div>
-            <input id="brandShopFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
-            <input id="brandShopUrl" type="url" class="form-control" placeholder="Hoặc dán link Logo shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
-
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-primary" style="flex:1; min-width:140px; padding:9px; font-size:13px;" onclick="adminSaveBrandImages()">Lưu Avatar &amp; Logo shop</button>
-              <button type="button" class="tr-mini-btn" style="padding:9px 12px;" onclick="adminResetBrandImages()">Dùng chữ mặc định</button>
-            </div>
-          </div>
-
-          <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Tạo danh mục mới</div>
-            <input id="newCatName" type="text" class="form-control" placeholder="Tên danh mục (vd: tài khoản tự chọn, tài khoản lever max...)" style="margin-bottom:8px; padding:8px 10px;" />
-            <input id="newCatPrice" type="number" class="form-control" placeholder="Giá mặc định của mục (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
-            <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Tải ảnh hoặc video động từ máy (tối đa 10MB: JPG, PNG, WEBP, MP4, WEBM, MOV):</div>
-            <input id="newCatFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" onchange="previewNewCatFile(this)" style="margin-bottom:6px; font-size:12px; width:100%;" />
-            <input id="newCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video https://..." style="margin-bottom:8px; padding:8px 10px;" />
-            <div id="newCatPreviewWrap" style="display:none; margin-bottom:8px;">
-              <div class="tr-cat-thumb-wrap" style="width:140px;">
-                <img id="newCatPreviewBlur" class="tr-cat-thumb-blur" alt="" style="display:none;" />
-                <video id="newCatVideoPreviewBlur" class="tr-cat-thumb-blur" autoplay loop muted playsinline style="display:none;"></video>
-                <img id="newCatPreview" class="tr-cat-thumb" alt="Xem trước ảnh" style="display:none;" />
-                <video id="newCatVideoPreview" class="tr-cat-thumb" autoplay loop muted playsinline style="display:none;"></video>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="robloxPass">Mật khẩu Roblox *</label>
+              <div class="pass-wrap">
+                <input type="password" id="robloxPass" class="form-control" placeholder="Nhập mật khẩu Roblox..." required />
+                <button type="button" class="eye-btn" onclick="togglePass('robloxPass', this)" title="Xem / Ẩn mật khẩu"></button>
               </div>
             </div>
-            <button type="button" class="btn-primary" style="padding:9px; font-size:13px;" onclick="adminCreateCategory()">Lưu danh mục</button>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="orderNote">Liên hệ / Ghi chú</label>
+              <input type="text" id="orderNote" class="form-control" placeholder="Nhập link FB/Zalo hoặc ghi chú thêm..." />
+            </div>
           </div>
 
-          <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Cộng thêm acc vào danh mục</div>
-            <select id="adminAccCatSelect" class="form-control" style="margin-bottom:8px; padding:8px 10px;"></select>
-            <input id="adminAccTitle" type="text" class="form-control" placeholder="Tên acc (vd: tài khoản tự chọn #1)" style="margin-bottom:8px; padding:8px 10px;" />
-            <input id="adminAccPrice" type="number" class="form-control" placeholder="Giá tiền VNĐ (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
-            <input id="adminAccThumb" type="url" class="form-control" placeholder="Link ảnh / video acc (tuỳ chọn, để trống lấy ảnh danh mục)" style="margin-bottom:8px; padding:8px 10px;" />
-            <textarea id="adminAccListInput" rows="4" class="form-control" placeholder="Mỗi dòng 1 acc: tai_khoan|mat_khau (vd: acc01|pass123)" style="margin-bottom:8px; padding:8px 10px;"></textarea>
-            <button type="button" class="btn-primary" style="padding:9px; font-size:13px; background:linear-gradient(135deg,#0f766e,#0d9488);" onclick="adminAddAccounts()">Cộng acc ngay</button>
+          <div class="price-summary">
+            <span>Thành tiền:</span>
+            <strong id="orderTotalPrice">10.000đ</strong>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
+        </div>
+
+        <hr id="combinedHr" class="combined-divider" />
+
+        <!-- PHẦN 2 TRONG CÙNG BẢNG CHUNG: DANH MỤC MUA ACC -->
+        <div id="muaAccBlock">
+          <div class="selector-banner">MUA ACC — DANH MỤC TÀI KHOẢN</div>
+
+          <div id="trCategoryGrid" class="tr-cat-grid"></div>
+
+          <div id="trCategoryDetailSection" class="acc-detail-box hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <button type="button" class="tr-mini-btn" onclick="backToCategories()">
+                <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span>Quay lại danh mục</span>
+              </button>
+              <span id="trSelectedCatCount" style="font-size:12.5px; font-weight:700; color:#475569;"></span>
+            </div>
+            <h3 id="trSelectedCatTitle" style="font-size:16px; color:#0f172a; margin-bottom:10px;"></h3>
+
+            <div id="adminEditCatImgBox" class="admin-img-box hidden" style="margin-bottom:12px;">
+              <div style="font-weight:800; font-size:12.5px; color:#0047b3; margin-bottom:6px;">
+                Admin đổi / tải ảnh hoặc video động cho danh mục này (tối đa 10MB):
+              </div>
+              <input id="editCatImgFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" style="margin-bottom:6px; font-size:12px; width:100%;" />
+              <input id="editCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video mới https://..." style="margin-bottom:8px; padding:8px 10px;" />
+              <button type="button" class="tr-mini-btn" style="background:#0066ff; color:#fff; border-color:#0066ff;" onclick="adminUpdateCategoryImage()">
+                Lưu ảnh / video danh mục
+              </button>
+            </div>
+
+            <div id="trAccListGrid" class="tr-acc-grid"></div>
+            <div id="trAccPagination" class="tr-pagination"></div>
+          </div>
+
+          <div id="adminCatAccPanel" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
+            <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
+              ADMIN: AVATAR SHOP &amp; LOGO SHOP, THÊM DANH MỤC &amp; CỘNG ACC
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
+              <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Avatar shop &amp; Logo shop</div>
+
+              <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Avatar shop:</div>
+              <input id="brandLogoFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
+              <input id="brandLogoUrl" type="url" class="form-control" placeholder="Hoặc dán link Avatar shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
+
+              <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Logo shop:</div>
+              <input id="brandShopFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
+              <input id="brandShopUrl" type="url" class="form-control" placeholder="Hoặc dán link Logo shop https://..." style="margin-bottom:8px; padding:8px 10px;" />
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" style="flex:1; min-width:140px; padding:9px; font-size:13px;" onclick="adminSaveBrandImages()">Lưu Avatar &amp; Logo shop</button>
+                <button type="button" class="tr-mini-btn" style="padding:9px 12px;" onclick="adminResetBrandImages()">Dùng chữ mặc định</button>
+              </div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
+              <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Tạo danh mục mới</div>
+              <input id="newCatName" type="text" class="form-control" placeholder="Tên danh mục (vd: tài khoản tự chọn, tài khoản lever max...)" style="margin-bottom:8px; padding:8px 10px;" />
+              <input id="newCatPrice" type="number" class="form-control" placeholder="Giá mặc định của mục (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
+              <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Tải ảnh hoặc video động từ máy (tối đa 10MB: JPG, PNG, WEBP, MP4, WEBM, MOV):</div>
+              <input id="newCatFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" onchange="previewNewCatFile(this)" style="margin-bottom:6px; font-size:12px; width:100%;" />
+              <input id="newCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video https://..." style="margin-bottom:8px; padding:8px 10px;" />
+              <div id="newCatPreviewWrap" style="display:none; margin-bottom:8px;">
+                <div class="tr-cat-thumb-wrap" style="width:140px;">
+                  <img id="newCatPreviewBlur" class="tr-cat-thumb-blur" alt="" style="display:none;" />
+                  <video id="newCatVideoPreviewBlur" class="tr-cat-thumb-blur" autoplay loop muted playsinline style="display:none;"></video>
+                  <img id="newCatPreview" class="tr-cat-thumb" alt="Xem trước ảnh" style="display:none;" />
+                  <video id="newCatVideoPreview" class="tr-cat-thumb" autoplay loop muted playsinline style="display:none;"></video>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" style="padding:9px; font-size:13px;" onclick="adminCreateCategory()">Lưu danh mục</button>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px;">
+              <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Cộng thêm acc vào danh mục</div>
+              <select id="adminAccCatSelect" class="form-control" style="margin-bottom:8px; padding:8px 10px;"></select>
+              <input id="adminAccTitle" type="text" class="form-control" placeholder="Tên acc (vd: tài khoản tự chọn #1)" style="margin-bottom:8px; padding:8px 10px;" />
+              <input id="adminAccPrice" type="number" class="form-control" placeholder="Giá tiền VNĐ (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
+              <input id="adminAccThumb" type="url" class="form-control" placeholder="Link ảnh / video acc (tuỳ chọn, để trống lấy ảnh danh mục)" style="margin-bottom:8px; padding:8px 10px;" />
+              <textarea id="adminAccListInput" rows="4" class="form-control" placeholder="Mỗi dòng 1 acc: tai_khoan|mat_khau (vd: acc01|pass123)" style="margin-bottom:8px; padding:8px 10px;"></textarea>
+              <button type="button" class="btn-primary" style="padding:9px; font-size:13px; background:linear-gradient(135deg,#0f766e,#0d9488);" onclick="adminAddAccounts()">Cộng acc ngay</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2241,7 +2250,7 @@
           if (imgEl) { imgEl.src = cleanUrl; imgEl.classList.add("active"); }
         }
       } else if (sectionKey === "service") {
-        const cardEl = document.getElementById("serviceCardBox");
+        const cardEl = document.getElementById("combinedBoardCard");
         const imgEl = document.getElementById("serviceBgImg");
         const vidEl = document.getElementById("serviceBgVideo");
         const tintEl = document.getElementById("serviceBgTint");
@@ -2518,12 +2527,16 @@
     function syncCombinedScreen() {
       const inAccDetail = combinedOpen && Boolean(activeCategory);
       document.getElementById("heroBox")?.classList.toggle("hidden", inAccDetail);
-      document.getElementById("unifiedHubCard")?.classList.toggle("hidden", combinedOpen);
-      document.getElementById("serviceCardBox")?.classList.toggle("hidden", !combinedOpen || inAccDetail);
-      document.getElementById("trCategorySection")?.classList.toggle("hidden", !combinedOpen);
+      document.getElementById("entryCard")?.classList.toggle("hidden", combinedOpen);
+      document.getElementById("combinedBoardCard")?.classList.toggle("hidden", !combinedOpen);
+
+      // Khi đang xem bên trong 1 danh mục acc, ẩn phần cày thuê & lưới danh mục để tập trung mua acc
+      document.getElementById("cayThueBlock")?.classList.toggle("hidden", inAccDetail);
+      document.getElementById("combinedHr")?.classList.toggle("hidden", inAccDetail);
+      document.getElementById("trCategoryGrid")?.classList.toggle("hidden", inAccDetail);
+      document.getElementById("trCategoryDetailSection")?.classList.toggle("hidden", !inAccDetail);
+
       if (combinedOpen && !inAccDetail) {
-        document.getElementById("trCategoryDetailSection")?.classList.add("hidden");
-        document.getElementById("trCategoryGrid")?.classList.remove("hidden");
         renderCategoryGrid();
       }
     }
@@ -2562,7 +2575,7 @@
       closeNavDrawer();
       switchTab(tabName);
       if (tabName === "services") {
-        if (mode === "hub") openCombinedBoard();
+        if (mode === "open") openCombinedBoard();
         else backToMainHub();
       }
       setTimeout(() => {
@@ -2755,8 +2768,6 @@
       activeCatAccounts = getAvailableAccsByCat(cat.id);
       currentCatPage = 1;
       syncCombinedScreen();
-      document.getElementById("trCategoryGrid").classList.add("hidden");
-      document.getElementById("trCategoryDetailSection").classList.remove("hidden");
       document.getElementById("trSelectedCatTitle").textContent = cat.name;
       const editBox = document.getElementById("adminEditCatImgBox");
       if (editBox) {
@@ -2772,8 +2783,6 @@
     function backToCategories() {
       activeCategory = null;
       activeCatAccounts = [];
-      document.getElementById("trCategoryDetailSection").classList.add("hidden");
-      document.getElementById("trCategoryGrid").classList.remove("hidden");
       syncCombinedScreen();
     }
 
