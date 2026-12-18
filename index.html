@@ -851,6 +851,36 @@
       color: #15803d;
     }
 
+    .badge-pending-red {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .badge-approved-green {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .badge-rejected-gray {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
     .mess-float-btn {
       position: fixed;
       right: 14px;
@@ -1344,7 +1374,7 @@
       <div id="cardHistoryBox" class="card">
         <div class="selector-banner" id="cardHistoryBanner">LỊCH SỬ NẠP THẺ CỦA BẠN</div>
         <div id="cardHistoryFilterWrap" class="form-group hidden">
-          <input type="text" id="cardHistorySearch" class="form-control" placeholder="Admin lọc lịch sử nạp thẻ theo email, UID hoặc nội dung..." oninput="renderCardHistory()" />
+          <input type="text" id="cardHistorySearch" class="form-control" placeholder="Admin lọc lịch sử nạp thẻ theo tên, UID hoặc nội dung..." oninput="renderCardHistory()" />
         </div>
         <div id="cardHistoryList">
           <p style="text-align:center; color:#64748b; font-size:13.5px;">Vui lòng đăng nhập để xem lịch sử nạp thẻ.</p>
@@ -1435,6 +1465,14 @@
 
         <div id="profSub-security">
           <div class="form-group">
+            <label for="profDisplayName">Tên hiển thị (không lộ Gmail)</label>
+            <input type="text" id="profDisplayName" class="form-control" placeholder="Nhập biệt danh muốn hiển thị..." />
+            <button type="button" class="btn-outline" onclick="saveDisplayName()">Lưu tên hiển thị</button>
+          </div>
+
+          <hr class="pf-divider" />
+
+          <div class="form-group">
             <label for="profRobloxDefault">Tên nhân vật Roblox mặc định</label>
             <input type="text" id="profRobloxDefault" class="form-control" placeholder="Lưu sẵn tên Roblox để đặt đơn nhanh..." />
             <button type="button" class="btn-outline" onclick="saveDefaultRoblox()">Lưu tên Roblox</button>
@@ -1476,7 +1514,7 @@
 
         <div id="admSec-users">
           <div class="form-group">
-            <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo email hoặc UID..." oninput="renderAdminUsers()" />
+            <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo tên, email hoặc UID..." oninput="renderAdminUsers()" />
           </div>
           <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách thành viên...</p></div>
         </div>
@@ -1564,6 +1602,50 @@
       HERO_BG_CAT_ID,
       SERVICE_BG_CAT_ID
     ]);
+
+    function maskEmail(email = "") {
+      const s = String(email || "").replace("@trieuroblox.shop", "").trim();
+      if (!s) return "Thành viên";
+      if (!s.includes("@")) return s;
+      const [user, domain] = s.split("@");
+      const show = user.slice(0, 3);
+      return `${show}***@${domain}`;
+    }
+
+    function getLocalDisplayName(uid) {
+      try {
+        return localStorage.getItem("tr_display_name_" + uid) || "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    async function saveDisplayName() {
+      const msg = document.getElementById("profActionMsg");
+      const val = (document.getElementById("profDisplayName").value || "").trim();
+      if (!val) {
+        msg.style.color = "#dc2626";
+        msg.textContent = "Vui lòng nhập tên hiển thị!";
+        return;
+      }
+
+      localStorage.setItem("tr_display_name_" + currentUser.id, val);
+      document.getElementById("profEmail").textContent = val;
+
+      try {
+        const { error } = await sb
+          .from("profiles")
+          .update({ display_name: val })
+          .eq("id", currentUser.id);
+
+        if (!error && currentProfile) {
+          currentProfile.display_name = val;
+        }
+      } catch (_) {}
+
+      msg.style.color = "#15803d";
+      msg.textContent = "Đã lưu tên hiển thị!";
+    }
 
     function isVideoMediaUrl(url = "") {
       return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(url || "").trim());
@@ -2919,8 +3001,10 @@
       const list = cardHistoryCache.filter((tx) => {
         if (!kw) return true;
         const u = adminUsersCache.find((item) => item.id === tx.user_id);
+        const shown = (u?.display_name || maskEmail(u?.email || "")).toLowerCase();
         const email = (u?.email || "").toLowerCase();
         return (
+          shown.includes(kw) ||
           email.includes(kw) ||
           (tx.user_id || "").toLowerCase().includes(kw) ||
           (tx.note || "").toLowerCase().includes(kw)
@@ -2934,11 +3018,19 @@
 
       box.innerHTML = list.map((tx) => {
         const u = adminUsersCache.find((item) => item.id === tx.user_id);
+        const shownName = u?.display_name || maskEmail(u?.email || tx.user_id);
         const ownerText = isAdmin()
-          ? `<div style="font-size:12px; color:#0047b3; font-weight:700; margin-bottom:2px;">Thành viên: ${u?.email || tx.user_id}</div>`
+          ? `<div style="font-size:12px; color:#0047b3; font-weight:700;">Thành viên: ${shownName}</div>`
           : "";
         const noteStr = String(tx.note || "Nạp thẻ");
         const isPending = noteStr.includes("(Chờ duyệt)");
+        const isApproved = noteStr.includes("(Đã duyệt");
+        const isRejected = noteStr.includes("(Từ chối");
+
+        let statusBadge = `<span class="badge-pending-red">Chưa duyệt</span>`;
+        if (isApproved) statusBadge = `<span class="badge-approved-green">Đã duyệt</span>`;
+        else if (isRejected) statusBadge = `<span class="badge-rejected-gray">Từ chối</span>`;
+
         const adminBtns = isAdmin() && isPending
           ? `
             <div class="tr-action-row">
@@ -2950,7 +3042,10 @@
 
         return `
           <div class="tr-list-item">
-            ${ownerText}
+            <div class="order-top" style="margin-bottom:4px;">
+              ${ownerText || `<span style="font-size:12px; font-weight:700; color:#475569;">Giao dịch thẻ</span>`}
+              ${statusBadge}
+            </div>
             <div>${noteStr}</div>
             <div style="font-size:11px; color:#64748b; margin-top:3px;">${new Date(tx.created_at).toLocaleString("vi-VN")}</div>
             ${adminBtns}
@@ -3247,7 +3342,8 @@
       syncCornerButtonsVisibility();
 
       if (currentUser) {
-        const displayName = currentUser.email.replace("@trieuroblox.shop", "");
+        const savedName = currentProfile?.display_name || getLocalDisplayName(currentUser.id);
+        const displayName = savedName || maskEmail(currentUser.email);
         headerRight.innerHTML = `
           <span class="balance-pill">${formatVND(userBalance)}</span>
           <button class="btn-header" onclick="switchTab('topup')">+ Nạp</button>
@@ -3256,6 +3352,9 @@
         profSec.classList.remove("hidden");
 
         document.getElementById("profEmail").textContent = displayName;
+        const dnInput = document.getElementById("profDisplayName");
+        if (dnInput) dnInput.value = savedName;
+
         document.getElementById("profUid").textContent = currentUser.id.slice(0, 8).toUpperCase();
         document.getElementById("profBalance").textContent = formatVND(userBalance);
 
@@ -3438,35 +3537,39 @@
     function renderAdminUsers() {
       const box = document.getElementById("admUsersList");
       const kw = (document.getElementById("admUserSearch").value || "").trim().toLowerCase();
-      const filtered = adminUsersCache.filter((u) =>
-        (u.email || "").toLowerCase().includes(kw) || (u.id || "").toLowerCase().includes(kw)
-      );
+      const filtered = adminUsersCache.filter((u) => {
+        const shown = (u.display_name || maskEmail(u.email || "")).toLowerCase();
+        return shown.includes(kw) || (u.email || "").toLowerCase().includes(kw) || (u.id || "").toLowerCase().includes(kw);
+      });
 
       if (filtered.length === 0) {
         box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Không tìm thấy thành viên nào.</p>`;
         return;
       }
 
-      box.innerHTML = filtered.map((u) => `
-        <div class="tr-list-item">
-          <div>
-            <strong>${u.email || "(Không có email)"}</strong>
-            ${u.role === "admin" ? `<span class="tr-badge admin">ADMIN</span>` : ""}
-            ${u.is_banned ? `<span class="tr-badge banned">ĐÃ KHÓA</span>` : ""}
+      box.innerHTML = filtered.map((u) => {
+        const shownName = u.display_name || maskEmail(u.email || "");
+        return `
+          <div class="tr-list-item">
+            <div>
+              <strong>${shownName}</strong>
+              ${u.role === "admin" ? `<span class="tr-badge admin">ADMIN</span>` : ""}
+              ${u.is_banned ? `<span class="tr-badge banned">ĐÃ KHÓA</span>` : ""}
+            </div>
+            <div style="font-size:12px; color:#475569; margin-top:2px;">
+              UID: <code>${u.id.slice(0, 8).toUpperCase()}</code> • Roblox: <strong>${u.roblox_username || "-"}</strong>
+            </div>
+            <div style="margin-top:4px;">
+              Số dư: <strong style="color:#0066ff;">${formatVND(u.balance)}</strong> • Tổng nạp: <strong>${formatVND(u.total_deposited)}</strong>
+            </div>
+            <div class="tr-action-row">
+              <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${u.id}', ${Number(u.balance || 0)}, ${Number(u.total_deposited || 0)})">+ / - Tiền</button>
+              <button type="button" class="tr-mini-btn" onclick="adminToggleBan('${u.id}', ${!u.is_banned})">${u.is_banned ? "Mở khóa TK" : "Khóa TK"}</button>
+              <button type="button" class="tr-mini-btn" onclick="adminToggleRole('${u.id}', '${u.role === "admin" ? "user" : "admin"}')">${u.role === "admin" ? "Hạ User" : "Cấp Admin"}</button>
+            </div>
           </div>
-          <div style="font-size:12px; color:#475569; margin-top:2px;">
-            UID: <code>${u.id.slice(0, 8).toUpperCase()}</code> • Roblox: <strong>${u.roblox_username || "-"}</strong>
-          </div>
-          <div style="margin-top:4px;">
-            Số dư: <strong style="color:#0066ff;">${formatVND(u.balance)}</strong> • Tổng nạp: <strong>${formatVND(u.total_deposited)}</strong>
-          </div>
-          <div class="tr-action-row">
-            <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${u.id}', ${Number(u.balance || 0)}, ${Number(u.total_deposited || 0)})">+ / - Tiền</button>
-            <button type="button" class="tr-mini-btn" onclick="adminToggleBan('${u.id}', ${!u.is_banned})">${u.is_banned ? "Mở khóa TK" : "Khóa TK"}</button>
-            <button type="button" class="tr-mini-btn" onclick="adminToggleRole('${u.id}', '${u.role === "admin" ? "user" : "admin"}')">${u.role === "admin" ? "Hạ User" : "Cấp Admin"}</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function adminAdjustBalance(userId, curBal, curDep) {
