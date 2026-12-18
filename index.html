@@ -1865,23 +1865,15 @@
     }
 
     async function uploadCategoryImageFile(file, categoryKey = "cat") {
-      if (!file) return "";
-      if (!file.type.startsWith("image/")) {
-        alert("Vui lòng chọn đúng file ảnh!");
-        return "";
-      }
-      if (file.size > 3 * 1024 * 1024) {
-        alert("Ảnh nặng quá 3MB, hãy chọn ảnh nhẹ hơn.");
-        return "";
-      }
-
-      const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const safeKey = String(categoryKey || "cat").replace(/[^a-zA-Z0-9_-]/g, "_");
-      const filePath = `${safeKey}/${Date.now()}.${ext}`;
-
-      const { error } = await sb.storage
-        .from("category-images")
-        .upload(filePath, file, { cacheControl: "3600", upsert: true });
+      const isImage = (file.type && file.type.startsWith("image/")) || /\.(heic|heif)$/i.test(file.name || "");
+if (!isImage) {
+  alert("Vui lòng chọn đúng file ảnh!");
+  return "";
+}
+const safeKey = String(categoryKey || "cat")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[^a-zA-Z0-9_-]/g, "_");
 
       if (error) {
         alert("Chưa tải được lên Storage (" + error.message + "). Sẽ dùng link nhập tay nếu có.");
@@ -1914,18 +1906,18 @@
 
       let finalImg = (urlEl.value || "").trim();
       const file = fileEl.files?.[0];
-      if (file) {
-        const uploadedUrl = await uploadCategoryImageFile(file, name);
-        if (uploadedUrl) finalImg = uploadedUrl;
-      }
       if (!finalImg) {
         finalImg = `https://placehold.co/600x600/dbeafe/0047b3?text=${encodeURIComponent(name)}`;
       }
 
-      const newCat = {
-        id: "cat_" + Date.now(),
-        name,
-        price,
+      if (file) {
+  const uploadedUrl = await uploadCategoryImageFile(file, name);
+  if (uploadedUrl) {
+    finalImg = uploadedUrl;
+  } else if (!finalImg) {
+    return;
+  }
+}
         image: finalImg,
         created_at: new Date().toISOString()
       };
