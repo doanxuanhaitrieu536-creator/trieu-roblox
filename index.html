@@ -1258,7 +1258,6 @@
             🛠️ ADMIN: AVATAR SHOP &amp; LOGO SHOP, THÊM DANH MỤC &amp; CỘNG ACC
           </div>
 
-          <!-- ĐẶT AVATAR SHOP VÀ LOGO SHOP -->
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
             <div style="font-weight:700; font-size:13px; margin-bottom:6px;">🖼️ Avatar shop &amp; Logo shop</div>
 
@@ -1550,12 +1549,21 @@
     document.getElementById("messFloatLink").href = MESSENGER_URL;
 
     const BRAND_STORAGE_KEY = "tr_brand_images_v1";
+    const BRAND_AVATAR_CAT_ID = "__tr_brand_avatar__";
+    const BRAND_LOGO_CAT_ID = "__tr_brand_logo__";
     let brandImagesCache = { logoUrl: "", shopNameUrl: "" };
 
     const SECTION_BG_KEY = "tr_section_backgrounds_v1";
     const HERO_BG_CAT_ID = "__tr_bg_hero__";
     const SERVICE_BG_CAT_ID = "__tr_bg_service__";
     let sectionBgCache = { heroUrl: "", serviceUrl: "" };
+
+    const SYSTEM_CONFIG_IDS = new Set([
+      BRAND_AVATAR_CAT_ID,
+      BRAND_LOGO_CAT_ID,
+      HERO_BG_CAT_ID,
+      SERVICE_BG_CAT_ID
+    ]);
 
     function isVideoMediaUrl(url = "") {
       return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(url || "").trim());
@@ -1747,7 +1755,7 @@
       showTrSuccess("Đã xóa ảnh nền, trả về nền mặc định.");
     }
 
-    function loadBrandImages() {
+    function loadBrandImages(dbRows = []) {
       try {
         const raw = localStorage.getItem(BRAND_STORAGE_KEY);
         if (raw) {
@@ -1758,8 +1766,32 @@
           };
         }
       } catch (_) {}
+
+      const dbAvatar = (dbRows || []).find((r) => String(r.id) === BRAND_AVATAR_CAT_ID);
+      const dbLogo = (dbRows || []).find((r) => String(r.id) === BRAND_LOGO_CAT_ID);
+      if (dbAvatar) brandImagesCache.logoUrl = String(dbAvatar.image || "").trim();
+      if (dbLogo) brandImagesCache.shopNameUrl = String(dbLogo.image || "").trim();
+      saveBrandImagesStore();
+
       renderBrandHeader();
       fillBrandInputs();
+    }
+
+    function saveBrandImagesStore() {
+      localStorage.setItem(BRAND_STORAGE_KEY, JSON.stringify(brandImagesCache));
+    }
+
+    async function persistBrandConfigToDb(rowId, rowName, url) {
+      const cleanUrl = String(url || "").trim();
+      if (!cleanUrl) {
+        const { error } = await sb.from("acc_categories").delete().eq("id", rowId);
+        if (error) throw error;
+        return;
+      }
+      const { error } = await sb
+        .from("acc_categories")
+        .upsert([{ id: rowId, name: rowName, price: 0, image: cleanUrl }], { onConflict: "id" });
+      if (error) throw error;
     }
 
     function saveBrandImages(next) {
@@ -1767,7 +1799,7 @@
         logoUrl: (next.logoUrl || "").trim(),
         shopNameUrl: (next.shopNameUrl || "").trim()
       };
-      localStorage.setItem(BRAND_STORAGE_KEY, JSON.stringify(brandImagesCache));
+      saveBrandImagesStore();
       renderBrandHeader();
       fillBrandInputs();
     }
@@ -1830,14 +1862,32 @@
         else if (!shopNameUrl) return;
       }
 
+      try {
+        await persistBrandConfigToDb(BRAND_AVATAR_CAT_ID, "TR_BRAND_AVATAR", logoUrl);
+        await persistBrandConfigToDb(BRAND_LOGO_CAT_ID, "TR_BRAND_LOGO", shopNameUrl);
+      } catch (err) {
+        console.error("Lỗi lưu Avatar & Logo shop lên Supabase:", err);
+        alert("Chưa lưu được Avatar & Logo shop lên Supabase: " + (err?.message || "Lỗi kết nối"));
+        return;
+      }
+
       saveBrandImages({ logoUrl, shopNameUrl });
       if (document.getElementById("brandLogoFile")) document.getElementById("brandLogoFile").value = "";
       if (document.getElementById("brandShopFile")) document.getElementById("brandShopFile").value = "";
-      showTrSuccess("Đã lưu Avatar shop & Logo shop!");
+      showTrSuccess("Đã lưu & đồng bộ Avatar shop và Logo shop cho mọi khách!");
     }
 
-    function adminResetBrandImages() {
+    async function adminResetBrandImages() {
       if (!isAdmin()) return;
+      try {
+        await persistBrandConfigToDb(BRAND_AVATAR_CAT_ID, "TR_BRAND_AVATAR", "");
+        await persistBrandConfigToDb(BRAND_LOGO_CAT_ID, "TR_BRAND_LOGO", "");
+      } catch (err) {
+        console.error("Lỗi khôi phục Avatar & Logo shop trên Supabase:", err);
+        alert("Chưa khôi phục được trên Supabase: " + (err?.message || "Lỗi kết nối"));
+        return;
+      }
+
       saveBrandImages({ logoUrl: "", shopNameUrl: "" });
       if (document.getElementById("brandLogoFile")) document.getElementById("brandLogoFile").value = "";
       if (document.getElementById("brandShopFile")) document.getElementById("brandShopFile").value = "";
@@ -2128,9 +2178,7 @@
 
         if (!catErr && Array.isArray(dbCats)) {
           dbAllRows = dbCats;
-          const visibleDbCats = dbCats.filter(
-            (r) => String(r.id) !== HERO_BG_CAT_ID && String(r.id) !== SERVICE_BG_CAT_ID
-          );
+          const visibleDbCats = dbCats.filter((r) => !SYSTEM_CONFIG_IDS.has(String(r.id)));
           if (visibleDbCats.length > 0) {
             cats = visibleDbCats;
             saveLocalCategories(cats);
@@ -2140,6 +2188,7 @@
         console.error("Lỗi tải acc_categories:", e);
       }
 
+      loadBrandImages(dbAllRows);
       loadSectionBackgrounds(dbAllRows);
 
       try {
@@ -2415,6 +2464,7 @@
       await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
       await sb.from("transactions").insert({
         user_id: currentUser.id,
+        transaction_type: "acc_purchase",
         amount: -price,
         note: `Mua acc: ${acc.title || activeCategory?.name}`
       });
@@ -2741,6 +2791,7 @@
       await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
       await sb.from("transactions").insert({
         user_id: currentUser.id,
+        transaction_type: "order_spend",
         amount: -price,
         note: `Đặt đơn: ${svcName} (${robloxUser})`
       });
@@ -2749,6 +2800,13 @@
       document.getElementById("robloxPass").value = "";
       document.getElementById("orderNote").value = "";
       showTrSuccess("Đặt đơn cày thuê thành công! Shop sẽ xử lý đơn của bạn ngay.");
+    }
+
+    function extractCardAmountFromNote(note = "") {
+      const m = String(note || "").match(/([\d.]+)\s*đ/i);
+      if (!m) return 0;
+      const digits = m[1].replace(/\./g, "");
+      return Number(digits || 0);
     }
 
     async function submitTopup() {
@@ -2768,8 +2826,25 @@
         return;
       }
 
+      const { data: existingCards, error: checkErr } = await sb
+        .from("transactions")
+        .select("id, note")
+        .limit(300);
+
+      if (!checkErr && Array.isArray(existingCards)) {
+        const isDuplicate = existingCards.some((tx) => {
+          const n = String(tx.note || "");
+          return n.includes(`Seri: ${serial}`) || n.includes(`PIN: ${pin}`);
+        });
+        if (isDuplicate) {
+          alert("Số Seri hoặc Mã thẻ này đã được gửi trước đó!");
+          return;
+        }
+      }
+
       const { error } = await sb.from("transactions").insert({
         user_id: currentUser.id,
+        transaction_type: "card_topup",
         amount: 0,
         note: `Nạp thẻ ${provider} ${formatVND(amount)} | Seri: ${serial} | PIN: ${pin} (Chờ duyệt)`
       });
@@ -2803,7 +2878,7 @@
         .from("transactions")
         .select("*")
         .order("created_at", { ascending: false })
-        .limit(80);
+        .limit(120);
 
       if (isAdmin()) {
         banner.textContent = "LỊCH SỬ NẠP THẺ TOÀN BỘ THÀNH VIÊN (ADMIN)";
@@ -2823,7 +2898,15 @@
       const allTx = data || [];
       cardHistoryCache = allTx.filter((tx) => {
         const note = (tx.note || "").toLowerCase();
-        return note.includes("nạp thẻ") || note.includes("seri") || note.includes("pin") || note.includes("viettel") || note.includes("vinaphone") || note.includes("mobifone");
+        return (
+          tx.transaction_type === "card_topup" ||
+          note.includes("nạp thẻ") ||
+          note.includes("seri") ||
+          note.includes("pin") ||
+          note.includes("viettel") ||
+          note.includes("vinaphone") ||
+          note.includes("mobifone")
+        );
       });
 
       renderCardHistory();
@@ -2854,14 +2937,99 @@
         const ownerText = isAdmin()
           ? `<div style="font-size:12px; color:#0047b3; font-weight:700; margin-bottom:2px;">Thành viên: ${u?.email || tx.user_id}</div>`
           : "";
+        const noteStr = String(tx.note || "Nạp thẻ");
+        const isPending = noteStr.includes("(Chờ duyệt)");
+        const adminBtns = isAdmin() && isPending
+          ? `
+            <div class="tr-action-row">
+              <button type="button" class="tr-mini-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="adminApproveCard('${tx.id}')">✓ Duyệt &amp; Cộng tiền</button>
+              <button type="button" class="tr-mini-btn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;" onclick="adminRejectCard('${tx.id}')">✕ Từ chối</button>
+            </div>
+          `
+          : "";
+
         return `
           <div class="tr-list-item">
             ${ownerText}
-            <div>${tx.note || "Nạp thẻ"}</div>
+            <div>${noteStr}</div>
             <div style="font-size:11px; color:#64748b; margin-top:3px;">${new Date(tx.created_at).toLocaleString("vi-VN")}</div>
+            ${adminBtns}
           </div>
         `;
       }).join("");
+    }
+
+    async function adminApproveCard(txId) {
+      if (!isAdmin()) return;
+      const tx = cardHistoryCache.find((t) => String(t.id) === String(txId));
+      if (!tx) return;
+
+      const suggestedAmt = extractCardAmountFromNote(tx.note || "");
+      const rawAmt = prompt(
+        `Nhập số tiền thực nhận để cộng cho khách (mệnh giá thẻ: ${formatVND(suggestedAmt)}):`,
+        suggestedAmt > 0 ? String(suggestedAmt) : "10000"
+      );
+      if (rawAmt === null) return;
+      const creditAmt = parseInt(rawAmt, 10);
+      if (isNaN(creditAmt) || creditAmt <= 0) {
+        alert("Số tiền cộng phải lớn hơn 0!");
+        return;
+      }
+
+      const { data: targetProf, error: profErr } = await sb
+        .from("profiles")
+        .select("id, balance, total_deposited")
+        .eq("id", tx.user_id)
+        .single();
+
+      if (profErr || !targetProf) {
+        alert("Không tìm thấy hồ sơ thành viên để cộng tiền!");
+        return;
+      }
+
+      const nextBal = Number(targetProf.balance || 0) + creditAmt;
+      const nextDep = Number(targetProf.total_deposited || 0) + creditAmt;
+
+      const { error: updProfErr } = await sb
+        .from("profiles")
+        .update({ balance: nextBal, total_deposited: nextDep })
+        .eq("id", tx.user_id);
+
+      if (updProfErr) {
+        alert("Lỗi cộng tiền cho khách: " + updProfErr.message);
+        return;
+      }
+
+      const cleanedNote = String(tx.note || "Nạp thẻ").replace("(Chờ duyệt)", `(Đã duyệt +${formatVND(creditAmt)})`);
+      await sb.from("transactions").update({ note: cleanedNote }).eq("id", tx.id);
+      await sb.from("transactions").insert({
+        user_id: tx.user_id,
+        transaction_type: "card_approved",
+        amount: creditAmt,
+        note: `Duyệt nạp thẻ +${formatVND(creditAmt)}`
+      });
+
+      await checkUserSession();
+      await loadCardHistory();
+      showTrSuccess(`Đã duyệt thẻ và cộng ${formatVND(creditAmt)} cho khách!`);
+    }
+
+    async function adminRejectCard(txId) {
+      if (!isAdmin()) return;
+      const tx = cardHistoryCache.find((t) => String(t.id) === String(txId));
+      if (!tx) return;
+      if (!confirm("Từ chối thẻ nạp này?")) return;
+
+      const reason = (prompt("Lý do từ chối (tuỳ chọn):", "Thẻ sai/đã sử dụng") || "Thẻ sai/đã sử dụng").trim();
+      const cleanedNote = String(tx.note || "Nạp thẻ").replace("(Chờ duyệt)", `(Từ chối: ${reason})`);
+      const { error } = await sb.from("transactions").update({ note: cleanedNote }).eq("id", tx.id);
+      if (error) {
+        alert("Lỗi từ chối thẻ: " + error.message);
+        return;
+      }
+
+      await loadCardHistory();
+      showTrSuccess("Đã từ chối thẻ nạp.");
     }
 
     async function loadOrders() {
@@ -3319,7 +3487,7 @@
         return;
       }
 
-      await sb.from("transactions").insert({ user_id: userId, amount: delta, note });
+      await sb.from("transactions").insert({ user_id: userId, transaction_type: "admin_adjust", amount: delta, note });
       await checkUserSession();
       await loadAdminUsers();
       showTrSuccess("Đã cập nhật số dư cho thành viên!");
