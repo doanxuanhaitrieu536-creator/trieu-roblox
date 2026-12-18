@@ -255,14 +255,41 @@
       max-width: 100% !important;
     }
 
-    .tr-cat-thumb {
+    .tr-cat-thumb-wrap {
+      position: relative;
       width: 100%;
       height: 110px !important;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tr-cat-thumb-blur {
+      position: absolute;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      object-fit: cover;
+      object-position: center;
+      filter: blur(12px) saturate(1.15);
+      -webkit-filter: blur(12px) saturate(1.15);
+      transform: scale(1.12);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .tr-cat-thumb {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100% !important;
       object-fit: contain;
       object-position: center;
-      background: #0b1736;
-      border-radius: 8px;
-      padding: 2px 0;
       display: block;
     }
 
@@ -1048,8 +1075,12 @@
             <input id="newCatFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" onchange="previewNewCatFile(this)" style="margin-bottom:6px; font-size:12px; width:100%;" />
             <input id="newCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video https://..." style="margin-bottom:8px; padding:8px 10px;" />
             <div id="newCatPreviewWrap" style="display:none; margin-bottom:8px;">
-              <img id="newCatPreview" alt="Xem trước ảnh" style="display:none; width:140px; height:110px; object-fit:contain; background:#0b1736; border-radius:8px; border:1px solid #cbd5e1;" />
-              <video id="newCatVideoPreview" autoplay loop muted playsinline style="display:none; width:140px; height:110px; object-fit:contain; background:#0b1736; border-radius:8px; border:1px solid #cbd5e1;"></video>
+              <div class="tr-cat-thumb-wrap" style="width:140px;">
+                <img id="newCatPreviewBlur" class="tr-cat-thumb-blur" alt="" style="display:none;" />
+                <video id="newCatVideoPreviewBlur" class="tr-cat-thumb-blur" autoplay loop muted playsinline style="display:none;"></video>
+                <img id="newCatPreview" class="tr-cat-thumb" alt="Xem trước ảnh" style="display:none;" />
+                <video id="newCatVideoPreview" class="tr-cat-thumb" autoplay loop muted playsinline style="display:none;"></video>
+              </div>
             </div>
             <button type="button" class="btn-primary" style="padding:9px; font-size:13px;" onclick="adminCreateCategory()">Lưu danh mục</button>
           </div>
@@ -1616,10 +1647,21 @@
 
     function renderMediaThumb(src, altText, fallbackSrc, extraAttr = "") {
       const safeSrc = src || fallbackSrc;
+      const safeFallback = fallbackSrc || "https://placehold.co/600x600/dbeafe/0047b3?text=TRIỀU+ROBLOX";
       if (isVideoMediaUrl(safeSrc)) {
-        return `<video class="tr-cat-thumb" src="${safeSrc}" autoplay loop muted playsinline preload="metadata" ${extraAttr}></video>`;
+        return `
+          <div class="tr-cat-thumb-wrap">
+            <video class="tr-cat-thumb-blur" src="${safeSrc}" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
+            <video class="tr-cat-thumb" src="${safeSrc}" autoplay loop muted playsinline preload="metadata" ${extraAttr}></video>
+          </div>
+        `;
       }
-      return `<img class="tr-cat-thumb" src="${safeSrc}" alt="${altText}" ${extraAttr} onerror="this.src='${fallbackSrc}';" />`;
+      return `
+        <div class="tr-cat-thumb-wrap">
+          <img class="tr-cat-thumb-blur" src="${safeSrc}" alt="" aria-hidden="true" onerror="this.src='${safeFallback}';" />
+          <img class="tr-cat-thumb" src="${safeSrc}" alt="${altText}" ${extraAttr} onerror="this.src='${safeFallback}'; if (this.previousElementSibling) this.previousElementSibling.src='${safeFallback}';" />
+        </div>
+      `;
     }
 
     function renderCategoryGrid() {
@@ -1882,7 +1924,9 @@
       const file = input.files?.[0];
       const wrap = document.getElementById("newCatPreviewWrap");
       const imgPreview = document.getElementById("newCatPreview");
+      const imgPreviewBlur = document.getElementById("newCatPreviewBlur");
       const vidPreview = document.getElementById("newCatVideoPreview");
+      const vidPreviewBlur = document.getElementById("newCatVideoPreviewBlur");
       if (!file || !wrap || !imgPreview || !vidPreview) return;
 
       const objUrl = URL.createObjectURL(file);
@@ -1891,14 +1935,28 @@
 
       if (isVid) {
         imgPreview.style.display = "none";
+        if (imgPreviewBlur) imgPreviewBlur.style.display = "none";
         vidPreview.src = objUrl;
         vidPreview.style.display = "block";
+        if (vidPreviewBlur) {
+          vidPreviewBlur.src = objUrl;
+          vidPreviewBlur.style.display = "block";
+        }
       } else {
         vidPreview.pause();
         vidPreview.removeAttribute("src");
         vidPreview.style.display = "none";
+        if (vidPreviewBlur) {
+          vidPreviewBlur.pause();
+          vidPreviewBlur.removeAttribute("src");
+          vidPreviewBlur.style.display = "none";
+        }
         imgPreview.src = objUrl;
         imgPreview.style.display = "block";
+        if (imgPreviewBlur) {
+          imgPreviewBlur.src = objUrl;
+          imgPreviewBlur.style.display = "block";
+        }
       }
     }
 
@@ -2026,13 +2084,21 @@
         urlEl.value = "";
         const wrap = document.getElementById("newCatPreviewWrap");
         const imgPreview = document.getElementById("newCatPreview");
+        const imgPreviewBlur = document.getElementById("newCatPreviewBlur");
         const vidPreview = document.getElementById("newCatVideoPreview");
+        const vidPreviewBlur = document.getElementById("newCatVideoPreviewBlur");
         if (wrap) wrap.style.display = "none";
         if (imgPreview) imgPreview.style.display = "none";
+        if (imgPreviewBlur) imgPreviewBlur.style.display = "none";
         if (vidPreview) {
           vidPreview.pause();
           vidPreview.removeAttribute("src");
           vidPreview.style.display = "none";
+        }
+        if (vidPreviewBlur) {
+          vidPreviewBlur.pause();
+          vidPreviewBlur.removeAttribute("src");
+          vidPreviewBlur.style.display = "none";
         }
 
         showTrSuccess("Đã thêm danh mục mới: " + name);
