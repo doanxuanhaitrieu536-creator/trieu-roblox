@@ -32,6 +32,14 @@
       overflow-x: hidden;
     }
 
+    .ui-ico {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
     .header {
       position: sticky;
       top: 0;
@@ -201,7 +209,10 @@
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      font-weight: 800;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
@@ -216,6 +227,9 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
     }
 
     .tr-menu-item:hover {
@@ -305,7 +319,7 @@
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .corner-img-btn:hover {
@@ -659,6 +673,10 @@
       cursor: pointer;
       margin-bottom: 10px;
       box-shadow: 0 6px 14px rgba(220, 38, 38, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
 
     .pass-wrap {
@@ -871,6 +889,9 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .tr-mini-btn:hover {
@@ -1022,8 +1043,9 @@
       border: 1px solid rgba(255, 255, 255, 0.45);
       background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
-      font-size: 15px;
-      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
@@ -1183,17 +1205,45 @@
     <div class="tr-drawer" onclick="event.stopPropagation()">
       <div class="tr-drawer-head">
         <span>DANH MỤC TRIỀU ROBLOX</span>
-        <button type="button" class="tr-drawer-close" onclick="closeNavDrawer()">✕</button>
+        <button type="button" class="tr-drawer-close" aria-label="Đóng menu" onclick="closeNavDrawer()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'serviceCardBox')">⚡ Dịch vụ cày thuê</button>
-      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'trCategorySection')">🎮 Danh mục tài khoản</button>
-      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'promoCodeBox')">🎟️ Giảm mã</button>
-      <button type="button" class="tr-menu-item" onclick="menuGo('topup', 'topupCardBox')">💳 Nạp thẻ cào</button>
-      <button type="button" class="tr-menu-item" onclick="menuGo('topup', 'cardHistoryBox')">📜 Lịch sử nạp thẻ</button>
-      <button type="button" class="tr-menu-item" onclick="menuGo('orders', 'ordersCardBox')">📦 Đơn hàng của tôi</button>
-      <button type="button" class="tr-menu-item" onclick="menuGo('account', 'profileSection')">👤 Tài khoản của tôi</button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'serviceCardBox')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Dịch vụ cày thuê</span>
+      </button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'trCategorySection')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        <span>Danh mục tài khoản</span>
+      </button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'promoCodeBox')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span>Giảm mã</span>
+      </button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('topup', 'topupCardBox')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Nạp thẻ cào</span>
+      </button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('topup', 'cardHistoryBox')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>Lịch sử nạp thẻ</span>
+      </button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('orders', 'ordersCardBox')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+        <span>Đơn hàng của tôi</span>
+      </button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('account', 'profileSection')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+        <span>Tài khoản của tôi</span>
+      </button>
+      <button type="button" id="menuCustomerManageBtn" class="tr-menu-item hidden" style="background:#eff6ff;border-color:#93c5fd;color:#0047b3;" onclick="menuGoCustomerManage()">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Quản lí khách hàng</span>
+      </button>
       <button type="button" id="menuAdminBtn" class="tr-menu-item hidden" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;" onclick="menuGoAdmin()">
-        ⚙️ Bảng điều khiển Admin
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Bảng điều khiển Admin</span>
       </button>
     </div>
   </div>
@@ -1202,7 +1252,9 @@
     <div class="tr-welcome-box">
       <div class="tr-welcome-head">
         <span>THÔNG BÁO TRIỀU ROBLOX</span>
-        <button type="button" class="tr-welcome-x" onclick="closeWelcomeModal(false)">✕</button>
+        <button type="button" class="tr-welcome-x" aria-label="Đóng thông báo" onclick="closeWelcomeModal(false)">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="tr-welcome-body">
         <h3 style="font-size:16px; color:#0047b3; margin-bottom:6px;">CHÀO MỪNG ĐẾN VỚI TRIỀU ROBLOX</h3>
@@ -1221,7 +1273,8 @@
   </div>
 
   <a id="messFloatLink" class="mess-float-btn" href="#support" rel="noopener noreferrer">
-    <span>💬 Liên hệ hỗ trợ (Mess)</span>
+    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Liên hệ hỗ trợ (Mess)</span>
   </a>
 
   <header class="header">
@@ -1236,7 +1289,9 @@
       <div id="headerRight" style="display:flex;align-items:center;gap:6px;">
         <button class="btn-header" onclick="switchTab('account')">Đăng nhập</button>
       </div>
-      <button type="button" class="hamburger-btn" aria-label="Mở menu danh mục" onclick="openNavDrawer()">☰</button>
+      <button type="button" class="hamburger-btn" aria-label="Mở menu danh mục" onclick="openNavDrawer()">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </div>
   </header>
 
@@ -1249,7 +1304,8 @@
         <div id="heroBgTint" class="hero-overlay-tint"></div>
 
         <button type="button" id="heroCornerBtn" class="corner-img-btn hidden" onclick="toggleCornerEditor('hero')">
-          🖼️ Đổi ảnh
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Đổi ảnh</span>
         </button>
 
         <div class="hero-content">
@@ -1275,7 +1331,8 @@
         <div id="serviceBgTint" class="service-bg-tint"></div>
 
         <button type="button" id="serviceCornerBtn" class="corner-img-btn hidden" onclick="toggleCornerEditor('service')">
-          🖼️ Đổi ảnh
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Đổi ảnh</span>
         </button>
 
         <div class="selector-banner">DỊCH VỤ TR — CHỌN DỊCH VỤ &amp; GÓI</div>
@@ -1339,11 +1396,11 @@
           <input type="text" id="promoCodeInput" class="form-control" placeholder="Nhập mã giảm giá (vd: TRIEU20)..." style="text-transform:uppercase;" />
         </div>
         <button type="button" class="btn-primary" onclick="applyPromoCode()">ÁP DỤNG MÃ GIẢM GIÁ</button>
-        <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Chưa áp dụng mã nào. Bạn cũng có thể mở nút ☰ góc phải trên để vào mục Giảm mã.</div>
+        <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Chưa áp dụng mã nào. Bạn cũng có thể mở nút menu góc phải trên để vào mục Giảm mã.</div>
 
         <div id="adminPromoCreatorBox" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
           <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
-            🛠️ ADMIN CHÍNH: TẠO MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%)
+            ADMIN CHÍNH: TẠO MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%)
           </div>
           <div class="form-group">
             <label for="newPromoCode">Tên mã giảm giá *</label>
@@ -1373,14 +1430,14 @@
 
         <div id="trCategoryDetailSection" class="acc-detail-box hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <button type="button" class="tr-mini-btn" onclick="backToCategories()">← Quay lại</button>
+            <button type="button" class="tr-mini-btn" onclick="backToCategories()">Quay lại</button>
             <span id="trSelectedCatCount" style="font-size:12.5px; font-weight:700; color:#475569;"></span>
           </div>
           <h3 id="trSelectedCatTitle" style="font-size:16px; color:#0f172a; margin-bottom:10px;"></h3>
 
           <div id="adminEditCatImgBox" class="admin-img-box hidden" style="margin-bottom:12px;">
             <div style="font-weight:800; font-size:12.5px; color:#0047b3; margin-bottom:6px;">
-              🖼️ Admin đổi / tải ảnh hoặc video động cho danh mục này (tối đa 10MB):
+              Admin đổi / tải ảnh hoặc video động cho danh mục này (tối đa 10MB):
             </div>
             <input id="editCatImgFile" type="file" accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mov,.heic,.heif" style="margin-bottom:6px; font-size:12px; width:100%;" />
             <input id="editCatImgUrl" type="url" class="form-control" placeholder="Hoặc dán link ảnh / video mới https://..." style="margin-bottom:8px; padding:8px 10px;" />
@@ -1395,11 +1452,11 @@
 
         <div id="adminCatAccPanel" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
           <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
-            🛠️ ADMIN: AVATAR SHOP &amp; LOGO SHOP, THÊM DANH MỤC &amp; CỘNG ACC
+            ADMIN: AVATAR SHOP &amp; LOGO SHOP, THÊM DANH MỤC &amp; CỘNG ACC
           </div>
 
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">🖼️ Avatar shop &amp; Logo shop</div>
+            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Avatar shop &amp; Logo shop</div>
 
             <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Avatar shop:</div>
             <input id="brandLogoFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:5px; font-size:12px; width:100%;" />
@@ -1416,7 +1473,7 @@
           </div>
 
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px; margin-bottom:10px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Tạo danh mục mới</div>
+            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Tạo danh mục mới</div>
             <input id="newCatName" type="text" class="form-control" placeholder="Tên danh mục (vd: Acc tự chọn, Túi 40 Cá...)" style="margin-bottom:8px; padding:8px 10px;" />
             <input id="newCatPrice" type="number" class="form-control" placeholder="Giá mặc định của mục (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
             <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Tải ảnh hoặc video động từ máy (tối đa 10MB: JPG, PNG, WEBP, MP4, WEBM, MOV):</div>
@@ -1434,7 +1491,7 @@
           </div>
 
           <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:10px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">+ Cộng thêm acc vào danh mục</div>
+            <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Cộng thêm acc vào danh mục</div>
             <select id="adminAccCatSelect" class="form-control" style="margin-bottom:8px; padding:8px 10px;"></select>
             <input id="adminAccTitle" type="text" class="form-control" placeholder="Tên acc (vd: Acc tự chọn #1)" style="margin-bottom:8px; padding:8px 10px;" />
             <input id="adminAccPrice" type="number" class="form-control" placeholder="Giá tiền VNĐ (vd: 20000)" style="margin-bottom:8px; padding:8px 10px;" />
@@ -1555,7 +1612,8 @@
         </p>
 
         <button type="button" id="btnToggleAdmin" class="btn-admin hidden" onclick="toggleAdminPanel()">
-          ⚙️ BẢNG ĐIỀU KHIỂN ADMIN
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>BẢNG ĐIỀU KHIỂN ADMIN</span>
         </button>
 
         <button type="button" class="btn-primary" onclick="switchTab('topup')">NẠP THÊM TIỀN</button>
@@ -1604,14 +1662,14 @@
 
       <div id="adminPanelCard" class="card hidden" style="border-color:#fca5a5;">
         <div class="selector-banner" id="adminPanelBanner" style="color:#b91c1c; border-color:#fca5a5; border-left-color:#dc2626; background:#fef2f2;">
-          QUẢN TRỊ SHOP (ADMIN)
+          QUẢN LÍ KHÁCH HÀNG (ADMIN)
         </div>
 
         <div id="admSec-users">
           <div class="form-group">
             <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo tên hoặc UID..." oninput="renderAdminUsers()" />
           </div>
-          <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách thành viên...</p></div>
+          <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách khách hàng...</p></div>
         </div>
       </div>
     </section>
@@ -1661,6 +1719,10 @@
 
     const EYE_OPEN_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
     const EYE_SLASH_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 5.1A10.6 10.6 0 0 1 12 5c6.2 0 10 7 10 7a17.6 17.6 0 0 1-3.3 4.4"/><path d="M6.6 6.6A17.4 17.4 0 0 0 2 12s3.8 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>`;
+    const TRASH_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+    const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const X_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    const CHEVRON_RIGHT_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
 
     function initEyeButtons() {
       document.querySelectorAll(".eye-btn").forEach((btn) => {
@@ -1880,7 +1942,7 @@
         if (activeBanner) activeBanner.classList.add("hidden");
         if (statusEl && !statusEl.dataset.customMsg) {
           statusEl.style.color = "#475569";
-          statusEl.textContent = "Chưa áp dụng mã nào. Bạn cũng có thể mở nút ☰ góc phải trên để vào mục Giảm mã.";
+          statusEl.textContent = "Chưa áp dụng mã nào. Bạn cũng có thể mở menu góc phải trên để vào mục Giảm mã.";
         }
       }
 
@@ -2511,6 +2573,19 @@
       }, 60);
     }
 
+    function menuGoCustomerManage() {
+      closeNavDrawer();
+      if (!isMainAdmin()) return;
+      switchTab("account");
+      const panel = document.getElementById("adminPanelCard");
+      panel.classList.remove("hidden");
+      loadAdminUsers();
+      setTimeout(() => {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("admUserSearch")?.focus();
+      }, 60);
+    }
+
     function menuGoAdmin() {
       closeNavDrawer();
       if (!isMainAdmin()) return;
@@ -2518,7 +2593,9 @@
       const panel = document.getElementById("adminPanelCard");
       panel.classList.remove("hidden");
       loadAdminUsers();
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
     }
 
     const WELCOME_1H_KEY = "tr_welcome_hide_until";
@@ -2559,6 +2636,9 @@
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
         document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
       });
+      if (tabName !== "account") {
+        document.getElementById("adminPanelCard")?.classList.add("hidden");
+      }
       if (tabName === "orders" && currentUser) loadOrders();
       if (tabName === "topup" && currentUser) loadCardHistory();
       if (tabName === "account" && currentUser) {
@@ -2705,7 +2785,7 @@
         const imgSrc = cat.image || cat.image_url || fallbackSrc;
         const safeId = String(cat.id).replace(/'/g, "\\'");
         const delBtn = isMainAdmin()
-          ? `<button type="button" class="tr-mini-btn" style="margin-top:4px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="event.stopPropagation(); adminDeleteCategory('${safeId}')">🗑️ Xóa mục</button>`
+          ? `<button type="button" class="tr-mini-btn" style="margin-top:4px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="event.stopPropagation(); adminDeleteCategory('${safeId}')">${TRASH_SVG}<span>Xóa mục</span></button>`
           : "";
         return `
           <div class="tr-cat-card">
@@ -2715,7 +2795,7 @@
               <div class="tr-cat-sub">${count} acc đang bán</div>
               <button type="button" class="tr-cat-btn" onclick="openCategoryDetail('${safeId}')">
                 <span>Xem danh sách</span>
-                <span>›</span>
+                ${CHEVRON_RIGHT_SVG}
               </button>
               ${delBtn}
             </div>
@@ -2862,7 +2942,7 @@
                 <div class="tr-cat-meta">${priceHtml}</div>
                 <button type="button" class="tr-cat-btn" onclick="buySingleAccount('${String(acc.id).replace(/'/g, "\\'")}')">
                   <span>Mua ngay</span>
-                  <span>›</span>
+                  ${CHEVRON_RIGHT_SVG}
                 </button>
               </div>
             </div>
@@ -3423,8 +3503,8 @@
         const adminBtns = isMainAdmin() && isPending
           ? `
             <div class="tr-action-row">
-              <button type="button" class="tr-mini-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="adminApproveCard('${tx.id}')">✓ Duyệt &amp; Cộng tiền</button>
-              <button type="button" class="tr-mini-btn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;" onclick="adminRejectCard('${tx.id}')">✕ Từ chối</button>
+              <button type="button" class="tr-mini-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="adminApproveCard('${tx.id}')">${CHECK_SVG}<span>Duyệt &amp; Cộng tiền</span></button>
+              <button type="button" class="tr-mini-btn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;" onclick="adminRejectCard('${tx.id}')">${X_SVG}<span>Từ chối</span></button>
             </div>
           `
           : "";
@@ -3618,13 +3698,13 @@
 
         box.innerHTML = `
           <div class="staff-section-head">
-            <span>⚡ 1. ĐƠN CÀY THUÊ</span>
+            <span>1. ĐƠN CÀY THUÊ</span>
             <span>${grindOrders.length} đơn</span>
           </div>
           <div>${grindHtml}</div>
 
           <div class="staff-section-head buy-acc">
-            <span>🎮 2. ĐƠN MUA TÀI KHOẢN</span>
+            <span>2. ĐƠN MUA TÀI KHOẢN</span>
             <span>${buyAccOrders.length} đơn</span>
           </div>
           <div>${buyAccHtml}</div>
@@ -3782,7 +3862,9 @@
       renderCategoryGrid();
       renderPromoUI();
       if (currentUser) {
-        if (isMainAdmin()) await loadAdminUsers();
+        if (isMainAdmin() && !document.getElementById("adminPanelCard")?.classList.contains("hidden")) {
+          await loadAdminUsers();
+        }
         loadProfileTransactions();
         loadProfileOrders();
         loadCardHistory();
@@ -3797,6 +3879,7 @@
       const profSec = document.getElementById("profileSection");
       const adminBtn = document.getElementById("btnToggleAdmin");
       const menuAdminBtn = document.getElementById("menuAdminBtn");
+      const menuCustomerBtn = document.getElementById("menuCustomerManageBtn");
       const adminCatPanel = document.getElementById("adminCatAccPanel");
 
       syncCornerButtonsVisibility();
@@ -3844,10 +3927,8 @@
           adminBtn.className = "btn-admin";
           adminBtn.classList.remove("hidden");
 
-          menuAdminBtn.style.background = "#fef2f2";
-          menuAdminBtn.style.borderColor = "#fecaca";
-          menuAdminBtn.style.color = "#b91c1c";
           menuAdminBtn.classList.remove("hidden");
+          menuCustomerBtn?.classList.remove("hidden");
 
           adminCatPanel.classList.remove("hidden");
         } else if (role === "sub_admin") {
@@ -3855,6 +3936,7 @@
           roleBadge.className = "tr-badge sub-admin";
           adminBtn.classList.add("hidden");
           menuAdminBtn.classList.add("hidden");
+          menuCustomerBtn?.classList.add("hidden");
           adminCatPanel.classList.add("hidden");
           document.getElementById("adminPanelCard").classList.add("hidden");
         } else {
@@ -3862,6 +3944,7 @@
           roleBadge.className = "tr-badge member";
           adminBtn.classList.add("hidden");
           menuAdminBtn.classList.add("hidden");
+          menuCustomerBtn?.classList.add("hidden");
           adminCatPanel.classList.add("hidden");
           document.getElementById("adminPanelCard").classList.add("hidden");
         }
@@ -3870,6 +3953,7 @@
         authSec.classList.remove("hidden");
         profSec.classList.add("hidden");
         menuAdminBtn.classList.add("hidden");
+        menuCustomerBtn?.classList.add("hidden");
         adminCatPanel.classList.add("hidden");
         document.getElementById("adminPanelCard").classList.add("hidden");
       }
