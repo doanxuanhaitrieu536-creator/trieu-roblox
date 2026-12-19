@@ -881,9 +881,9 @@
 
     .tr-badge {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       background: #dcfce7;
       color: #15803d;
@@ -958,6 +958,31 @@
       background: #f8fbff;
       font-size: 13px;
       line-height: 1.45;
+    }
+
+    /* Giao diện gọn cho Quản lí khách hàng */
+    .adm-user-card {
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .adm-user-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .adm-user-actions .tr-mini-btn {
+      padding: 4px 6px;
+      font-size: 11px;
+      border-radius: 7px;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .tr-action-row {
@@ -1100,6 +1125,10 @@
       width: 100%;
       padding-top: 8px;
       border-top: 1px dashed #dbeafe;
+    }
+
+    .status-cat-picker.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media (max-width: 520px) {
@@ -1565,7 +1594,7 @@
       </button>
       <button type="button" class="tr-menu-item" onclick="menuGo('services', 'promoCodeBox')">
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-        <span>Giảm mã</span>
+        <span>Nhập mã giảm giá</span>
       </button>
       <button type="button" class="tr-menu-item" onclick="menuGo('topup', 'topupCardBox')">
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -1588,7 +1617,7 @@
         <span>Quản lí khách hàng</span>
       </button>
       <button type="button" id="menuAdminBtn" class="tr-menu-item hidden" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;" onclick="menuGoAdmin()">
-        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Bảng điều khiển Admin</span>
       </button>
     </div>
@@ -1785,13 +1814,12 @@
       </div>
 
       <div id="promoCodeBox" class="card">
-        <div class="selector-banner">GIẢM MÃ — NHẬP MÃ KHUYẾN MÃI</div>
-        <div class="form-group">
-          <label for="promoCodeInput">Nhập mã giảm giá (giảm 1% – 100%, có thời hạn)</label>
-          <input type="text" id="promoCodeInput" class="form-control" placeholder="Nhập mã giảm giá (vd: TRIEU20)..." style="text-transform:uppercase;" />
+        <div class="selector-banner" style="padding:10px 14px;">NHẬP MÃ GIẢM GIÁ</div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <input type="text" id="promoCodeInput" class="form-control" placeholder="Nhập mã giảm giá..." style="text-transform:uppercase;" />
         </div>
         <button type="button" class="btn-primary" onclick="applyPromoCode()">ÁP DỤNG MÃ GIẢM GIÁ</button>
-        <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Khi chuẩn bị thanh toán sẽ hiện bảng nhập mã giảm (nếu mục đó được Admin cho phép).</div>
+        <div id="promoApplyStatus" class="pf-msg" style="color:#475569;"></div>
       </div>
 
       <div id="trCategorySection" class="card">
@@ -1988,7 +2016,7 @@
         </p>
 
         <button type="button" id="btnToggleAdmin" class="btn-admin hidden" onclick="toggleAdminPanel()">
-          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>BẢNG ĐIỀU KHIỂN ADMIN</span>
         </button>
 
@@ -2048,7 +2076,7 @@
 
         <div id="adminPromoCreatorBox" class="admin-img-box" style="margin-bottom:0; border-style:solid; background:#f8fafc;">
           <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
-            TẠO MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%)
+            TẠO MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%, MỖI MÃ DÙNG 1 LẦN)
           </div>
           <div class="form-group">
             <label for="newPromoCode">Tên mã giảm giá *</label>
@@ -2094,16 +2122,16 @@
     </section>
 
     <section id="tab-customers" class="hidden">
-      <div id="customerManageCard" class="card" style="border-color:#93c5fd;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-          <button type="button" class="tr-mini-btn" onclick="switchTab('account')">Quay lại Tài khoản</button>
-          <button type="button" class="tr-mini-btn" onclick="loadAdminUsers()">Làm mới</button>
+      <div id="customerManageCard" class="card" style="border-color:#93c5fd; padding:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <button type="button" class="tr-mini-btn" style="padding:5px 9px; font-size:11.5px;" onclick="switchTab('account')">Quay lại</button>
+          <button type="button" class="tr-mini-btn" style="padding:5px 9px; font-size:11.5px;" onclick="loadAdminUsers()">Làm mới</button>
         </div>
-        <div class="selector-banner">QUẢN LÍ KHÁCH HÀNG</div>
-        <div class="form-group">
-          <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo tên, email hoặc UID..." oninput="renderAdminUsers()" />
+        <div class="selector-banner" style="padding:8px 12px; margin-bottom:10px; font-size:13px;">QUẢN LÍ KHÁCH HÀNG</div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <input type="text" id="admUserSearch" class="form-control" style="padding:8px 10px; font-size:13px;" placeholder="Tìm khách hàng theo tên, email hoặc UID..." oninput="renderAdminUsers()" />
         </div>
-        <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách khách hàng...</p></div>
+        <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:12.5px;">Đang tải danh sách khách hàng...</p></div>
       </div>
     </section>
 
@@ -2146,6 +2174,7 @@
     const SUPABASE_ANON_KEY = "sb_publishable_Yoh2VFg6YFq6pXaLJ9c7hQ_7QnKzupu";
     const RESET_PAGE_URL = "https://doanxuanhaitrieu536-creator.github.io/trieu-roblox/reset.html";
     const MESSENGER_URL = "#support";
+    const SOLD_ACC_EXPIRE_MS = 48 * 60 * 60 * 1000;
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     document.getElementById("messFloatLink").href = MESSENGER_URL;
@@ -2164,6 +2193,11 @@
       { label: "Hủy đơn", badgeClass: "badge-cancelled", btnClass: "st-cancel" }
     ];
 
+    const SOLD_ACC_STATUS_CATEGORIES = [
+      { label: "Thành công", badgeClass: "badge-done", btnClass: "st-done" },
+      { label: "Không thành công", badgeClass: "badge-cancelled", btnClass: "st-cancel" }
+    ];
+
     const staffSecretPassMap = new Map();
 
     function showToast(text = "") {
@@ -2175,24 +2209,38 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
-    function normalizeOrderStatusCategory(rawStatus = "") {
+    function normalizeOrderStatusCategory(rawStatus = "", isSoldAcc = false) {
       const s = String(rawStatus || "").trim().toLowerCase();
-      if (s.includes("hoàn thành") || s.includes("hoan thanh") || s === "completed" || s === "done") {
+      if (isSoldAcc) {
+        if (s.includes("không thành công") || s.includes("khong thanh cong") || s.includes("hủy") || s.includes("huy") || s.includes("từ chối") || s === "cancelled" || s === "canceled" || s === "failed") {
+          return "Không thành công";
+        }
+        return "Thành công";
+      }
+      if (s.includes("hoàn thành") || s.includes("hoan thanh") || s.includes("thành công") || s === "completed" || s === "done") {
         return "Hoàn thành";
       }
       if (s.includes("đang xử lý") || s.includes("dang xu ly") || s.includes("đang cày") || s.includes("dang cay") || s === "processing") {
         return "Đang xử lý";
       }
-      if (s.includes("hủy") || s.includes("huy") || s.includes("từ chối") || s === "cancelled" || s === "canceled") {
+      if (s.includes("hủy") || s.includes("huy") || s.includes("từ chối") || s.includes("không thành công") || s === "cancelled" || s === "canceled") {
         return "Hủy đơn";
       }
       return "Chờ xử lý";
     }
 
-    function getOrderStatusBadgeClass(rawStatus = "") {
-      const cat = normalizeOrderStatusCategory(rawStatus);
-      const found = ORDER_STATUS_CATEGORIES.find((c) => c.label === cat);
-      return found ? found.badgeClass : "badge-waiting";
+    function getOrderStatusBadgeClass(rawStatus = "", isSoldAcc = false) {
+      const cat = normalizeOrderStatusCategory(rawStatus, isSoldAcc);
+      const list = isSoldAcc ? SOLD_ACC_STATUS_CATEGORIES : ORDER_STATUS_CATEGORIES;
+      const found = list.find((c) => c.label === cat);
+      return found ? found.badgeClass : (isSoldAcc ? "badge-done" : "badge-waiting");
+    }
+
+    function isSoldOrderExpired(order) {
+      if (!isBuyAccountOrder(order)) return false;
+      const createdAt = new Date(order?.created_at || 0).getTime();
+      if (!createdAt || Number.isNaN(createdAt)) return false;
+      return (Date.now() - createdAt) >= SOLD_ACC_EXPIRE_MS;
     }
 
     function initEyeButtons() {
@@ -2419,7 +2467,7 @@
     }
 
     function isPromoEligibleForTarget(promo, targetKind, targetId) {
-      if (!promo || Date.now() > promo.expiresAt) return false;
+      if (!promo || promo.used || Date.now() > promo.expiresAt) return false;
       const scope = normalizePromoScope(promo.scope);
       if (targetKind === "account" && scope !== "all" && scope !== "account") return false;
       if (targetKind === "grind" && scope !== "all" && scope !== "grind") return false;
@@ -2508,7 +2556,9 @@
           code: String(item.code || "").trim().toUpperCase(),
           percent: Math.min(100, Math.max(1, Number(item.percent || 0))),
           scope: normalizePromoScope(item.scope),
-          expiresAt: Number(item.expiresAt || 0)
+          expiresAt: Number(item.expiresAt || 0),
+          used: Boolean(item.used),
+          usedAt: Number(item.usedAt || 0)
         }))
         .filter((item) => item.code && item.percent >= 1 && item.percent <= 100 && item.expiresAt > 0);
     }
@@ -2533,7 +2583,7 @@
 
       if (appliedPromo) {
         const fresh = promoCodesCache.find((p) => p.code === appliedPromo.code);
-        if (!fresh || Date.now() > fresh.expiresAt) {
+        if (!fresh || fresh.used || Date.now() > fresh.expiresAt) {
           appliedPromo = null;
         } else {
           appliedPromo = fresh;
@@ -2561,10 +2611,29 @@
       } catch (_) {}
     }
 
+    async function consumePromoCodeOnce(code) {
+      const upper = String(code || "").trim().toUpperCase();
+      if (!upper) return;
+      promoCodesCache = promoCodesCache.map((p) =>
+        p.code === upper ? { ...p, used: true, usedAt: Date.now() } : p
+      );
+      if (appliedPromo && appliedPromo.code === upper) {
+        appliedPromo = null;
+      }
+      await savePromoCodesStore();
+      renderPromoUI();
+      updateOrderPrice();
+      renderCategoryGrid();
+      if (activeCategory) {
+        activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
+        renderAccPage(currentCatPage);
+      }
+    }
+
     function computePriceForTarget(basePrice, targetKind, targetId, promoOverride = undefined) {
       const p = Math.max(0, Number(basePrice || 0));
       const promo = promoOverride !== undefined ? promoOverride : appliedPromo;
-      if (!promo || Date.now() > promo.expiresAt) {
+      if (!promo || promo.used || Date.now() > promo.expiresAt) {
         return { finalPrice: p, discounted: false, percent: 0 };
       }
       if (!isPromoEligibleForTarget(promo, targetKind, targetId)) {
@@ -2606,20 +2675,19 @@
       const activeText = document.getElementById("activePromoText");
       const statusEl = document.getElementById("promoApplyStatus");
 
-      if (appliedPromo && Date.now() <= appliedPromo.expiresAt) {
+      if (appliedPromo && !appliedPromo.used && Date.now() <= appliedPromo.expiresAt) {
         if (activeBanner) activeBanner.classList.remove("hidden");
         if (activeText) {
-          activeText.textContent = `Mã ${appliedPromo.code} (-${appliedPromo.percent}% • ${getPromoScopeLabel(appliedPromo.scope)}) • Hạn: ${new Date(appliedPromo.expiresAt).toLocaleString("vi-VN")}`;
+          activeText.textContent = `Mã ${appliedPromo.code} (-${appliedPromo.percent}%) • Hạn: ${new Date(appliedPromo.expiresAt).toLocaleString("vi-VN")}`;
         }
         if (statusEl) {
           statusEl.style.color = "#15803d";
-          statusEl.textContent = `Đã lưu mã ${appliedPromo.code} (${getPromoScopeLabel(appliedPromo.scope)}, giảm ${appliedPromo.percent}%).`;
+          statusEl.textContent = `Đã áp dụng mã ${appliedPromo.code} (giảm ${appliedPromo.percent}%).`;
         }
       } else {
         if (activeBanner) activeBanner.classList.add("hidden");
         if (statusEl && !statusEl.dataset.customMsg) {
-          statusEl.style.color = "#475569";
-          statusEl.textContent = "Khi chuẩn bị thanh toán sẽ hiện bảng nhập mã giảm (nếu mục đó được Admin cho phép).";
+          statusEl.textContent = "";
         }
       }
 
@@ -2638,11 +2706,14 @@
       const now = Date.now();
       box.innerHTML = promoCodesCache.map((item) => {
         const expired = now > item.expiresAt;
+        let statusBadge = `<span class="badge-approved-green">Còn hạn</span>`;
+        if (item.used) statusBadge = `<span class="badge-rejected-gray">Đã dùng</span>`;
+        else if (expired) statusBadge = `<span class="badge-pending-red">Hết hạn</span>`;
         return `
           <div class="tr-list-item">
             <div class="order-top" style="margin-bottom:4px;">
               <strong>${escapeHtml(item.code)} (-${item.percent}%)</strong>
-              <span class="${expired ? "badge-pending-red" : "badge-approved-green"}">${expired ? "Hết hạn" : "Còn hạn"}</span>
+              ${statusBadge}
             </div>
             <div style="font-size:12px; color:#0047b3; font-weight:700;">Áp dụng: ${escapeHtml(getPromoScopeLabel(item.scope))}</div>
             <div style="font-size:12px; color:#475569;">Hết hạn lúc: ${new Date(item.expiresAt).toLocaleString("vi-VN")}</div>
@@ -2676,7 +2747,7 @@
       }
 
       const nextList = promoCodesCache.filter((p) => p.code !== code);
-      nextList.unshift({ code, scope, percent: Math.round(percent), expiresAt });
+      nextList.unshift({ code, scope, percent: Math.round(percent), expiresAt, used: false, usedAt: 0 });
       promoCodesCache = nextList;
       await savePromoCodesStore();
 
@@ -2685,7 +2756,7 @@
       document.getElementById("newPromoExpires").value = "";
 
       renderPromoUI();
-      showTrSuccess(`Đã tạo mã ${code} (${getPromoScopeLabel(scope)}, giảm ${Math.round(percent)}%)!`);
+      showTrSuccess(`Đã tạo mã ${code} (${getPromoScopeLabel(scope)}, giảm ${Math.round(percent)}%, dùng 1 lần)!`);
     }
 
     async function adminDeletePromoCode(code) {
@@ -2719,6 +2790,17 @@
           statusEl.dataset.customMsg = "1";
           statusEl.style.color = "#dc2626";
           statusEl.textContent = `Mã "${code}" không tồn tại.`;
+        }
+        updateOrderPrice();
+        return;
+      }
+
+      if (found.used) {
+        appliedPromo = null;
+        if (statusEl) {
+          statusEl.dataset.customMsg = "1";
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = `Mã "${code}" đã được sử dụng (mỗi mã chỉ dùng 1 lần).`;
         }
         updateOrderPrice();
         return;
@@ -2847,6 +2929,16 @@
         if (statusEl) {
           statusEl.style.color = "#dc2626";
           statusEl.textContent = `Mã "${code}" không tồn tại.`;
+        }
+        refreshCheckoutModalSummary();
+        return;
+      }
+
+      if (found.used) {
+        pendingCheckout.activePromo = null;
+        if (statusEl) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = `Mã "${code}" đã được sử dụng (mỗi mã chỉ dùng 1 lần).`;
         }
         refreshCheckoutModalSummary();
         return;
@@ -3754,8 +3846,16 @@
       try {
         const { error: accDelErr } = await sb.from("accounts").delete().eq("category_id", catId);
         if (accDelErr) {
-          alert("Lỗi xóa acc thuộc danh mục trên Supabase: " + accDelErr.message);
-          return;
+          const msg = String(accDelErr.message || "");
+          const isMissingTable =
+            accDelErr.code === "42P01" ||
+            accDelErr.code === "PGRST205" ||
+            msg.includes("Could not find the table") ||
+            msg.includes("does not exist");
+          if (!isMissingTable) {
+            alert("Lỗi xóa acc thuộc danh mục trên Supabase: " + accDelErr.message);
+            return;
+          }
         }
 
         const { data: deletedRows, error: catDelErr } = await sb
@@ -3936,7 +4036,7 @@
         service_name: `Mua acc: ${acc.title || job.catName}${promoNote}`,
         roblox_user: credText,
         price,
-        status: "Hoàn thành",
+        status: "Thành công",
         admin_note: `Thông tin acc: ${credText}`
       });
 
@@ -3955,6 +4055,10 @@
         return;
       }
       userBalance = nextBalance;
+
+      if (promoUsed?.code) {
+        await consumePromoCodeOnce(promoUsed.code);
+      }
 
       await sb.from("transactions").insert({
         user_id: currentUser.id,
@@ -4298,6 +4402,11 @@
 
       userBalance -= price;
       await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
+
+      if (promoUsed?.code) {
+        await consumePromoCodeOnce(promoUsed.code);
+      }
+
       await sb.from("transactions").insert({
         user_id: currentUser.id,
         transaction_type: "order_spend",
@@ -4552,9 +4661,14 @@
     }
 
     function renderStaffOrderCard(o, idx) {
-      const rawStatus = String(o.status || "Chờ xử lý");
-      const curCat = normalizeOrderStatusCategory(rawStatus);
-      const badgeCls = getOrderStatusBadgeClass(rawStatus);
+      const isSoldAcc = isBuyAccountOrder(o);
+      if (isSoldAcc && isSoldOrderExpired(o)) {
+        return "";
+      }
+
+      const rawStatus = String(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"));
+      const curCat = normalizeOrderStatusCategory(rawStatus, isSoldAcc);
+      const badgeCls = getOrderStatusBadgeClass(rawStatus, isSoldAcc);
       const { noteText, passText } = splitOrderNoteAndPass(o.admin_note);
       const passElId = `staffPass_${String(o.id || idx).replace(/[^a-zA-Z0-9_-]/g, "_")}_${idx}`;
       const safeId = String(o.id).replace(/'/g, "\\'");
@@ -4573,7 +4687,8 @@
         `
         : "";
 
-      const statusButtonsHtml = ORDER_STATUS_CATEGORIES.map((st) => {
+      const statusList = isSoldAcc ? SOLD_ACC_STATUS_CATEGORIES : ORDER_STATUS_CATEGORIES;
+      const statusButtonsHtml = statusList.map((st) => {
         const isAct = curCat === st.label;
         return `
           <button type="button" class="status-cat-btn ${st.btnClass} ${isAct ? "active" : ""}" onclick="staffSetOrderStatusCategory('${safeId}', '${st.label}')">
@@ -4593,7 +4708,7 @@
             ${passBlock}
             ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:3px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
           </div>
-          <div class="status-cat-picker">
+          <div class="status-cat-picker ${isSoldAcc ? "two-col" : ""}">
             ${statusButtonsHtml}
           </div>
         </div>
@@ -4602,6 +4717,13 @@
 
     async function staffSetOrderStatusCategory(orderId, nextStatus) {
       if (!isStaff()) return;
+
+      const targetOrder = staffOrdersCache.find((item) => String(item.id) === String(orderId));
+      if (targetOrder && isBuyAccountOrder(targetOrder) && isSoldOrderExpired(targetOrder)) {
+        alert("Đơn này đã quá 48 giờ và đã bị khóa, không thể thao tác nữa!");
+        renderStaffOrdersView();
+        return;
+      }
 
       const { error } = await sb
         .from("orders")
@@ -4631,11 +4753,11 @@
 
       staffSecretPassMap.clear();
       const grindOrders = staffOrdersCache.filter((o) => !isBuyAccountOrder(o));
-      const buyAccOrders = staffOrdersCache.filter((o) => isBuyAccountOrder(o));
+      const buyAccOrders = staffOrdersCache.filter((o) => isBuyAccountOrder(o) && !isSoldOrderExpired(o));
 
       const activeList = staffOrdersTab === "sold" ? buyAccOrders : grindOrders;
       const emptyText = staffOrdersTab === "sold"
-        ? "Chưa có tài khoản đã bán nào."
+        ? "Chưa có tài khoản đã bán nào (trong vòng 48h)."
         : "Chưa có tài khoản cần cày nào.";
 
       const listHtml = activeList.length > 0
@@ -4706,9 +4828,16 @@
         return;
       }
 
-      box.innerHTML = data.map((o) => {
-        const curCat = normalizeOrderStatusCategory(o.status || "Chờ xử lý");
-        const badgeCls = getOrderStatusBadgeClass(o.status || "Chờ xử lý");
+      const visibleOrders = data.filter((o) => !isBuyAccountOrder(o) || !isSoldOrderExpired(o));
+      if (visibleOrders.length === 0) {
+        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:14px;">Bạn chưa có đơn hàng nào.</p>`;
+        return;
+      }
+
+      box.innerHTML = visibleOrders.map((o) => {
+        const isSoldAcc = isBuyAccountOrder(o);
+        const curCat = normalizeOrderStatusCategory(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"), isSoldAcc);
+        const badgeCls = getOrderStatusBadgeClass(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"), isSoldAcc);
         const { noteText } = splitOrderNoteAndPass(o.admin_note);
         return `
           <div class="order-item">
@@ -5067,9 +5196,16 @@
         return;
       }
 
-      box.innerHTML = data.map((o) => {
-        const curCat = normalizeOrderStatusCategory(o.status || "Chờ xử lý");
-        const badgeCls = getOrderStatusBadgeClass(o.status || "Chờ xử lý");
+      const visibleOrders = data.filter((o) => !isBuyAccountOrder(o) || !isSoldOrderExpired(o));
+      if (visibleOrders.length === 0) {
+        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Bạn chưa có đơn hàng nào.</p>`;
+        return;
+      }
+
+      box.innerHTML = visibleOrders.map((o) => {
+        const isSoldAcc = isBuyAccountOrder(o);
+        const curCat = normalizeOrderStatusCategory(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"), isSoldAcc);
+        const badgeCls = getOrderStatusBadgeClass(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"), isSoldAcc);
         return `
           <div class="tr-list-item">
             <div style="display:flex; justify-content:space-between; gap:8px;">
@@ -5095,7 +5231,7 @@
     async function loadAdminUsers() {
       if (!isMainAdmin()) return;
       const box = document.getElementById("admUsersList");
-      box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách khách hàng...</p>`;
+      box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:12.5px;">Đang tải danh sách khách hàng...</p>`;
 
       const { data, error } = await sb
         .from("profiles")
@@ -5104,7 +5240,7 @@
         .limit(100);
 
       if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải danh sách: ${escapeHtml(error.message)}</p>`;
+        box.innerHTML = `<p style="color:#dc2626; font-size:12.5px;">Lỗi tải danh sách: ${escapeHtml(error.message)}</p>`;
         return;
       }
 
@@ -5129,7 +5265,7 @@
       });
 
       if (filtered.length === 0) {
-        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Không tìm thấy khách hàng phù hợp.</p>`;
+        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:12.5px;">Không tìm thấy khách hàng phù hợp.</p>`;
         return;
       }
 
@@ -5145,21 +5281,20 @@
         else if (role === "sub_admin" || role === "subadmin") badge = `<span class="tr-badge sub-admin">Sub-Admin</span>`;
 
         return `
-          <div class="tr-list-item">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div>
-                <strong>${escapeHtml(shownLabel)}</strong> ${badge}
-                <div style="font-size:12px; color:#475569; margin-top:2px;">Số dư: <strong style="color:#0066ff;">${formatVND(u.balance || 0)}</strong> • Tổng nạp: ${formatVND(u.total_deposited || 0)}</div>
-              </div>
+          <div class="tr-list-item adm-user-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong>${escapeHtml(shownLabel)}</strong>
+              ${badge}
             </div>
-            <div class="tr-action-row">
-              <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeId}', 'add')">+ Cộng tiền</button>
-              <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeId}', 'sub')">- Trừ tiền</button>
-              <button type="button" class="tr-mini-btn" onclick="adminSetRole('${safeId}', 'member')">Thành viên</button>
-              <button type="button" class="tr-mini-btn" onclick="adminSetRole('${safeId}', 'sub_admin')">Sub-Admin</button>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">Số dư: <strong style="color:#0066ff;">${formatVND(u.balance || 0)}</strong> • Nạp: ${formatVND(u.total_deposited || 0)}</div>
+            <div class="adm-user-actions">
+              <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeId}', 'add')">+ Cộng</button>
+              <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeId}', 'sub')">- Trừ</button>
+              <button type="button" class="tr-mini-btn" onclick="adminSetRole('${safeId}', 'member')">TV</button>
+              <button type="button" class="tr-mini-btn" onclick="adminSetRole('${safeId}', 'sub_admin')">Sub</button>
               <button type="button" class="tr-mini-btn" onclick="adminSetRole('${safeId}', 'admin')">Admin</button>
               <button type="button" class="tr-mini-btn" style="color:${banned ? "#15803d" : "#dc2626"}; border-color:${banned ? "#86efac" : "#fecaca"};" onclick="adminToggleBan('${safeId}', ${!banned})">
-                ${banned ? "Mở khóa" : "Khóa TK"}
+                ${banned ? "Mở" : "Khóa"}
               </button>
             </div>
           </div>
