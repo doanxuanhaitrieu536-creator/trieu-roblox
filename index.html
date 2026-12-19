@@ -27,7 +27,7 @@
     body {
       background: #f2f7ff;
       color: var(--text-main);
-      padding-bottom: 124px;
+      padding-bottom: 148px;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -709,9 +709,10 @@
     .order-pass-row {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       margin-top: 4px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #0369a1;
       font-weight: 600;
     }
@@ -898,20 +899,20 @@
       background: var(--electric-soft);
     }
 
-    .staff-orders-two-col {
+    .staff-orders-grids-wrap {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       align-items: start;
     }
 
-    @media (max-width: 640px) {
-      .staff-orders-two-col {
+    @media (max-width: 720px) {
+      .staff-orders-grids-wrap {
         grid-template-columns: 1fr;
       }
     }
 
-    .staff-col-box {
+    .staff-grid-section {
       border: 1.5px solid #dbeafe;
       border-radius: 14px;
       padding: 10px;
@@ -929,41 +930,57 @@
       border-radius: 10px;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #0047b3;
     }
 
-    .staff-section-head.buy-acc {
+    .staff-section-head.sold-acc {
       background: #f0fdf4;
       border-color: #bbf7d0;
       color: #15803d;
     }
 
+    .staff-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .staff-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .order-item {
       border: 1.5px solid #dbeafe;
       border-radius: 13px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 11px;
       background: #f8fbff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
     }
 
     .order-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 6px;
       margin-bottom: 6px;
     }
 
     .badge-status {
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: #dbeafe;
       color: #0052d4;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .badge-done {
@@ -1018,6 +1035,16 @@
       border-radius: 999px;
       border: 2px solid #ffffff;
       box-shadow: 0 8px 20px rgba(0, 102, 255, 0.35);
+    }
+
+    @media (max-width: 640px) {
+      .mess-float-btn {
+        bottom: 74px;
+        right: 10px;
+        padding: 6px 10px;
+        font-size: 11px;
+        opacity: 0.94;
+      }
     }
 
     .tr-welcome-overlay {
@@ -3679,7 +3706,7 @@
         ? `
           <div class="order-pass-row">
             <span>Mật khẩu:</span>
-            <span id="${passElId}" data-pass="${escapeHtml(passText)}" data-shown="0" style="font-family:monospace; background:#e0f2fe; padding:2px 8px; border-radius:6px;">••••••••</span>
+            <span id="${passElId}" data-pass="${escapeHtml(passText)}" data-shown="0" style="font-family:monospace; background:#e0f2fe; padding:2px 7px; border-radius:6px;">••••••••</span>
             <button type="button" class="order-eye-btn" title="Xem / Ẩn mật khẩu" onclick="toggleStaffOrderPass('${passElId}', this)">${EYE_OPEN_SVG}</button>
           </div>
         `
@@ -3687,16 +3714,18 @@
 
       return `
         <div class="order-item">
-          <div class="order-top">
-            <strong style="font-size:14px;">${escapeHtml(o.service_name || "Đơn khách hàng")}</strong>
-            <span class="badge-status ${isDone ? "badge-done" : ""}">${escapeHtml(s)}</span>
+          <div>
+            <div class="order-top">
+              <strong style="font-size:13.5px; line-height:1.3;">${escapeHtml(o.service_name || "Đơn khách hàng")}</strong>
+              <span class="badge-status ${isDone ? "badge-done" : ""}">${escapeHtml(s)}</span>
+            </div>
+            <div style="font-size:12.5px; color:#475569;">Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
+            ${passBlock}
+            ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:4px; word-break:break-word;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
+            <div style="font-size:12.5px; color:#0066ff; font-weight:800; margin-top:4px;">Giá : ${formatVND(o.price)}</div>
           </div>
-          <div style="font-size:13px; color:#475569;">Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
-          ${passBlock}
-          ${noteText ? `<div style="font-size:12.5px; color:#0369a1; margin-top:4px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
-          <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:4px;">Giá : ${formatVND(o.price)}</div>
           <div class="tr-action-row">
-            <button type="button" class="tr-mini-btn" onclick="staffUpdateOrderStatus('${safeId}', '${escapeHtml(s)}')">Nhận / Cập nhật trạng thái</button>
+            <button type="button" class="tr-mini-btn" style="width:100%; justify-content:center;" onclick="staffUpdateOrderStatus('${safeId}', '${escapeHtml(s)}')">Nhận / Cập nhật trạng thái</button>
           </div>
         </div>
       `;
@@ -3760,30 +3789,30 @@
           return;
         }
 
-        const buyAccHtml = buyAccOrders.length > 0
-          ? buyAccOrders.map((o, idx) => renderStaffOrderCard(o, idx + 1000)).join("")
-          : `<p style="text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có tài khoản đã bán nào.</p>`;
-
         const grindHtml = grindOrders.length > 0
           ? grindOrders.map((o, idx) => renderStaffOrderCard(o, idx)).join("")
-          : `<p style="text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có tài khoản cần cày nào.</p>`;
+          : `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có tài khoản cần cày nào.</p>`;
+
+        const buyAccHtml = buyAccOrders.length > 0
+          ? buyAccOrders.map((o, idx) => renderStaffOrderCard(o, idx + 1000)).join("")
+          : `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có tài khoản đã bán nào.</p>`;
 
         box.innerHTML = `
-          <div class="staff-orders-two-col">
-            <div class="staff-col-box">
-              <div class="staff-section-head buy-acc">
-                <span>Tài khoản đã bán</span>
-                <span>${buyAccOrders.length}</span>
-              </div>
-              <div>${buyAccHtml}</div>
-            </div>
-
-            <div class="staff-col-box">
+          <div class="staff-orders-grids-wrap">
+            <div class="staff-grid-section">
               <div class="staff-section-head">
                 <span>Tài khoản cần cày</span>
                 <span>${grindOrders.length}</span>
               </div>
-              <div>${grindHtml}</div>
+              <div class="staff-cards-grid">${grindHtml}</div>
+            </div>
+
+            <div class="staff-grid-section">
+              <div class="staff-section-head sold-acc">
+                <span>Tài khoản đã bán</span>
+                <span>${buyAccOrders.length}</span>
+              </div>
+              <div class="staff-cards-grid">${buyAccHtml}</div>
             </div>
           </div>
         `;
