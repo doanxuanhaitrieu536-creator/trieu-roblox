@@ -879,6 +879,7 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 8px;
+      align-items: center;
     }
 
     .tr-mini-btn {
@@ -901,7 +902,6 @@
       background: var(--electric-soft);
     }
 
-    /* 2 tab nằm ngang để chuyển đổi giữa Tài khoản cần cày / Tài khoản đã bán */
     .staff-order-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -969,20 +969,112 @@
       margin-bottom: 6px;
     }
 
+    /* Màu trạng thái đơn: Chờ xử lý = xám, Đang xử lý = vàng, Hoàn thành = xanh, Hủy đơn = đỏ */
     .badge-status {
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: #dbeafe;
-      color: #0052d4;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .badge-waiting {
+      background: #e2e8f0;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .badge-processing {
+      background: #fef08a;
+      color: #854d0e;
+      border: 1px solid #facc15;
     }
 
     .badge-done {
       background: #dcfce7;
       color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .badge-cancelled {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .status-cat-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .status-cat-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .status-cat-btn:active {
+      transform: scale(0.97);
+    }
+
+    .status-cat-btn.st-wait {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .status-cat-btn.st-wait.active {
+      background: #475569;
+      color: #ffffff;
+      border-color: #334155;
+      box-shadow: 0 2px 6px rgba(51, 65, 85, 0.25);
+    }
+
+    .status-cat-btn.st-proc {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde047;
+    }
+
+    .status-cat-btn.st-proc.active {
+      background: #eab308;
+      color: #ffffff;
+      border-color: #ca8a04;
+      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.28);
+    }
+
+    .status-cat-btn.st-done {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .status-cat-btn.st-done.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.28);
+    }
+
+    .status-cat-btn.st-cancel {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .status-cat-btn.st-cancel.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
     }
 
     .badge-pending-red {
@@ -1013,6 +1105,29 @@
       background: #f1f5f9;
       color: #475569;
       border: 1px solid #cbd5e1;
+    }
+
+    .allow-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .allow-toggle-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #0066ff;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .mess-float-btn {
@@ -1113,6 +1228,96 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    /* Modal mã giảm giá khi chuẩn bị thanh toán */
+    .tr-checkout-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9997;
+      padding: 16px;
+    }
+
+    .tr-checkout-overlay.show {
+      display: flex;
+      animation: fadeOverlay 0.2s ease-out;
+    }
+
+    .tr-checkout-box {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.32);
+      animation: popScale 0.25s ease-out;
+    }
+
+    .tr-checkout-head {
+      background: linear-gradient(135deg, #0047b3 0%, #0066ff 55%, #0099ff 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+
+    .tr-checkout-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tr-checkout-body {
+      padding: 15px;
+    }
+
+    .checkout-summary-box {
+      background: #f8fbff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .checkout-code-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .checkout-code-row .form-control {
+      flex: 1;
+      text-transform: uppercase;
+    }
+
+    .checkout-apply-btn {
+      padding: 0 14px;
+      border-radius: 11px;
+      border: none;
+      background: #0066ff;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .bottom-nav {
@@ -1317,6 +1522,47 @@
     </div>
   </div>
 
+  <!-- Bảng nhập mã giảm giá khi chuẩn bị thanh toán -->
+  <div id="trCheckoutPromoModal" class="tr-checkout-overlay" onclick="cancelCheckoutPromoModal()">
+    <div class="tr-checkout-box" onclick="event.stopPropagation()">
+      <div class="tr-checkout-head">
+        <span>XÁC NHẬN THANH TOÁN &amp; MÃ GIẢM</span>
+        <button type="button" class="tr-checkout-close" aria-label="Đóng bảng mã giảm giá" title="Không dùng mã / Đóng" onclick="cancelCheckoutPromoModal()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="tr-checkout-body">
+        <div class="checkout-summary-box">
+          <div><strong>Khoản thanh toán:</strong> <span id="checkoutItemLabel">-</span></div>
+          <div style="margin-top:4px;"><strong>Giá gốc:</strong> <span id="checkoutOrigPrice">0đ</span></div>
+          <div style="margin-top:4px; color:#0066ff; font-weight:800;">
+            <span>Thành tiền dự kiến:</span> <span id="checkoutFinalPrice">0đ</span>
+          </div>
+        </div>
+
+        <div id="checkoutPromoInputArea" class="form-group" style="margin-bottom:10px;">
+          <label for="checkoutPromoInput">Nhập mã giảm giá (nếu có):</label>
+          <div class="checkout-code-row">
+            <input type="text" id="checkoutPromoInput" class="form-control" placeholder="Nhập mã giảm giá..." />
+            <button type="button" class="checkout-apply-btn" onclick="applyCheckoutModalPromo()">Áp dụng</button>
+          </div>
+          <div id="checkoutPromoStatus" class="pf-msg" style="color:#475569; margin-top:6px;">Không có mã cũng có thể bấm thanh toán hoặc nút X ở góc để đóng.</div>
+        </div>
+
+        <div id="checkoutPromoLockedNotice" class="hidden" style="background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; border-radius:10px; padding:9px 11px; font-size:12.5px; font-weight:700; margin-bottom:12px;">
+          Mục này không được Admin cho phép áp dụng mã giảm giá.
+        </div>
+
+        <button type="button" id="checkoutConfirmPayBtn" class="btn-primary" onclick="confirmCheckoutPayment()">
+          XÁC NHẬN THANH TOÁN
+        </button>
+        <button type="button" class="btn-outline" onclick="cancelCheckoutPromoModal()">
+          Đóng (Không thanh toán)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <a id="messFloatLink" class="mess-float-btn" href="#support" rel="noopener noreferrer">
     <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Liên hệ hỗ trợ (Mess)</span>
@@ -1441,7 +1687,7 @@
           <input type="text" id="promoCodeInput" class="form-control" placeholder="Nhập mã giảm giá (vd: TRIEU20)..." style="text-transform:uppercase;" />
         </div>
         <button type="button" class="btn-primary" onclick="applyPromoCode()">ÁP DỤNG MÃ GIẢM GIÁ</button>
-        <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Chưa áp dụng mã nào. Bạn cũng có thể mở nút menu góc phải trên để vào mục Giảm mã.</div>
+        <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Khi chuẩn bị thanh toán sẽ hiện bảng nhập mã giảm (nếu mục đó được Admin cho phép).</div>
       </div>
 
       <div id="trCategorySection" class="card">
@@ -1700,6 +1946,14 @@
             <input type="text" id="newPromoCode" class="form-control" placeholder="VD: SALE50 hoặc TRIEU100" style="text-transform:uppercase;" />
           </div>
           <div class="form-group">
+            <label for="newPromoScope">Chọn phần giảm giá áp dụng *</label>
+            <select id="newPromoScope" class="form-control">
+              <option value="all">Giảm giá tất cả</option>
+              <option value="account">Giảm giá danh mục tài khoản</option>
+              <option value="grind">Giảm giá cày thuê</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label for="newPromoPercent">Phần trăm giảm (1% – 100%) *</label>
             <input type="number" id="newPromoPercent" class="form-control" min="1" max="100" placeholder="Nhập số từ 1 đến 100..." />
           </div>
@@ -1708,6 +1962,17 @@
             <input type="datetime-local" id="newPromoExpires" class="form-control" />
           </div>
           <button type="button" class="btn-primary" style="padding:10px; font-size:13.5px;" onclick="adminCreatePromoCode()">Lưu mã giảm giá</button>
+
+          <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+            <div style="font-weight:800; font-size:13px; color:#0047b3; margin-bottom:8px;">
+              Cho phép / Không cho phép giảm giá theo từng phần
+            </div>
+            <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:5px;">Danh mục tài khoản:</div>
+            <div id="adminPromoCatPermissions" style="margin-bottom:10px;"></div>
+
+            <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:5px;">Dịch vụ cày thuê:</div>
+            <div id="adminPromoServicePermissions"></div>
+          </div>
 
           <div style="display:flex; justify-content:flex-end; margin-top:10px;">
             <button type="button" id="btnToggleCreatedPromos" class="tr-mini-btn" onclick="toggleCreatedPromosList()">
@@ -1782,6 +2047,33 @@
     const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
     const X_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
     const CHEVRON_RIGHT_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+    const ORDER_STATUS_CATEGORIES = [
+      { label: "Chờ xử lý", badgeClass: "badge-waiting", btnClass: "st-wait" },
+      { label: "Đang xử lý", badgeClass: "badge-processing", btnClass: "st-proc" },
+      { label: "Hoàn thành", badgeClass: "badge-done", btnClass: "st-done" },
+      { label: "Hủy đơn", badgeClass: "badge-cancelled", btnClass: "st-cancel" }
+    ];
+
+    function normalizeOrderStatusCategory(rawStatus = "") {
+      const s = String(rawStatus || "").trim().toLowerCase();
+      if (s.includes("hoàn thành") || s.includes("hoan thanh") || s === "completed" || s === "done") {
+        return "Hoàn thành";
+      }
+      if (s.includes("đang xử lý") || s.includes("dang xu ly") || s.includes("đang cày") || s.includes("dang cay") || s === "processing") {
+        return "Đang xử lý";
+      }
+      if (s.includes("hủy") || s.includes("huy") || s.includes("từ chối") || s === "cancelled" || s === "canceled") {
+        return "Hủy đơn";
+      }
+      return "Chờ xử lý";
+    }
+
+    function getOrderStatusBadgeClass(rawStatus = "") {
+      const cat = normalizeOrderStatusCategory(rawStatus);
+      const found = ORDER_STATUS_CATEGORIES.find((c) => c.label === cat);
+      return found ? found.badgeClass : "badge-waiting";
+    }
 
     function initEyeButtons() {
       document.querySelectorAll(".eye-btn").forEach((btn) => {
@@ -1869,6 +2161,14 @@
     let appliedPromo = null;
     let createdPromosExpanded = false;
 
+    const PROMO_PERMS_KEY = "tr_promo_permissions_v1";
+    let promoPermissions = {
+      categories: {}, // { [catId]: boolean } - mặc định true
+      services: {}    // { [serviceId]: boolean } - mặc định true
+    };
+
+    let pendingCheckout = null; // { type: 'grind' | 'account', ... }
+
     const SYSTEM_CONFIG_IDS = new Set([
       BRAND_AVATAR_CAT_ID,
       BRAND_LOGO_CAT_ID,
@@ -1925,18 +2225,127 @@
       msg.textContent = "Đã lưu tên hiển thị!";
     }
 
+    function normalizePromoScope(scope) {
+      const s = String(scope || "all").trim().toLowerCase();
+      if (s === "account" || s === "accounts" || s === "acc") return "account";
+      if (s === "grind" || s === "service" || s === "services") return "grind";
+      return "all";
+    }
+
+    function getPromoScopeLabel(scope) {
+      const s = normalizePromoScope(scope);
+      if (s === "account") return "Danh mục tài khoản";
+      if (s === "grind") return "Cày thuê";
+      return "Tất cả";
+    }
+
+    function isCategoryPromoAllowed(catId) {
+      if (!catId) return true;
+      const key = String(catId);
+      return promoPermissions.categories[key] !== false;
+    }
+
+    function isServicePromoAllowed(serviceId) {
+      if (!serviceId) return true;
+      const key = String(serviceId);
+      return promoPermissions.services[key] !== false;
+    }
+
+    function isPromoEligibleForTarget(promo, targetKind, targetId) {
+      if (!promo || Date.now() > promo.expiresAt) return false;
+      const scope = normalizePromoScope(promo.scope);
+      if (targetKind === "account") {
+        if (scope !== "all" && scope !== "account") return false;
+        return isCategoryPromoAllowed(targetId);
+      }
+      if (targetKind === "grind") {
+        if (scope !== "all" && scope !== "grind") return false;
+        return isServicePromoAllowed(targetId);
+      }
+      return true;
+    }
+
+    function loadPromoPermissions() {
+      try {
+        const raw = localStorage.getItem(PROMO_PERMS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          promoPermissions = {
+            categories: parsed?.categories && typeof parsed.categories === "object" ? parsed.categories : {},
+            services: parsed?.services && typeof parsed.services === "object" ? parsed.services : {}
+          };
+        }
+      } catch (_) {}
+    }
+
+    function savePromoPermissions() {
+      localStorage.setItem(PROMO_PERMS_KEY, JSON.stringify(promoPermissions));
+    }
+
+    function renderAdminPromoPermissions() {
+      const catBox = document.getElementById("adminPromoCatPermissions");
+      const svcBox = document.getElementById("adminPromoServicePermissions");
+
+      if (catBox) {
+        catBox.innerHTML = categoriesCache.map((c) => {
+          const allowed = isCategoryPromoAllowed(c.id);
+          const safeId = String(c.id).replace(/'/g, "\\'");
+          return `
+            <label class="allow-toggle-row">
+              <span>${escapeHtml(c.name)}</span>
+              <input type="checkbox" ${allowed ? "checked" : ""} onchange="toggleCategoryPromoPermission('${safeId}', this.checked)" />
+            </label>
+          `;
+        }).join("");
+      }
+
+      if (svcBox) {
+        svcBox.innerHTML = FALLBACK_SERVICES.map((s) => {
+          const allowed = isServicePromoAllowed(s.id);
+          const safeId = String(s.id).replace(/'/g, "\\'");
+          return `
+            <label class="allow-toggle-row">
+              <span>${escapeHtml(s.name)}</span>
+              <input type="checkbox" ${allowed ? "checked" : ""} onchange="toggleServicePromoPermission('${safeId}', this.checked)" />
+            </label>
+          `;
+        }).join("");
+      }
+    }
+
+    function toggleCategoryPromoPermission(catId, allowed) {
+      if (!isMainAdmin()) return;
+      promoPermissions.categories[String(catId)] = Boolean(allowed);
+      savePromoPermissions();
+      updateOrderPrice();
+      renderCategoryGrid();
+      if (activeCategory) {
+        activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
+        renderAccPage(currentCatPage);
+      }
+    }
+
+    function toggleServicePromoPermission(serviceId, allowed) {
+      if (!isMainAdmin()) return;
+      promoPermissions.services[String(serviceId)] = Boolean(allowed);
+      savePromoPermissions();
+      updateOrderPrice();
+    }
+
     function normalizePromoList(list) {
       if (!Array.isArray(list)) return [];
       return list
         .map((item) => ({
           code: String(item.code || "").trim().toUpperCase(),
           percent: Math.min(100, Math.max(1, Number(item.percent || 0))),
+          scope: normalizePromoScope(item.scope),
           expiresAt: Number(item.expiresAt || 0)
         }))
         .filter((item) => item.code && item.percent >= 1 && item.percent <= 100 && item.expiresAt > 0);
     }
 
     function loadPromoCodes(dbRows = []) {
+      loadPromoPermissions();
       try {
         const raw = localStorage.getItem(PROMO_STORAGE_KEY);
         if (raw) {
@@ -1963,6 +2372,7 @@
       }
 
       renderPromoUI();
+      renderAdminPromoPermissions();
       updateOrderPrice();
       renderCategoryGrid();
       if (activeCategory) {
@@ -1982,15 +2392,25 @@
       } catch (_) {}
     }
 
-    function getDiscountedPrice(basePrice) {
+    function computePriceForTarget(basePrice, targetKind, targetId, promoOverride = undefined) {
       const p = Math.max(0, Number(basePrice || 0));
-      if (!appliedPromo) return p;
-      if (Date.now() > appliedPromo.expiresAt) {
-        appliedPromo = null;
-        return p;
+      const promo = promoOverride !== undefined ? promoOverride : appliedPromo;
+      if (!promo || Date.now() > promo.expiresAt) {
+        return { finalPrice: p, discounted: false, percent: 0 };
       }
-      const discount = Math.round((p * appliedPromo.percent) / 100);
-      return Math.max(0, p - discount);
+      if (!isPromoEligibleForTarget(promo, targetKind, targetId)) {
+        return { finalPrice: p, discounted: false, percent: 0 };
+      }
+      const discount = Math.round((p * promo.percent) / 100);
+      return {
+        finalPrice: Math.max(0, p - discount),
+        discounted: true,
+        percent: promo.percent
+      };
+    }
+
+    function getDiscountedPrice(basePrice, targetKind = "grind", targetId = null, promoOverride = undefined) {
+      return computePriceForTarget(basePrice, targetKind, targetId, promoOverride).finalPrice;
     }
 
     function toggleCreatedPromosList(forceState) {
@@ -2008,6 +2428,9 @@
       if (creatorBox) {
         creatorBox.classList.toggle("hidden", !isMainAdmin());
       }
+      if (isMainAdmin()) {
+        renderAdminPromoPermissions();
+      }
 
       const countBadge = document.getElementById("createdPromoCountBadge");
       if (countBadge) {
@@ -2021,17 +2444,17 @@
       if (appliedPromo && Date.now() <= appliedPromo.expiresAt) {
         if (activeBanner) activeBanner.classList.remove("hidden");
         if (activeText) {
-          activeText.textContent = `Đang áp dụng mã ${appliedPromo.code} (-${appliedPromo.percent}%) • Hạn: ${new Date(appliedPromo.expiresAt).toLocaleString("vi-VN")}`;
+          activeText.textContent = `Mã ${appliedPromo.code} (-${appliedPromo.percent}% • ${getPromoScopeLabel(appliedPromo.scope)}) • Hạn: ${new Date(appliedPromo.expiresAt).toLocaleString("vi-VN")}`;
         }
         if (statusEl) {
           statusEl.style.color = "#15803d";
-          statusEl.textContent = `Đã áp dụng mã ${appliedPromo.code} (giảm ${appliedPromo.percent}%).`;
+          statusEl.textContent = `Đã lưu mã ${appliedPromo.code} (${getPromoScopeLabel(appliedPromo.scope)}, giảm ${appliedPromo.percent}%).`;
         }
       } else {
         if (activeBanner) activeBanner.classList.add("hidden");
         if (statusEl && !statusEl.dataset.customMsg) {
           statusEl.style.color = "#475569";
-          statusEl.textContent = "Chưa áp dụng mã nào. Bạn cũng có thể mở nút menu góc phải trên để vào mục Giảm mã.";
+          statusEl.textContent = "Khi chuẩn bị thanh toán sẽ hiện bảng nhập mã giảm (nếu mục đó được Admin cho phép).";
         }
       }
 
@@ -2056,6 +2479,7 @@
               <strong>${escapeHtml(item.code)} (-${item.percent}%)</strong>
               <span class="${expired ? "badge-pending-red" : "badge-approved-green"}">${expired ? "Hết hạn" : "Còn hạn"}</span>
             </div>
+            <div style="font-size:12px; color:#0047b3; font-weight:700;">Áp dụng: ${escapeHtml(getPromoScopeLabel(item.scope))}</div>
             <div style="font-size:12px; color:#475569;">Hết hạn lúc: ${new Date(item.expiresAt).toLocaleString("vi-VN")}</div>
             <div class="tr-action-row">
               <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="adminDeletePromoCode('${escapeHtml(item.code)}')">Xóa mã</button>
@@ -2068,6 +2492,7 @@
     async function adminCreatePromoCode() {
       if (!isMainAdmin()) return;
       const code = String(document.getElementById("newPromoCode")?.value || "").trim().toUpperCase();
+      const scope = normalizePromoScope(document.getElementById("newPromoScope")?.value || "all");
       const percent = Number(document.getElementById("newPromoPercent")?.value || 0);
       const expRaw = document.getElementById("newPromoExpires")?.value || "";
       const expiresAt = expRaw ? new Date(expRaw).getTime() : 0;
@@ -2086,7 +2511,7 @@
       }
 
       const nextList = promoCodesCache.filter((p) => p.code !== code);
-      nextList.unshift({ code, percent: Math.round(percent), expiresAt });
+      nextList.unshift({ code, scope, percent: Math.round(percent), expiresAt });
       promoCodesCache = nextList;
       await savePromoCodesStore();
 
@@ -2095,7 +2520,7 @@
       document.getElementById("newPromoExpires").value = "";
 
       renderPromoUI();
-      showTrSuccess(`Đã tạo mã ${code} giảm ${Math.round(percent)}% đến ${new Date(expiresAt).toLocaleString("vi-VN")}!`);
+      showTrSuccess(`Đã tạo mã ${code} (${getPromoScopeLabel(scope)}, giảm ${Math.round(percent)}%)!`);
     }
 
     async function adminDeletePromoCode(code) {
@@ -2156,7 +2581,7 @@
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
         renderAccPage(currentCatPage);
       }
-      showTrSuccess(`Áp dụng mã ${found.code} thành công! Giảm ${found.percent}%.`);
+      showTrSuccess(`Áp dụng mã ${found.code} (${getPromoScopeLabel(found.scope)}, giảm ${found.percent}%) thành công!`);
     }
 
     function clearAppliedPromo() {
@@ -2169,6 +2594,149 @@
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
         renderAccPage(currentCatPage);
+      }
+    }
+
+    function openCheckoutPromoModal(payload) {
+      pendingCheckout = payload;
+      const modal = document.getElementById("trCheckoutPromoModal");
+      const inputArea = document.getElementById("checkoutPromoInputArea");
+      const lockedNotice = document.getElementById("checkoutPromoLockedNotice");
+      const codeInput = document.getElementById("checkoutPromoInput");
+      const statusEl = document.getElementById("checkoutPromoStatus");
+
+      const allowed = payload.targetKind === "account"
+        ? isCategoryPromoAllowed(payload.targetId)
+        : isServicePromoAllowed(payload.targetId);
+
+      if (!allowed) {
+        if (appliedPromo && isPromoEligibleForTarget(appliedPromo, payload.targetKind, payload.targetId) === false) {
+          // giữ nguyên appliedPromo cho mục khác, chỉ không giảm cho mục này
+        }
+        if (inputArea) inputArea.classList.add("hidden");
+        if (lockedNotice) lockedNotice.classList.remove("hidden");
+        pendingCheckout.activePromo = null;
+      } else {
+        if (inputArea) inputArea.classList.remove("hidden");
+        if (lockedNotice) lockedNotice.classList.add("hidden");
+        const usable = appliedPromo && isPromoEligibleForTarget(appliedPromo, payload.targetKind, payload.targetId)
+          ? appliedPromo
+          : null;
+        pendingCheckout.activePromo = usable;
+        if (codeInput) codeInput.value = usable ? usable.code : "";
+        if (statusEl) {
+          statusEl.style.color = usable ? "#15803d" : "#475569";
+          statusEl.textContent = usable
+            ? `Đang áp dụng mã ${usable.code} (giảm ${usable.percent}%).`
+            : "Nhập mã giảm giá (nếu có) hoặc bấm Xác nhận thanh toán / nút X ở góc.";
+        }
+      }
+
+      refreshCheckoutModalSummary();
+      if (modal) {
+        modal.classList.remove("show");
+        void modal.offsetWidth;
+        modal.classList.add("show");
+      }
+    }
+
+    function refreshCheckoutModalSummary() {
+      if (!pendingCheckout) return;
+      const labelEl = document.getElementById("checkoutItemLabel");
+      const origEl = document.getElementById("checkoutOrigPrice");
+      const finalEl = document.getElementById("checkoutFinalPrice");
+
+      const calc = computePriceForTarget(
+        pendingCheckout.basePrice,
+        pendingCheckout.targetKind,
+        pendingCheckout.targetId,
+        pendingCheckout.activePromo || null
+      );
+      pendingCheckout.finalPrice = calc.finalPrice;
+      pendingCheckout.appliedPromoUsed = calc.discounted ? pendingCheckout.activePromo : null;
+
+      if (labelEl) labelEl.textContent = pendingCheckout.itemLabel || "-";
+      if (origEl) origEl.textContent = formatVND(pendingCheckout.basePrice);
+      if (finalEl) {
+        finalEl.textContent = calc.discounted
+          ? `${formatVND(calc.finalPrice)} (Giảm ${calc.percent}%)`
+          : formatVND(pendingCheckout.basePrice);
+      }
+    }
+
+    function applyCheckoutModalPromo() {
+      if (!pendingCheckout) return;
+      const codeInput = document.getElementById("checkoutPromoInput");
+      const statusEl = document.getElementById("checkoutPromoStatus");
+      const code = String(codeInput?.value || "").trim().toUpperCase();
+
+      if (!code) {
+        pendingCheckout.activePromo = null;
+        if (statusEl) {
+          statusEl.style.color = "#475569";
+          statusEl.textContent = "Chưa nhập mã giảm giá — vẫn có thể thanh toán giá gốc.";
+        }
+        refreshCheckoutModalSummary();
+        return;
+      }
+
+      const found = promoCodesCache.find((p) => p.code === code);
+      if (!found) {
+        pendingCheckout.activePromo = null;
+        if (statusEl) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = `Mã "${code}" không tồn tại.`;
+        }
+        refreshCheckoutModalSummary();
+        return;
+      }
+
+      if (Date.now() > found.expiresAt) {
+        pendingCheckout.activePromo = null;
+        if (statusEl) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = `Mã "${code}" đã hết hạn.`;
+        }
+        refreshCheckoutModalSummary();
+        return;
+      }
+
+      if (!isPromoEligibleForTarget(found, pendingCheckout.targetKind, pendingCheckout.targetId)) {
+        pendingCheckout.activePromo = null;
+        if (statusEl) {
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = `Mã "${code}" (${getPromoScopeLabel(found.scope)}) không áp dụng cho mục này.`;
+        }
+        refreshCheckoutModalSummary();
+        return;
+      }
+
+      pendingCheckout.activePromo = found;
+      appliedPromo = found;
+      renderPromoUI();
+      updateOrderPrice();
+      if (statusEl) {
+        statusEl.style.color = "#15803d";
+        statusEl.textContent = `Đã áp dụng mã ${found.code} (giảm ${found.percent}%)!`;
+      }
+      refreshCheckoutModalSummary();
+    }
+
+    function cancelCheckoutPromoModal() {
+      pendingCheckout = null;
+      const modal = document.getElementById("trCheckoutPromoModal");
+      if (modal) modal.classList.remove("show");
+    }
+
+    async function confirmCheckoutPayment() {
+      if (!pendingCheckout) return;
+      const job = { ...pendingCheckout };
+      cancelCheckoutPromoModal();
+
+      if (job.type === "grind") {
+        await executeGrindOrderPayment(job);
+      } else if (job.type === "account") {
+        await executeAccountPurchasePayment(job);
       }
     }
 
@@ -2619,7 +3187,7 @@
     let currentCatPage = 1;
     let cardHistoryCache = [];
     let staffOrdersCache = [];
-    let staffOrdersTab = "grind"; // "grind" = Tài khoản cần cày, "sold" = Tài khoản đã bán
+    let staffOrdersTab = "grind";
 
     const formatVND = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
 
@@ -2757,16 +3325,17 @@
     }
 
     function updateOrderPrice() {
+      const svcId = document.getElementById("serviceSelect").value;
       const pkgSel = document.getElementById("packageSelect");
       const opt = pkgSel.options[pkgSel.selectedIndex];
       const basePrice = opt ? Number(opt.getAttribute("data-price") || 0) : 0;
-      const finalPrice = getDiscountedPrice(basePrice);
+      const calc = computePriceForTarget(basePrice, "grind", svcId);
       const priceEl = document.getElementById("orderTotalPrice");
       if (!priceEl) return;
-      if (appliedPromo && finalPrice !== basePrice) {
-        priceEl.innerHTML = `<span style="font-size:12px; color:#64748b; text-decoration:line-through; margin-right:6px;">${formatVND(basePrice)}</span>${formatVND(finalPrice)}`;
+      if (calc.discounted && calc.finalPrice !== basePrice) {
+        priceEl.innerHTML = `<span style="font-size:12px; color:#64748b; text-decoration:line-through; margin-right:6px;">${formatVND(basePrice)}</span>${formatVND(calc.finalPrice)}`;
       } else {
-        priceEl.textContent = formatVND(finalPrice);
+        priceEl.textContent = formatVND(basePrice);
       }
     }
 
@@ -2824,6 +3393,9 @@
         }
       } catch (_) {}
 
+      categoriesCache = cats;
+      accountsCache = accs;
+
       loadBrandImages(dbAllRows);
       loadSectionBackgrounds(dbAllRows);
       loadPromoCodes(dbAllRows);
@@ -2839,10 +3411,10 @@
         }
       } catch (_) {}
 
-      categoriesCache = cats;
       accountsCache = accs;
       renderCategoryGrid();
       fillAdminCategorySelect();
+      renderAdminPromoPermissions();
     }
 
     function getAvailableAccsByCat(catId) {
@@ -2989,6 +3561,8 @@
 
       categoriesCache = categoriesCache.filter((c) => String(c.id) !== String(catId));
       accountsCache = accountsCache.filter((a) => String(a.category_id) !== String(catId));
+      delete promoPermissions.categories[String(catId)];
+      savePromoPermissions();
       saveLocalCategories(categoriesCache);
       saveLocalAccounts(accountsCache);
 
@@ -3002,6 +3576,7 @@
       }
       renderCategoryGrid();
       fillAdminCategorySelect();
+      renderAdminPromoPermissions();
       showTrSuccess("Đã xóa danh mục " + cat.name);
     }
 
@@ -3023,10 +3598,11 @@
         const fallbackThumb = activeCategory?.image || "https://placehold.co/600x600/dbeafe/0047b3?text=ACC+ROBLOX";
         grid.innerHTML = items.map((acc, idx) => {
           const rawPrice = Number(acc.price ?? activeCategory?.price ?? 0);
-          const finalPrice = getDiscountedPrice(rawPrice);
+          const calc = computePriceForTarget(rawPrice, "account", activeCategory?.id);
+          const finalPrice = calc.finalPrice;
           const thumb = acc.image || fallbackThumb;
           const accLabel = acc.title || `${activeCategory?.name || "Acc"} #${start + idx + 1}`;
-          const priceHtml = appliedPromo && finalPrice !== rawPrice
+          const priceHtml = calc.discounted && finalPrice !== rawPrice
             ? `<span style="color:#64748b; text-decoration:line-through; margin-right:4px;">${formatVND(rawPrice)}</span>${formatVND(finalPrice)}`
             : formatVND(finalPrice);
           return `
@@ -3077,26 +3653,41 @@
         return;
       }
 
-      if (appliedPromo && Date.now() > appliedPromo.expiresAt) {
-        clearAppliedPromo();
-        alert("Mã giảm giá đã hết hiệu lực, giá đã trở về mức gốc.");
-      }
-
       const rawPrice = Number(acc.price ?? activeCategory?.price ?? 0);
-      const price = getDiscountedPrice(rawPrice);
+      const accLabel = acc.title || activeCategory?.name || "Acc Roblox";
+
+      openCheckoutPromoModal({
+        type: "account",
+        targetKind: "account",
+        targetId: activeCategory?.id || acc.category_id,
+        itemLabel: accLabel,
+        basePrice: rawPrice,
+        accId,
+        acc,
+        catName: activeCategory?.name || "Acc Roblox"
+      });
+    }
+
+    async function executeAccountPurchasePayment(job) {
+      const acc = accountsCache.find((a) => String(a.id) === String(job.accId)) || job.acc;
+      if (!acc) {
+        alert("Không tìm thấy acc này.");
+        return;
+      }
+      const price = Number(job.finalPrice ?? job.basePrice ?? 0);
       if (userBalance < price) {
         alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
         switchTab("topup");
         return;
       }
 
-      const promoNote = appliedPromo ? ` (Mã ${appliedPromo.code} -${appliedPromo.percent}%)` : "";
-      if (!confirm(`Xác nhận mua "${acc.title || activeCategory?.name}" với giá ${formatVND(price)}${promoNote}?`)) return;
-
+      const promoUsed = job.appliedPromoUsed;
+      const promoNote = promoUsed ? ` (Mã ${promoUsed.code} -${promoUsed.percent}%)` : "";
       const credText = acc.credentials || "Liên hệ shop nhận acc";
+
       const { error: orderErr } = await sb.from("orders").insert({
         user_id: currentUser.id,
-        service_name: `Mua acc: ${acc.title || activeCategory?.name}${promoNote}`,
+        service_name: `Mua acc: ${acc.title || job.catName}${promoNote}`,
         roblox_user: credText,
         price,
         status: "Hoàn thành",
@@ -3114,12 +3705,12 @@
         user_id: currentUser.id,
         transaction_type: "acc_purchase",
         amount: -price,
-        note: `Mua acc: ${acc.title || activeCategory?.name}${promoNote}`
+        note: `Mua acc: ${acc.title || job.catName}${promoNote}`
       });
 
       acc.status = "sold";
       accountsCache = accountsCache.map((item) =>
-        String(item.id) === String(accId) ? { ...item, status: "sold" } : item
+        String(item.id) === String(job.accId) ? { ...item, status: "sold" } : item
       );
       saveLocalAccounts(accountsCache);
 
@@ -3295,6 +3886,7 @@
         saveLocalCategories(categoriesCache);
         renderCategoryGrid();
         fillAdminCategorySelect();
+        renderAdminPromoPermissions();
 
         nameEl.value = "";
         priceEl.value = "";
@@ -3395,18 +3987,13 @@
         return;
       }
 
-      if (appliedPromo && Date.now() > appliedPromo.expiresAt) {
-        clearAppliedPromo();
-        alert("Mã giảm giá đã hết hiệu lực, giá đã trở về mức gốc.");
-      }
-
       const svcSel = document.getElementById("serviceSelect");
       const pkgSel = document.getElementById("packageSelect");
+      const svcId = svcSel.value;
       const svcName = svcSel.options[svcSel.selectedIndex]?.textContent || "";
       const pkgOpt = pkgSel.options[pkgSel.selectedIndex];
       const pkgName = pkgOpt?.textContent || "";
       const basePrice = Number(pkgOpt?.getAttribute("data-price") || 0);
-      const price = getDiscountedPrice(basePrice);
 
       const robloxUser = document.getElementById("robloxUser").value.trim();
       const robloxPass = document.getElementById("robloxPass").value.trim();
@@ -3417,18 +4004,36 @@
         return;
       }
 
+      openCheckoutPromoModal({
+        type: "grind",
+        targetKind: "grind",
+        targetId: svcId,
+        itemLabel: `${svcName} - ${pkgName}`,
+        basePrice,
+        svcName,
+        pkgName,
+        robloxUser,
+        robloxPass,
+        note
+      });
+    }
+
+    async function executeGrindOrderPayment(job) {
+      const price = Number(job.finalPrice ?? job.basePrice ?? 0);
       if (userBalance < price) {
         alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
         switchTab("topup");
         return;
       }
 
-      const promoSuffix = appliedPromo ? ` [Mã ${appliedPromo.code} -${appliedPromo.percent}%]` : "";
-      const fullNote = note ? `${note}${promoSuffix} | Pass: ${robloxPass}` : `Pass: ${robloxPass}`;
+      const promoUsed = job.appliedPromoUsed;
+      const promoSuffix = promoUsed ? ` [Mã ${promoUsed.code} -${promoUsed.percent}%]` : "";
+      const fullNote = job.note ? `${job.note}${promoSuffix} | Pass: ${job.robloxPass}` : `Pass: ${job.robloxPass}`;
+
       const { error } = await sb.from("orders").insert({
         user_id: currentUser.id,
-        service_name: `${svcName} - ${pkgName}${promoSuffix}`,
-        roblox_user: robloxUser,
+        service_name: `${job.svcName} - ${job.pkgName}${promoSuffix}`,
+        roblox_user: job.robloxUser,
         price: price,
         status: "Chờ xử lý",
         admin_note: fullNote
@@ -3445,7 +4050,7 @@
         user_id: currentUser.id,
         transaction_type: "order_spend",
         amount: -price,
-        note: `Đặt đơn: ${svcName} (${robloxUser})${promoSuffix}`
+        note: `Đặt đơn: ${job.svcName} (${job.robloxUser})${promoSuffix}`
       });
 
       updateUserUI();
@@ -3694,8 +4299,9 @@
     }
 
     function renderStaffOrderCard(o, idx) {
-      const s = String(o.status || "Chờ xử lý");
-      const isDone = s === "Hoàn thành" || s === "Hoàn Thành" || s.toLowerCase() === "completed";
+      const rawStatus = String(o.status || "Chờ xử lý");
+      const curCat = normalizeOrderStatusCategory(rawStatus);
+      const badgeCls = getOrderStatusBadgeClass(rawStatus);
       const { noteText, passText } = splitOrderNoteAndPass(o.admin_note);
       const passElId = `staffPass_${String(o.id || idx).replace(/[^a-zA-Z0-9_-]/g, "_")}_${idx}`;
       const safeId = String(o.id).replace(/'/g, "\\'");
@@ -3710,36 +4316,40 @@
         `
         : "";
 
+      const statusButtonsHtml = ORDER_STATUS_CATEGORIES.map((st) => {
+        const isAct = curCat === st.label;
+        return `
+          <button type="button" class="status-cat-btn ${st.btnClass} ${isAct ? "active" : ""}" onclick="staffSetOrderStatusCategory('${safeId}', '${st.label}')">
+            ${escapeHtml(st.label)}
+          </button>
+        `;
+      }).join("");
+
       return `
         <div class="order-item">
           <div>
             <div class="order-top">
               <strong style="font-size:13.5px; line-height:1.35;">${escapeHtml(o.service_name || "Đơn khách hàng")}</strong>
-              <span class="badge-status ${isDone ? "badge-done" : ""}">${escapeHtml(s)}</span>
+              <span class="badge-status ${badgeCls}">${escapeHtml(curCat)}</span>
             </div>
             <div style="font-size:12.5px; color:#475569;">Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
             ${passBlock}
             ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:4px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
             <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:5px;">Giá : ${formatVND(o.price)}</div>
           </div>
-          <div class="tr-action-row">
-            <button type="button" class="tr-mini-btn" onclick="staffUpdateOrderStatus('${safeId}', '${escapeHtml(s)}')">Nhận / Cập nhật trạng thái</button>
+          <div class="status-cat-picker">
+            ${statusButtonsHtml}
           </div>
         </div>
       `;
     }
 
-    async function staffUpdateOrderStatus(orderId, currentStatus) {
+    async function staffSetOrderStatusCategory(orderId, nextStatus) {
       if (!isStaff()) return;
-      const nextStatus = prompt(
-        "Nhập trạng thái đơn (VD: Đang cày / Đang xử lý / Hoàn thành / Hủy đơn):",
-        currentStatus && currentStatus !== "Chờ xử lý" ? currentStatus : "Đang xử lý"
-      );
-      if (!nextStatus || !nextStatus.trim()) return;
 
       const { error } = await sb
         .from("orders")
-        .update({ status: nextStatus.trim() })
+        .update({ status: nextStatus })
         .eq("id", orderId);
 
       if (error) {
@@ -3747,8 +4357,11 @@
         return;
       }
 
-      await loadOrders();
-      showTrSuccess(`Đã cập nhật trạng thái đơn thành "${nextStatus.trim()}".`);
+      staffOrdersCache = staffOrdersCache.map((item) =>
+        String(item.id) === String(orderId) ? { ...item, status: nextStatus } : item
+      );
+      renderStaffOrdersView();
+      showTrSuccess(`Đã chuyển đơn sang "${nextStatus}".`);
     }
 
     function switchStaffOrdersTab(tab) {
@@ -3837,14 +4450,15 @@
       }
 
       box.innerHTML = data.map((o) => {
-        const isDone = o.status === "Hoàn thành" || o.status === "Hoàn Thành" || o.status === "completed";
+        const curCat = normalizeOrderStatusCategory(o.status || "Chờ xử lý");
+        const badgeCls = getOrderStatusBadgeClass(o.status || "Chờ xử lý");
         const { noteText } = splitOrderNoteAndPass(o.admin_note);
         return `
           <div class="order-item">
             <div class="order-top">
               <strong style="font-size:14px;">${escapeHtml(o.service_name || "Dịch vụ cày thuê")}</strong>
-              <span class="badge-status ${isDone ? "badge-done" : ""}">
-                ${escapeHtml(o.status || "Chờ xử lý")}
+              <span class="badge-status ${badgeCls}">
+                ${escapeHtml(curCat)}
               </span>
             </div>
             <div style="font-size:13px; color:#475569;">Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
@@ -4182,11 +4796,16 @@
       }
 
       box.innerHTML = data.map((o) => {
+        const curCat = normalizeOrderStatusCategory(o.status || "Chờ xử lý");
+        const badgeCls = getOrderStatusBadgeClass(o.status || "Chờ xử lý");
         const { noteText } = splitOrderNoteAndPass(o.admin_note);
         return `
           <div class="tr-list-item">
-            <strong>${escapeHtml(o.service_name)}</strong> (${formatVND(o.price)})<br/>
-            Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Trạng thái: <strong>${escapeHtml(o.status || "Chờ xử lý")}</strong>
+            <div class="order-top" style="margin-bottom:4px;">
+              <strong>${escapeHtml(o.service_name)} (${formatVND(o.price)})</strong>
+              <span class="badge-status ${badgeCls}">${escapeHtml(curCat)}</span>
+            </div>
+            Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong>
             ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:2px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
           </div>
         `;
