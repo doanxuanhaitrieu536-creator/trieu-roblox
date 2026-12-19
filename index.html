@@ -27,7 +27,7 @@
     body {
       background: #f2f7ff;
       color: var(--text-main);
-      padding-bottom: 148px;
+      padding-bottom: 156px;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -399,6 +399,108 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 168px;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Giỏ hàng dịch vụ cày thuê (mới tích hợp) */
+    .grind-cart-box {
+      border: 1.5px solid #93c5fd;
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .grind-cart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0047b3;
+    }
+
+    .grind-cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12.5px;
+    }
+
+    .grind-cart-row:first-child {
+      border-top: none;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+      background: #ffffff;
+      color: #0047b3;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-step-btn:hover {
+      background: var(--electric-soft);
+    }
+
+    /* Toast thông báo nhanh */
+    .tr-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 9996;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #60a5fa;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 28px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tr-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .tr-cat-grid,
@@ -1444,6 +1546,8 @@
 </head>
 <body>
 
+  <div id="trToast" class="tr-toast" role="status" aria-live="polite"></div>
+
   <div id="trNavDrawerOverlay" class="tr-drawer-overlay" onclick="closeNavDrawer()">
     <div class="tr-drawer" onclick="event.stopPropagation()">
       <div class="tr-drawer-head">
@@ -1646,6 +1750,12 @@
           <select id="packageSelect" class="form-control" onchange="updateOrderPrice()"></select>
         </div>
 
+        <div style="display:flex; gap:8px; margin-bottom:13px;">
+          <button type="button" class="tr-mini-btn" style="flex:1; justify-content:center; padding:8px 10px; background:#eff6ff; border-color:#93c5fd;" onclick="addCurrentPackageToGrindCart()">
+            + Thêm gói vào giỏ cày thuê
+          </button>
+        </div>
+
         <div class="form-group">
           <label for="robloxUser">Tài khoản / Tên nhân vật Roblox *</label>
           <input type="text" id="robloxUser" class="form-control" placeholder="Nhập tài khoản / tên nhân vật Roblox..." required />
@@ -1669,7 +1779,22 @@
           <strong id="orderTotalPrice">0đ</strong>
         </div>
 
-        <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN CÀY THUÊ NGAY</button>
+        <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN GÓI NÀY NGAY</button>
+
+        <div id="grindCartBox" class="grind-cart-box hidden">
+          <div class="grind-cart-head">
+            <span id="grindCartTitle">Giỏ gói cày thuê (0)</span>
+            <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca; background:#fff;" onclick="clearGrindCart()">Xóa giỏ</button>
+          </div>
+          <div id="grindCartItems"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:8px; border-top:1px solid #bfdbfe; font-size:13.5px; font-weight:800; color:#0047b3;">
+            <span>Tổng giỏ cày thuê:</span>
+            <span id="grindCartTotal">0đ</span>
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:10px; padding:11px; font-size:14px;" onclick="submitGrindCartOrder()">
+            THANH TOÁN TOÀN BỘ GIỎ CÀY THUÊ
+          </button>
+        </div>
       </div>
 
       <div id="promoCodeBox" class="card">
@@ -1685,6 +1810,16 @@
       <div id="trCategorySection" class="card">
         <div class="selector-banner">DANH MỤC TÀI KHOẢN</div>
 
+        <div class="filter-toolbar">
+          <input type="text" id="catSearchInput" class="form-control" style="padding:9px 12px; font-size:13px;" placeholder="Tìm danh mục hoặc acc (vd: V4, tự chọn, 45k)..." oninput="renderCategoryGrid()" />
+          <select id="catSortSelect" class="form-control" style="padding:9px 10px; font-size:13px; font-weight:700;" onchange="renderCategoryGrid()">
+            <option value="default">Sắp xếp: Mặc định</option>
+            <option value="price-asc">Giá: Thấp → Cao</option>
+            <option value="price-desc">Giá: Cao → Thấp</option>
+            <option value="stock-desc">Còn nhiều acc nhất</option>
+          </select>
+        </div>
+
         <div id="trCategoryGrid" class="tr-cat-grid"></div>
 
         <div id="trCategoryDetailSection" class="acc-detail-box hidden">
@@ -1693,6 +1828,15 @@
             <span id="trSelectedCatCount" style="font-size:12.5px; font-weight:700; color:#475569;"></span>
           </div>
           <h3 id="trSelectedCatTitle" style="font-size:16px; color:#0f172a; margin-bottom:10px;"></h3>
+
+          <div class="filter-toolbar" style="grid-template-columns: 1fr 150px; margin-bottom:10px;">
+            <input type="text" id="accDetailSearchInput" class="form-control" style="padding:8px 11px; font-size:12.5px;" placeholder="Tìm tên acc trong mục..." oninput="filterAndRenderActiveAccs(1)" />
+            <select id="accDetailSortSelect" class="form-control" style="padding:8px 10px; font-size:12.5px; font-weight:700;" onchange="filterAndRenderActiveAccs(1)">
+              <option value="default">Mặc định</option>
+              <option value="price-asc">Giá thấp → cao</option>
+              <option value="price-desc">Giá cao → thấp</option>
+            </select>
+          </div>
 
           <div id="adminEditCatImgBox" class="admin-img-box hidden" style="margin-bottom:12px;">
             <div style="font-weight:800; font-size:12.5px; color:#0047b3; margin-bottom:6px;">
@@ -2049,6 +2193,15 @@
 
     const staffSecretPassMap = new Map();
 
+    function showToast(text = "") {
+      const el = document.getElementById("trToast");
+      if (!el || !text) return;
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
     function normalizeOrderStatusCategory(rawStatus = "") {
       const s = String(rawStatus || "").trim().toLowerCase();
       if (s.includes("hoàn thành") || s.includes("hoan thanh") || s === "completed" || s === "done") {
@@ -2162,6 +2315,8 @@
       services: {}
     };
 
+    const GRIND_CART_STORAGE_KEY = "tr_grind_cart_v1";
+    let grindCartCache = [];
     let pendingCheckout = null;
 
     const SYSTEM_CONFIG_IDS = new Set([
@@ -2220,6 +2375,7 @@
 
       msg.style.color = "#15803d";
       msg.textContent = "Đã lưu tên hiển thị!";
+      showToast("Đã lưu tên hiển thị");
     }
 
     function normalizePromoScope(scope) {
@@ -2333,10 +2489,11 @@
       promoPermissions.categories[String(catId)] = Boolean(allowed);
       await savePromoPermissions();
       updateOrderPrice();
+      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        renderAccPage(currentCatPage);
+        filterAndRenderActiveAccs(currentCatPage);
       }
     }
 
@@ -2345,6 +2502,7 @@
       promoPermissions.services[String(serviceId)] = Boolean(allowed);
       await savePromoPermissions();
       updateOrderPrice();
+      renderGrindCart();
     }
 
     function normalizePromoList(list) {
@@ -2389,10 +2547,11 @@
       renderPromoUI();
       renderAdminPromoPermissions();
       updateOrderPrice();
+      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        renderAccPage(currentCatPage);
+        filterAndRenderActiveAccs(currentCatPage);
       }
     }
 
@@ -2543,10 +2702,11 @@
       await savePromoCodesStore();
       renderPromoUI();
       updateOrderPrice();
+      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        renderAccPage(currentCatPage);
+        filterAndRenderActiveAccs(currentCatPage);
       }
     }
 
@@ -2567,6 +2727,7 @@
           statusEl.textContent = `Mã "${code}" không tồn tại.`;
         }
         updateOrderPrice();
+        renderGrindCart();
         return;
       }
 
@@ -2578,6 +2739,7 @@
           statusEl.textContent = `Mã "${code}" đã hết hiệu lực (${new Date(found.expiresAt).toLocaleString("vi-VN")}).`;
         }
         updateOrderPrice();
+        renderGrindCart();
         return;
       }
 
@@ -2587,10 +2749,11 @@
       }
       renderPromoUI();
       updateOrderPrice();
+      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        renderAccPage(currentCatPage);
+        filterAndRenderActiveAccs(currentCatPage);
       }
       showTrSuccess(`Áp dụng mã ${found.code} (${getPromoScopeLabel(found.scope)}, giảm ${found.percent}%) thành công!`);
     }
@@ -2601,10 +2764,11 @@
       if (statusEl) delete statusEl.dataset.customMsg;
       renderPromoUI();
       updateOrderPrice();
+      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        renderAccPage(currentCatPage);
+        filterAndRenderActiveAccs(currentCatPage);
       }
     }
 
@@ -2618,7 +2782,9 @@
 
       const allowed = payload.targetKind === "account"
         ? isCategoryPromoAllowed(payload.targetId)
-        : isServicePromoAllowed(payload.targetId);
+        : (Array.isArray(payload.targetIds)
+            ? payload.targetIds.some((id) => isServicePromoAllowed(id))
+            : isServicePromoAllowed(payload.targetId));
 
       if (!allowed) {
         if (inputArea) inputArea.classList.add("hidden");
@@ -2653,6 +2819,29 @@
       const labelEl = document.getElementById("checkoutItemLabel");
       const origEl = document.getElementById("checkoutOrigPrice");
       const finalEl = document.getElementById("checkoutFinalPrice");
+
+      if (pendingCheckout.type === "grind_cart" && Array.isArray(pendingCheckout.items)) {
+        const promo = pendingCheckout.activePromo || null;
+        let origSum = 0;
+        let finalSum = 0;
+        pendingCheckout.items.forEach((it) => {
+          const lineBase = Number(it.unitPrice || 0) * Number(it.qty || 1);
+          const calc = computePriceForTarget(Number(it.unitPrice || 0), "grind", it.serviceId, promo);
+          origSum += lineBase;
+          finalSum += calc.finalPrice * Number(it.qty || 1);
+        });
+        pendingCheckout.basePrice = origSum;
+        pendingCheckout.finalPrice = finalSum;
+        pendingCheckout.appliedPromoUsed = promo && finalSum < origSum ? promo : null;
+        if (labelEl) labelEl.textContent = pendingCheckout.itemLabel || "-";
+        if (origEl) origEl.textContent = formatVND(origSum);
+        if (finalEl) {
+          finalEl.textContent = finalSum < origSum
+            ? `${formatVND(finalSum)} (Giảm ${promo.percent}%)`
+            : formatVND(origSum);
+        }
+        return;
+      }
 
       const calc = computePriceForTarget(
         pendingCheckout.basePrice,
@@ -2723,6 +2912,7 @@
       appliedPromo = found;
       renderPromoUI();
       updateOrderPrice();
+      renderGrindCart();
       if (statusEl) {
         statusEl.style.color = "#15803d";
         statusEl.textContent = `Đã áp dụng mã ${found.code} (giảm ${found.percent}%)!`;
@@ -2743,6 +2933,8 @@
 
       if (job.type === "grind") {
         await executeGrindOrderPayment(job);
+      } else if (job.type === "grind_cart") {
+        await executeGrindCartPayment(job);
       } else if (job.type === "account") {
         await executeAccountPurchasePayment(job);
       }
@@ -3192,6 +3384,7 @@
     let accountsCache = [];
     let activeCategory = null;
     let activeCatAccounts = [];
+    let filteredActiveAccs = [];
     let currentCatPage = 1;
     let cardHistoryCache = [];
     let staffOrdersCache = [];
@@ -3322,6 +3515,7 @@
       const svcSel = document.getElementById("serviceSelect");
       svcSel.innerHTML = FALLBACK_SERVICES.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
       onServiceChange();
+      loadGrindCart();
     }
 
     function onServiceChange() {
@@ -3345,6 +3539,205 @@
       } else {
         priceEl.textContent = formatVND(basePrice);
       }
+    }
+
+    function loadGrindCart() {
+      try {
+        const raw = localStorage.getItem(GRIND_CART_STORAGE_KEY);
+        grindCartCache = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(grindCartCache)) grindCartCache = [];
+      } catch (_) {
+        grindCartCache = [];
+      }
+      renderGrindCart();
+    }
+
+    function saveGrindCart() {
+      try {
+        localStorage.setItem(GRIND_CART_STORAGE_KEY, JSON.stringify(grindCartCache));
+      } catch (_) {}
+    }
+
+    function addCurrentPackageToGrindCart() {
+      const svcSel = document.getElementById("serviceSelect");
+      const pkgSel = document.getElementById("packageSelect");
+      const serviceId = svcSel?.value || "";
+      const serviceName = svcSel?.options[svcSel.selectedIndex]?.textContent || "";
+      const pkgOpt = pkgSel?.options[pkgSel.selectedIndex];
+      const packageId = pkgOpt?.value || "";
+      const packageLabel = pkgOpt?.textContent || "";
+      const unitPrice = Number(pkgOpt?.getAttribute("data-price") || 0);
+
+      if (!serviceId || !packageId) return;
+      const key = `${serviceId}::${packageId}`;
+      const existing = grindCartCache.find((x) => x.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        grindCartCache.push({
+          key,
+          serviceId,
+          serviceName,
+          packageId,
+          packageLabel,
+          unitPrice,
+          qty: 1
+        });
+      }
+      saveGrindCart();
+      renderGrindCart();
+      showToast(`Đã thêm "${serviceName}" vào giỏ`);
+    }
+
+    function stepGrindCartQty(key, delta) {
+      const idx = grindCartCache.findIndex((x) => x.key === key);
+      if (idx === -1) return;
+      const nextQty = Number(grindCartCache[idx].qty || 1) + delta;
+      if (nextQty <= 0) {
+        grindCartCache.splice(idx, 1);
+      } else {
+        grindCartCache[idx].qty = nextQty;
+      }
+      saveGrindCart();
+      renderGrindCart();
+    }
+
+    function clearGrindCart() {
+      grindCartCache = [];
+      saveGrindCart();
+      renderGrindCart();
+      showToast("Đã xóa giỏ gói cày thuê");
+    }
+
+    function renderGrindCart() {
+      const box = document.getElementById("grindCartBox");
+      const titleEl = document.getElementById("grindCartTitle");
+      const itemsEl = document.getElementById("grindCartItems");
+      const totalEl = document.getElementById("grindCartTotal");
+      if (!box || !titleEl || !itemsEl || !totalEl) return;
+
+      if (!grindCartCache.length) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      const totalCount = grindCartCache.reduce((s, x) => s + Number(x.qty || 1), 0);
+      titleEl.textContent = `Giỏ gói cày thuê (${totalCount})`;
+
+      let sum = 0;
+      itemsEl.innerHTML = grindCartCache.map((it) => {
+        const calc = computePriceForTarget(it.unitPrice, "grind", it.serviceId);
+        const lineTotal = calc.finalPrice * Number(it.qty || 1);
+        sum += lineTotal;
+        const safeKey = String(it.key).replace(/'/g, "\\'");
+        return `
+          <div class="grind-cart-row">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:800; color:#0f172a;">${escapeHtml(it.serviceName)}</div>
+              <div style="color:#475569; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(it.packageLabel)}</div>
+              <div style="color:#0066ff; font-weight:700; margin-top:2px;">Thành tiền: ${formatVND(lineTotal)}</div>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" class="qty-step-btn" onclick="stepGrindCartQty('${safeKey}', -1)">−</button>
+              <span style="min-width:18px; text-align:center; font-weight:800;">${Number(it.qty || 1)}</span>
+              <button type="button" class="qty-step-btn" onclick="stepGrindCartQty('${safeKey}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatVND(sum);
+    }
+
+    async function submitGrindCartOrder() {
+      if (!grindCartCache.length) {
+        alert("Giỏ gói cày thuê đang trống!");
+        return;
+      }
+      if (!currentUser) {
+        switchTab("account");
+        alert("Vui lòng đăng nhập tài khoản shop trước khi đặt đơn!");
+        return;
+      }
+
+      const robloxUser = document.getElementById("robloxUser").value.trim();
+      const robloxPass = document.getElementById("robloxPass").value.trim();
+      const note = document.getElementById("orderNote").value.trim();
+
+      if (!robloxUser || !robloxPass) {
+        alert("Vui lòng nhập đầy đủ Tài khoản / Tên nhân vật Roblox và Mật khẩu Roblox!");
+        return;
+      }
+
+      let origSum = 0;
+      grindCartCache.forEach((it) => {
+        origSum += Number(it.unitPrice || 0) * Number(it.qty || 1);
+      });
+
+      const summaryNames = grindCartCache
+        .map((it) => `${it.serviceName} (${it.packageLabel.split(" : ")[0]}) x${it.qty}`)
+        .join(", ");
+
+      openCheckoutPromoModal({
+        type: "grind_cart",
+        targetKind: "grind",
+        targetId: grindCartCache[0].serviceId,
+        targetIds: grindCartCache.map((it) => it.serviceId),
+        itemLabel: `${grindCartCache.length} gói cày thuê: ${summaryNames}`,
+        basePrice: origSum,
+        items: grindCartCache.map((x) => ({ ...x })),
+        robloxUser,
+        robloxPass,
+        note
+      });
+    }
+
+    async function executeGrindCartPayment(job) {
+      const price = Number(job.finalPrice ?? job.basePrice ?? 0);
+      if (userBalance < price) {
+        alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
+        switchTab("topup");
+        return;
+      }
+
+      const promoUsed = job.appliedPromoUsed;
+      const promoSuffix = promoUsed ? ` [Mã ${promoUsed.code} -${promoUsed.percent}%]` : "";
+      const fullNote = job.note ? `${job.note}${promoSuffix} | Pass: ${job.robloxPass}` : `Pass: ${job.robloxPass}`;
+      const listSummary = (job.items || [])
+        .map((it) => `${it.serviceName} - ${it.packageLabel} (x${it.qty})`)
+        .join(" | ");
+
+      const { error } = await sb.from("orders").insert({
+        user_id: currentUser.id,
+        service_name: `Combo ${(job.items || []).length} gói: ${listSummary.slice(0, 140)}${promoSuffix}`,
+        roblox_user: job.robloxUser,
+        price,
+        status: "Chờ xử lý",
+        admin_note: `${listSummary} || ${fullNote}`
+      });
+
+      if (error) {
+        alert("Lỗi đặt đơn combo: " + error.message);
+        return;
+      }
+
+      userBalance -= price;
+      await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
+      await sb.from("transactions").insert({
+        user_id: currentUser.id,
+        transaction_type: "order_spend",
+        amount: -price,
+        note: `Đặt combo ${(job.items || []).length} gói cày thuê (${job.robloxUser})${promoSuffix}`
+      });
+
+      grindCartCache = [];
+      saveGrindCart();
+      renderGrindCart();
+      updateUserUI();
+      document.getElementById("robloxPass").value = "";
+      document.getElementById("orderNote").value = "";
+      showTrSuccess("Đặt đơn combo cày thuê thành công! Shop sẽ xử lý đơn của bạn ngay.");
     }
 
     function getLocalCategories() {
@@ -3459,9 +3852,44 @@
       const grid = document.getElementById("trCategoryGrid");
       if (!grid) return;
 
+      const kw = String(document.getElementById("catSearchInput")?.value || "").trim().toLowerCase();
+      const sortMode = String(document.getElementById("catSortSelect")?.value || "default");
+
+      let list = categoriesCache.map((cat) => {
+        const availAccs = getAvailableAccsByCat(cat.id);
+        const minAccPrice = availAccs.length
+          ? Math.min(...availAccs.map((a) => Number(a.price ?? cat.price ?? 0)))
+          : Number(cat.price ?? 0);
+        return {
+          cat,
+          count: availAccs.length,
+          priceSort: minAccPrice,
+          hasMatchingAcc: kw ? availAccs.some((a) => String(a.title || "").toLowerCase().includes(kw)) : false
+        };
+      });
+
+      if (kw) {
+        list = list.filter((row) => {
+          const nameMatch = String(row.cat.name || "").toLowerCase().includes(kw);
+          return nameMatch || row.hasMatchingAcc;
+        });
+      }
+
+      if (sortMode === "price-asc") {
+        list.sort((a, b) => a.priceSort - b.priceSort);
+      } else if (sortMode === "price-desc") {
+        list.sort((a, b) => b.priceSort - a.priceSort);
+      } else if (sortMode === "stock-desc") {
+        list.sort((a, b) => b.count - a.count);
+      }
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:12px 0;">Không tìm thấy danh mục phù hợp.</p>`;
+        return;
+      }
+
       const fallbackSrc = "https://placehold.co/600x600/dbeafe/0047b3?text=TRIỀU+ROBLOX";
-      grid.innerHTML = categoriesCache.map((cat) => {
-        const count = getAvailableAccsByCat(cat.id).length;
+      grid.innerHTML = list.map(({ cat, count }) => {
         const imgSrc = cat.image || cat.image_url || fallbackSrc;
         const safeId = String(cat.id).replace(/'/g, "\\'");
         const delBtn = isMainAdmin()
@@ -3492,6 +3920,11 @@
       activeCatAccounts = getAvailableAccsByCat(cat.id);
       currentCatPage = 1;
 
+      const sInp = document.getElementById("accDetailSearchInput");
+      const oSel = document.getElementById("accDetailSortSelect");
+      if (sInp) sInp.value = "";
+      if (oSel) oSel.value = "default";
+
       syncServicesViewMode();
       document.getElementById("trCategoryGrid").classList.add("hidden");
       document.getElementById("trCategoryDetailSection").classList.remove("hidden");
@@ -3506,12 +3939,36 @@
         }
       }
 
-      renderAccPage(1);
+      filterAndRenderActiveAccs(1);
+    }
+
+    function filterAndRenderActiveAccs(page = 1) {
+      const kw = String(document.getElementById("accDetailSearchInput")?.value || "").trim().toLowerCase();
+      const sortMode = String(document.getElementById("accDetailSortSelect")?.value || "default");
+
+      let list = [...activeCatAccounts];
+      if (kw) {
+        list = list.filter((acc) => {
+          const title = String(acc.title || activeCategory?.name || "").toLowerCase();
+          const p = String(acc.price ?? activeCategory?.price ?? "");
+          return title.includes(kw) || p.includes(kw);
+        });
+      }
+
+      if (sortMode === "price-asc") {
+        list.sort((a, b) => Number(a.price ?? activeCategory?.price ?? 0) - Number(b.price ?? activeCategory?.price ?? 0));
+      } else if (sortMode === "price-desc") {
+        list.sort((a, b) => Number(b.price ?? activeCategory?.price ?? 0) - Number(a.price ?? activeCategory?.price ?? 0));
+      }
+
+      filteredActiveAccs = list;
+      renderAccPage(page);
     }
 
     function backToCategories() {
       activeCategory = null;
       activeCatAccounts = [];
+      filteredActiveAccs = [];
       document.getElementById("trCategoryDetailSection").classList.add("hidden");
       document.getElementById("trCategoryGrid").classList.remove("hidden");
       syncServicesViewMode();
@@ -3562,7 +4019,7 @@
       urlInput.value = nextImg;
       fileInput.value = "";
       renderCategoryGrid();
-      renderAccPage(currentCatPage);
+      filterAndRenderActiveAccs(currentCatPage);
       showTrSuccess("Đã cập nhật media cho danh mục " + activeCategory.name);
     }
 
@@ -3594,19 +4051,19 @@
     }
 
     function renderAccPage(page) {
-      const total = activeCatAccounts.length;
+      const total = filteredActiveAccs.length;
       const totalPages = Math.max(1, Math.ceil(total / ACC_PER_PAGE));
       currentCatPage = Math.min(Math.max(1, page), totalPages);
 
       const start = (currentCatPage - 1) * ACC_PER_PAGE;
-      const items = activeCatAccounts.slice(start, start + ACC_PER_PAGE);
+      const items = filteredActiveAccs.slice(start, start + ACC_PER_PAGE);
 
       document.getElementById("trSelectedCatCount").textContent =
         `Trang ${currentCatPage}/${totalPages} (${total} acc)`;
 
       const grid = document.getElementById("trAccListGrid");
       if (items.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:14px 0;">Hiện chưa có acc nào trong mục này.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:14px 0;">Hiện chưa có acc nào phù hợp.</p>`;
       } else {
         const fallbackThumb = activeCategory?.image || "https://placehold.co/600x600/dbeafe/0047b3?text=ACC+ROBLOX";
         grid.innerHTML = items.map((acc, idx) => {
@@ -3697,7 +4154,6 @@
 
       const credText = acc.credentials || "Liên hệ shop nhận acc";
 
-      // Đánh dấu acc đã bán trước để hạn chế mua trùng
       if (acc.db_id) {
         const { data: claimedRows, error: claimErr } = await sb
           .from("accounts")
@@ -3718,7 +4174,7 @@
           saveLocalAccounts(accountsCache);
           if (activeCategory) {
             activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-            renderAccPage(currentCatPage);
+            filterAndRenderActiveAccs(currentCatPage);
           }
           alert("Rất tiếc, acc này vừa có người khác mua!");
           return;
@@ -3770,7 +4226,7 @@
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        renderAccPage(currentCatPage);
+        filterAndRenderActiveAccs(currentCatPage);
       }
       showTrSuccess(`Mua acc thành công! Thông tin acc: ${credText}`);
     }
@@ -4018,7 +4474,7 @@
       renderCategoryGrid();
       if (activeCategory && String(activeCategory.id) === String(catId)) {
         activeCatAccounts = getAvailableAccsByCat(catId);
-        renderAccPage(currentCatPage);
+        filterAndRenderActiveAccs(currentCatPage);
       }
 
       showTrSuccess(`Đã cộng thêm ${newRows.length} acc thành công!`);
@@ -4924,25 +5380,25 @@
         const safeUid = String(u.id).replace(/'/g, "\\'");
 
         const actionButtons = isProtectedAdmin
-          ? `<span style="font-size:12px; color:#64748b; font-weight:700;">Tài khoản quản trị gốc</span>`
+          ? `<span style="font-size:12px; color:#64748b; font-style:italic;">Tài khoản Admin chính (bảo vệ)</span>`
           : `
-            <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeUid}', ${Number(u.balance || 0)}, ${Number(u.total_deposited || 0)})">+ / - Tiền</button>
-            <button type="button" class="tr-mini-btn" onclick="adminToggleBan('${safeUid}', ${!u.is_banned})">${u.is_banned ? "Mở khóa TK" : "Khóa TK"}</button>
-            <button type="button" class="tr-mini-btn" onclick="adminToggleRole('${safeUid}', '${nextRole}')">${roleBtnLabel}</button>
+            <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeUid}', 1)">Cộng tiền</button>
+            <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeUid}', -1)">Trừ tiền</button>
+            <button type="button" class="tr-mini-btn" onclick="adminSetRole('${safeUid}', '${nextRole}')">${roleBtnLabel}</button>
+            <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="adminToggleBan('${safeUid}', ${!u.is_banned})">${u.is_banned ? "Mở khóa" : "Khóa"}</button>
+            <button type="button" class="tr-mini-btn" style="color:#b91c1c; border-color:#fca5a5; background:#fef2f2;" onclick="adminDeleteUser('${safeUid}', '${escapeHtml(shownName)}')">${TRASH_SVG}<span>Xóa tài khoản</span></button>
           `;
 
         return `
           <div class="tr-list-item">
-            <div>
+            <div class="order-top" style="margin-bottom:4px;">
               <strong>${escapeHtml(shownName)}</strong>
               ${renderUserRoleBadge(u.role)}
-              ${u.is_banned ? `<span class="tr-badge banned">ĐÃ KHÓA</span>` : ""}
             </div>
-            <div style="font-size:12px; color:#475569; margin-top:2px;">
-              ${maskedMail ? `Email: <strong>${escapeHtml(maskedMail)}</strong> • ` : ""}UID: <code>${escapeHtml(u.id.slice(0, 8).toUpperCase())}</code>
-            </div>
-            <div style="margin-top:4px;">
-              Số dư: <strong style="color:#0066ff;">${formatVND(u.balance)}</strong> • Tổng nạp: <strong>${formatVND(u.total_deposited)}</strong>
+            ${maskedMail && maskedMail !== shownName ? `<div style="font-size:12px; color:#64748b;">Email: ${escapeHtml(maskedMail)}</div>` : ""}
+            <div style="font-size:12px; color:#475569;">
+              UID: <code>${escapeHtml(u.id.slice(0, 8))}</code> • Số dư: <strong style="color:#0066ff;">${formatVND(u.balance)}</strong>
+              ${u.is_banned ? ` • <span class="tr-badge banned">Đã khóa</span>` : ""}
             </div>
             <div class="tr-action-row">
               ${actionButtons}
@@ -4952,82 +5408,109 @@
       }).join("");
     }
 
-    async function adminAdjustBalance(userId, curBal, curDep) {
+    async function adminAdjustBalance(uid, dir) {
       if (!isMainAdmin()) return;
-      const target = adminUsersCache.find((u) => u.id === userId);
-      if (target?.role === "admin" && userId !== currentUser?.id) {
-        alert("Không thể chỉnh sửa số dư của Admin chính khác!");
+      const target = adminUsersCache.find((u) => u.id === uid);
+      if (!target) return;
+
+      const label = dir > 0 ? "CỘNG" : "TRỪ";
+      const raw = prompt(`Nhập số tiền (VNĐ) muốn ${label} cho ${getAccountLabel(target, target.id)}:`, "20000");
+      if (raw === null) return;
+      const amt = parseInt(raw, 10);
+      if (isNaN(amt) || amt <= 0) {
+        alert("Số tiền phải là số nguyên dương!");
         return;
       }
 
-      const raw = prompt("Nhập số tiền muốn CỘNG (VD: 50000) hoặc TRỪ (VD: -20000):");
-      if (!raw) return;
-      const delta = parseInt(raw, 10);
-      if (isNaN(delta) || delta === 0) {
-        alert("Số tiền không hợp lệ!");
-        return;
-      }
-      const note = prompt("Ghi chú giao dịch:", delta > 0 ? "Admin cộng tiền" : "Admin trừ tiền") || (delta > 0 ? "Admin cộng tiền" : "Admin trừ tiền");
-      const newBal = Math.max(0, curBal + delta);
-      const newDep = delta > 0 ? curDep + delta : curDep;
+      const nextBal = Math.max(0, Number(target.balance || 0) + dir * amt);
+      const nextDep = dir > 0 ? Number(target.total_deposited || 0) + amt : Number(target.total_deposited || 0);
 
-      const { error } = await sb.from("profiles").update({ balance: newBal, total_deposited: newDep }).eq("id", userId);
+      const { error } = await sb
+        .from("profiles")
+        .update({ balance: nextBal, total_deposited: nextDep })
+        .eq("id", uid);
+
       if (error) {
         alert("Lỗi cập nhật số dư: " + error.message);
         return;
       }
 
-      await sb.from("transactions").insert({ user_id: userId, transaction_type: "admin_adjust", amount: delta, note });
-      await checkUserSession();
+      await sb.from("transactions").insert({
+        user_id: uid,
+        transaction_type: dir > 0 ? "admin_add" : "admin_sub",
+        amount: dir * amt,
+        note: `Admin ${label.toLowerCase()} ${formatVND(amt)}`
+      });
+
       await loadAdminUsers();
-      showTrSuccess("Đã cập nhật số dư cho thành viên!");
+      if (uid === currentUser?.id) await checkUserSession();
+      showTrSuccess(`Đã ${label.toLowerCase()} ${formatVND(amt)} cho ${getAccountLabel(target, target.id)}.`);
     }
 
-    async function adminToggleBan(userId, banState) {
+    async function adminSetRole(uid, nextRole) {
       if (!isMainAdmin()) return;
-      const target = adminUsersCache.find((u) => u.id === userId);
-      if (target?.role === "admin" || userId === currentUser?.id) {
-        alert("Không thể khóa tài khoản Admin chính!");
+      const target = adminUsersCache.find((u) => u.id === uid);
+      const targetRole = String(target?.role || "member").trim().toLowerCase().replace(/[\s-]+/g, "_");
+      if (!target || targetRole === "admin" || uid === currentUser?.id) {
+        alert("Không thể thay đổi quyền của Admin chính!");
         return;
       }
-      if (!confirm(banState ? "Khóa tài khoản này?" : "Mở khóa tài khoản này?")) return;
-      const { error } = await sb.from("profiles").update({ is_banned: banState }).eq("id", userId);
+
+      const { error } = await sb.from("profiles").update({ role: nextRole }).eq("id", uid);
+      if (error) {
+        alert("Lỗi đổi quyền: " + error.message);
+        return;
+      }
+      await loadAdminUsers();
+      showTrSuccess("Đã cập nhật quyền thành: " + nextRole);
+    }
+
+    async function adminToggleBan(uid, banState) {
+      if (!isMainAdmin()) return;
+      const target = adminUsersCache.find((u) => u.id === uid);
+      const targetRole = String(target?.role || "member").trim().toLowerCase().replace(/[\s-]+/g, "_");
+      if (!target || targetRole === "admin" || uid === currentUser?.id) {
+        alert("Không thể khóa Admin chính!");
+        return;
+      }
+
+      const { error } = await sb.from("profiles").update({ is_banned: banState }).eq("id", uid);
       if (error) {
         alert("Lỗi khóa/mở tài khoản: " + error.message);
         return;
       }
       await loadAdminUsers();
-      showTrSuccess(banState ? "Đã khóa tài khoản." : "Đã mở khóa tài khoản.");
+      showTrSuccess(banState ? "Đã khóa tài khoản thành viên." : "Đã mở khóa tài khoản thành viên.");
     }
 
-    async function adminToggleRole(userId, nextRole) {
+    async function adminDeleteUser(uid, shownLabel) {
       if (!isMainAdmin()) return;
-      const target = adminUsersCache.find((u) => u.id === userId);
-      if (target?.role === "admin" || userId === currentUser?.id || nextRole === "admin") {
-        alert("Không thể xóa hoặc hạ quyền tài khoản Admin chính!");
+      const target = adminUsersCache.find((u) => u.id === uid);
+      const targetRole = String(target?.role || "member").trim().toLowerCase().replace(/[\s-]+/g, "_");
+      if (!target || targetRole === "admin" || uid === currentUser?.id) {
+        alert("Không thể xóa tài khoản Admin chính!");
         return;
       }
-      if (!confirm(`Đổi quyền tài khoản này thành "${nextRole}"?`)) return;
-      const { error } = await sb.from("profiles").update({ role: nextRole }).eq("id", userId);
+
+      const ok = confirm(`Xác nhận xóa tài khoản "${shownLabel}" khỏi danh sách?`);
+      if (!ok) return;
+
+      const { error } = await sb.from("profiles").delete().eq("id", uid);
       if (error) {
-        alert("Lỗi đổi quyền: " + error.message);
+        alert("Lỗi xóa tài khoản: " + error.message);
         return;
       }
-      await checkUserSession();
-      await loadAdminUsers();
-      showTrSuccess(`Đã cập nhật quyền thành ${nextRole}.`);
+
+      adminUsersCache = adminUsersCache.filter((u) => u.id !== uid);
+      renderAdminUsers();
+      showTrSuccess(`Đã xóa tài khoản ${shownLabel}.`);
     }
 
-    (async function init() {
-      initEyeButtons();
-      loadBrandImages();
-      loadSectionBackgrounds();
-      loadPromoCodes();
-      initWelcomeModal();
-      initServiceDropdowns();
-      await loadCategoriesAndAccounts();
-      await checkUserSession();
-    })();
+    initEyeButtons();
+    initWelcomeModal();
+    initServiceDropdowns();
+    loadCategoriesAndAccounts();
+    checkUserSession();
   </script>
 </body>
 </html>
