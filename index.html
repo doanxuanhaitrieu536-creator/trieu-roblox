@@ -3624,8 +3624,8 @@
 
       if (canManageOrders()) {
         banner.textContent = isMainAdmin()
-          ? "ĐƠN KHÁCH CẦN CÀY (ADMIN CHÍNH)"
-          : "ĐƠN KHÁCH CẦN CÀY (ADMIN PHỤ)";
+          ? "ĐƠN KHÁCH CẦN CÀY (ADMIN)"
+          : "ĐƠN KHÁCH CẦN CÀY (SUB_ADMIN)";
         const { data, error } = await sb
           .from("orders")
           .select("*")
@@ -3831,7 +3831,7 @@
         }
       } else if (isSubAdmin()) {
         if (panelBanner) {
-          panelBanner.textContent = "QUẢN TRỊ SHOP (ADMIN)";
+          panelBanner.textContent = "QUẢN TRỊ SHOP (SUB_ADMIN)";
           panelBanner.style.color = "#b45309";
           panelBanner.style.borderColor = "#fcd34d";
           panelBanner.style.borderLeftColor = "#d97706";
@@ -3890,12 +3890,15 @@
         const role = currentProfile?.role || "user";
 
         if (role === "admin") {
+          roleBadge.textContent = "ADMIN";
           roleBadge.className = "tr-badge admin";
+          adminBtn.textContent = "BẢNG ĐIỀU KHIỂN ADMIN";
           adminBtn.className = "btn-admin";
           adminBtn.classList.remove("hidden");
 
           menuCustomersBtn.classList.remove("hidden");
 
+          menuAdminBtn.innerHTML = `${UI_ICONS.settings}<span>Bảng điều khiển Admin</span>`;
           menuAdminBtn.style.background = "#fef2f2";
           menuAdminBtn.style.borderColor = "#fecaca";
           menuAdminBtn.style.color = "#b91c1c";
@@ -3904,13 +3907,16 @@
           adminCatPanel.classList.remove("hidden");
           applyAdminPanelRoleLayout();
         } else if (role === "sub_admin") {
+          roleBadge.textContent = "SUB_ADMIN";
           roleBadge.className = "tr-badge sub-admin";
+          adminBtn.textContent = "BẢNG ĐIỀU KHIỂN SUB_ADMIN";
           adminBtn.className = "btn-sub-admin";
           adminBtn.classList.remove("hidden");
 
           menuCustomersBtn.classList.add("hidden");
           customerCard.classList.add("hidden");
 
+          menuAdminBtn.innerHTML = `${UI_ICONS.settings}<span>Bảng điều khiển SUB_ADMIN</span>`;
           menuAdminBtn.style.background = "#fffbeb";
           menuAdminBtn.style.borderColor = "#fcd34d";
           menuAdminBtn.style.color = "#b45309";
@@ -3919,6 +3925,7 @@
           adminCatPanel.classList.add("hidden");
           applyAdminPanelRoleLayout();
         } else {
+          roleBadge.textContent = "Thành viên";
           roleBadge.className = "tr-badge member";
           adminBtn.classList.add("hidden");
           menuAdminBtn.classList.add("hidden");
@@ -4061,8 +4068,8 @@
     }
 
     function renderUserRoleBadge(role) {
-      if (role === "admin") return `<span class="tr-badge admin">Admin</span>`;
-      if (role === "sub_admin") return `<span class="tr-badge sub-admin">Admin</span>`;
+      if (role === "admin") return `<span class="tr-badge admin">ADMIN</span>`;
+      if (role === "sub_admin") return `<span class="tr-badge sub-admin">SUB_ADMIN</span>`;
       return `<span class="tr-badge member">Thành viên</span>`;
     }
 
@@ -4084,7 +4091,7 @@
         const shownName = getAccountLabel(u, u.id);
         const isProtectedAdmin = u.role === "admin" || u.id === currentUser?.id;
         const nextRole = u.role === "sub_admin" ? "user" : "sub_admin";
-        const roleBtnLabel = u.role === "sub_admin" ? "Hạ Thành viên" : "Cấp Admin phụ";
+        const roleBtnLabel = u.role === "sub_admin" ? "Hạ Thành viên" : "Cấp sub_admin";
 
         const actionButtons = isProtectedAdmin
           ? `<span style="font-size:12px; color:#64748b; font-weight:700;">Tài khoản quản trị gốc</span>`
