@@ -401,7 +401,6 @@
       gap: 8px;
     }
 
-    /* 1 mục gọn gàng: Dịch vụ cày thuê (ảnh 1) */
     .grind-single-box {
       border: 1.5px solid #dbeafe;
       border-radius: 13px;
@@ -998,7 +997,6 @@
       box-shadow: 0 3px 10px rgba(21, 128, 61, 0.25);
     }
 
-    /* Gọn gàng phần Đơn hàng (ảnh 3) */
     .staff-cards-grid {
       display: flex;
       flex-direction: column;
@@ -1711,7 +1709,6 @@
           <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca; background:#fff;" onclick="clearAppliedPromo()">Bỏ mã</button>
         </div>
 
-        <!-- Gộp gọn 1 mục duy nhất: Dịch vụ cày thuê -->
         <div class="grind-single-box">
           <label class="grind-single-toggle">
             <span>Dịch vụ cày thuê</span>
@@ -1767,7 +1764,6 @@
         <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Khi chuẩn bị thanh toán sẽ hiện bảng nhập mã giảm (nếu mục đó được Admin cho phép).</div>
       </div>
 
-      <!-- Khôi phục gọn gàng như cũ theo ảnh 2 -->
       <div id="trCategorySection" class="card">
         <div class="selector-banner">DANH MỤC TÀI KHOẢN</div>
 
@@ -2043,13 +2039,9 @@
 
           <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #cbd5e1;">
             <div style="font-weight:800; font-size:13px; color:#0047b3; margin-bottom:8px;">
-              Cho phép / Không cho phép giảm giá theo từng phần
+              Cho phép / Không cho phép giảm giá theo từng mục trong shop
             </div>
-            <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:5px;">Danh mục tài khoản:</div>
-            <div id="adminPromoCatPermissions" style="margin-bottom:10px;"></div>
-
-            <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:5px;">Dịch vụ cày thuê:</div>
-            <div id="adminPromoServicePermissions"></div>
+            <div id="adminShopSectionPermissions"></div>
           </div>
 
           <div style="display:flex; justify-content:flex-end; margin-top:10px;">
@@ -2252,9 +2244,9 @@
     let createdPromosExpanded = false;
 
     const PROMO_PERMS_KEY = "tr_promo_permissions_v1";
+    const GRIND_PERM_KEY = "grind_service";
     let promoPermissions = {
-      categories: {},
-      services: {}
+      items: {}
     };
 
     let pendingCheckout = null;
@@ -2332,30 +2324,40 @@
       return "Tất cả";
     }
 
-    function isCategoryPromoAllowed(catId) {
-      if (!catId) return true;
-      const key = String(catId);
-      return promoPermissions.categories[key] !== false;
+    /* Lấy danh sách mục hiện có trong shop (tự theo danh mục shop: Cày thuê, tài khoản tự chọn, tài khoản lever max + danh mục thêm mới/xóa đi) */
+    function getShopSectionsForPromo() {
+      const list = [
+        { key: GRIND_PERM_KEY, label: "Cày thuê", kind: "grind" }
+      ];
+      categoriesCache.forEach((cat) => {
+        list.push({
+          key: `cat:${String(cat.id)}`,
+          label: cat.name,
+          kind: "account",
+          catId: String(cat.id)
+        });
+      });
+      return list;
     }
 
-    function isServicePromoAllowed(serviceId) {
-      if (!serviceId) return true;
-      const key = String(serviceId);
-      return promoPermissions.services[key] !== false;
+    function isSectionPromoAllowed(permKey) {
+      if (!permKey) return true;
+      return promoPermissions.items[String(permKey)] !== false;
+    }
+
+    function getTargetPermKey(targetKind, targetId) {
+      if (targetKind === "grind") return GRIND_PERM_KEY;
+      if (targetKind === "account") return `cat:${String(targetId || "")}`;
+      return "";
     }
 
     function isPromoEligibleForTarget(promo, targetKind, targetId) {
       if (!promo || Date.now() > promo.expiresAt) return false;
       const scope = normalizePromoScope(promo.scope);
-      if (targetKind === "account") {
-        if (scope !== "all" && scope !== "account") return false;
-        return isCategoryPromoAllowed(targetId);
-      }
-      if (targetKind === "grind") {
-        if (scope !== "all" && scope !== "grind") return false;
-        return isServicePromoAllowed(targetId);
-      }
-      return true;
+      if (targetKind === "account" && scope !== "all" && scope !== "account") return false;
+      if (targetKind === "grind" && scope !== "all" && scope !== "grind") return false;
+      const permKey = getTargetPermKey(targetKind, targetId);
+      return isSectionPromoAllowed(permKey);
     }
 
     function loadPromoPermissions(dbRows = []) {
@@ -2364,8 +2366,13 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           promoPermissions = {
-            categories: parsed?.categories && typeof parsed.categories === "object" ? parsed.categories : {},
-            services: parsed?.services && typeof parsed.services === "object" ? parsed.services : {}
+            items: parsed?.items && typeof parsed.items === "object"
+              ? parsed.items
+              : {
+                  ...(parsed?.services && typeof parsed.services === "object" && parsed.services[GRIND_PERM_KEY] === false
+                    ? { [GRIND_PERM_KEY]: false }
+                    : {})
+                }
           };
         }
       } catch (_) {}
@@ -2375,8 +2382,13 @@
         try {
           const decoded = JSON.parse(decodeURIComponent(String(dbRow.image)));
           promoPermissions = {
-            categories: decoded?.categories && typeof decoded.categories === "object" ? decoded.categories : {},
-            services: decoded?.services && typeof decoded.services === "object" ? decoded.services : {}
+            items: decoded?.items && typeof decoded.items === "object"
+              ? decoded.items
+              : {
+                  ...(decoded?.services && typeof decoded.services === "object" && decoded.services[GRIND_PERM_KEY] === false
+                    ? { [GRIND_PERM_KEY]: false }
+                    : {})
+                }
           };
           localStorage.setItem(PROMO_PERMS_KEY, JSON.stringify(promoPermissions));
         } catch (_) {}
@@ -2394,39 +2406,25 @@
     }
 
     function renderAdminPromoPermissions() {
-      const catBox = document.getElementById("adminPromoCatPermissions");
-      const svcBox = document.getElementById("adminPromoServicePermissions");
+      const box = document.getElementById("adminShopSectionPermissions");
+      if (!box) return;
 
-      if (catBox) {
-        catBox.innerHTML = categoriesCache.map((c) => {
-          const allowed = isCategoryPromoAllowed(c.id);
-          const safeId = String(c.id).replace(/'/g, "\\'");
-          return `
-            <label class="allow-toggle-row">
-              <span>${escapeHtml(c.name)}</span>
-              <input type="checkbox" ${allowed ? "checked" : ""} onchange="toggleCategoryPromoPermission('${safeId}', this.checked)" />
-            </label>
-          `;
-        }).join("");
-      }
-
-      if (svcBox) {
-        svcBox.innerHTML = FALLBACK_SERVICES.map((s) => {
-          const allowed = isServicePromoAllowed(s.id);
-          const safeId = String(s.id).replace(/'/g, "\\'");
-          return `
-            <label class="allow-toggle-row">
-              <span>${escapeHtml(s.name)}</span>
-              <input type="checkbox" ${allowed ? "checked" : ""} onchange="toggleServicePromoPermission('${safeId}', this.checked)" />
-            </label>
-          `;
-        }).join("");
-      }
+      const sections = getShopSectionsForPromo();
+      box.innerHTML = sections.map((sec) => {
+        const allowed = isSectionPromoAllowed(sec.key);
+        const safeKey = String(sec.key).replace(/'/g, "\\'");
+        return `
+          <label class="allow-toggle-row">
+            <span>${escapeHtml(sec.label)}</span>
+            <input type="checkbox" ${allowed ? "checked" : ""} onchange="toggleSectionPromoPermission('${safeKey}', this.checked)" />
+          </label>
+        `;
+      }).join("");
     }
 
-    async function toggleCategoryPromoPermission(catId, allowed) {
+    async function toggleSectionPromoPermission(permKey, allowed) {
       if (!isMainAdmin()) return;
-      promoPermissions.categories[String(catId)] = Boolean(allowed);
+      promoPermissions.items[String(permKey)] = Boolean(allowed);
       await savePromoPermissions();
       updateOrderPrice();
       renderCategoryGrid();
@@ -2434,13 +2432,6 @@
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
         renderAccPage(currentCatPage);
       }
-    }
-
-    async function toggleServicePromoPermission(serviceId, allowed) {
-      if (!isMainAdmin()) return;
-      promoPermissions.services[String(serviceId)] = Boolean(allowed);
-      await savePromoPermissions();
-      updateOrderPrice();
     }
 
     function normalizePromoList(list) {
@@ -2712,9 +2703,8 @@
       const codeInput = document.getElementById("checkoutPromoInput");
       const statusEl = document.getElementById("checkoutPromoStatus");
 
-      const allowed = payload.targetKind === "account"
-        ? isCategoryPromoAllowed(payload.targetId)
-        : isServicePromoAllowed(payload.targetId);
+      const permKey = getTargetPermKey(payload.targetKind, payload.targetId);
+      const allowed = isSectionPromoAllowed(permKey);
 
       if (!allowed) {
         if (inputArea) inputArea.classList.add("hidden");
@@ -3440,11 +3430,10 @@
         return;
       }
 
-      const svcId = document.getElementById("serviceSelect").value;
       const pkgSel = document.getElementById("packageSelect");
       const opt = pkgSel.options[pkgSel.selectedIndex];
       const basePrice = opt ? Number(opt.getAttribute("data-price") || 0) : 0;
-      const calc = computePriceForTarget(basePrice, "grind", svcId);
+      const calc = computePriceForTarget(basePrice, "grind", GRIND_PERM_KEY);
 
       if (calc.discounted && calc.finalPrice !== basePrice) {
         priceEl.innerHTML = `<span style="font-size:12px; color:#64748b; text-decoration:line-through; margin-right:6px;">${formatVND(basePrice)}</span>${formatVND(calc.finalPrice)}`;
@@ -3680,7 +3669,7 @@
 
       categoriesCache = categoriesCache.filter((c) => String(c.id) !== String(catId));
       accountsCache = accountsCache.filter((a) => String(a.category_id) !== String(catId));
-      delete promoPermissions.categories[String(catId)];
+      delete promoPermissions.items[`cat:${String(catId)}`];
       await savePromoPermissions();
       saveLocalCategories(categoriesCache);
       saveLocalAccounts(accountsCache);
@@ -4142,7 +4131,6 @@
 
       const svcSel = document.getElementById("serviceSelect");
       const pkgSel = document.getElementById("packageSelect");
-      const svcId = svcSel.value;
       const svcName = svcSel.options[svcSel.selectedIndex]?.textContent || "";
       const pkgOpt = pkgSel.options[pkgSel.selectedIndex];
       const pkgName = pkgOpt?.textContent || "";
@@ -4160,7 +4148,7 @@
       openCheckoutPromoModal({
         type: "grind",
         targetKind: "grind",
-        targetId: svcId,
+        targetId: GRIND_PERM_KEY,
         itemLabel: `${svcName} - ${pkgName}`,
         basePrice,
         svcName,
