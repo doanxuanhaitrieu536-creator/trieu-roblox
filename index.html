@@ -153,6 +153,12 @@
       white-space: nowrap;
     }
 
+    .btn-header.logout-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
     .hamburger-btn {
       width: 36px;
       height: 36px;
@@ -236,7 +242,6 @@
     }
 
     .tr-menu-item:hover {
-      background: var(--electric-soft);
       border-color: var(--electric);
       color: var(--electric-dark);
     }
@@ -629,6 +634,72 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 12px;
+    }
+
+    .admin-code-deposit-box {
+      background: var(--electric-soft);
+      border: 1.5px solid var(--electric-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .admin-code-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--electric-border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .qr-preview-frame {
+      background: #ffffff;
+      border: 1.5px solid var(--electric-border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .qr-preview-img {
+      width: 210px;
+      max-width: 100%;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .admin-bio-card {
+      background: #ffffff;
+      border: 1.5px solid var(--electric-border);
+      border-left: 4px solid var(--electric);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: #0f172a;
+    }
+
+    .admin-bio-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--electric-dark);
+      margin-bottom: 5px;
+    }
+
+    .admin-bio-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #334155;
+      white-space: pre-line;
     }
 
     .form-row {
@@ -1721,6 +1792,10 @@
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
         <span>Nhập mã giảm giá</span>
       </button>
+      <button type="button" class="tr-menu-item" onclick="menuGo('topup', 'adminCodeDepositBox')">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Nạp tiền mã Admin &amp; QR</span>
+      </button>
       <button type="button" class="tr-menu-item" onclick="menuGo('topup', 'topupCardBox')">
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         <span>Nạp thẻ cào</span>
@@ -1766,7 +1841,7 @@
           Dịch vụ cày thuê Blox Fruits, mua acc Blox Fruits, acc tự chọn và acc có tộc V4 full gear 100%.
         </p>
         <div class="tr-welcome-note">
-          Đơn hàng sẽ được xử lý sớm nhất. Cần hỗ trợ nhanh hãy bấm Liên hệ hỗ trợ (Mess).
+          Đơn hàng sẽ được xử lý sớm nhất. Cần hỗ trợ nhanh hãy bấm Liên hệ hỗ trợ.
         </div>
         <div class="tr-welcome-actions">
           <button type="button" class="btn-outline" style="margin:0;" onclick="closeWelcomeModal(true)">Đóng trong 1h</button>
@@ -1816,9 +1891,9 @@
     </div>
   </div>
 
-  <a id="messFloatLink" class="mess-float-btn" href="#support" rel="noopener noreferrer">
+  <a id="messFloatLink" class="mess-float-btn" href="https://www.facebook.com/share/1EgGJPMcWF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
     <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <span>Liên hệ hỗ trợ (Mess)</span>
+    <span>Liên hệ hỗ trợ</span>
   </a>
 
   <header class="header">
@@ -2029,6 +2104,55 @@
     </section>
 
     <section id="tab-topup" class="hidden">
+      <div id="adminCodeDepositBox" class="card">
+        <div class="selector-banner">NẠP TIỀN BẰNG MÃ TÀI KHOẢN ADMIN</div>
+
+        <div class="admin-code-deposit-box" style="margin-bottom:0;">
+          <div class="admin-code-pill-row">
+            <div>
+              <div style="font-size:12px; color:#475569; font-weight:700;">Mã tài khoản Admin chính:</div>
+              <strong id="adminDepositCodeText" style="font-size:15px; color:var(--electric-dark); font-family:monospace;">ADMIN-CHINH</strong>
+            </div>
+            <button type="button" class="tr-mini-btn" onclick="copyAdminDepositCode()">Sao chép mã</button>
+          </div>
+
+          <div class="qr-preview-frame">
+            <img id="adminDepositQrImg" class="qr-preview-img" src="https://placehold.co/320x320/eef5ff/0047b3?text=MA+QR+ADMIN" alt="Mã QR tài khoản Admin chính" />
+          </div>
+
+          <div class="admin-bio-card">
+            <div class="admin-bio-title">Tiểu sử / Lưu ý nạp tiền</div>
+            <div id="adminDepositBioText" class="admin-bio-text">Nếu quá 24h bạn chưa nhận được tiền, hãy liên hệ shop qua mục Liên hệ hỗ trợ để giải quyết sớm nhất.</div>
+          </div>
+
+          <div id="adminDepositConfigEditor" class="admin-img-box hidden" style="margin-top:12px; margin-bottom:0; background:#ffffff;">
+            <div style="font-weight:800; font-size:13px; color:#b91c1c; margin-bottom:8px;">
+              ADMIN CHÍNH: ĐỔI MÃ ADMIN, ẢNH QR &amp; TIỂU SỬ
+            </div>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="adminDepositCodeInput" style="font-size:12.5px;">Mã tài khoản Admin chính:</label>
+              <input id="adminDepositCodeInput" type="text" class="form-control" style="padding:8px 10px;" placeholder="VD: ADMIN-CHINH hoặc STK/ID..." />
+            </div>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="adminDepositQrFile" style="font-size:12.5px;">Tải ảnh mã QR từ máy (tối đa 10MB):</label>
+              <input id="adminDepositQrFile" type="file" accept="image/*,.heic,.heif" style="margin-bottom:6px; font-size:12px; width:100%;" />
+              <input id="adminDepositQrUrlInput" type="url" class="form-control" style="padding:8px 10px;" placeholder="Hoặc dán link ảnh mã QR https://..." />
+            </div>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="adminDepositBioInput" style="font-size:12.5px;">Tiểu sử / Lưu ý bên dưới mã:</label>
+              <textarea id="adminDepositBioInput" rows="3" class="form-control" style="padding:8px 10px;" placeholder="Nhập tiểu sử / hướng dẫn cho khách..."></textarea>
+            </div>
+
+            <button type="button" class="btn-primary" style="padding:9px; font-size:13px;" onclick="adminSaveDepositConfig()">
+              Lưu mã Admin, QR &amp; Tiểu sử
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div id="topupCardBox" class="card">
         <div class="selector-banner">NẠP THẺ CÀO TỰ ĐỘNG</div>
         <div class="form-group">
@@ -2378,12 +2502,25 @@
     const SUPABASE_URL = "https://dhtkegrpzaefawsfvfsl.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_Yoh2VFg6YFq6pXaLJ9c7hQ_7QnKzupu";
     const RESET_PAGE_URL = "https://doanxuanhaitrieu536-creator.github.io/trieu-roblox/reset.html";
-    const MESSENGER_URL = "#support";
+    const MESSENGER_URL = "https://www.facebook.com/share/1EgGJPMcWF/?mibextid=wwXIfr";
     const SOLD_ACC_EXPIRE_MS = 48 * 60 * 60 * 1000;
     const GRIND_ORDER_EXPIRE_MS = 7 * 24 * 60 * 60 * 1000;
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     document.getElementById("messFloatLink").href = MESSENGER_URL;
+
+    const DEFAULT_DEPOSIT_BIO =
+      "Nếu quá 24h bạn chưa nhận được tiền, hãy liên hệ shop qua mục Liên hệ hỗ trợ để giải quyết sớm nhất.";
+    const DEFAULT_DEPOSIT_QR =
+      "https://placehold.co/320x320/eef5ff/0047b3?text=MA+QR+ADMIN";
+    const DEPOSIT_CONFIG_KEY = "tr_admin_deposit_config_v1";
+    const DEPOSIT_CONFIG_CAT_ID = "__tr_admin_deposit_cfg__";
+
+    let adminDepositConfig = {
+      code: "ADMIN-CHINH",
+      qrUrl: DEFAULT_DEPOSIT_QR,
+      bio: DEFAULT_DEPOSIT_BIO
+    };
 
     const EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
     const EYE_SLASH_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 5.1A10.6 10.6 0 0 1 12 5c6.2 0 10 7 10 7a17.6 17.6 0 0 1-3.3 4.4"/><path d="M6.6 6.6A17.4 17.4 0 0 0 2 12s3.8 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>`;
@@ -2508,6 +2645,123 @@
       el.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function renderDepositConfigUI() {
+      const codeEl = document.getElementById("adminDepositCodeText");
+      const qrImg = document.getElementById("adminDepositQrImg");
+      const bioEl = document.getElementById("adminDepositBioText");
+      const editorBox = document.getElementById("adminDepositConfigEditor");
+      const codeInp = document.getElementById("adminDepositCodeInput");
+      const qrUrlInp = document.getElementById("adminDepositQrUrlInput");
+      const bioInp = document.getElementById("adminDepositBioInput");
+
+      const codeVal = (adminDepositConfig.code || "ADMIN-CHINH").trim();
+      const qrVal = (adminDepositConfig.qrUrl || DEFAULT_DEPOSIT_QR).trim();
+      const bioVal = (adminDepositConfig.bio || DEFAULT_DEPOSIT_BIO).trim();
+
+      if (codeEl) codeEl.textContent = codeVal;
+      if (qrImg) {
+        qrImg.src = qrVal;
+        qrImg.onerror = () => {
+          qrImg.src = DEFAULT_DEPOSIT_QR;
+        };
+      }
+      if (bioEl) bioEl.textContent = bioVal;
+
+      const mainOk = isMainAdmin();
+      if (editorBox) editorBox.classList.toggle("hidden", !mainOk);
+      if (mainOk) {
+        if (codeInp && document.activeElement !== codeInp) codeInp.value = codeVal;
+        if (qrUrlInp && document.activeElement !== qrUrlInp) qrUrlInp.value = qrVal === DEFAULT_DEPOSIT_QR ? "" : qrVal;
+        if (bioInp && document.activeElement !== bioInp) bioInp.value = bioVal;
+      }
+    }
+
+    function loadDepositConfig(dbRows = []) {
+      try {
+        const raw = localStorage.getItem(DEPOSIT_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            adminDepositConfig = {
+              code: String(parsed.code || "ADMIN-CHINH"),
+              qrUrl: String(parsed.qrUrl || DEFAULT_DEPOSIT_QR),
+              bio: String(parsed.bio || DEFAULT_DEPOSIT_BIO)
+            };
+          }
+        }
+      } catch (_) {}
+
+      const dbRow = (dbRows || []).find((r) => String(r.id) === DEPOSIT_CONFIG_CAT_ID);
+      if (dbRow && dbRow.image) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(String(dbRow.image)));
+          if (decoded && typeof decoded === "object") {
+            adminDepositConfig = {
+              code: String(decoded.code || "ADMIN-CHINH"),
+              qrUrl: String(decoded.qrUrl || DEFAULT_DEPOSIT_QR),
+              bio: String(decoded.bio || DEFAULT_DEPOSIT_BIO)
+            };
+            localStorage.setItem(DEPOSIT_CONFIG_KEY, JSON.stringify(adminDepositConfig));
+          }
+        } catch (_) {}
+      }
+
+      renderDepositConfigUI();
+    }
+
+    function copyAdminDepositCode() {
+      const code = String(adminDepositConfig.code || "ADMIN-CHINH").trim();
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast("Đã sao chép mã: " + code);
+    }
+
+    async function adminSaveDepositConfig() {
+      if (!isMainAdmin()) return;
+      const codeInp = document.getElementById("adminDepositCodeInput");
+      const qrFileInp = document.getElementById("adminDepositQrFile");
+      const qrUrlInp = document.getElementById("adminDepositQrUrlInput");
+      const bioInp = document.getElementById("adminDepositBioInput");
+
+      const nextCode = String(codeInp?.value || "").trim() || "ADMIN-CHINH";
+      let nextQrUrl = String(qrUrlInp?.value || "").trim() || adminDepositConfig.qrUrl || DEFAULT_DEPOSIT_QR;
+      const nextBio = String(bioInp?.value || "").trim() || DEFAULT_DEPOSIT_BIO;
+
+      const file = qrFileInp?.files?.[0];
+      if (file) {
+        const uploaded = await uploadCategoryImageFile(file, "admin_qr");
+        if (uploaded) {
+          nextQrUrl = uploaded;
+        } else {
+          return;
+        }
+      }
+
+      const nextCfg = {
+        code: nextCode,
+        qrUrl: nextQrUrl,
+        bio: nextBio
+      };
+
+      try {
+        const encoded = encodeURIComponent(JSON.stringify(nextCfg));
+        const { error } = await sb
+          .from("acc_categories")
+          .upsert([{ id: DEPOSIT_CONFIG_CAT_ID, name: "TR_ADMIN_DEPOSIT_CFG", price: 0, image: encoded }], { onConflict: "id" });
+        if (error) {
+          alert("Chưa đồng bộ được cấu hình nạp tiền lên Supabase: " + error.message);
+          return;
+        }
+      } catch (_) {}
+
+      adminDepositConfig = nextCfg;
+      localStorage.setItem(DEPOSIT_CONFIG_KEY, JSON.stringify(adminDepositConfig));
+      if (qrFileInp) qrFileInp.value = "";
+      renderDepositConfigUI();
+      showTrSuccess("Đã lưu mã Admin, ảnh mã QR và tiểu sử nạp tiền!");
     }
 
     function hexToRgb(hex = "#0066ff") {
@@ -2922,7 +3176,8 @@
       PROMO_CAT_ID,
       PROMO_PERMS_CAT_ID,
       SHOP_THEME_CAT_ID,
-      SHOP_REVIEWS_CAT_ID
+      SHOP_REVIEWS_CAT_ID,
+      DEPOSIT_CONFIG_CAT_ID
     ]);
 
     function getLocalDisplayName(uid) {
@@ -4104,7 +4359,10 @@
         loadAdminUsers();
       }
       if (tabName === "orders" && currentUser) loadOrders();
-      if (tabName === "topup" && currentUser) loadCardHistory();
+      if (tabName === "topup") {
+        renderDepositConfigUI();
+        if (currentUser) loadCardHistory();
+      }
       if (tabName === "reviews") renderShopReviews();
       if (tabName === "account" && currentUser) {
         loadProfileTransactions();
@@ -4204,6 +4462,7 @@
       categoriesCache = cats;
       accountsCache = accs;
 
+      loadDepositConfig(dbAllRows);
       loadShopTheme(dbAllRows);
       loadShopReviews(dbAllRows);
       loadBrandImages(dbAllRows);
@@ -5104,8 +5363,8 @@
         const adminBtns = isMainAdmin() && isPending
           ? `
             <div class="tr-action-row">
-              <button type="button" class="tr-mini-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="adminApproveCard('${safeTxId}')">${CHECK_SVG}<span>Duyệt &amp; Cộng tiền</span></button>
-              <button type="button" class="tr-mini-btn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;" onclick="adminRejectCard('${safeTxId}')">${X_SVG}<span>Từ chối</span></button>
+              <button type="button" class="tr-mini-btn" style="color:#15803d; border-color:#86efac; background:#f0fdf4;" onclick="adminApproveCard('${safeTxId}')">${CHECK_SVG}<span>Duyệt cộng tiền</span></button>
+              <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="adminRejectCard('${safeTxId}')">${X_SVG}<span>Từ chối</span></button>
             </div>
           `
           : "";
@@ -5113,11 +5372,11 @@
         return `
           <div class="tr-list-item">
             <div class="order-top" style="margin-bottom:4px;">
-              ${ownerText || `<span style="font-size:12px; font-weight:700; color:#475569;">Giao dịch thẻ</span>`}
+              <strong>${escapeHtml(noteStr)}</strong>
               ${statusBadge}
             </div>
-            <div>${escapeHtml(noteStr)}</div>
-            <div style="font-size:11px; color:#64748b; margin-top:3px;">${new Date(tx.created_at).toLocaleString("vi-VN")}</div>
+            ${ownerText}
+            <div style="font-size:11px; color:#64748b; margin-top:4px;">${new Date(tx.created_at).toLocaleString("vi-VN")}</div>
             ${adminBtns}
           </div>
         `;
@@ -5126,175 +5385,81 @@
 
     async function adminApproveCard(txId) {
       if (!isMainAdmin()) return;
-      const tx = cardHistoryCache.find((t) => String(t.id) === String(txId));
+      const tx = cardHistoryCache.find((item) => String(item.id) === String(txId));
       if (!tx) return;
 
-      const suggestedAmt = extractCardAmountFromNote(tx.note || "");
-      const rawAmt = prompt(
-        `Nhập số tiền thực nhận để cộng cho khách (mệnh giá thẻ: ${formatVND(suggestedAmt)}):`,
-        suggestedAmt > 0 ? String(suggestedAmt) : "10000"
-      );
-      if (rawAmt === null) return;
-      const creditAmt = parseInt(rawAmt, 10);
-      if (isNaN(creditAmt) || creditAmt <= 0) {
-        alert("Số tiền cộng phải lớn hơn 0!");
+      const cardAmt = extractCardAmountFromNote(tx.note || "");
+      if (cardAmt <= 0) {
+        alert("Không đọc được mệnh giá thẻ từ nội dung nạp thẻ!");
         return;
       }
 
       const { data: targetProf, error: profErr } = await sb
         .from("profiles")
-        .select("id, balance, total_deposited")
+        .select("balance")
         .eq("id", tx.user_id)
         .single();
 
       if (profErr || !targetProf) {
-        alert("Không tìm thấy hồ sơ thành viên để cộng tiền!");
+        alert("Không tìm thấy ví của người nạp thẻ!");
         return;
       }
 
-      const nextBal = Number(targetProf.balance || 0) + creditAmt;
-      const nextDep = Number(targetProf.total_deposited || 0) + creditAmt;
-
-      const { error: updProfErr } = await sb
+      const nextBal = Number(targetProf.balance || 0) + cardAmt;
+      const { error: updBalErr } = await sb
         .from("profiles")
-        .update({ balance: nextBal, total_deposited: nextDep })
+        .update({ balance: nextBal })
         .eq("id", tx.user_id);
 
-      if (updProfErr) {
-        alert("Lỗi cộng tiền cho khách: " + updProfErr.message);
+      if (updBalErr) {
+        alert("Lỗi cộng số dư: " + updBalErr.message);
         return;
       }
 
-      const cleanedNote = String(tx.note || "Nạp thẻ").replace("(Chờ duyệt)", `(Đã duyệt +${formatVND(creditAmt)})`);
-      await sb.from("transactions").update({ note: cleanedNote }).eq("id", tx.id);
+      const cleanNote = String(tx.note || "").replace("(Chờ duyệt)", `(Đã duyệt +${formatVND(cardAmt)})`);
+      await sb
+        .from("transactions")
+        .update({ amount: cardAmt, note: cleanNote })
+        .eq("id", tx.id);
 
-      await checkUserSession();
+      if (currentUser && tx.user_id === currentUser.id) {
+        userBalance = nextBal;
+        updateUserUI();
+      }
+
       await loadCardHistory();
-      showTrSuccess(`Đã duyệt thẻ và cộng ${formatVND(creditAmt)} cho khách!`);
+      if (currentUser && isMainAdmin()) {
+        await loadAdminUsers();
+      }
+      showTrSuccess(`Đã duyệt thẻ và cộng ${formatVND(cardAmt)} cho thành viên!`);
     }
 
     async function adminRejectCard(txId) {
       if (!isMainAdmin()) return;
-      const tx = cardHistoryCache.find((t) => String(t.id) === String(txId));
+      const tx = cardHistoryCache.find((item) => String(item.id) === String(txId));
       if (!tx) return;
-      if (!confirm("Từ chối thẻ nạp này?")) return;
 
-      const reason = (prompt("Lý do từ chối (tuỳ chọn):", "Thẻ sai/đã sử dụng") || "Thẻ sai/đã sử dụng").trim();
-      const cleanedNote = String(tx.note || "Nạp thẻ").replace("(Chờ duyệt)", `(Từ chối: ${reason})`);
-      const { error } = await sb.from("transactions").update({ note: cleanedNote }).eq("id", tx.id);
-      if (error) {
-        alert("Lỗi từ chối thẻ: " + error.message);
-        return;
-      }
+      const reason = prompt("Lý do từ chối thẻ (có thể để trống):") || "Thẻ sai hoặc đã sử dụng";
+      const nextNote = String(tx.note || "").includes("(Chờ duyệt)")
+        ? String(tx.note || "").replace("(Chờ duyệt)", `(Từ chối: ${reason})`)
+        : `${tx.note || "Nạp thẻ"} (Từ chối: ${reason})`;
+
+      await sb
+        .from("transactions")
+        .update({ amount: 0, note: nextNote })
+        .eq("id", tx.id);
 
       await loadCardHistory();
-      showTrSuccess("Đã từ chối thẻ nạp.");
+      showTrSuccess("Đã đánh dấu Từ chối thẻ nạp.");
     }
 
     function isBuyAccountOrder(order) {
       const svc = String(order?.service_name || "").toLowerCase();
-      const note = String(order?.admin_note || "").toLowerCase();
-      return svc.startsWith("mua acc") || svc.includes("mua tk") || note.includes("thông tin acc:");
+      return svc.startsWith("mua acc:") || svc.startsWith("mua acc ");
     }
 
-    function renderStaffOrderCard(o, idx) {
-      const isSoldAcc = isBuyAccountOrder(o);
-      if (isSoldAcc && isSoldOrderExpired(o)) {
-        return "";
-      }
-
-      const expired7d = !isSoldAcc && isGrindOrderExpired(o);
-      const rawStatus = String(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"));
-      const curCat = normalizeOrderStatusCategory(rawStatus, isSoldAcc);
-      const badgeCls = getOrderStatusBadgeClass(rawStatus, isSoldAcc);
-      const { noteText, passText } = splitOrderNoteAndPass(o.admin_note);
-      const passElId = `staffPass_${String(o.id || idx).replace(/[^a-zA-Z0-9_-]/g, "_")}_${idx}`;
-      const safeId = String(o.id).replace(/'/g, "\\'");
-
-      if (passText) {
-        staffSecretPassMap.set(passElId, passText);
-      }
-
-      const passBlock = passText
-        ? `
-          <div class="order-pass-row">
-            <span>Mật khẩu:</span>
-            <span id="${passElId}" data-shown="0" style="font-family:monospace; background:#e0f2fe; color:#0f172a; padding:2px 7px; border-radius:6px;">••••••••</span>
-            <button type="button" class="order-eye-btn" title="Xem / Ẩn mật khẩu" onclick="toggleStaffOrderPass('${passElId}', this)">${EYE_OPEN_SVG}</button>
-          </div>
-        `
-        : "";
-
-      const expiredBadge = expired7d
-        ? `<span class="badge-status badge-expired-7d">Hết hạn (7 ngày)</span>`
-        : "";
-
-      const statusList = isSoldAcc ? SOLD_ACC_STATUS_CATEGORIES : ORDER_STATUS_CATEGORIES;
-      const statusButtonsHtml = statusList.map((st) => {
-        const isAct = curCat === st.label;
-        const disabledAttr = expired7d ? "disabled" : "";
-        return `
-          <button type="button" class="status-cat-btn ${st.btnClass} ${isAct ? "active" : ""}" ${disabledAttr} onclick="staffSetOrderStatusCategory('${safeId}', '${st.label}')">
-            ${escapeHtml(st.label)}
-          </button>
-        `;
-      }).join("");
-
-      return `
-        <div class="order-item ${expired7d ? "is-expired-order" : ""}">
-          <div class="order-top">
-            <strong style="font-size:13.5px; line-height:1.35;">${escapeHtml(o.service_name || "Đơn khách hàng")}</strong>
-            <div class="order-badges-wrap">
-              ${expiredBadge}
-              <span class="badge-status ${badgeCls}">${escapeHtml(curCat)}</span>
-            </div>
-          </div>
-          <div class="order-meta-line">
-            <div>Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Giá: <strong style="color:var(--electric);">${formatVND(o.price)}</strong></div>
-            ${passBlock}
-            ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:3px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
-          </div>
-          <div class="status-cat-picker ${isSoldAcc ? "two-col" : ""}">
-            ${statusButtonsHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    async function staffSetOrderStatusCategory(orderId, nextStatus) {
-      if (!isStaff()) return;
-
-      const targetOrder = staffOrdersCache.find((item) => String(item.id) === String(orderId));
-      if (targetOrder && !isBuyAccountOrder(targetOrder) && isGrindOrderExpired(targetOrder)) {
-        alert("Đơn cày thuê này đã quá 7 ngày và đã tự động khóa (Hết hạn 7 ngày)!");
-        renderStaffOrdersView();
-        return;
-      }
-      if (targetOrder && isBuyAccountOrder(targetOrder) && isSoldOrderExpired(targetOrder)) {
-        alert("Đơn này đã quá 48 giờ và đã bị khóa, không thể thao tác nữa!");
-        renderStaffOrdersView();
-        return;
-      }
-
-      const { error } = await sb
-        .from("orders")
-        .update({ status: nextStatus })
-        .eq("id", orderId);
-
-      if (error) {
-        alert("Lỗi cập nhật trạng thái đơn: " + error.message);
-        return;
-      }
-
-      staffOrdersCache = staffOrdersCache.map((item) =>
-        String(item.id) === String(orderId) ? { ...item, status: nextStatus } : item
-      );
-      renderStaffOrdersView();
-      showTrSuccess(`Đã chuyển đơn sang "${nextStatus}".`);
-    }
-
-    function switchStaffOrdersTab(tab) {
-      staffOrdersTab = tab;
+    function switchStaffOrdersTab(tabName) {
+      staffOrdersTab = tabName === "sold_acc" ? "sold_acc" : "grind";
       renderStaffOrdersView();
     }
 
@@ -5302,32 +5467,85 @@
       const box = document.getElementById("ordersList");
       if (!box) return;
 
-      staffSecretPassMap.clear();
-      const grindOrders = staffOrdersCache.filter((o) => !isBuyAccountOrder(o));
-      const buyAccOrders = staffOrdersCache.filter((o) => isBuyAccountOrder(o) && !isSoldOrderExpired(o));
+      const grindOrders = staffOrdersCache.filter((o) => !isBuyAccountOrder(o) && !isGrindOrderExpired(o));
+      const soldAccOrders = staffOrdersCache.filter((o) => isBuyAccountOrder(o) && !isSoldOrderExpired(o));
+      const list = staffOrdersTab === "sold_acc" ? soldAccOrders : grindOrders;
 
-      const activeList = staffOrdersTab === "sold" ? buyAccOrders : grindOrders;
-      const emptyText = staffOrdersTab === "sold"
-        ? "Chưa có tài khoản đã bán nào (trong vòng 48h)."
-        : "Chưa có tài khoản cần cày nào.";
-
-      const listHtml = activeList.length > 0
-        ? activeList.map((o, idx) => renderStaffOrderCard(o, idx)).join("")
-        : `<p style="text-align:center; color:#64748b; font-size:13.5px; padding:16px 0;">${emptyText}</p>`;
-
-      box.innerHTML = `
+      const tabsHtml = `
         <div class="staff-order-tabs">
           <button type="button" class="staff-order-tab ${staffOrdersTab === "grind" ? "active" : ""}" onclick="switchStaffOrdersTab('grind')">
-            <span>Tài khoản cần cày</span>
+            <span>Đơn cày thuê</span>
             <span>(${grindOrders.length})</span>
           </button>
-          <button type="button" class="staff-order-tab sold-acc ${staffOrdersTab === "sold" ? "active" : ""}" onclick="switchStaffOrdersTab('sold')">
-            <span>Tài khoản đã bán</span>
-            <span>(${buyAccOrders.length})</span>
+          <button type="button" class="staff-order-tab sold-acc ${staffOrdersTab === "sold_acc" ? "active" : ""}" onclick="switchStaffOrdersTab('sold_acc')">
+            <span>Đơn acc đã bán</span>
+            <span>(${soldAccOrders.length})</span>
           </button>
         </div>
-        <div class="staff-cards-grid">${listHtml}</div>
       `;
+
+      if (list.length === 0) {
+        const emptyText = staffOrdersTab === "sold_acc"
+          ? "Chưa có đơn acc đã bán nào."
+          : "Chưa có đơn cày thuê nào.";
+        box.innerHTML = tabsHtml + `<p style="text-align:center; color:#64748b; font-size:13.5px; padding:12px 0;">${emptyText}</p>`;
+        return;
+      }
+
+      const cardsHtml = list.map((o, idx) => {
+        const parsed = splitOrderNoteAndPass(o.admin_note || "");
+        const u = adminUsersCache.find((item) => item.id === o.user_id);
+        const buyerName = getAccountLabel(u, o.user_id);
+        const isSoldAcc = isBuyAccountOrder(o);
+        const currentCat = normalizeOrderStatusCategory(o.status, isSoldAcc);
+        const badgeClass = getOrderStatusBadgeClass(currentCat, isSoldAcc);
+        const safeId = String(o.id).replace(/'/g, "\\'");
+
+        let passHtml = "";
+        if (parsed.passText) {
+          const passDomId = `staff_ord_pass_${idx}_${String(o.id).replace(/[^a-zA-Z0-9_-]/g, "")}`;
+          staffSecretPassMap.set(passDomId, parsed.passText);
+          passHtml = `
+            <div class="order-pass-row">
+              <span>Mật khẩu: <strong id="${passDomId}" data-shown="0" style="font-family:monospace;">••••••••</strong></span>
+              <button type="button" class="order-eye-btn" title="Xem / Ẩn mật khẩu" onclick="toggleStaffOrderPass('${passDomId}', this)">${EYE_OPEN_SVG}</button>
+            </div>
+          `;
+        }
+
+        const noteHtml = parsed.noteText
+          ? `<div style="margin-top:4px; color:#334155;">Ghi chú: <strong>${escapeHtml(parsed.noteText)}</strong></div>`
+          : "";
+
+        const statusOptions = isSoldAcc ? SOLD_ACC_STATUS_CATEGORIES : ORDER_STATUS_CATEGORIES;
+        const pickerClass = isSoldAcc ? "status-cat-picker two-col" : "status-cat-picker";
+        const pickerButtons = statusOptions.map((cat) => {
+          const activeClass = currentCat === cat.label ? "active" : "";
+          const safeCat = cat.label.replace(/'/g, "\\'");
+          return `<button type="button" class="status-cat-btn ${cat.btnClass} ${activeClass}" onclick="updateOrderStatus('${safeId}', '${safeCat}')">${cat.label}</button>`;
+        }).join("");
+
+        return `
+          <div class="order-item">
+            <div class="order-top">
+              <strong>${escapeHtml(o.service_name)}</strong>
+              <span class="badge-status ${badgeClass}">${escapeHtml(currentCat)}</span>
+            </div>
+            <div class="order-meta-line">
+              <div>Khách: <strong>${escapeHtml(buyerName)}</strong> (${escapeHtml(formatShortAccountId(o.user_id))})</div>
+              <div>TK / Thông tin: <strong>${escapeHtml(o.roblox_user)}</strong> • Giá: <strong>${formatVND(o.price)}</strong></div>
+              ${noteHtml}
+              ${passHtml}
+              <div style="font-size:11.5px; color:#64748b; margin-top:4px;">${new Date(o.created_at).toLocaleString("vi-VN")}</div>
+            </div>
+            <div class="${pickerClass}">
+              ${pickerButtons}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = tabsHtml + `<div class="staff-cards-grid">${cardsHtml}</div>`;
     }
 
     async function loadOrders() {
@@ -5339,85 +5557,72 @@
         return;
       }
 
-      box.innerHTML = `<p style="text-align:center;">Đang tải đơn hàng...</p>`;
+      box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Đang tải đơn hàng...</p>`;
 
+      let query = sb.from("orders").select("*").order("created_at", { ascending: false }).limit(80);
       if (isStaff()) {
         banner.textContent = isMainAdmin()
-          ? "ĐƠN KHÁCH HÀNG YÊU CẦU (ADMIN CHÍNH)"
-          : "ĐƠN KHÁCH HÀNG YÊU CẦU (SUB-ADMIN)";
+          ? "QUẢN LÝ ĐƠN HÀNG TOÀN HỆ THỐNG (ADMIN)"
+          : "QUẢN LÝ ĐƠN HÀNG (SUB-ADMIN)";
+      } else {
+        banner.textContent = "ĐƠN HÀNG CỦA TÔI";
+        query = query.eq("user_id", currentUser.id);
+      }
 
-        const { data, error } = await sb
-          .from("orders")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(150);
+      const { data, error } = await query;
+      if (error) {
+        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn: ${escapeHtml(error.message)}</p>`;
+        return;
+      }
 
-        if (error) {
-          box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn khách hàng: ${escapeHtml(error.message)}</p>`;
-          return;
-        }
-
-        staffOrdersCache = data || [];
-        if (staffOrdersCache.length === 0) {
-          box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:14px;">Hiện chưa có đơn khách hàng yêu cầu nào.</p>`;
-          return;
-        }
-
+      const rawList = data || [];
+      if (isStaff()) {
+        staffSecretPassMap.clear();
+        staffOrdersCache = rawList;
         renderStaffOrdersView();
         return;
       }
 
-      banner.textContent = "LỊCH SỬ ĐƠN HÀNG CỦA BẠN";
-      const { data, error } = await sb
-        .from("orders")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false });
+      const visibleCustomerOrders = rawList.filter((o) => !isSoldOrderExpired(o) && !isGrindOrderExpired(o));
 
-      if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn hàng: ${escapeHtml(error.message)}</p>`;
+      if (visibleCustomerOrders.length === 0) {
+        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13.5px;">Bạn chưa có đơn hàng nào.</p>`;
         return;
       }
 
-      if (!data || data.length === 0) {
-        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:14px;">Bạn chưa có đơn hàng nào.</p>`;
-        return;
-      }
-
-      const visibleOrders = data.filter((o) => !(isBuyAccountOrder(o) && isSoldOrderExpired(o)));
-      if (visibleOrders.length === 0) {
-        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:14px;">Bạn chưa có đơn hàng nào.</p>`;
-        return;
-      }
-
-      box.innerHTML = visibleOrders.map((o) => {
+      box.innerHTML = visibleCustomerOrders.map((o) => {
+        const parsed = splitOrderNoteAndPass(o.admin_note || "");
         const isSoldAcc = isBuyAccountOrder(o);
-        const expired7d = !isSoldAcc && isGrindOrderExpired(o);
-        const rawStatus = String(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"));
-        const displayStatus = normalizeOrderStatusCategory(rawStatus, isSoldAcc);
-        const badgeCls = getOrderStatusBadgeClass(rawStatus, isSoldAcc);
-        const { noteText } = splitOrderNoteAndPass(o.admin_note);
-        const expiredBadge = expired7d
-          ? `<span class="badge-status badge-expired-7d">Hết hạn (7 ngày)</span>`
-          : "";
-
+        const displayStatus = normalizeOrderStatusCategory(o.status, isSoldAcc);
+        const badgeClass = getOrderStatusBadgeClass(displayStatus, isSoldAcc);
         return `
-          <div class="order-item ${expired7d ? "is-expired-order" : ""}">
+          <div class="order-item">
             <div class="order-top">
-              <strong style="font-size:13.5px;">${escapeHtml(o.service_name || "Đơn hàng")}</strong>
-              <div class="order-badges-wrap">
-                ${expiredBadge}
-                <span class="badge-status ${badgeCls}">${escapeHtml(displayStatus)}</span>
-              </div>
+              <strong>${escapeHtml(o.service_name)}</strong>
+              <span class="badge-status ${badgeClass}">${escapeHtml(displayStatus)}</span>
             </div>
             <div class="order-meta-line">
-              <div>Roblox / Thông tin: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Giá: <strong style="color:var(--electric);">${formatVND(o.price)}</strong></div>
-              ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:2px;">${escapeHtml(noteText)}</div>` : ""}
-              <div style="font-size:11.5px; color:#64748b; margin-top:3px;">${new Date(o.created_at).toLocaleString("vi-VN")}</div>
+              <div>TK / Thông tin: <strong>${escapeHtml(o.roblox_user)}</strong> • Giá: <strong>${formatVND(o.price)}</strong></div>
+              ${parsed.noteText ? `<div style="margin-top:4px; color:#334155;">Ghi chú: <strong>${escapeHtml(parsed.noteText)}</strong></div>` : ""}
+              <div style="font-size:11.5px; color:#64748b; margin-top:4px;">${new Date(o.created_at).toLocaleString("vi-VN")}</div>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      if (!isStaff()) return;
+      const { error } = await sb.from("orders").update({ status: newStatus }).eq("id", orderId);
+      if (error) {
+        alert("Lỗi cập nhật trạng thái: " + error.message);
+        return;
+      }
+      await loadOrders();
+      if (currentUser) {
+        await loadProfileOrders();
+      }
+      showToast("Đã cập nhật: " + newStatus);
     }
 
     function setAuthMode(mode) {
@@ -5428,63 +5633,67 @@
       document.getElementById("registerDisplayNameGroup").classList.toggle("hidden", !isReg);
       document.getElementById("confirmPassGroup").classList.toggle("hidden", !isReg);
       document.getElementById("forgotRow").classList.toggle("hidden", isReg);
-      document.getElementById("authEmail").placeholder = isReg
-        ? "Nhập tên tài khoản (vd: trieu123) hoặc gmail..."
-        : "Nhập tên tài khoản hoặc gmail...";
       document.getElementById("authSubmitBtn").textContent = isReg ? "ĐĂNG KÝ TÀI KHOẢN" : "ĐĂNG NHẬP NGAY";
     }
 
-    function normalizeAuthInputToEmail(rawInput) {
-      const val = String(rawInput || "").trim().toLowerCase();
+    function resolveAuthEmail(rawInput) {
+      const val = (rawInput || "").trim();
       if (!val) return "";
-      if (val.includes("@")) return val;
-      const cleanUser = val.replace(/[^a-z0-9._-]/g, "");
-      return `${cleanUser || "user"}@trieuroblox.local`;
+      if (val.includes("@")) return val.toLowerCase();
+      const slug = val
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9._-]/g, "");
+      return (slug || "user") + "@trieuroblox.local";
     }
 
     async function submitAuth() {
-      const rawLoginInput = document.getElementById("authEmail").value.trim();
-      const email = normalizeAuthInputToEmail(rawLoginInput);
+      const rawIdentifier = document.getElementById("authEmail").value.trim();
+      const customDisplayName = document.getElementById("authDisplayName").value.trim();
       const password = document.getElementById("authPass").value;
       const confirmPass = document.getElementById("authPassConfirm").value;
-      const regDisplayName = (document.getElementById("authDisplayName").value || "").trim();
 
-      if (!rawLoginInput || !password) {
-        alert("Vui lòng nhập đầy đủ tên tài khoản/gmail và mật khẩu!");
-        return;
-      }
-      if (password.length < 6) {
-        alert("Mật khẩu phải từ 6 ký tự trở lên!");
+      if (!rawIdentifier || !password) {
+        alert("Vui lòng nhập đầy đủ Tên tài khoản/Gmail và Mật khẩu!");
         return;
       }
 
       if (authMode === "register") {
-        if (!regDisplayName) {
-          alert("Vui lòng nhập tên hiển thị của bạn!");
+        if (!customDisplayName) {
+          alert("Vui lòng nhập Tên hiển thị!");
+          return;
+        }
+        if (password.length < 6) {
+          alert("Mật khẩu phải có ít nhất 6 ký tự!");
           return;
         }
         if (password !== confirmPass) {
           alert("Mật khẩu nhập lại không khớp!");
           return;
         }
-        const { data, error } = await sb.auth.signUp({
-          email,
-          password,
-          options: { data: { display_name: regDisplayName } }
-        });
+      }
+
+      const email = resolveAuthEmail(rawIdentifier);
+
+      if (authMode === "register") {
+        const { data, error } = await sb.auth.signUp({ email, password });
         if (error) {
           alert("Lỗi đăng ký: " + error.message);
           return;
         }
-        if (data?.user?.id) {
-          localStorage.setItem("tr_display_name_" + data.user.id, regDisplayName);
+
+        if (data?.user?.id && customDisplayName) {
+          localStorage.setItem("tr_display_name_" + data.user.id, customDisplayName);
           try {
-            await sb.from("profiles").update({ display_name: regDisplayName }).eq("id", data.user.id);
+            await sb.from("profiles").update({ display_name: customDisplayName }).eq("id", data.user.id);
           } catch (_) {}
         }
-        showTrSuccess("Đăng ký tài khoản thành công! Bây giờ bạn có thể đăng nhập.");
+
+        showTrSuccess("Đăng ký tài khoản thành công! Vui lòng đăng nhập.");
         setAuthMode("login");
-        document.getElementById("authEmail").value = rawLoginInput;
+        document.getElementById("authEmail").value = rawIdentifier;
+        document.getElementById("authDisplayName").value = "";
         document.getElementById("authPass").value = "";
         document.getElementById("authPassConfirm").value = "";
         return;
@@ -5492,153 +5701,180 @@
 
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) {
-        alert("Đăng nhập thất bại: " + error.message);
+        alert("Sai tài khoản/gmail hoặc mật khẩu!");
         return;
       }
 
-      if (data?.user) {
-        const metaName = String(data.user.user_metadata?.display_name || "").trim();
-        if (metaName && !getLocalDisplayName(data.user.id)) {
-          localStorage.setItem("tr_display_name_" + data.user.id, metaName);
-        }
+      if (data?.user?.id && customDisplayName) {
+        localStorage.setItem("tr_display_name_" + data.user.id, customDisplayName);
       }
 
-      document.getElementById("authPass").value = "";
-      await checkUserSession();
+      currentUser = data.user;
+      await loadProfile();
       showTrSuccess("Đăng nhập thành công!");
     }
 
     async function handleForgotPassword() {
-      const email = normalizeAuthInputToEmail(document.getElementById("authEmail").value.trim());
-      if (!email || email.endsWith("@trieuroblox.local")) {
-        alert("Vui lòng nhập địa chỉ Gmail hợp lệ để nhận link đặt lại mật khẩu!");
-        return;
-      }
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: RESET_PAGE_URL });
+      const rawIdentifier = prompt("Nhập Gmail (hoặc tên tài khoản) đã đăng ký để nhận link đặt lại mật khẩu:");
+      if (!rawIdentifier) return;
+      const email = resolveAuthEmail(rawIdentifier);
+
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: RESET_PAGE_URL
+      });
+
       if (error) {
-        alert("Không gửi được email đặt lại mật khẩu: " + error.message);
+        alert("Lỗi gửi mail khôi phục: " + error.message);
         return;
       }
-      showTrSuccess("Đã gửi link đặt lại mật khẩu tới " + email + ". Kiểm tra hộp thư (kể cả Spam).");
+      showTrSuccess("Đã gửi link đặt lại mật khẩu! Hãy kiểm tra hộp thư (kể cả mục Spam/Quảng cáo).");
     }
 
-    async function checkUserSession() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session?.user) {
-        currentUser = null;
-        currentProfile = null;
-        userBalance = 0;
-        document.getElementById("adminPanelCard")?.classList.add("hidden");
-        updateUserUI();
-        renderCategoryGrid();
-        return;
-      }
-
-      currentUser = session.user;
-      const { data: profile } = await sb.from("profiles").select("*").eq("id", currentUser.id).single();
-      currentProfile = profile || null;
-      if (profile?.is_banned) {
-        await sb.auth.signOut();
-        currentUser = null;
-        currentProfile = null;
-        userBalance = 0;
-        updateUserUI();
-        alert("Tài khoản của bạn đã bị khóa bởi Admin.");
-        return;
-      }
-
-      const metaName = String(currentUser.user_metadata?.display_name || "").trim();
-      if (metaName && !getLocalDisplayName(currentUser.id) && !currentProfile?.display_name) {
-        localStorage.setItem("tr_display_name_" + currentUser.id, metaName);
-      }
-
-      userBalance = Number(profile?.balance || 0);
+    async function logoutUser() {
+      await sb.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      userBalance = 0;
+      adminUsersCache = [];
+      cardHistoryCache = [];
+      staffOrdersCache = [];
+      document.getElementById("adminPanelCard")?.classList.add("hidden");
+      document.getElementById("customerManageCard")?.classList.add("hidden");
+      switchTab("account");
       updateUserUI();
-      renderCategoryGrid();
-      if (activeCategory) {
-        const editBox = document.getElementById("adminEditCatImgBox");
-        if (editBox) editBox.classList.toggle("hidden", !isMainAdmin());
-        renderAccPage(currentCatPage);
+      showTrSuccess("Đã đăng xuất khỏi tài khoản.");
+    }
+
+    async function loadProfile() {
+      if (!currentUser) return;
+
+      let { data: prof } = await sb
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .single();
+
+      if (!prof) {
+        const fallbackName = getLocalDisplayName(currentUser.id) || (currentUser.email ? currentUser.email.split("@")[0] : "Thành viên");
+        await sb.from("profiles").insert({
+          id: currentUser.id,
+          email: currentUser.email,
+          display_name: fallbackName,
+          balance: 0,
+          role: "member"
+        });
+        const retry = await sb.from("profiles").select("*").eq("id", currentUser.id).single();
+        prof = retry.data;
       }
+
+      currentProfile = prof || { id: currentUser.id, email: currentUser.email, balance: 0, role: "member" };
+      if (currentProfile.display_name) {
+        localStorage.setItem("tr_display_name_" + currentUser.id, currentProfile.display_name);
+      }
+
+      if (currentProfile.is_banned) {
+        alert("Tài khoản của bạn đã bị khóa bởi Admin.");
+        await logoutUser();
+        return;
+      }
+
+      userBalance = Number(currentProfile.balance || 0);
+      updateUserUI();
+      loadProfileTransactions();
+      loadProfileOrders();
       if (isMainAdmin()) {
         loadAdminUsers();
+        loadCardHistory();
       }
     }
 
     function updateUserUI() {
-      const hr = document.getElementById("headerRight");
+      const headerRight = document.getElementById("headerRight");
+      const authSec = document.getElementById("authSection");
+      const profSec = document.getElementById("profileSection");
+      const btnAdmin = document.getElementById("btnToggleAdmin");
+      const btnCustomerTab = document.getElementById("btnOpenCustomerTab");
       const menuAdminBtn = document.getElementById("menuAdminBtn");
       const menuCustomerBtn = document.getElementById("menuCustomerManageBtn");
+      const adminCatAccPanel = document.getElementById("adminCatAccPanel");
+      const editCatImgBox = document.getElementById("adminEditCatImgBox");
 
       if (!currentUser) {
-        hr.innerHTML = `<button class="btn-header" onclick="switchTab('account')">Đăng nhập</button>`;
-        if (menuAdminBtn) menuAdminBtn.classList.add("hidden");
-        if (menuCustomerBtn) menuCustomerBtn.classList.add("hidden");
-        document.getElementById("authSection").classList.remove("hidden");
-        document.getElementById("profileSection").classList.add("hidden");
-        document.getElementById("adminPanelCard")?.classList.add("hidden");
+        headerRight.innerHTML = `<button class="btn-header" onclick="switchTab('account')">Đăng nhập</button>`;
+        authSec.classList.remove("hidden");
+        profSec.classList.add("hidden");
+        btnAdmin.classList.add("hidden");
+        btnCustomerTab.classList.add("hidden");
+        menuAdminBtn?.classList.add("hidden");
+        menuCustomerBtn?.classList.add("hidden");
+        adminCatAccPanel?.classList.add("hidden");
+        editCatImgBox?.classList.add("hidden");
         syncCornerButtonsVisibility();
         renderPromoUI();
+        renderCategoryGrid();
+        renderDepositConfigUI();
         return;
       }
 
-      const shownName = getAccountLabel(currentProfile || currentUser, currentUser.id);
-      hr.innerHTML = `<span class="balance-pill">${formatVND(userBalance)}</span><button class="btn-header" onclick="switchTab('account')">${escapeHtml(shownName)}</button>`;
-      document.getElementById("authSection").classList.add("hidden");
-      document.getElementById("profileSection").classList.remove("hidden");
-      document.getElementById("profEmail").textContent = shownName;
+      headerRight.innerHTML = `
+        <span class="balance-pill">${formatVND(userBalance)}</span>
+        <button class="btn-header logout-btn" onclick="logoutUser()">Đăng xuất</button>
+      `;
+      authSec.classList.add("hidden");
+      profSec.classList.remove("hidden");
 
+      const accountLabel = getAccountLabel(currentProfile || currentUser, currentUser.id);
+      document.getElementById("profEmail").textContent = accountLabel;
       const maskedMailEl = document.getElementById("profMaskedEmail");
       if (maskedMailEl) {
-        maskedMailEl.textContent = maskCustomerGmail(currentProfile?.email || currentUser.email, currentUser.id);
+        maskedMailEl.textContent = maskCustomerGmail(currentProfile?.email || currentUser?.email || "", currentUser.id);
       }
-
       document.getElementById("profUid").textContent = formatShortAccountId(currentUser.id);
-      document.getElementById("profTotalDeposit").textContent = formatVND(currentProfile?.total_deposited || 0).replace(/\./g, "");
       document.getElementById("profBalance").textContent = formatVND(userBalance);
-      document.getElementById("profDisplayName").value = getLocalDisplayName(currentUser.id) || currentProfile?.display_name || "";
-
-      const role = getNormalizedRole();
-      const badge = document.getElementById("profRoleBadge");
-      if (role === "admin") {
-        badge.textContent = "Admin";
-        badge.className = "tr-badge admin";
-      } else if (role === "sub_admin") {
-        badge.textContent = "Sub-Admin";
-        badge.className = "tr-badge sub-admin";
-      } else {
-        badge.textContent = "Thành viên";
-        badge.className = "tr-badge member";
+      const dispNameInp = document.getElementById("profDisplayName");
+      if (dispNameInp && document.activeElement !== dispNameInp) {
+        dispNameInp.value = currentProfile?.display_name || getLocalDisplayName(currentUser.id) || "";
       }
 
+      const roleBadge = document.getElementById("profRoleBadge");
       const rankBadge = document.getElementById("profRankBadge");
-      const isVip = Number(currentProfile?.total_deposited || 0) >= 200000;
-      rankBadge.classList.toggle("hidden", !isVip);
-      if (isVip) {
-        rankBadge.textContent = "VIP";
+      const normRole = getNormalizedRole();
+
+      roleBadge.className = "tr-badge " + normRole.replace("_", "-");
+      if (normRole === "admin") roleBadge.textContent = "Admin";
+      else if (normRole === "sub_admin") roleBadge.textContent = "Sub-Admin";
+      else roleBadge.textContent = "Thành viên";
+
+      if (currentProfile?.is_vip || userBalance >= 200000) {
+        rankBadge.classList.remove("hidden");
         rankBadge.className = "tr-badge vip";
+        rankBadge.textContent = "VIP";
+      } else {
+        rankBadge.classList.add("hidden");
       }
 
-      const mainAdminOk = isMainAdmin();
-      document.getElementById("btnToggleAdmin").classList.toggle("hidden", !mainAdminOk);
-      document.getElementById("btnOpenCustomerTab").classList.toggle("hidden", !mainAdminOk);
-      if (menuAdminBtn) menuAdminBtn.classList.toggle("hidden", !mainAdminOk);
-      if (menuCustomerBtn) menuCustomerBtn.classList.toggle("hidden", !mainAdminOk);
-      if (!mainAdminOk) {
+      if (isMainAdmin()) {
+        btnAdmin.classList.remove("hidden");
+        btnCustomerTab.classList.remove("hidden");
+        menuAdminBtn?.classList.remove("hidden");
+        menuCustomerBtn?.classList.remove("hidden");
+        adminCatAccPanel?.classList.remove("hidden");
+        if (activeCategory) editCatImgBox?.classList.remove("hidden");
+      } else {
+        btnAdmin.classList.add("hidden");
+        btnCustomerTab.classList.add("hidden");
+        menuAdminBtn?.classList.add("hidden");
+        menuCustomerBtn?.classList.add("hidden");
+        adminCatAccPanel?.classList.add("hidden");
+        editCatImgBox?.classList.add("hidden");
         document.getElementById("adminPanelCard")?.classList.add("hidden");
-      }
-
-      const catAdminPanel = document.getElementById("adminCatAccPanel");
-      if (catAdminPanel) {
-        catAdminPanel.classList.toggle("hidden", !mainAdminOk);
-        if (mainAdminOk) {
-          fillBrandInputs();
-          fillAdminCategorySelect();
-        }
+        document.getElementById("customerManageCard")?.classList.add("hidden");
       }
 
       syncCornerButtonsVisibility();
       renderPromoUI();
+      renderCategoryGrid();
+      renderDepositConfigUI();
     }
 
     function switchProfileSubtab(sub) {
@@ -5650,10 +5886,103 @@
       if (sub === "myorders") loadProfileOrders();
     }
 
+    async function loadProfileTransactions() {
+      const box = document.getElementById("profTxList");
+      const totalDepEl = document.getElementById("profTotalDeposit");
+      if (!currentUser || !box) return;
+
+      const { data, error } = await sb
+        .from("transactions")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false })
+        .limit(40);
+
+      if (error) {
+        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải lịch sử: ${escapeHtml(error.message)}</p>`;
+        return;
+      }
+
+      const list = data || [];
+      let totalDeposited = 0;
+      list.forEach((tx) => {
+        const amt = Number(tx.amount || 0);
+        const note = String(tx.note || "");
+        if (amt > 0 && (tx.transaction_type === "admin_add" || tx.transaction_type === "card_topup" || note.toLowerCase().includes("nạp") || note.toLowerCase().includes("duyệt"))) {
+          totalDeposited += amt;
+        }
+      });
+      if (totalDepEl) {
+        totalDepEl.textContent = String(Math.round(totalDeposited)) + "đ";
+      }
+
+      if (list.length === 0) {
+        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Chưa có giao dịch nào.</p>`;
+        return;
+      }
+
+      box.innerHTML = list.map((tx) => {
+        const amt = Number(tx.amount || 0);
+        const color = amt >= 0 ? "#15803d" : "#dc2626";
+        const sign = amt > 0 ? "+" : "";
+        return `
+          <div class="tr-list-item">
+            <div class="order-top">
+              <strong>${escapeHtml(tx.note || tx.transaction_type || "Giao dịch")}</strong>
+              <span style="font-weight:800; color:${color};">${sign}${formatVND(amt)}</span>
+            </div>
+            <div style="font-size:11px; color:#64748b; margin-top:4px;">${new Date(tx.created_at).toLocaleString("vi-VN")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadProfileOrders() {
+      const box = document.getElementById("profOrdersList");
+      if (!currentUser || !box) return;
+
+      const { data, error } = await sb
+        .from("orders")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false })
+        .limit(40);
+
+      if (error) {
+        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn: ${escapeHtml(error.message)}</p>`;
+        return;
+      }
+
+      const list = (data || []).filter((o) => !isSoldOrderExpired(o) && !isGrindOrderExpired(o));
+      if (list.length === 0) {
+        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Bạn chưa có đơn hàng nào.</p>`;
+        return;
+      }
+
+      box.innerHTML = list.map((o) => {
+        const parsed = splitOrderNoteAndPass(o.admin_note || "");
+        const isSoldAcc = isBuyAccountOrder(o);
+        const displayStatus = normalizeOrderStatusCategory(o.status, isSoldAcc);
+        const badgeClass = getOrderStatusBadgeClass(displayStatus, isSoldAcc);
+        return `
+          <div class="tr-list-item">
+            <div class="order-top">
+              <strong>${escapeHtml(o.service_name)}</strong>
+              <span class="badge-status ${badgeClass}">${escapeHtml(displayStatus)}</span>
+            </div>
+            <div style="font-size:12.5px; color:#475569; margin-top:4px;">TK / Thông tin: <strong>${escapeHtml(o.roblox_user)}</strong> • ${formatVND(o.price)}</div>
+            ${parsed.noteText ? `<div style="font-size:12px; color:#334155; margin-top:3px;">Ghi chú: <strong>${escapeHtml(parsed.noteText)}</strong></div>` : ""}
+            <div style="font-size:11px; color:#64748b; margin-top:4px;">${new Date(o.created_at).toLocaleString("vi-VN")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function updatePasswordNow() {
       const msg = document.getElementById("profActionMsg");
       const p1 = document.getElementById("newPassInput").value;
       const p2 = document.getElementById("newPassConfirmInput").value;
+
       if (!p1 || p1.length < 6) {
         msg.style.color = "#dc2626";
         msg.textContent = "Mật khẩu mới phải từ 6 ký tự trở lên!";
@@ -5661,91 +5990,22 @@
       }
       if (p1 !== p2) {
         msg.style.color = "#dc2626";
-        msg.textContent = "Mật khẩu xác nhận không khớp!";
+        msg.textContent = "Mật khẩu nhập lại không khớp!";
         return;
       }
+
       const { error } = await sb.auth.updateUser({ password: p1 });
       if (error) {
         msg.style.color = "#dc2626";
         msg.textContent = "Lỗi đổi mật khẩu: " + error.message;
         return;
       }
+
       document.getElementById("newPassInput").value = "";
       document.getElementById("newPassConfirmInput").value = "";
       msg.style.color = "#15803d";
-      msg.textContent = "Cập nhật mật khẩu thành công!";
-    }
-
-    async function loadProfileTransactions() {
-      const box = document.getElementById("profTxList");
-      if (!currentUser) return;
-      const { data, error } = await sb
-        .from("transactions")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false })
-        .limit(25);
-      if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải lịch sử: ${escapeHtml(error.message)}</p>`;
-        return;
-      }
-      if (!data || data.length === 0) {
-        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Chưa có giao dịch số dư nào.</p>`;
-        return;
-      }
-      box.innerHTML = data.map((tx) => {
-        const amt = Number(tx.amount || 0);
-        const color = amt >= 0 ? "#15803d" : "#dc2626";
-        const sign = amt > 0 ? "+" : "";
-        return `<div class="tr-list-item"><div style="display:flex; justify-content:space-between; gap:8px;"><strong>${escapeHtml(tx.note || tx.transaction_type)}</strong><span style="color:${color}; font-weight:800;">${sign}${formatVND(amt)}</span></div><div style="font-size:11px; color:#64748b; margin-top:3px;">${new Date(tx.created_at).toLocaleString("vi-VN")}</div></div>`;
-      }).join("");
-    }
-
-    async function loadProfileOrders() {
-      const box = document.getElementById("profOrdersList");
-      if (!currentUser) return;
-      const { data, error } = await sb
-        .from("orders")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false })
-        .limit(25);
-      if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn: ${escapeHtml(error.message)}</p>`;
-        return;
-      }
-      if (!data || data.length === 0) {
-        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Bạn chưa có đơn hàng nào.</p>`;
-        return;
-      }
-      const visibleOrders = data.filter((o) => !(isBuyAccountOrder(o) && isSoldOrderExpired(o)));
-      if (visibleOrders.length === 0) {
-        box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px;">Bạn chưa có đơn hàng nào.</p>`;
-        return;
-      }
-      box.innerHTML = visibleOrders.map((o) => {
-        const isSoldAcc = isBuyAccountOrder(o);
-        const expired7d = !isSoldAcc && isGrindOrderExpired(o);
-        const rawStatus = String(o.status || (isSoldAcc ? "Thành công" : "Chờ xử lý"));
-        const displayStatus = normalizeOrderStatusCategory(rawStatus, isSoldAcc);
-        const badgeCls = getOrderStatusBadgeClass(rawStatus, isSoldAcc);
-        const { noteText } = splitOrderNoteAndPass(o.admin_note);
-        const expiredBadge = expired7d
-          ? `<span class="badge-status badge-expired-7d">Hết hạn (7 ngày)</span>`
-          : "";
-        return `<div class="tr-list-item ${expired7d ? "is-expired-order" : ""}"><div style="display:flex; justify-content:space-between; gap:8px;"><strong>${escapeHtml(o.service_name || "Đơn hàng")}</strong><div class="order-badges-wrap">${expiredBadge}<span class="badge-status ${badgeCls}">${escapeHtml(displayStatus)}</span></div></div><div style="font-size:12.5px; color:#475569; margin-top:4px;">Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Giá: <strong>${formatVND(o.price)}</strong></div>${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:2px;">${escapeHtml(noteText)}</div>` : ""}</div>`;
-      }).join("");
-    }
-
-    async function logoutUser() {
-      await sb.auth.signOut();
-      currentUser = null;
-      currentProfile = null;
-      userBalance = 0;
-      document.getElementById("adminPanelCard")?.classList.add("hidden");
-      updateUserUI();
-      renderCategoryGrid();
-      showTrSuccess("Bạn đã đăng xuất khỏi tài khoản.");
+      msg.textContent = "Đổi mật khẩu thành công!";
+      showTrSuccess("Mật khẩu tài khoản đã được cập nhật!");
     }
 
     function toggleAdminPanel() {
@@ -5756,79 +6016,90 @@
       if (willShow) {
         applyShopTheme(currentShopTheme);
         renderPromoUI();
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
 
     async function loadAdminUsers() {
-      if (!isMainAdmin()) return;
       const box = document.getElementById("admUsersList");
-      if (!box) return;
-      box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:12.5px;">Đang tải danh sách khách hàng...</p>`;
+      if (!isMainAdmin()) {
+        if (box) box.innerHTML = `<p style="color:#dc2626; font-size:12.5px;">Chỉ Admin mới có quyền quản lí khách hàng.</p>`;
+        return;
+      }
+      if (box) box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:12.5px;">Đang tải danh sách khách hàng...</p>`;
+
       const { data, error } = await sb
         .from("profiles")
         .select("*")
         .order("created_at", { ascending: false })
         .limit(100);
+
       if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:12.5px;">Lỗi tải danh sách: ${escapeHtml(error.message)}</p>`;
+        if (box) box.innerHTML = `<p style="color:#dc2626; font-size:12.5px;">Lỗi tải danh sách: ${escapeHtml(error.message)}</p>`;
         return;
       }
+
       adminUsersCache = data || [];
       renderAdminUsers();
     }
 
     function renderAdminUsers() {
       const box = document.getElementById("admUsersList");
-      if (!box || !isMainAdmin()) return;
+      if (!box) return;
       const kw = (document.getElementById("admUserSearch")?.value || "").trim().toLowerCase();
+
       const list = adminUsersCache.filter((u) => {
         if (!kw) return true;
         const shown = getAccountLabel(u, u.id).toLowerCase();
         const maskedMail = maskCustomerGmail(u.email, u.id).toLowerCase();
         const shortId = formatShortAccountId(u.id).toLowerCase();
-        return shown.includes(kw) || maskedMail.includes(kw) || shortId.includes(kw) || (u.id || "").toLowerCase().includes(kw);
+        return (
+          shown.includes(kw) ||
+          maskedMail.includes(kw) ||
+          shortId.includes(kw) ||
+          (u.email || "").toLowerCase().includes(kw) ||
+          (u.id || "").toLowerCase().includes(kw)
+        );
       });
+
       if (list.length === 0) {
         box.innerHTML = `<p style="text-align:center; color:#64748b; font-size:12.5px;">Không tìm thấy khách hàng nào.</p>`;
         return;
       }
+
       box.innerHTML = list.map((u) => {
         const shownName = getAccountLabel(u, u.id);
-        const maskedMail = maskCustomerGmail(u.email, u.id);
-        const shortId = formatShortAccountId(u.id);
-        const rRaw = String(u.role || "member").toLowerCase().replace(/[\s-]+/g, "_");
-        const roleVal = rRaw === "admin" || rRaw === "main_admin" || rRaw === "super_admin"
-          ? "admin"
-          : (rRaw === "sub_admin" || rRaw === "subadmin" ? "sub_admin" : "member");
-        const roleLabel = roleVal === "admin" ? "Admin" : (roleVal === "sub_admin" ? "Sub-Admin" : "Thành viên");
-        const roleBadgeCls = roleVal === "admin" ? "admin" : (roleVal === "sub_admin" ? "sub-admin" : "member");
-        const isBanned = Boolean(u.is_banned);
+        const role = String(u.role || "member").toLowerCase();
+        const banned = Boolean(u.is_banned);
         const safeId = String(u.id).replace(/'/g, "\\'");
-        const safeName = String(shownName).replace(/'/g, "\\'");
-        const totalDepClean = formatVND(u.total_deposited || 0).replace(/\./g, "");
+        const safeName = shownName.replace(/'/g, "\\'");
+        const roleSelectHtml = role === "admin"
+          ? `<span class="tr-badge admin">Admin</span>`
+          : `
+            <select class="adm-mini-select" onchange="adminSetRole('${safeId}', this.value)">
+              <option value="member" ${role !== "sub_admin" ? "selected" : ""}>Thành viên</option>
+              <option value="sub_admin" ${role === "sub_admin" ? "selected" : ""}>Sub-Admin</option>
+            </select>
+          `;
 
         return `
           <div class="tr-list-item adm-user-card">
-            <div class="order-top" style="margin-bottom:3px; gap:6px;">
-              <strong style="font-size:13px;">${escapeHtml(shownName)}</strong>
-              <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
-                <span class="tr-badge ${roleBadgeCls}">${roleLabel}</span>
-                ${isBanned ? `<span class="tr-badge banned">Đã khóa</span>` : ""}
+            <div class="order-top">
+              <div>
+                <strong>${escapeHtml(shownName)}</strong>
+                ${banned ? `<span class="tr-badge banned">Đã khóa</span>` : ""}
               </div>
+              <strong style="color:var(--electric);">${formatVND(u.balance || 0)}</strong>
             </div>
-            <div style="font-size:11.5px; color:#475569;">Gmail: ${escapeHtml(maskedMail)} • ID: <code>${escapeHtml(shortId)}</code></div>
-            <div style="font-size:12px; margin-top:3px;">Số dư: <strong style="color:var(--electric);">${formatVND(u.balance)}</strong> • Tổng nạp: <strong>${totalDepClean}</strong></div>
+            <div style="font-size:11px; color:#64748b; margin-top:2px;">ID: <code>${escapeHtml(formatShortAccountId(u.id))}</code></div>
             <div class="adm-user-controls">
               <div class="adm-user-row">
-                <select id="roleSel_${safeId}" class="adm-mini-select tr-dropdown-select">
-                  <option value="member" ${roleVal === "member" ? "selected" : ""}>Thành viên</option>
-                  <option value="sub_admin" ${roleVal === "sub_admin" ? "selected" : ""}>Sub-Admin</option>
-                </select>
-                <button type="button" class="tr-mini-btn" style="background:var(--electric); color:#fff; border-color:var(--electric);" onclick="adminApplyRole('${safeId}', '${safeName}')">Áp dụng quyền</button>
-              </div>
-              <div class="adm-user-actions">
-                <button type="button" class="tr-mini-btn" style="flex:1;" onclick="adminAdjustBalance('${safeId}', '${safeName}')">Cộng / Trừ tiền</button>
-                <button type="button" class="tr-mini-btn" style="color:${isBanned ? "#15803d" : "#dc2626"}; border-color:${isBanned ? "#86efac" : "#fecaca"};" onclick="adminToggleBan('${safeId}', ${!isBanned})">${isBanned ? "Mở khóa" : "Khóa"}</button>
+                ${roleSelectHtml}
+                <div class="adm-user-actions">
+                  <button type="button" class="tr-mini-btn" style="color:#15803d; border-color:#86efac;" onclick="adminAdjustBalance('${safeId}', '${safeName}', 1)">+ Tiền</button>
+                  <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="adminAdjustBalance('${safeId}', '${safeName}', -1)">- Tiền</button>
+                  <button type="button" class="tr-mini-btn" onclick="adminToggleBan('${safeId}', ${!banned})">${banned ? "Mở khóa" : "Khóa"}</button>
+                </div>
               </div>
             </div>
           </div>
@@ -5836,94 +6107,91 @@
       }).join("");
     }
 
-    async function adminApplyRole(targetUid, displayLabel) {
+    async function adminAdjustBalance(uid, email, direction) {
       if (!isMainAdmin()) return;
-      const sel = document.getElementById("roleSel_" + targetUid);
-      const selectedRole = sel ? sel.value : "member";
-      const { error } = await sb.from("profiles").update({ role: selectedRole }).eq("id", targetUid);
-      if (error) {
-        alert("Lỗi cập nhật quyền: " + error.message);
-        return;
-      }
-      const roleText = selectedRole === "sub_admin" ? "Sub-Admin" : "Thành viên";
-      await loadAdminUsers();
-      showTrSuccess(`Đã cập nhật quyền của ${displayLabel} thành ${roleText}!`);
-    }
-
-    async function adminAdjustBalance(targetUid, displayLabel) {
-      if (!isMainAdmin()) return;
-      const raw = prompt(`Nhập số tiền muốn cộng/trừ cho ${displayLabel} (vd: 50000 hoặc -20000):`, "50000");
-      if (raw === null) return;
-      const delta = parseInt(raw, 10);
-      if (isNaN(delta) || delta === 0) {
+      const actionLabel = direction > 0 ? "CỘNG" : "TRỪ";
+      const raw = prompt(`${actionLabel} tiền cho tài khoản ${email} (nhập số VNĐ, vd: 50000):`);
+      if (!raw) return;
+      const amt = Number(String(raw).replace(/[^0-9]/g, ""));
+      if (!amt || amt <= 0) {
         alert("Số tiền không hợp lệ!");
         return;
       }
-      const targetUser = adminUsersCache.find((x) => x.id === targetUid);
-      const nextBal = Number(targetUser?.balance || 0) + delta;
-      if (nextBal < 0) {
-        alert("Số dư sau khi trừ không được nhỏ hơn 0đ!");
-        return;
-      }
-      const nextDep = delta > 0 ? Number(targetUser?.total_deposited || 0) + delta : Number(targetUser?.total_deposited || 0);
-      const { error } = await sb.from("profiles").update({ balance: nextBal, total_deposited: nextDep }).eq("id", targetUid);
+
+      const target = adminUsersCache.find((x) => x.id === uid);
+      const currentBal = Number(target?.balance || 0);
+      const nextBal = direction > 0 ? currentBal + amt : Math.max(0, currentBal - amt);
+
+      const { error } = await sb.from("profiles").update({ balance: nextBal }).eq("id", uid);
       if (error) {
         alert("Lỗi cập nhật số dư: " + error.message);
         return;
       }
+
       await sb.from("transactions").insert({
-        user_id: targetUid,
-        transaction_type: delta > 0 ? "admin_add" : "admin_sub",
-        amount: delta,
-        note: delta > 0 ? `Admin cộng ${formatVND(delta)}` : `Admin trừ ${formatVND(Math.abs(delta))}`
+        user_id: uid,
+        transaction_type: direction > 0 ? "admin_add" : "admin_sub",
+        amount: direction > 0 ? amt : -amt,
+        note: direction > 0 ? `Admin cộng ${formatVND(amt)}` : `Admin trừ ${formatVND(amt)}`
       });
-      await checkUserSession();
+
+      if (currentUser && uid === currentUser.id) {
+        userBalance = nextBal;
+        updateUserUI();
+      }
       await loadAdminUsers();
-      showTrSuccess(`Đã cập nhật số dư cho ${displayLabel} (${delta > 0 ? "+" : ""}${formatVND(delta)})!`);
+      showTrSuccess(`Đã ${direction > 0 ? "cộng" : "trừ"} ${formatVND(amt)} cho ${email}!`);
     }
 
-    async function adminToggleBan(targetUid, banState) {
+    async function adminSetRole(uid, newRole) {
       if (!isMainAdmin()) return;
-      const { error } = await sb.from("profiles").update({ is_banned: banState }).eq("id", targetUid);
+      const { error } = await sb.from("profiles").update({ role: newRole }).eq("id", uid);
       if (error) {
-        alert("Lỗi khóa/mở khóa: " + error.message);
+        alert("Lỗi đổi quyền: " + error.message);
         return;
       }
       await loadAdminUsers();
-      showTrSuccess(banState ? "Đã khóa tài khoản thành viên." : "Đã mở khóa tài khoản thành viên.");
+      showTrSuccess("Đã cập nhật quyền tài khoản!");
     }
 
-    sb.auth.onAuthStateChange((_event, session) => {
-      if (!session) {
-        currentUser = null;
-        currentProfile = null;
-        userBalance = 0;
-        updateUserUI();
+    async function adminToggleBan(uid, nextBan) {
+      if (!isMainAdmin()) return;
+      const { error } = await sb.from("profiles").update({ is_banned: nextBan }).eq("id", uid);
+      if (error) {
+        alert("Lỗi khóa/mở tài khoản: " + error.message);
+        return;
+      }
+      await loadAdminUsers();
+      showTrSuccess(nextBan ? "Đã khóa tài khoản!" : "Đã mở khóa tài khoản!");
+    }
+
+    (async function initApp() {
+      initEyeButtons();
+      applyShopTheme(currentShopTheme);
+      renderDepositConfigUI();
+      initWelcomeModal();
+      initServiceDropdowns();
+      await loadCategoriesAndAccounts();
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        currentUser = session.user;
+        await loadProfile();
       } else {
-        checkUserSession();
-      }
-    });
-
-    document.addEventListener("click", (e) => {
-      const heroPop = document.getElementById("heroCornerPopover");
-      const heroBtn = document.getElementById("heroCornerBtn");
-      if (heroPop && !heroPop.classList.contains("hidden") && !heroPop.contains(e.target) && !heroBtn?.contains(e.target)) {
-        heroPop.classList.add("hidden");
+        updateUserUI();
       }
 
-      const servicePop = document.getElementById("serviceCornerPopover");
-      const serviceBtn = document.getElementById("serviceCornerBtn");
-      if (servicePop && !servicePop.classList.contains("hidden") && !servicePop.contains(e.target) && !serviceBtn?.contains(e.target)) {
-        servicePop.classList.add("hidden");
-      }
-    });
-
-    initEyeButtons();
-    loadShopTheme();
-    initWelcomeModal();
-    initServiceDropdowns();
-    loadCategoriesAndAccounts();
-    checkUserSession();
+      sb.auth.onAuthStateChange(async (_event, sess) => {
+        currentUser = sess?.user || null;
+        if (currentUser) {
+          await loadProfile();
+        } else {
+          currentProfile = null;
+          userBalance = 0;
+          updateUserUI();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
