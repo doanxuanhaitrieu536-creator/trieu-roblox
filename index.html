@@ -903,6 +903,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
+      gap: 8px;
     }
 
     .badge-status {
@@ -912,6 +913,7 @@
       border-radius: 999px;
       background: #dbeafe;
       color: #0052d4;
+      white-space: nowrap;
     }
 
     .badge-done {
@@ -927,6 +929,7 @@
       background: #fee2e2;
       color: #dc2626;
       border: 1px solid #fecaca;
+      white-space: nowrap;
     }
 
     .badge-approved-green {
@@ -937,6 +940,7 @@
       background: #dcfce7;
       color: #15803d;
       border: 1px solid #86efac;
+      white-space: nowrap;
     }
 
     .badge-rejected-gray {
@@ -947,6 +951,7 @@
       background: #f1f5f9;
       color: #475569;
       border: 1px solid #cbd5e1;
+      white-space: nowrap;
     }
 
     .mess-float-btn {
@@ -1143,6 +1148,7 @@
       font-size: 14px;
       line-height: 1.45;
       margin-bottom: 20px;
+      overflow-wrap: anywhere;
     }
 
     .tr-success-btn {
@@ -1327,7 +1333,7 @@
 
         <div class="form-row">
           <label class="row-label" for="packageSelect">Gói</label>
-          <select id="packageSelect" class="form-control" onchange="updateOrderPrice()"></select>
+          <select id="packageSelect" class="form-control" onchange="onPackageChange()"></select>
         </div>
 
         <div class="form-group">
@@ -1767,6 +1773,8 @@
       trash: `<svg class="ui-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`
     };
 
+    const ordersStoreById = new Map();
+
     function initUiIcons() {
       document.querySelectorAll("[data-icon]").forEach((el) => {
         const key = el.getAttribute("data-icon");
@@ -1832,7 +1840,7 @@
       const elId = `${prefix}_pass_${orderId}`;
       let html = "";
       if (noteText) {
-        html += `<div style="font-size:12.5px; color:#0369a1; margin-top:4px;">Ghi chú: ${escapeHtml(noteText)}</div>`;
+        html += `<div style="font-size:12.5px; color:#0369a1; margin-top:4px; overflow-wrap:anywhere;">Ghi chú: ${escapeHtml(noteText)}</div>`;
       }
       if (passText) {
         html += `
@@ -1979,15 +1987,16 @@
       const now = Date.now();
       box.innerHTML = promoCodesCache.map((item) => {
         const expired = now > item.expiresAt;
+        const safeCode = escapeHtml(item.code);
         return `
           <div class="tr-list-item">
             <div class="order-top" style="margin-bottom:4px;">
-              <strong>${escapeHtml(item.code)} (-${item.percent}%)</strong>
+              <strong>${safeCode} (-${item.percent}%)</strong>
               <span class="${expired ? "badge-pending-red" : "badge-approved-green"}">${expired ? "Hết hạn" : "Còn hạn"}</span>
             </div>
             <div style="font-size:12px; color:#475569;">Hết hạn lúc: ${new Date(item.expiresAt).toLocaleString("vi-VN")}</div>
             <div class="tr-action-row">
-              <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="adminDeletePromoCode('${escapeHtml(item.code)}')">Xóa mã</button>
+              <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca;" onclick="adminDeletePromoCode('${safeCode}')">Xóa mã</button>
             </div>
           </div>
         `;
@@ -2439,7 +2448,7 @@
       if (logoBox) {
         if (brandImagesCache.logoUrl) {
           logoBox.classList.add("has-img");
-          logoBox.innerHTML = `<img src="${brandImagesCache.logoUrl}" alt="Avatar shop" onerror="this.parentElement.classList.remove('has-img'); this.parentElement.textContent='TR';" />`;
+          logoBox.innerHTML = `<img src="${escapeHtml(brandImagesCache.logoUrl)}" alt="Avatar shop" onerror="this.parentElement.classList.remove('has-img'); this.parentElement.textContent='TR';" />`;
         } else {
           logoBox.classList.remove("has-img");
           logoBox.textContent = "TR";
@@ -2736,7 +2745,7 @@
 
     function initServiceDropdowns() {
       const svcSel = document.getElementById("serviceSelect");
-      svcSel.innerHTML = FALLBACK_SERVICES.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+      svcSel.innerHTML = FALLBACK_SERVICES.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
       onServiceChange();
     }
 
@@ -2744,7 +2753,13 @@
       const svcId = document.getElementById("serviceSelect").value;
       const pkgs = FALLBACK_PACKAGES.filter((p) => p.service_id === svcId);
       const pkgSel = document.getElementById("packageSelect");
-      pkgSel.innerHTML = pkgs.map((p) => `<option value="${p.id}" data-price="${p.price}">${p.name} : ${formatVND(p.price)}</option>`).join("");
+      pkgSel.innerHTML = pkgs.map((p) => `<option value="${escapeHtml(p.id)}" data-price="${p.price}">${escapeHtml(p.name)} : ${formatVND(p.price)}</option>`).join("");
+      const directSel = document.getElementById("directServiceType");
+      if (directSel) directSel.value = "";
+      updateOrderPrice();
+    }
+
+    function onPackageChange() {
       const directSel = document.getElementById("directServiceType");
       if (directSel) directSel.value = "";
       updateOrderPrice();
@@ -2864,9 +2879,10 @@
     }
 
     function renderMediaThumb(src, altText, fallbackSrc, extraAttr = "") {
-      const safeSrc = src || fallbackSrc;
-      const safeFallback = fallbackSrc || "https://placehold.co/600x600/dbeafe/0047b3?text=TRIỀU+ROBLOX";
-      if (isVideoMediaUrl(safeSrc)) {
+      const safeSrc = escapeHtml(src || fallbackSrc);
+      const safeFallback = escapeHtml(fallbackSrc || "https://placehold.co/600x600/dbeafe/0047b3?text=TRIỀU+ROBLOX");
+      const safeAlt = escapeHtml(altText || "Media");
+      if (isVideoMediaUrl(src || fallbackSrc)) {
         return `
           <div class="tr-cat-thumb-wrap">
             <video class="tr-cat-thumb-blur" src="${safeSrc}" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
@@ -2877,7 +2893,7 @@
       return `
         <div class="tr-cat-thumb-wrap">
           <img class="tr-cat-thumb-blur" src="${safeSrc}" alt="" aria-hidden="true" onerror="this.src='${safeFallback}';" />
-          <img class="tr-cat-thumb" src="${safeSrc}" alt="${altText}" ${extraAttr} onerror="this.src='${safeFallback}'; if (this.previousElementSibling) this.previousElementSibling.src='${safeFallback}';" />
+          <img class="tr-cat-thumb" src="${safeSrc}" alt="${safeAlt}" ${extraAttr} onerror="this.src='${safeFallback}'; if (this.previousElementSibling) this.previousElementSibling.src='${safeFallback}';" />
         </div>
       `;
     }
@@ -2890,7 +2906,7 @@
       grid.innerHTML = categoriesCache.map((cat) => {
         const count = getAvailableAccsByCat(cat.id).length;
         const imgSrc = cat.image || cat.image_url || fallbackSrc;
-        const safeId = String(cat.id).replace(/'/g, "\\'");
+        const safeId = escapeHtml(String(cat.id));
         const delBtn = isMainAdmin()
           ? `<button type="button" class="tr-mini-btn" style="margin-top:4px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="event.stopPropagation(); adminDeleteCategory('${safeId}')">${UI_ICONS.trash}<span>Xóa mục</span></button>`
           : "";
@@ -3019,6 +3035,31 @@
       showTrSuccess("Đã xóa danh mục " + cat.name);
     }
 
+    async function adminDeleteSingleAcc(accId) {
+      if (!isMainAdmin()) return;
+      const target = accountsCache.find((a) => String(a.id) === String(accId));
+      if (!target) return;
+      if (!confirm(`Xóa tài khoản "${target.title || target.credentials || accId}"?`)) return;
+
+      accountsCache = accountsCache.filter((a) => String(a.id) !== String(accId));
+      saveLocalAccounts(accountsCache);
+
+      try {
+        if (target.db_id) {
+          await sb.from("accounts").delete().eq("id", target.db_id);
+        } else {
+          await sb.from("accounts").delete().eq("id", accId);
+        }
+      } catch (_) {}
+
+      renderCategoryGrid();
+      if (activeCategory) {
+        activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
+        renderAccPage(currentCatPage);
+      }
+      showTrSuccess("Đã xóa tài khoản.");
+    }
+
     function renderAccPage(page) {
       const total = activeCatAccounts.length;
       const totalPages = Math.max(1, Math.ceil(total / ACC_PER_PAGE));
@@ -3039,16 +3080,21 @@
           const price = Number(acc.price ?? activeCategory?.price ?? 0);
           const thumb = acc.image || fallbackThumb;
           const accLabel = acc.title || `${activeCategory?.name || "Acc"} #${start + idx + 1}`;
+          const safeAccId = escapeHtml(String(acc.id));
+          const delAccBtn = isMainAdmin()
+            ? `<button type="button" class="tr-mini-btn" style="margin-top:4px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="event.stopPropagation(); adminDeleteSingleAcc('${safeAccId}')">${UI_ICONS.trash}<span>Xóa acc</span></button>`
+            : "";
           return `
             <div class="tr-cat-card">
               ${renderMediaThumb(thumb, accLabel, fallbackThumb)}
               <div class="tr-cat-body">
                 <div class="tr-cat-title">${escapeHtml(accLabel)}</div>
                 <div class="tr-cat-meta">${formatVND(price)}</div>
-                <button type="button" class="tr-cat-btn" onclick="openBuyCheckout('${String(acc.id).replace(/'/g, "\\'")}')">
+                <button type="button" class="tr-cat-btn" onclick="openBuyCheckout('${safeAccId}')">
                   <span>Mua ngay</span>
                   <span>›</span>
                 </button>
+                ${delAccBtn}
               </div>
             </div>
           `;
@@ -3172,7 +3218,7 @@
     function fillAdminCategorySelect() {
       const sel = document.getElementById("adminAccCatSelect");
       if (!sel) return;
-      sel.innerHTML = categoriesCache.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
+      sel.innerHTML = categoriesCache.map((c) => `<option value="${escapeHtml(String(c.id))}">${escapeHtml(c.name)}</option>`).join("");
     }
 
     async function adminCreateCategory() {
@@ -3468,7 +3514,7 @@
 
       const { data, error } = await query;
       if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải lịch sử nạp thẻ: ${error.message}</p>`;
+        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải lịch sử nạp thẻ: ${escapeHtml(error.message)}</p>`;
         return;
       }
 
@@ -3517,6 +3563,7 @@
         const noteStr = String(tx.note || "Nạp thẻ");
         const isPending = noteStr.includes("(Chờ duyệt)");
         const isRejected = noteStr.includes("(Từ chối");
+        const safeTxId = escapeHtml(String(tx.id));
 
         let statusBadge = `<span class="badge-approved-green">Đã duyệt</span>`;
         if (isPending) statusBadge = `<span class="badge-pending-red">Chưa duyệt</span>`;
@@ -3525,8 +3572,8 @@
         const adminBtns = isMainAdmin() && isPending
           ? `
             <div class="tr-action-row">
-              <button type="button" class="tr-mini-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="adminApproveCard('${tx.id}')">✓ Duyệt &amp; Cộng tiền</button>
-              <button type="button" class="tr-mini-btn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;" onclick="adminRejectCard('${tx.id}')">✕ Từ chối</button>
+              <button type="button" class="tr-mini-btn" style="background:#dcfce7; color:#15803d; border-color:#86efac;" onclick="adminApproveCard('${safeTxId}')">✓ Duyệt &amp; Cộng tiền</button>
+              <button type="button" class="tr-mini-btn" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;" onclick="adminRejectCard('${safeTxId}')">✕ Từ chối</button>
             </div>
           `
           : "";
@@ -3537,7 +3584,7 @@
               ${ownerText || `<span style="font-size:12px; font-weight:700; color:#475569;">Giao dịch thẻ</span>`}
               ${statusBadge}
             </div>
-            <div>${escapeHtml(noteStr)}</div>
+            <div style="overflow-wrap:anywhere;">${escapeHtml(noteStr)}</div>
             <div style="font-size:11px; color:#64748b; margin-top:3px;">${new Date(tx.created_at).toLocaleString("vi-VN")}</div>
             ${adminBtns}
           </div>
@@ -3612,6 +3659,14 @@
       showTrSuccess("Đã từ chối thẻ nạp.");
     }
 
+    function cacheOrdersMap(list = []) {
+      list.forEach((o) => {
+        if (o && o.id !== undefined) {
+          ordersStoreById.set(String(o.id), o);
+        }
+      });
+    }
+
     async function loadOrders() {
       const box = document.getElementById("ordersList");
       const banner = document.getElementById("ordersBannerTitle");
@@ -3624,8 +3679,8 @@
 
       if (canManageOrders()) {
         banner.textContent = isMainAdmin()
-          ? "ĐƠN KHÁCH CẦN CÀY (ADMIN)"
-          : "ĐƠN KHÁCH CẦN CÀY (SUB_ADMIN)";
+          ? "ĐƠN KHÁCH CẦN CÀY (ADMIN CHÍNH)"
+          : "ĐƠN KHÁCH CẦN CÀY (ADMIN PHỤ)";
         const { data, error } = await sb
           .from("orders")
           .select("*")
@@ -3633,7 +3688,7 @@
           .limit(60);
 
         if (error) {
-          box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn khách cần cày: ${error.message}</p>`;
+          box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn khách cần cày: ${escapeHtml(error.message)}</p>`;
           return;
         }
         if (!data || data.length === 0) {
@@ -3641,20 +3696,23 @@
           return;
         }
 
+        cacheOrdersMap(data);
+
         box.innerHTML = data.map((o) => {
           const isDone = o.status === "Hoàn thành" || o.status === "Hoàn Thành" || o.status === "completed";
           const isAccBuy = String(o.service_name || "").toLowerCase().startsWith("mua acc:");
+          const safeId = escapeHtml(String(o.id));
           return `
             <div class="order-item">
               <div class="order-top">
-                <strong style="font-size:14px;">${escapeHtml(o.service_name || "Dịch vụ cày thuê")}</strong>
+                <strong style="font-size:14px; overflow-wrap:anywhere;">${escapeHtml(o.service_name || "Dịch vụ cày thuê")}</strong>
                 <span class="badge-status ${isDone ? "badge-done" : ""}">${escapeHtml(o.status || "Chờ xử lý")}</span>
               </div>
-              <div style="font-size:13px; color:#475569;">Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
+              <div style="font-size:13px; color:#475569; overflow-wrap:anywhere;">Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
               ${isAccBuy ? "" : renderOrderPasswordBlock(o.id, o.admin_note, "tabord")}
               <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:4px;">Giá : ${formatVND(o.price)}</div>
               <div class="tr-action-row">
-                <button type="button" class="tr-mini-btn" onclick="adminUpdateOrderStatus('${o.id}', '${escapeHtml(o.status || "Chờ xử lý")}', '${escapeHtml(o.admin_note || "")}')">Nhận / Cập nhật trạng thái</button>
+                <button type="button" class="tr-mini-btn" onclick="adminUpdateOrderById('${safeId}')">Nhận / Cập nhật trạng thái</button>
               </div>
             </div>
           `;
@@ -3680,13 +3738,13 @@
         return `
           <div class="order-item">
             <div class="order-top">
-              <strong style="font-size:14px;">${escapeHtml(o.service_name || "Dịch vụ cày thuê")}</strong>
+              <strong style="font-size:14px; overflow-wrap:anywhere;">${escapeHtml(o.service_name || "Dịch vụ cày thuê")}</strong>
               <span class="badge-status ${isDone ? "badge-done" : ""}">
                 ${escapeHtml(o.status || "Chờ xử lý")}
               </span>
             </div>
-            <div style="font-size:13px; color:#475569;">Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
-            ${noteText ? `<div style="font-size:12.5px; color:#0369a1; margin-top:4px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
+            <div style="font-size:13px; color:#475569; overflow-wrap:anywhere;">Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
+            ${noteText ? `<div style="font-size:12.5px; color:#0369a1; margin-top:4px; overflow-wrap:anywhere;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
             <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:4px;">Giá : ${formatVND(o.price)}</div>
           </div>
         `;
@@ -3831,7 +3889,7 @@
         }
       } else if (isSubAdmin()) {
         if (panelBanner) {
-          panelBanner.textContent = "QUẢN TRỊ SHOP (SUB_ADMIN)";
+          panelBanner.textContent = "QUẢN TRỊ SHOP (ADMIN)";
           panelBanner.style.color = "#b45309";
           panelBanner.style.borderColor = "#fcd34d";
           panelBanner.style.borderLeftColor = "#d97706";
@@ -3890,15 +3948,12 @@
         const role = currentProfile?.role || "user";
 
         if (role === "admin") {
-          roleBadge.textContent = "ADMIN";
           roleBadge.className = "tr-badge admin";
-          adminBtn.textContent = "BẢNG ĐIỀU KHIỂN ADMIN";
           adminBtn.className = "btn-admin";
           adminBtn.classList.remove("hidden");
 
           menuCustomersBtn.classList.remove("hidden");
 
-          menuAdminBtn.innerHTML = `${UI_ICONS.settings}<span>Bảng điều khiển Admin</span>`;
           menuAdminBtn.style.background = "#fef2f2";
           menuAdminBtn.style.borderColor = "#fecaca";
           menuAdminBtn.style.color = "#b91c1c";
@@ -3907,16 +3962,13 @@
           adminCatPanel.classList.remove("hidden");
           applyAdminPanelRoleLayout();
         } else if (role === "sub_admin") {
-          roleBadge.textContent = "SUB_ADMIN";
           roleBadge.className = "tr-badge sub-admin";
-          adminBtn.textContent = "BẢNG ĐIỀU KHIỂN SUB_ADMIN";
           adminBtn.className = "btn-sub-admin";
           adminBtn.classList.remove("hidden");
 
           menuCustomersBtn.classList.add("hidden");
           customerCard.classList.add("hidden");
 
-          menuAdminBtn.innerHTML = `${UI_ICONS.settings}<span>Bảng điều khiển SUB_ADMIN</span>`;
           menuAdminBtn.style.background = "#fffbeb";
           menuAdminBtn.style.borderColor = "#fcd34d";
           menuAdminBtn.style.color = "#b45309";
@@ -3925,7 +3977,6 @@
           adminCatPanel.classList.add("hidden");
           applyAdminPanelRoleLayout();
         } else {
-          roleBadge.textContent = "Thành viên";
           roleBadge.className = "tr-badge member";
           adminBtn.classList.add("hidden");
           menuAdminBtn.classList.add("hidden");
@@ -4031,7 +4082,7 @@
           <div class="tr-list-item">
             <strong>${escapeHtml(o.service_name)}</strong> (${formatVND(o.price)})<br/>
             Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Trạng thái: <strong>${escapeHtml(o.status || "Chờ xử lý")}</strong>
-            ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:2px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
+            ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:2px; overflow-wrap:anywhere;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -4058,7 +4109,7 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải thành viên: ${error.message}</p>`;
+        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải thành viên: ${escapeHtml(error.message)}</p>`;
         return;
       }
 
@@ -4068,8 +4119,8 @@
     }
 
     function renderUserRoleBadge(role) {
-      if (role === "admin") return `<span class="tr-badge admin">ADMIN</span>`;
-      if (role === "sub_admin") return `<span class="tr-badge sub-admin">SUB_ADMIN</span>`;
+      if (role === "admin") return `<span class="tr-badge admin">Admin</span>`;
+      if (role === "sub_admin") return `<span class="tr-badge sub-admin">Admin</span>`;
       return `<span class="tr-badge member">Thành viên</span>`;
     }
 
@@ -4091,14 +4142,15 @@
         const shownName = getAccountLabel(u, u.id);
         const isProtectedAdmin = u.role === "admin" || u.id === currentUser?.id;
         const nextRole = u.role === "sub_admin" ? "user" : "sub_admin";
-        const roleBtnLabel = u.role === "sub_admin" ? "Hạ Thành viên" : "Cấp sub_admin";
+        const roleBtnLabel = u.role === "sub_admin" ? "Hạ Thành viên" : "Cấp Admin phụ";
+        const safeUid = escapeHtml(String(u.id));
 
         const actionButtons = isProtectedAdmin
           ? `<span style="font-size:12px; color:#64748b; font-weight:700;">Tài khoản quản trị gốc</span>`
           : `
-            <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${u.id}', ${Number(u.balance || 0)}, ${Number(u.total_deposited || 0)})">+ / - Tiền</button>
-            <button type="button" class="tr-mini-btn" onclick="adminToggleBan('${u.id}', ${!u.is_banned})">${u.is_banned ? "Mở khóa TK" : "Khóa TK"}</button>
-            <button type="button" class="tr-mini-btn" onclick="adminToggleRole('${u.id}', '${nextRole}')">${roleBtnLabel}</button>
+            <button type="button" class="tr-mini-btn" onclick="adminAdjustBalance('${safeUid}', ${Number(u.balance || 0)}, ${Number(u.total_deposited || 0)})">+ / - Tiền</button>
+            <button type="button" class="tr-mini-btn" onclick="adminToggleBan('${safeUid}', ${!u.is_banned})">${u.is_banned ? "Mở khóa TK" : "Khóa TK"}</button>
+            <button type="button" class="tr-mini-btn" onclick="adminToggleRole('${safeUid}', '${nextRole}')">${roleBtnLabel}</button>
           `;
 
         return `
@@ -4109,7 +4161,7 @@
               ${u.is_banned ? `<span class="tr-badge banned">ĐÃ KHÓA</span>` : ""}
             </div>
             <div style="font-size:12px; color:#475569; margin-top:2px;">
-              UID: <code>${u.id.slice(0, 8).toUpperCase()}</code>
+              UID: <code>${escapeHtml(u.id.slice(0, 8).toUpperCase())}</code>
             </div>
             <div style="margin-top:4px;">
               Số dư: <strong style="color:#0066ff;">${formatVND(u.balance)}</strong> • Tổng nạp: <strong>${formatVND(u.total_deposited)}</strong>
@@ -4198,7 +4250,7 @@
         .limit(50);
 
       if (error) {
-        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn hàng: ${error.message}</p>`;
+        box.innerHTML = `<p style="color:#dc2626; font-size:13px;">Lỗi tải đơn hàng: ${escapeHtml(error.message)}</p>`;
         return;
       }
 
@@ -4207,15 +4259,18 @@
         return;
       }
 
+      cacheOrdersMap(data);
+
       box.innerHTML = data.map((o) => {
         const isAccBuy = String(o.service_name || "").toLowerCase().startsWith("mua acc:");
+        const safeId = escapeHtml(String(o.id));
         return `
           <div class="tr-list-item">
-            <strong>${escapeHtml(o.service_name)}</strong> — <span style="color:#0066ff; font-weight:800;">${formatVND(o.price)}</span><br/>
+            <strong style="overflow-wrap:anywhere;">${escapeHtml(o.service_name)}</strong> — <span style="color:#0066ff; font-weight:800;">${formatVND(o.price)}</span><br/>
             Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Trạng thái: <strong>${escapeHtml(o.status || "Chờ xử lý")}</strong>
             ${isAccBuy ? "" : renderOrderPasswordBlock(o.id, o.admin_note, "admord")}
             <div class="tr-action-row">
-              <button type="button" class="tr-mini-btn" onclick="adminUpdateOrderStatus('${o.id}', '${escapeHtml(o.status || "Chờ xử lý")}', '${escapeHtml(o.admin_note || "")}')">Nhận / Cập nhật trạng thái</button>
+              <button type="button" class="tr-mini-btn" onclick="adminUpdateOrderById('${safeId}')">Nhận / Cập nhật trạng thái</button>
             </div>
           </div>
         `;
@@ -4245,6 +4300,12 @@
     function closeStatusPicker() {
       document.getElementById("statusPickerModal").style.display = "none";
       pendingOrderUpdate = null;
+    }
+
+    function adminUpdateOrderById(orderId) {
+      const ord = ordersStoreById.get(String(orderId));
+      if (!ord) return;
+      adminUpdateOrderStatus(ord.id, ord.status || "Chờ xử lý", ord.admin_note || "");
     }
 
     function adminUpdateOrderStatus(orderId, curStatus, curNote) {
