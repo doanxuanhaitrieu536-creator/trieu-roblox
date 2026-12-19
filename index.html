@@ -239,7 +239,7 @@
     }
 
     .container {
-      max-width: 720px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 14px;
     }
@@ -898,17 +898,38 @@
       background: var(--electric-soft);
     }
 
+    .staff-orders-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .staff-orders-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .staff-col-box {
+      border: 1.5px solid #dbeafe;
+      border-radius: 14px;
+      padding: 10px;
+      background: #ffffff;
+      min-width: 0;
+    }
+
     .staff-section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 14px 0 8px;
-      padding: 8px 12px;
+      margin-bottom: 10px;
+      padding: 8px 11px;
       border-radius: 10px;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #0047b3;
     }
@@ -1397,30 +1418,6 @@
         </div>
         <button type="button" class="btn-primary" onclick="applyPromoCode()">ÁP DỤNG MÃ GIẢM GIÁ</button>
         <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Chưa áp dụng mã nào. Bạn cũng có thể mở nút menu góc phải trên để vào mục Giảm mã.</div>
-
-        <div id="adminPromoCreatorBox" class="admin-img-box hidden" style="margin-top:14px; border-style:solid; background:#f8fafc;">
-          <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
-            ADMIN CHÍNH: TẠO MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%)
-          </div>
-          <div class="form-group">
-            <label for="newPromoCode">Tên mã giảm giá *</label>
-            <input type="text" id="newPromoCode" class="form-control" placeholder="VD: SALE50 hoặc TRIEU100" style="text-transform:uppercase;" />
-          </div>
-          <div class="form-group">
-            <label for="newPromoPercent">Phần trăm giảm (1% – 100%) *</label>
-            <input type="number" id="newPromoPercent" class="form-control" min="1" max="100" placeholder="Nhập số từ 1 đến 100..." />
-          </div>
-          <div class="form-group">
-            <label for="newPromoExpires">Thời hạn hiệu lực đến (Ngày &amp; Giờ) *</label>
-            <input type="datetime-local" id="newPromoExpires" class="form-control" />
-          </div>
-          <button type="button" class="btn-primary" style="padding:10px; font-size:13.5px;" onclick="adminCreatePromoCode()">Lưu mã giảm giá</button>
-
-          <div style="margin-top:12px;">
-            <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#0f172a;">Danh sách mã đã tạo:</div>
-            <div id="adminPromoList"><p style="font-size:12.5px; color:#64748b;">Chưa có mã nào.</p></div>
-          </div>
-        </div>
       </div>
 
       <div id="trCategorySection" class="card">
@@ -1564,6 +1561,11 @@
           <button type="button" class="auth-tab" id="tabBtnRegister" onclick="setAuthMode('register')">ĐĂNG KÝ</button>
         </div>
 
+        <div class="form-group hidden" id="registerDisplayNameGroup">
+          <label for="authDisplayName">Tên hiển thị *</label>
+          <input type="text" id="authDisplayName" class="form-control" placeholder="Nhập tên hiển thị của bạn..." autocomplete="nickname" />
+        </div>
+
         <div class="form-group">
           <label for="authEmail">Tên tài khoản hoặc Email *</label>
           <input type="text" id="authEmail" class="form-control" placeholder="Nhập tên tài khoản hoặc email..." autocomplete="username" />
@@ -1626,7 +1628,7 @@
 
         <div id="profSub-security">
           <div class="form-group">
-            <label for="profDisplayName">Tên hiển thị (không lộ Gmail)</label>
+            <label for="profDisplayName">Tên hiển thị</label>
             <input type="text" id="profDisplayName" class="form-control" placeholder="Nhập biệt danh muốn hiển thị..." />
             <button type="button" class="btn-outline" onclick="saveDisplayName()">Lưu tên hiển thị</button>
           </div>
@@ -1662,12 +1664,45 @@
 
       <div id="adminPanelCard" class="card hidden" style="border-color:#fca5a5;">
         <div class="selector-banner" id="adminPanelBanner" style="color:#b91c1c; border-color:#fca5a5; border-left-color:#dc2626; background:#fef2f2;">
-          QUẢN LÍ KHÁCH HÀNG (ADMIN)
+          BẢNG ĐIỀU KHIỂN ADMIN
         </div>
 
-        <div id="admSec-users">
+        <div id="adminPromoCreatorBox" class="admin-img-box" style="margin-bottom:14px; border-style:solid; background:#f8fafc;">
+          <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
+            TẠO MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%)
+          </div>
           <div class="form-group">
-            <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo tên hoặc UID..." oninput="renderAdminUsers()" />
+            <label for="newPromoCode">Tên mã giảm giá *</label>
+            <input type="text" id="newPromoCode" class="form-control" placeholder="VD: SALE50 hoặc TRIEU100" style="text-transform:uppercase;" />
+          </div>
+          <div class="form-group">
+            <label for="newPromoPercent">Phần trăm giảm (1% – 100%) *</label>
+            <input type="number" id="newPromoPercent" class="form-control" min="1" max="100" placeholder="Nhập số từ 1 đến 100..." />
+          </div>
+          <div class="form-group">
+            <label for="newPromoExpires">Thời hạn hiệu lực đến (Ngày &amp; Giờ) *</label>
+            <input type="datetime-local" id="newPromoExpires" class="form-control" />
+          </div>
+          <button type="button" class="btn-primary" style="padding:10px; font-size:13.5px;" onclick="adminCreatePromoCode()">Lưu mã giảm giá</button>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+            <button type="button" id="btnToggleCreatedPromos" class="tr-mini-btn" onclick="toggleCreatedPromosList()">
+              <span>Mã đã tạo</span>
+              <span id="createdPromoCountBadge"></span>
+            </button>
+          </div>
+
+          <div id="adminCreatedPromosWrap" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+            <div id="adminPromoList"><p style="font-size:12.5px; color:#64748b;">Chưa có mã nào.</p></div>
+          </div>
+        </div>
+
+        <div id="admSec-users" class="hidden">
+          <div style="font-weight:800; font-size:14px; color:#0047b3; margin-bottom:8px;">
+            QUẢN LÍ KHÁCH HÀNG
+          </div>
+          <div class="form-group">
+            <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo tên, email hoặc UID..." oninput="renderAdminUsers()" />
           </div>
           <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách khách hàng...</p></div>
         </div>
@@ -1767,6 +1802,20 @@
         .replace(/'/g, "&#39;");
     }
 
+    function maskEmailAddress(rawEmail = "") {
+      const s = String(rawEmail || "").trim();
+      const atIdx = s.indexOf("@");
+      if (atIdx <= 0) return s;
+      const local = s.slice(0, atIdx);
+      const domain = s.slice(atIdx);
+      if (local.length <= 2) {
+        return `${local[0]}***${domain}`;
+      }
+      const prefix = local.slice(0, Math.min(4, local.length - 1));
+      const suffix = local.slice(-1);
+      return `${prefix}***${suffix}${domain}`;
+    }
+
     function splitOrderNoteAndPass(rawNote = "") {
       const s = String(rawNote || "");
       const m = s.match(/^(.*?)\s*\|\s*Pass:\s*(.*)$/);
@@ -1794,6 +1843,7 @@
     const PROMO_CAT_ID = "__tr_promo_codes__";
     let promoCodesCache = [];
     let appliedPromo = null;
+    let createdPromosExpanded = false;
 
     const SYSTEM_CONFIG_IDS = new Set([
       BRAND_AVATAR_CAT_ID,
@@ -1818,8 +1868,8 @@
       if (localName) return localName;
       const raw = String(profileOrUser?.email || "").trim();
       if (raw) {
-        const prefix = raw.split("@")[0];
-        return prefix ? prefix.slice(0, 8) : "Thành viên";
+        if (raw.includes("@")) return maskEmailAddress(raw);
+        return raw.slice(0, 8) || "Thành viên";
       }
       return "Thành viên";
     }
@@ -1919,10 +1969,25 @@
       return Math.max(0, p - discount);
     }
 
+    function toggleCreatedPromosList(forceState) {
+      const wrap = document.getElementById("adminCreatedPromosWrap");
+      if (!wrap) return;
+      createdPromosExpanded = typeof forceState === "boolean" ? forceState : !createdPromosExpanded;
+      wrap.classList.toggle("hidden", !createdPromosExpanded);
+      if (createdPromosExpanded) {
+        renderAdminPromoList();
+      }
+    }
+
     function renderPromoUI() {
       const creatorBox = document.getElementById("adminPromoCreatorBox");
       if (creatorBox) {
         creatorBox.classList.toggle("hidden", !isMainAdmin());
+      }
+
+      const countBadge = document.getElementById("createdPromoCountBadge");
+      if (countBadge) {
+        countBadge.textContent = promoCodesCache.length ? `(${promoCodesCache.length})` : "";
       }
 
       const activeBanner = document.getElementById("activePromoBanner");
@@ -1942,18 +2007,20 @@
         if (activeBanner) activeBanner.classList.add("hidden");
         if (statusEl && !statusEl.dataset.customMsg) {
           statusEl.style.color = "#475569";
-          statusEl.textContent = "Chưa áp dụng mã nào. Bạn cũng có thể mở menu góc phải trên để vào mục Giảm mã.";
+          statusEl.textContent = "Chưa áp dụng mã nào. Bạn cũng có thể mở nút menu góc phải trên để vào mục Giảm mã.";
         }
       }
 
-      renderAdminPromoList();
+      if (createdPromosExpanded) {
+        renderAdminPromoList();
+      }
     }
 
     function renderAdminPromoList() {
       const box = document.getElementById("adminPromoList");
       if (!box || !isMainAdmin()) return;
       if (!promoCodesCache.length) {
-        box.innerHTML = `<p style="font-size:12.5px; color:#64748b;">Chưa có mã giảm giá nào.</p>`;
+        box.innerHTML = `<p style="font-size:12.5px; color:#64748b;">Chưa có mã nào.</p>`;
         return;
       }
       const now = Date.now();
@@ -2578,10 +2645,12 @@
       if (!isMainAdmin()) return;
       switchTab("account");
       const panel = document.getElementById("adminPanelCard");
+      const usersSec = document.getElementById("admSec-users");
       panel.classList.remove("hidden");
+      usersSec?.classList.remove("hidden");
       loadAdminUsers();
       setTimeout(() => {
-        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        usersSec?.scrollIntoView({ behavior: "smooth", block: "start" });
         document.getElementById("admUserSearch")?.focus();
       }, 60);
     }
@@ -2592,7 +2661,7 @@
       switchTab("account");
       const panel = document.getElementById("adminPanelCard");
       panel.classList.remove("hidden");
-      loadAdminUsers();
+      renderPromoUI();
       setTimeout(() => {
         panel.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 60);
@@ -2638,6 +2707,7 @@
       });
       if (tabName !== "account") {
         document.getElementById("adminPanelCard")?.classList.add("hidden");
+        document.getElementById("admSec-users")?.classList.add("hidden");
       }
       if (tabName === "orders" && currentUser) loadOrders();
       if (tabName === "topup" && currentUser) loadCardHistory();
@@ -3474,8 +3544,10 @@
         if (!kw) return true;
         const u = adminUsersCache.find((item) => item.id === tx.user_id);
         const shown = getAccountLabel(u, tx.user_id).toLowerCase();
+        const maskedMail = u?.email ? maskEmailAddress(u.email).toLowerCase() : "";
         return (
           shown.includes(kw) ||
+          maskedMail.includes(kw) ||
           (tx.user_id || "").toLowerCase().includes(kw) ||
           (tx.note || "").toLowerCase().includes(kw)
         );
@@ -3688,26 +3760,32 @@
           return;
         }
 
-        const grindHtml = grindOrders.length > 0
-          ? grindOrders.map((o, idx) => renderStaffOrderCard(o, idx)).join("")
-          : `<p style="text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có đơn cày thuê nào.</p>`;
-
         const buyAccHtml = buyAccOrders.length > 0
           ? buyAccOrders.map((o, idx) => renderStaffOrderCard(o, idx + 1000)).join("")
-          : `<p style="text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có đơn mua tài khoản nào.</p>`;
+          : `<p style="text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có tài khoản đã bán nào.</p>`;
+
+        const grindHtml = grindOrders.length > 0
+          ? grindOrders.map((o, idx) => renderStaffOrderCard(o, idx)).join("")
+          : `<p style="text-align:center; color:#64748b; font-size:13px; padding:8px 0;">Chưa có tài khoản cần cày nào.</p>`;
 
         box.innerHTML = `
-          <div class="staff-section-head">
-            <span>1. ĐƠN CÀY THUÊ</span>
-            <span>${grindOrders.length} đơn</span>
-          </div>
-          <div>${grindHtml}</div>
+          <div class="staff-orders-two-col">
+            <div class="staff-col-box">
+              <div class="staff-section-head buy-acc">
+                <span>Tài khoản đã bán</span>
+                <span>${buyAccOrders.length}</span>
+              </div>
+              <div>${buyAccHtml}</div>
+            </div>
 
-          <div class="staff-section-head buy-acc">
-            <span>2. ĐƠN MUA TÀI KHOẢN</span>
-            <span>${buyAccOrders.length} đơn</span>
+            <div class="staff-col-box">
+              <div class="staff-section-head">
+                <span>Tài khoản cần cày</span>
+                <span>${grindOrders.length}</span>
+              </div>
+              <div>${grindHtml}</div>
+            </div>
           </div>
-          <div>${buyAccHtml}</div>
         `;
         return;
       }
@@ -3748,6 +3826,7 @@
       authMode = mode;
       document.getElementById("tabBtnLogin").classList.toggle("active", mode === "login");
       document.getElementById("tabBtnRegister").classList.toggle("active", mode === "register");
+      document.getElementById("registerDisplayNameGroup").classList.toggle("hidden", mode !== "register");
       document.getElementById("confirmPassGroup").classList.toggle("hidden", mode === "login");
       document.getElementById("forgotRow").classList.toggle("hidden", mode !== "login");
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? "ĐĂNG NHẬP NGAY" : "TẠO TÀI KHOẢN NGAY";
@@ -3763,6 +3842,7 @@
       const rawUser = document.getElementById("authEmail").value;
       const email = normalizeShopEmail(rawUser);
       const password = document.getElementById("authPass").value;
+      const regDisplayName = (document.getElementById("authDisplayName")?.value || "").trim();
 
       if (!email || !password) {
         alert("Vui lòng nhập đầy đủ tài khoản/email và mật khẩu!");
@@ -3771,6 +3851,10 @@
 
       if (authMode === "register") {
         const confirmPass = document.getElementById("authPassConfirm").value;
+        if (!regDisplayName) {
+          alert("Vui lòng nhập Tên hiển thị!");
+          return;
+        }
         if (password.length < 6) {
           alert("Mật khẩu phải có ít nhất 6 ký tự!");
           return;
@@ -3780,13 +3864,35 @@
           return;
         }
 
-        const { error } = await sb.auth.signUp({ email, password });
+        const { data: signUpData, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: { data: { display_name: regDisplayName } }
+        });
         if (error) {
           alert("Lỗi đăng ký: " + error.message);
           return;
         }
 
+        const createdUserId = signUpData?.user?.id;
+        if (createdUserId) {
+          try {
+            localStorage.setItem("tr_display_name_" + createdUserId, regDisplayName);
+          } catch (_) {}
+          try {
+            await sb.from("profiles").update({ display_name: regDisplayName }).eq("id", createdUserId);
+          } catch (_) {}
+        }
+
+        document.getElementById("authDisplayName").value = "";
         await checkUserSession();
+        if (currentUser?.id) {
+          localStorage.setItem("tr_display_name_" + currentUser.id, regDisplayName);
+          try {
+            await sb.from("profiles").update({ display_name: regDisplayName }).eq("id", currentUser.id);
+          } catch (_) {}
+          await checkUserSession();
+        }
         showTrSuccess("Đăng ký tài khoản thành công! Chào mừng bạn đến với TRIỀU ROBLOX.");
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -3814,7 +3920,7 @@
       if (error) {
         alert("Lỗi gửi email khôi phục: " + error.message);
       } else {
-        showTrSuccess("Đã gửi liên kết đặt lại mật khẩu tới " + raw + ". Hãy mở link trong hộp thư để đặt mật khẩu mới!");
+        showTrSuccess("Đã gửi liên kết đặt lại mật khẩu tới " + maskEmailAddress(raw) + ". Hãy mở link trong hộp thư để đặt mật khẩu mới!");
       }
     }
 
@@ -3824,6 +3930,7 @@
       currentProfile = null;
       userBalance = 0;
       document.getElementById("adminPanelCard").classList.add("hidden");
+      document.getElementById("admSec-users").classList.add("hidden");
       updateUserUI();
       renderCategoryGrid();
       renderPromoUI();
@@ -3939,6 +4046,7 @@
           menuCustomerBtn?.classList.add("hidden");
           adminCatPanel.classList.add("hidden");
           document.getElementById("adminPanelCard").classList.add("hidden");
+          document.getElementById("admSec-users").classList.add("hidden");
         } else {
           roleBadge.textContent = "Thành viên";
           roleBadge.className = "tr-badge member";
@@ -3947,6 +4055,7 @@
           menuCustomerBtn?.classList.add("hidden");
           adminCatPanel.classList.add("hidden");
           document.getElementById("adminPanelCard").classList.add("hidden");
+          document.getElementById("admSec-users").classList.add("hidden");
         }
       } else {
         headerRight.innerHTML = `<button class="btn-header" onclick="switchTab('account')">Đăng nhập</button>`;
@@ -3956,6 +4065,7 @@
         menuCustomerBtn?.classList.add("hidden");
         adminCatPanel.classList.add("hidden");
         document.getElementById("adminPanelCard").classList.add("hidden");
+        document.getElementById("admSec-users").classList.add("hidden");
       }
     }
 
@@ -4056,7 +4166,7 @@
       const willShow = panel.classList.contains("hidden");
       panel.classList.toggle("hidden", !willShow);
       if (willShow) {
-        loadAdminUsers();
+        renderPromoUI();
       }
     }
 
@@ -4091,7 +4201,8 @@
       const kw = (document.getElementById("admUserSearch").value || "").trim().toLowerCase();
       const filtered = adminUsersCache.filter((u) => {
         const shown = getAccountLabel(u, u.id).toLowerCase();
-        return shown.includes(kw) || (u.id || "").toLowerCase().includes(kw);
+        const maskedMail = u?.email ? maskEmailAddress(u.email).toLowerCase() : "";
+        return shown.includes(kw) || maskedMail.includes(kw) || (u.id || "").toLowerCase().includes(kw);
       });
 
       if (filtered.length === 0) {
@@ -4101,6 +4212,7 @@
 
       box.innerHTML = filtered.map((u) => {
         const shownName = getAccountLabel(u, u.id);
+        const maskedMail = u?.email ? maskEmailAddress(u.email) : "";
         const normRole = String(u.role || "member").trim().toLowerCase().replace(/[\s-]+/g, "_");
         const isProtectedAdmin = normRole === "admin" || u.id === currentUser?.id;
         const nextRole = normRole === "sub_admin" ? "member" : "sub_admin";
@@ -4122,7 +4234,7 @@
               ${u.is_banned ? `<span class="tr-badge banned">ĐÃ KHÓA</span>` : ""}
             </div>
             <div style="font-size:12px; color:#475569; margin-top:2px;">
-              UID: <code>${u.id.slice(0, 8).toUpperCase()}</code>
+              ${maskedMail ? `Email: <strong>${escapeHtml(maskedMail)}</strong> • ` : ""}UID: <code>${u.id.slice(0, 8).toUpperCase()}</code>
             </div>
             <div style="margin-top:4px;">
               Số dư: <strong style="color:#0066ff;">${formatVND(u.balance)}</strong> • Tổng nạp: <strong>${formatVND(u.total_deposited)}</strong>
