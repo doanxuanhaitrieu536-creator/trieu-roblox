@@ -434,7 +434,6 @@
       border-top: 1px dashed #cbd5e1;
     }
 
-    /* Dropdown mũi tên xổ xuống đồng bộ giao diện mẫu */
     .tr-dropdown-select {
       appearance: none;
       -webkit-appearance: none;
@@ -445,115 +444,6 @@
       background-size: 17px 17px;
       padding-right: 38px !important;
       cursor: pointer;
-    }
-
-    /* Giỏ hàng đặt theo combo */
-    .combo-cart-box {
-      border: 1.5px solid #93c5fd;
-      border-radius: 14px;
-      background: #f8fbff;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .combo-cart-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .combo-cart-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #0047b3;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .combo-count-pill {
-      background: #0066ff;
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .combo-picker-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .combo-items-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
-    .combo-item-row {
-      background: #ffffff;
-      border: 1px solid #dbeafe;
-      border-radius: 11px;
-      padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .combo-item-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .combo-item-name {
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.3;
-      overflow-wrap: anywhere;
-    }
-
-    .combo-item-price {
-      font-size: 12px;
-      font-weight: 700;
-      color: #0066ff;
-      margin-top: 2px;
-    }
-
-    .combo-qty-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .combo-qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid #93c5fd;
-      background: #eff6ff;
-      color: #0047b3;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .combo-qty-num {
-      min-width: 20px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 13px;
     }
 
     .tr-toast {
@@ -856,6 +746,24 @@
       cursor: pointer;
       margin-bottom: 10px;
       box-shadow: 0 6px 14px rgba(220, 38, 38, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-customer-tab {
+      width: 100%;
+      background: linear-gradient(135deg, #0047b3 0%, #0066ff 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 14px rgba(0, 102, 255, 0.22);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1651,10 +1559,6 @@
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span>Dịch vụ cày thuê</span>
       </button>
-      <button type="button" class="tr-menu-item" onclick="menuGo('services', 'comboCartSection')">
-        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        <span>Giỏ hàng combo</span>
-      </button>
       <button type="button" class="tr-menu-item" onclick="menuGo('services', 'trCategorySection')">
         <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
         <span>Danh mục tài khoản</span>
@@ -1878,48 +1782,6 @@
         </div>
 
         <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN NGAY</button>
-        <button type="button" class="btn-outline" onclick="addCurrentGrindToCombo()">+ Thêm gói này vào giỏ combo</button>
-      </div>
-
-      <div id="comboCartSection" class="card">
-        <div class="selector-banner">GIỎ HÀNG ĐẶT THEO COMBO</div>
-
-        <div class="combo-cart-box">
-          <div class="combo-cart-head">
-            <span class="combo-cart-title">
-              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              <span>Chọn mục thêm vào combo</span>
-            </span>
-            <span id="comboCountBadge" class="combo-count-pill">0 món</span>
-          </div>
-
-          <div class="combo-picker-grid">
-            <div>
-              <label for="comboSectionSelect" style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:5px;">Mục trong shop</label>
-              <select id="comboSectionSelect" class="form-control tr-dropdown-select" onchange="onComboSectionChange()"></select>
-            </div>
-            <div>
-              <label for="comboOptionSelect" style="display:block; font-size:12.5px; font-weight:700; color:#0f172a; margin-bottom:5px;">Gói / Tài khoản</label>
-              <select id="comboOptionSelect" class="form-control tr-dropdown-select" onchange="updateComboPreviewPrice()"></select>
-            </div>
-          </div>
-
-          <button type="button" class="btn-outline" style="margin-top:0;" onclick="addSelectedComboOption()">+ Thêm vào giỏ combo</button>
-
-          <div id="comboCartItemsList" class="combo-items-list">
-            <p style="text-align:center; color:#64748b; font-size:13px; padding:10px 0;">Giỏ combo đang trống. Hãy chọn mục ở trên để ghép combo.</p>
-          </div>
-        </div>
-
-        <div class="price-summary">
-          <span>Tổng tiền combo:</span>
-          <strong id="comboTotalPrice">0đ</strong>
-        </div>
-
-        <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; align-items:center;">
-          <button type="button" class="btn-primary" onclick="checkoutComboCart()">THANH TOÁN COMBO</button>
-          <button type="button" class="tr-mini-btn" style="height:46px; padding:0 12px; color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="clearComboCart()">Xóa giỏ</button>
-        </div>
       </div>
 
       <div id="promoCodeBox" class="card">
@@ -2130,6 +1992,11 @@
           <span>BẢNG ĐIỀU KHIỂN ADMIN</span>
         </button>
 
+        <button type="button" id="btnOpenCustomerTab" class="btn-customer-tab hidden" onclick="openCustomerTab()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>QUẢN LÍ KHÁCH HÀNG</span>
+        </button>
+
         <button type="button" class="btn-primary" onclick="switchTab('topup')">NẠP THÊM TIỀN</button>
 
         <div class="pf-subtabs">
@@ -2179,7 +2046,7 @@
           BẢNG ĐIỀU KHIỂN ADMIN
         </div>
 
-        <div id="adminPromoCreatorBox" class="admin-img-box" style="margin-bottom:14px; border-style:solid; background:#f8fafc;">
+        <div id="adminPromoCreatorBox" class="admin-img-box" style="margin-bottom:0; border-style:solid; background:#f8fafc;">
           <div style="font-weight:800; font-size:14px; color:#b91c1c; margin-bottom:10px;">
             TẠO MÃ GIẢM GIÁ CÓ THỜI HẠN (1% – 100%)
           </div>
@@ -2223,16 +2090,20 @@
             <div id="adminPromoList"><p style="font-size:12.5px; color:#64748b;">Chưa có mã nào.</p></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div id="admSec-users" class="hidden">
-          <div style="font-weight:800; font-size:14px; color:#0047b3; margin-bottom:8px;">
-            QUẢN LÍ KHÁCH HÀNG
-          </div>
-          <div class="form-group">
-            <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo tên, email hoặc UID..." oninput="renderAdminUsers()" />
-          </div>
-          <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách khách hàng...</p></div>
+    <section id="tab-customers" class="hidden">
+      <div id="customerManageCard" class="card" style="border-color:#93c5fd;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <button type="button" class="tr-mini-btn" onclick="switchTab('account')">Quay lại Tài khoản</button>
+          <button type="button" class="tr-mini-btn" onclick="loadAdminUsers()">Làm mới</button>
         </div>
+        <div class="selector-banner">QUẢN LÍ KHÁCH HÀNG</div>
+        <div class="form-group">
+          <input type="text" id="admUserSearch" class="form-control" placeholder="Tìm khách hàng theo tên, email hoặc UID..." oninput="renderAdminUsers()" />
+        </div>
+        <div id="admUsersList"><p style="text-align:center; color:#64748b; font-size:13px;">Đang tải danh sách khách hàng...</p></div>
       </div>
     </section>
 
@@ -2417,8 +2288,6 @@
       items: {}
     };
 
-    const COMBO_CART_KEY = "tr_combo_cart_v1";
-    let comboCart = [];
     let pendingCheckout = null;
 
     const SYSTEM_CONFIG_IDS = new Set([
@@ -2596,7 +2465,6 @@
       promoPermissions.items[String(permKey)] = Boolean(allowed);
       await savePromoPermissions();
       updateOrderPrice();
-      renderComboCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
@@ -2646,7 +2514,6 @@
       renderPromoUI();
       renderAdminPromoPermissions();
       updateOrderPrice();
-      renderComboCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
@@ -2680,340 +2547,6 @@
         discounted: true,
         percent: promo.percent
       };
-    }
-
-    /* Giỏ hàng combo tự bám theo các mục hiện có trong shop */
-    function loadComboCart() {
-      try {
-        const raw = localStorage.getItem(COMBO_CART_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) comboCart = parsed;
-        }
-      } catch (_) {}
-      renderComboCart();
-    }
-
-    function saveComboCart() {
-      localStorage.setItem(COMBO_CART_KEY, JSON.stringify(comboCart));
-    }
-
-    function syncComboSelectors() {
-      const secSel = document.getElementById("comboSectionSelect");
-      if (!secSel) return;
-
-      const prevSec = secSel.value;
-      const sections = [
-        { value: "grind", label: "Cày thuê" },
-        ...categoriesCache.map((cat) => ({
-          value: `cat:${String(cat.id)}`,
-          label: cat.name
-        }))
-      ];
-
-      secSel.innerHTML = sections
-        .map((s) => `<option value="${escapeHtml(s.value)}">${escapeHtml(s.label)}</option>`)
-        .join("");
-
-      if (prevSec && sections.some((s) => s.value === prevSec)) {
-        secSel.value = prevSec;
-      }
-
-      onComboSectionChange();
-    }
-
-    function getComboOptionsForSection(secVal) {
-      if (secVal === "grind") {
-        return FALLBACK_PACKAGES.map((pkg) => {
-          const svc = FALLBACK_SERVICES.find((s) => s.id === pkg.service_id);
-          return {
-            id: `grind_pkg:${pkg.id}`,
-            targetKind: "grind",
-            targetId: GRIND_PERM_KEY,
-            name: `${svc ? svc.name + " - " : ""}${pkg.name}`,
-            price: Number(pkg.price || 0),
-            accId: null
-          };
-        });
-      }
-
-      if (secVal && secVal.startsWith("cat:")) {
-        const catId = secVal.slice(4);
-        const cat = categoriesCache.find((c) => String(c.id) === String(catId));
-        if (!cat) return [];
-        const availAccs = getAvailableAccsByCat(cat.id);
-        if (availAccs.length > 0) {
-          return availAccs.map((acc, idx) => ({
-            id: `acc:${String(acc.id)}`,
-            targetKind: "account",
-            targetId: String(cat.id),
-            catName: cat.name,
-            name: acc.title || `${cat.name} #${idx + 1}`,
-            price: Number(acc.price ?? cat.price ?? 0),
-            accId: acc.id
-          }));
-        }
-        return [
-          {
-            id: `cat_item:${String(cat.id)}`,
-            targetKind: "account",
-            targetId: String(cat.id),
-            catName: cat.name,
-            name: cat.name,
-            price: Number(cat.price || 0),
-            accId: null
-          }
-        ];
-      }
-
-      return [];
-    }
-
-    function onComboSectionChange() {
-      const secSel = document.getElementById("comboSectionSelect");
-      const optSel = document.getElementById("comboOptionSelect");
-      if (!secSel || !optSel) return;
-
-      const options = getComboOptionsForSection(secSel.value);
-      optSel.innerHTML = options
-        .map((o) => `<option value="${escapeHtml(o.id)}" data-price="${o.price}" data-name="${escapeHtml(o.name)}" data-kind="${o.targetKind}" data-target-id="${escapeHtml(o.targetId)}" data-acc-id="${escapeHtml(o.accId || "")}">${escapeHtml(o.name)} : ${formatVND(o.price)}</option>`)
-        .join("");
-
-      updateComboPreviewPrice();
-    }
-
-    function updateComboPreviewPrice() {
-      const optSel = document.getElementById("comboOptionSelect");
-      if (!optSel || !optSel.options.length) return;
-      const opt = optSel.options[optSel.selectedIndex];
-      if (!opt) return;
-      const basePrice = Number(opt.getAttribute("data-price") || 0);
-      const kind = opt.getAttribute("data-kind") || "grind";
-      const targetId = opt.getAttribute("data-target-id") || "";
-      const calc = computePriceForTarget(basePrice, kind, targetId);
-      opt.textContent = calc.discounted && calc.finalPrice !== basePrice
-        ? `${opt.getAttribute("data-name")} : ${formatVND(calc.finalPrice)} (Gốc ${formatVND(basePrice)})`
-        : `${opt.getAttribute("data-name")} : ${formatVND(basePrice)}`;
-    }
-
-    function addComboEntry(entry) {
-      const existing = comboCart.find((item) => item.id === entry.id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        comboCart.push({ ...entry, qty: 1 });
-      }
-      saveComboCart();
-      renderComboCart();
-      showToast("Đã thêm vào giỏ combo");
-    }
-
-    function addCurrentGrindToCombo() {
-      if (!document.getElementById("grindServiceToggle")?.checked) {
-        alert("Vui lòng bật tick chọn mục Dịch vụ cày thuê trước!");
-        return;
-      }
-      const svcSel = document.getElementById("serviceSelect");
-      const pkgSel = document.getElementById("packageSelect");
-      const svcName = svcSel.options[svcSel.selectedIndex]?.textContent || "Cày thuê";
-      const pkgOpt = pkgSel.options[pkgSel.selectedIndex];
-      const pkgName = pkgOpt?.textContent?.split(" : ")[0] || "";
-      const basePrice = Number(pkgOpt?.getAttribute("data-price") || 0);
-
-      addComboEntry({
-        id: `grind_pkg:${pkgOpt?.value || Date.now()}`,
-        targetKind: "grind",
-        targetId: GRIND_PERM_KEY,
-        name: `${svcName} - ${pkgName}`,
-        basePrice,
-        accId: null
-      });
-    }
-
-    function addSelectedComboOption() {
-      const optSel = document.getElementById("comboOptionSelect");
-      if (!optSel || !optSel.options.length) {
-        alert("Mục này hiện chưa có gói hoặc acc để thêm!");
-        return;
-      }
-      const opt = optSel.options[optSel.selectedIndex];
-      addComboEntry({
-        id: opt.value,
-        targetKind: opt.getAttribute("data-kind") || "grind",
-        targetId: opt.getAttribute("data-target-id") || "",
-        name: opt.getAttribute("data-name") || "Mục combo",
-        basePrice: Number(opt.getAttribute("data-price") || 0),
-        accId: opt.getAttribute("data-acc-id") || null
-      });
-    }
-
-    function changeComboQty(itemId, delta) {
-      const idx = comboCart.findIndex((i) => i.id === itemId);
-      if (idx === -1) return;
-      const nextQty = Number(comboCart[idx].qty || 1) + delta;
-      if (nextQty <= 0) {
-        comboCart.splice(idx, 1);
-      } else {
-        comboCart[idx].qty = nextQty;
-      }
-      saveComboCart();
-      renderComboCart();
-    }
-
-    function clearComboCart() {
-      comboCart = [];
-      saveComboCart();
-      renderComboCart();
-      showToast("Đã làm trống giỏ combo");
-    }
-
-    function getComboTotals(promoOverride = undefined) {
-      let totalCount = 0;
-      let totalBase = 0;
-      let totalFinal = 0;
-      let anyDiscounted = false;
-
-      comboCart.forEach((item) => {
-        const qty = Math.max(1, Number(item.qty || 1));
-        const unitBase = Number(item.basePrice || 0);
-        const calc = computePriceForTarget(unitBase, item.targetKind, item.targetId, promoOverride);
-        if (calc.discounted) anyDiscounted = true;
-        totalCount += qty;
-        totalBase += unitBase * qty;
-        totalFinal += calc.finalPrice * qty;
-      });
-
-      return { totalCount, totalBase, totalFinal, anyDiscounted };
-    }
-
-    function renderComboCart() {
-      const listEl = document.getElementById("comboCartItemsList");
-      const badgeEl = document.getElementById("comboCountBadge");
-      const totalEl = document.getElementById("comboTotalPrice");
-      if (!listEl || !badgeEl || !totalEl) return;
-
-      const { totalCount, totalBase, totalFinal, anyDiscounted } = getComboTotals();
-      badgeEl.textContent = `${totalCount} món`;
-
-      if (anyDiscounted && totalFinal !== totalBase) {
-        totalEl.innerHTML = `<span style="font-size:12px; color:#64748b; text-decoration:line-through; margin-right:6px;">${formatVND(totalBase)}</span>${formatVND(totalFinal)}`;
-      } else {
-        totalEl.textContent = formatVND(totalFinal);
-      }
-
-      if (!comboCart.length) {
-        listEl.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px; padding:10px 0;">Giỏ combo đang trống. Hãy chọn mục ở trên để ghép combo.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = comboCart.map((item) => {
-        const qty = Math.max(1, Number(item.qty || 1));
-        const unitBase = Number(item.basePrice || 0);
-        const calc = computePriceForTarget(unitBase, item.targetKind, item.targetId);
-        const linePrice = calc.finalPrice * qty;
-        const safeId = String(item.id).replace(/'/g, "\\'");
-
-        return `
-          <div class="combo-item-row">
-            <div class="combo-item-info">
-              <div class="combo-item-name">${escapeHtml(item.name)}</div>
-              <div class="combo-item-price">${formatVND(linePrice)} ${qty > 1 ? `(${formatVND(calc.finalPrice)} x ${qty})` : ""}</div>
-            </div>
-            <div class="combo-qty-controls">
-              <button type="button" class="combo-qty-btn" onclick="changeComboQty('${safeId}', -1)">-</button>
-              <span class="combo-qty-num">${qty}</span>
-              <button type="button" class="combo-qty-btn" onclick="changeComboQty('${safeId}', 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function checkoutComboCart() {
-      if (!comboCart.length) {
-        alert("Giỏ combo hiện đang trống!");
-        return;
-      }
-      if (!currentUser) {
-        switchTab("account");
-        alert("Vui lòng đăng nhập tài khoản shop trước khi thanh toán combo!");
-        return;
-      }
-
-      const totals = getComboTotals(null);
-      const summaryNames = comboCart.map((i) => `${i.name} (x${i.qty})`).join(", ");
-
-      openCheckoutPromoModal({
-        type: "combo",
-        targetKind: "combo",
-        targetId: "",
-        itemLabel: `Combo (${totals.totalCount} món): ${summaryNames}`,
-        basePrice: totals.totalBase,
-        items: comboCart.map((i) => ({ ...i }))
-      });
-    }
-
-    async function executeComboPayment(job) {
-      const items = Array.isArray(job.items) ? job.items : [];
-      if (!items.length) return;
-
-      const promoUsed = job.appliedPromoUsed || null;
-      let totalPay = 0;
-      const computedItems = items.map((item) => {
-        const qty = Math.max(1, Number(item.qty || 1));
-        const unitBase = Number(item.basePrice || 0);
-        const calc = computePriceForTarget(unitBase, item.targetKind, item.targetId, promoUsed);
-        const lineFinal = calc.finalPrice * qty;
-        totalPay += lineFinal;
-        return { ...item, qty, unitFinal: calc.finalPrice, lineFinal };
-      });
-
-      if (userBalance < totalPay) {
-        alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
-        switchTab("topup");
-        return;
-      }
-
-      const robloxUser = (document.getElementById("robloxUser")?.value || "").trim() || getAccountLabel(currentProfile || currentUser, currentUser.id);
-      const robloxPass = (document.getElementById("robloxPass")?.value || "").trim();
-      const note = (document.getElementById("orderNote")?.value || "").trim();
-      const promoSuffix = promoUsed ? ` [Mã ${promoUsed.code} -${promoUsed.percent}%]` : "";
-      const comboDesc = computedItems.map((i) => `${i.name} x${i.qty}`).join(" + ");
-
-      const { error: orderErr } = await sb.from("orders").insert({
-        user_id: currentUser.id,
-        service_name: `Combo: ${comboDesc}${promoSuffix}`,
-        roblox_user: robloxUser,
-        price: totalPay,
-        status: "Chờ xử lý",
-        admin_note: note ? `${note}${robloxPass ? ` | Pass: ${robloxPass}` : ""}` : (robloxPass ? `Pass: ${robloxPass}` : "Đặt theo giỏ combo")
-      });
-
-      if (orderErr) {
-        alert("Lỗi tạo đơn combo: " + orderErr.message);
-        return;
-      }
-
-      const nextBalance = userBalance - totalPay;
-      const { error: balErr } = await sb.from("profiles").update({ balance: nextBalance }).eq("id", currentUser.id);
-      if (balErr) {
-        alert("Lỗi cập nhật số dư: " + balErr.message);
-        return;
-      }
-      userBalance = nextBalance;
-
-      await sb.from("transactions").insert({
-        user_id: currentUser.id,
-        transaction_type: "combo_spend",
-        amount: -totalPay,
-        note: `Thanh toán combo: ${comboDesc}${promoSuffix}`
-      });
-
-      comboCart = [];
-      saveComboCart();
-      renderComboCart();
-      updateUserUI();
-      showTrSuccess(`Thanh toán combo thành công (${formatVND(totalPay)})!`);
     }
 
     function toggleCreatedPromosList(forceState) {
@@ -3135,7 +2668,6 @@
       await savePromoCodesStore();
       renderPromoUI();
       updateOrderPrice();
-      renderComboCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
@@ -3180,7 +2712,6 @@
       }
       renderPromoUI();
       updateOrderPrice();
-      renderComboCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
@@ -3195,7 +2726,6 @@
       if (statusEl) delete statusEl.dataset.customMsg;
       renderPromoUI();
       updateOrderPrice();
-      renderComboCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
@@ -3211,10 +2741,8 @@
       const codeInput = document.getElementById("checkoutPromoInput");
       const statusEl = document.getElementById("checkoutPromoStatus");
 
-      const permKey = payload.targetKind === "combo"
-        ? ""
-        : getTargetPermKey(payload.targetKind, payload.targetId);
-      const allowed = payload.targetKind === "combo" ? true : isSectionPromoAllowed(permKey);
+      const permKey = getTargetPermKey(payload.targetKind, payload.targetId);
+      const allowed = isSectionPromoAllowed(permKey);
 
       if (!allowed) {
         if (inputArea) inputArea.classList.add("hidden");
@@ -3223,11 +2751,7 @@
       } else {
         if (inputArea) inputArea.classList.remove("hidden");
         if (lockedNotice) lockedNotice.classList.add("hidden");
-        const usable = appliedPromo && (
-          payload.targetKind === "combo"
-            ? Date.now() <= appliedPromo.expiresAt
-            : isPromoEligibleForTarget(appliedPromo, payload.targetKind, payload.targetId)
-        )
+        const usable = appliedPromo && isPromoEligibleForTarget(appliedPromo, payload.targetKind, payload.targetId)
           ? appliedPromo
           : null;
         pendingCheckout.activePromo = usable;
@@ -3250,34 +2774,6 @@
 
     function refreshCheckoutModalSummary() {
       if (!pendingCheckout) return;
-
-      const labelEl = document.getElementById("checkoutItemLabel");
-      const origEl = document.getElementById("checkoutOrigPrice");
-      const finalEl = document.getElementById("checkoutFinalPrice");
-
-      if (pendingCheckout.type === "combo") {
-        const promoObj = pendingCheckout.activePromo || null;
-        let origSum = 0;
-        let finalSum = 0;
-        (pendingCheckout.items || []).forEach((it) => {
-          const qty = Math.max(1, Number(it.qty || 1));
-          const uBase = Number(it.basePrice || 0);
-          const calc = computePriceForTarget(uBase, it.targetKind, it.targetId, promoObj);
-          origSum += uBase * qty;
-          finalSum += calc.finalPrice * qty;
-        });
-        pendingCheckout.finalPrice = finalSum;
-        pendingCheckout.appliedPromoUsed = promoObj && finalSum < origSum ? promoObj : null;
-        if (labelEl) labelEl.textContent = pendingCheckout.itemLabel || "-";
-        if (origEl) origEl.textContent = formatVND(origSum);
-        if (finalEl) {
-          finalEl.textContent = pendingCheckout.appliedPromoUsed
-            ? `${formatVND(finalSum)} (Giảm ${promoObj.percent}% phần được phép)`
-            : formatVND(origSum);
-        }
-        return;
-      }
-
       const calc = computePriceForTarget(
         pendingCheckout.basePrice,
         pendingCheckout.targetKind,
@@ -3286,6 +2782,10 @@
       );
       pendingCheckout.finalPrice = calc.finalPrice;
       pendingCheckout.appliedPromoUsed = calc.discounted ? pendingCheckout.activePromo : null;
+
+      const labelEl = document.getElementById("checkoutItemLabel");
+      const origEl = document.getElementById("checkoutOrigPrice");
+      const finalEl = document.getElementById("checkoutFinalPrice");
 
       if (labelEl) labelEl.textContent = pendingCheckout.itemLabel || "-";
       if (origEl) origEl.textContent = formatVND(pendingCheckout.basePrice);
@@ -3333,7 +2833,7 @@
         return;
       }
 
-      if (pendingCheckout.targetKind !== "combo" && !isPromoEligibleForTarget(found, pendingCheckout.targetKind, pendingCheckout.targetId)) {
+      if (!isPromoEligibleForTarget(found, pendingCheckout.targetKind, pendingCheckout.targetId)) {
         pendingCheckout.activePromo = null;
         if (statusEl) {
           statusEl.style.color = "#dc2626";
@@ -3347,7 +2847,6 @@
       appliedPromo = found;
       renderPromoUI();
       updateOrderPrice();
-      renderComboCart();
       if (statusEl) {
         statusEl.style.color = "#15803d";
         statusEl.textContent = `Đã áp dụng mã ${found.code} (giảm ${found.percent}%)!`;
@@ -3370,8 +2869,6 @@
         await executeGrindOrderPayment(job);
       } else if (job.type === "account") {
         await executeAccountPurchasePayment(job);
-      } else if (job.type === "combo") {
-        await executeComboPayment(job);
       }
     }
 
@@ -3835,11 +3332,9 @@
       const inAccDetail = Boolean(activeCategory);
       const heroBox = document.getElementById("heroBox");
       const serviceCardBox = document.getElementById("serviceCardBox");
-      const comboSec = document.getElementById("comboCartSection");
       const promoBox = document.getElementById("promoCodeBox");
       if (heroBox) heroBox.classList.toggle("hidden", inAccDetail);
       if (serviceCardBox) serviceCardBox.classList.toggle("hidden", inAccDetail);
-      if (comboSec) comboSec.classList.toggle("hidden", inAccDetail);
       if (promoBox) promoBox.classList.toggle("hidden", inAccDetail);
     }
 
@@ -3867,16 +3362,7 @@
     function menuGoCustomerManage() {
       closeNavDrawer();
       if (!isMainAdmin()) return;
-      switchTab("account");
-      const panel = document.getElementById("adminPanelCard");
-      const usersSec = document.getElementById("admSec-users");
-      panel.classList.remove("hidden");
-      usersSec?.classList.remove("hidden");
-      loadAdminUsers();
-      setTimeout(() => {
-        usersSec?.scrollIntoView({ behavior: "smooth", block: "start" });
-        document.getElementById("admUserSearch")?.focus();
-      }, 60);
+      openCustomerTab();
     }
 
     function menuGoAdmin() {
@@ -3888,6 +3374,15 @@
       renderPromoUI();
       setTimeout(() => {
         panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
+    function openCustomerTab() {
+      if (!isMainAdmin()) return;
+      switchTab("customers");
+      loadAdminUsers();
+      setTimeout(() => {
+        document.getElementById("admUserSearch")?.focus();
       }, 60);
     }
 
@@ -3925,13 +3420,17 @@
       if (tabName === "services" && activeCategory) {
         backToCategories();
       }
+      ["services", "topup", "orders", "account", "customers"].forEach((t) => {
+        document.getElementById("tab-" + t)?.classList.toggle("hidden", t !== tabName);
+      });
       ["services", "topup", "orders", "account"].forEach((t) => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
-        document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
+        document.getElementById("nav-" + t)?.classList.toggle("active", t === tabName);
       });
       if (tabName !== "account") {
         document.getElementById("adminPanelCard")?.classList.add("hidden");
-        document.getElementById("admSec-users")?.classList.add("hidden");
+      }
+      if (tabName === "customers" && currentUser && isMainAdmin()) {
+        loadAdminUsers();
       }
       if (tabName === "orders" && currentUser) loadOrders();
       if (tabName === "topup" && currentUser) loadCardHistory();
@@ -4065,8 +3564,6 @@
       renderCategoryGrid();
       fillAdminCategorySelect();
       renderAdminPromoPermissions();
-      syncComboSelectors();
-      renderComboCart();
     }
 
     function getAvailableAccsByCat(catId) {
@@ -4214,12 +3711,10 @@
 
       categoriesCache = categoriesCache.filter((c) => String(c.id) !== String(catId));
       accountsCache = accountsCache.filter((a) => String(a.category_id) !== String(catId));
-      comboCart = comboCart.filter((item) => item.targetId !== String(catId));
       delete promoPermissions.items[`cat:${String(catId)}`];
       await savePromoPermissions();
       saveLocalCategories(categoriesCache);
       saveLocalAccounts(accountsCache);
-      saveComboCart();
 
       try {
         await sb.from("accounts").delete().eq("category_id", catId);
@@ -4232,8 +3727,6 @@
       renderCategoryGrid();
       fillAdminCategorySelect();
       renderAdminPromoPermissions();
-      syncComboSelectors();
-      renderComboCart();
       showTrSuccess("Đã xóa danh mục " + cat.name);
     }
 
@@ -4411,7 +3904,6 @@
 
       updateUserUI();
       renderCategoryGrid();
-      syncComboSelectors();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
         renderAccPage(currentCatPage);
@@ -4575,7 +4067,6 @@
         renderCategoryGrid();
         fillAdminCategorySelect();
         renderAdminPromoPermissions();
-        syncComboSelectors();
 
         nameEl.value = "";
         priceEl.value = "";
@@ -4661,7 +4152,6 @@
       document.getElementById("adminAccListInput").value = "";
 
       renderCategoryGrid();
-      syncComboSelectors();
       if (activeCategory && String(activeCategory.id) === String(catId)) {
         activeCatAccounts = getAvailableAccsByCat(catId);
         renderAccPage(currentCatPage);
@@ -5276,7 +4766,7 @@
       currentProfile = null;
       userBalance = 0;
       document.getElementById("adminPanelCard").classList.add("hidden");
-      document.getElementById("admSec-users").classList.add("hidden");
+      document.getElementById("tab-customers")?.classList.add("hidden");
       updateUserUI();
       renderCategoryGrid();
       renderPromoUI();
@@ -5315,7 +4805,7 @@
       renderCategoryGrid();
       renderPromoUI();
       if (currentUser) {
-        if (isMainAdmin() && !document.getElementById("adminPanelCard")?.classList.contains("hidden")) {
+        if (isMainAdmin() && !document.getElementById("tab-customers")?.classList.contains("hidden")) {
           await loadAdminUsers();
         }
         loadProfileTransactions();
@@ -5331,6 +4821,7 @@
       const authSec = document.getElementById("authSection");
       const profSec = document.getElementById("profileSection");
       const adminBtn = document.getElementById("btnToggleAdmin");
+      const customerTabBtn = document.getElementById("btnOpenCustomerTab");
       const menuAdminBtn = document.getElementById("menuAdminBtn");
       const menuCustomerBtn = document.getElementById("menuCustomerManageBtn");
       const adminCatPanel = document.getElementById("adminCatAccPanel");
@@ -5379,6 +4870,7 @@
           roleBadge.className = "tr-badge admin";
           adminBtn.className = "btn-admin";
           adminBtn.classList.remove("hidden");
+          customerTabBtn?.classList.remove("hidden");
 
           menuAdminBtn.classList.remove("hidden");
           menuCustomerBtn?.classList.remove("hidden");
@@ -5388,30 +4880,33 @@
           roleBadge.textContent = "Sub-Admin";
           roleBadge.className = "tr-badge sub-admin";
           adminBtn.classList.add("hidden");
+          customerTabBtn?.classList.add("hidden");
           menuAdminBtn.classList.add("hidden");
           menuCustomerBtn?.classList.add("hidden");
           adminCatPanel.classList.add("hidden");
           document.getElementById("adminPanelCard").classList.add("hidden");
-          document.getElementById("admSec-users").classList.add("hidden");
+          document.getElementById("tab-customers")?.classList.add("hidden");
         } else {
           roleBadge.textContent = "Thành viên";
           roleBadge.className = "tr-badge member";
           adminBtn.classList.add("hidden");
+          customerTabBtn?.classList.add("hidden");
           menuAdminBtn.classList.add("hidden");
           menuCustomerBtn?.classList.add("hidden");
           adminCatPanel.classList.add("hidden");
           document.getElementById("adminPanelCard").classList.add("hidden");
-          document.getElementById("admSec-users").classList.add("hidden");
+          document.getElementById("tab-customers")?.classList.add("hidden");
         }
       } else {
         headerRight.innerHTML = `<button class="btn-header" onclick="switchTab('account')">Đăng nhập</button>`;
         authSec.classList.remove("hidden");
         profSec.classList.add("hidden");
+        customerTabBtn?.classList.add("hidden");
         menuAdminBtn.classList.add("hidden");
         menuCustomerBtn?.classList.add("hidden");
         adminCatPanel.classList.add("hidden");
         document.getElementById("adminPanelCard").classList.add("hidden");
-        document.getElementById("admSec-users").classList.add("hidden");
+        document.getElementById("tab-customers")?.classList.add("hidden");
       }
     }
 
@@ -5521,13 +5016,10 @@
     function toggleAdminPanel() {
       if (!isMainAdmin()) return;
       const panel = document.getElementById("adminPanelCard");
-      const usersSec = document.getElementById("admSec-users");
       const willOpen = panel.classList.contains("hidden");
       panel.classList.toggle("hidden", !willOpen);
-      usersSec?.classList.toggle("hidden", !willOpen);
       if (willOpen) {
         renderPromoUI();
-        loadAdminUsers();
       }
     }
 
@@ -5682,7 +5174,6 @@
     initEyeButtons();
     initWelcomeModal();
     initServiceDropdowns();
-    loadComboCart();
     loadCategoriesAndAccounts();
     checkUserSession();
 
