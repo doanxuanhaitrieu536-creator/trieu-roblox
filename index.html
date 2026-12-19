@@ -382,7 +382,7 @@
       font-size: 14px;
       color: #0047b3;
       background: #f8fbff;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-transform: uppercase;
     }
 
@@ -401,80 +401,40 @@
       gap: 8px;
     }
 
-    .filter-toolbar {
-      display: grid;
-      grid-template-columns: 1fr 168px;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 540px) {
-      .filter-toolbar {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Giỏ hàng dịch vụ cày thuê (mới tích hợp) */
-    .grind-cart-box {
-      border: 1.5px solid #93c5fd;
+    /* 1 mục gọn gàng: Dịch vụ cày thuê (ảnh 1) */
+    .grind-single-box {
+      border: 1.5px solid #dbeafe;
+      border-radius: 13px;
       background: #f8fbff;
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 12px;
+      padding: 11px 12px;
+      margin-bottom: 13px;
     }
 
-    .grind-cart-head {
+    .grind-single-toggle {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 13.5px;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
       font-weight: 800;
-      color: #0047b3;
+      color: #0f172a;
     }
 
-    .grind-cart-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
-      border-top: 1px dashed #cbd5e1;
-      font-size: 12.5px;
-    }
-
-    .grind-cart-row:first-child {
-      border-top: none;
-    }
-
-    .qty-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .grind-single-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #0066ff;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .qty-step-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid #93c5fd;
-      background: #ffffff;
-      color: #0047b3;
-      font-weight: 900;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .grind-single-panel {
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px dashed #cbd5e1;
     }
 
-    .qty-step-btn:hover {
-      background: var(--electric-soft);
-    }
-
-    /* Toast thông báo nhanh */
     .tr-toast {
       position: fixed;
       left: 50%;
@@ -671,14 +631,14 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: 105px 1fr;
+      grid-template-columns: 95px 1fr;
       align-items: center;
       gap: 10px;
-      margin-bottom: 13px;
+      margin-bottom: 11px;
     }
 
     .form-row label.row-label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #0f172a;
     }
@@ -813,8 +773,8 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 4px;
-      font-size: 12px;
+      margin-top: 5px;
+      font-size: 12.5px;
       color: #0369a1;
       font-weight: 600;
     }
@@ -823,7 +783,7 @@
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       border-radius: 7px;
-      padding: 2px 6px;
+      padding: 3px 7px;
       cursor: pointer;
       color: var(--electric);
       display: inline-flex;
@@ -1038,6 +998,7 @@
       box-shadow: 0 3px 10px rgba(21, 128, 61, 0.25);
     }
 
+    /* Gọn gàng phần Đơn hàng (ảnh 3) */
     .staff-cards-grid {
       display: flex;
       flex-direction: column;
@@ -1047,12 +1008,12 @@
 
     .order-item {
       border: 1.5px solid #dbeafe;
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 13px;
+      padding: 12px 13px;
       background: #f8fbff;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 9px;
       width: 100%;
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -1061,15 +1022,20 @@
     .order-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .order-meta-line {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.45;
     }
 
     .badge-status {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1100,20 +1066,29 @@
     }
 
     .status-cat-picker {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
-      margin-top: 8px;
       width: 100%;
+      padding-top: 8px;
+      border-top: 1px dashed #dbeafe;
+    }
+
+    @media (max-width: 520px) {
+      .status-cat-picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .status-cat-btn {
-      padding: 5px 10px;
+      padding: 7px 6px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       border: 1.5px solid transparent;
+      text-align: center;
+      white-space: nowrap;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
@@ -1131,7 +1106,6 @@
       background: #475569;
       color: #ffffff;
       border-color: #334155;
-      box-shadow: 0 2px 6px rgba(51, 65, 85, 0.25);
     }
 
     .status-cat-btn.st-proc {
@@ -1144,7 +1118,6 @@
       background: #eab308;
       color: #ffffff;
       border-color: #ca8a04;
-      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.28);
     }
 
     .status-cat-btn.st-done {
@@ -1157,7 +1130,6 @@
       background: #16a34a;
       color: #ffffff;
       border-color: #15803d;
-      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.28);
     }
 
     .status-cat-btn.st-cancel {
@@ -1170,7 +1142,6 @@
       background: #dc2626;
       color: #ffffff;
       border-color: #b91c1c;
-      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
     }
 
     .badge-pending-red {
@@ -1697,7 +1668,7 @@
 
         <div class="hero-content">
           <h1>TRIỀU ROBLOX — DỊCH VỤ CÀY THUÊ UY TÍN 24/7</h1>
-          <p>Chọn đúng Dịch vụ (Cày Level, Cày Mastery, Lấy Melee, Lấy Item, Race V4, Draco, Haki V2...) hoặc chọn Danh mục tài khoản bên dưới.</p>
+          <p>Chọn mục Dịch vụ cày thuê hoặc chọn Danh mục tài khoản bên dưới.</p>
         </div>
 
         <div id="heroCornerPopover" class="corner-editor-popover hidden" onclick="event.stopPropagation()">
@@ -1722,7 +1693,7 @@
           <span>Đổi ảnh</span>
         </button>
 
-        <div class="selector-banner">DỊCH VỤ TR — CHỌN DỊCH VỤ &amp; GÓI</div>
+        <div class="selector-banner">DỊCH VỤ CÀY THUÊ</div>
 
         <div id="serviceCornerPopover" class="corner-editor-popover hidden" style="margin-bottom:12px; margin-top:0;" onclick="event.stopPropagation()">
           <div style="font-size:12.5px; font-weight:800; color:#0047b3; margin-bottom:6px;">Đổi ảnh / video nền bảng dịch vụ:</div>
@@ -1740,20 +1711,24 @@
           <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca; background:#fff;" onclick="clearAppliedPromo()">Bỏ mã</button>
         </div>
 
-        <div class="form-row">
-          <label class="row-label" for="serviceSelect">Dịch vụ</label>
-          <select id="serviceSelect" class="form-control" onchange="onServiceChange()"></select>
-        </div>
+        <!-- Gộp gọn 1 mục duy nhất: Dịch vụ cày thuê -->
+        <div class="grind-single-box">
+          <label class="grind-single-toggle">
+            <span>Dịch vụ cày thuê</span>
+            <input type="checkbox" id="grindServiceToggle" checked onchange="onGrindToggleChange()" />
+          </label>
 
-        <div class="form-row">
-          <label class="row-label" for="packageSelect">Gói</label>
-          <select id="packageSelect" class="form-control" onchange="updateOrderPrice()"></select>
-        </div>
+          <div id="grindServicePanel" class="grind-single-panel">
+            <div class="form-row">
+              <label class="row-label" for="serviceSelect">Loại cày</label>
+              <select id="serviceSelect" class="form-control" onchange="onServiceChange()"></select>
+            </div>
 
-        <div style="display:flex; gap:8px; margin-bottom:13px;">
-          <button type="button" class="tr-mini-btn" style="flex:1; justify-content:center; padding:8px 10px; background:#eff6ff; border-color:#93c5fd;" onclick="addCurrentPackageToGrindCart()">
-            + Thêm gói vào giỏ cày thuê
-          </button>
+            <div class="form-row" style="margin-bottom:0;">
+              <label class="row-label" for="packageSelect">Gói cày</label>
+              <select id="packageSelect" class="form-control" onchange="updateOrderPrice()"></select>
+            </div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -1775,26 +1750,11 @@
         </div>
 
         <div class="price-summary">
-          <span>Thành tiền gói đã chọn:</span>
+          <span>Thành tiền:</span>
           <strong id="orderTotalPrice">0đ</strong>
         </div>
 
-        <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN GÓI NÀY NGAY</button>
-
-        <div id="grindCartBox" class="grind-cart-box hidden">
-          <div class="grind-cart-head">
-            <span id="grindCartTitle">Giỏ gói cày thuê (0)</span>
-            <button type="button" class="tr-mini-btn" style="color:#dc2626; border-color:#fecaca; background:#fff;" onclick="clearGrindCart()">Xóa giỏ</button>
-          </div>
-          <div id="grindCartItems"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:8px; border-top:1px solid #bfdbfe; font-size:13.5px; font-weight:800; color:#0047b3;">
-            <span>Tổng giỏ cày thuê:</span>
-            <span id="grindCartTotal">0đ</span>
-          </div>
-          <button type="button" class="btn-primary" style="margin-top:10px; padding:11px; font-size:14px;" onclick="submitGrindCartOrder()">
-            THANH TOÁN TOÀN BỘ GIỎ CÀY THUÊ
-          </button>
-        </div>
+        <button type="button" class="btn-primary" onclick="submitServiceOrder()">ĐẶT ĐƠN NGAY</button>
       </div>
 
       <div id="promoCodeBox" class="card">
@@ -1807,18 +1767,9 @@
         <div id="promoApplyStatus" class="pf-msg" style="color:#475569;">Khi chuẩn bị thanh toán sẽ hiện bảng nhập mã giảm (nếu mục đó được Admin cho phép).</div>
       </div>
 
+      <!-- Khôi phục gọn gàng như cũ theo ảnh 2 -->
       <div id="trCategorySection" class="card">
         <div class="selector-banner">DANH MỤC TÀI KHOẢN</div>
-
-        <div class="filter-toolbar">
-          <input type="text" id="catSearchInput" class="form-control" style="padding:9px 12px; font-size:13px;" placeholder="Tìm danh mục hoặc acc (vd: V4, tự chọn, 45k)..." oninput="renderCategoryGrid()" />
-          <select id="catSortSelect" class="form-control" style="padding:9px 10px; font-size:13px; font-weight:700;" onchange="renderCategoryGrid()">
-            <option value="default">Sắp xếp: Mặc định</option>
-            <option value="price-asc">Giá: Thấp → Cao</option>
-            <option value="price-desc">Giá: Cao → Thấp</option>
-            <option value="stock-desc">Còn nhiều acc nhất</option>
-          </select>
-        </div>
 
         <div id="trCategoryGrid" class="tr-cat-grid"></div>
 
@@ -1828,15 +1779,6 @@
             <span id="trSelectedCatCount" style="font-size:12.5px; font-weight:700; color:#475569;"></span>
           </div>
           <h3 id="trSelectedCatTitle" style="font-size:16px; color:#0f172a; margin-bottom:10px;"></h3>
-
-          <div class="filter-toolbar" style="grid-template-columns: 1fr 150px; margin-bottom:10px;">
-            <input type="text" id="accDetailSearchInput" class="form-control" style="padding:8px 11px; font-size:12.5px;" placeholder="Tìm tên acc trong mục..." oninput="filterAndRenderActiveAccs(1)" />
-            <select id="accDetailSortSelect" class="form-control" style="padding:8px 10px; font-size:12.5px; font-weight:700;" onchange="filterAndRenderActiveAccs(1)">
-              <option value="default">Mặc định</option>
-              <option value="price-asc">Giá thấp → cao</option>
-              <option value="price-desc">Giá cao → thấp</option>
-            </select>
-          </div>
 
           <div id="adminEditCatImgBox" class="admin-img-box hidden" style="margin-bottom:12px;">
             <div style="font-weight:800; font-size:12.5px; color:#0047b3; margin-bottom:6px;">
@@ -2315,8 +2257,6 @@
       services: {}
     };
 
-    const GRIND_CART_STORAGE_KEY = "tr_grind_cart_v1";
-    let grindCartCache = [];
     let pendingCheckout = null;
 
     const SYSTEM_CONFIG_IDS = new Set([
@@ -2489,11 +2429,10 @@
       promoPermissions.categories[String(catId)] = Boolean(allowed);
       await savePromoPermissions();
       updateOrderPrice();
-      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        filterAndRenderActiveAccs(currentCatPage);
+        renderAccPage(currentCatPage);
       }
     }
 
@@ -2502,7 +2441,6 @@
       promoPermissions.services[String(serviceId)] = Boolean(allowed);
       await savePromoPermissions();
       updateOrderPrice();
-      renderGrindCart();
     }
 
     function normalizePromoList(list) {
@@ -2547,11 +2485,10 @@
       renderPromoUI();
       renderAdminPromoPermissions();
       updateOrderPrice();
-      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        filterAndRenderActiveAccs(currentCatPage);
+        renderAccPage(currentCatPage);
       }
     }
 
@@ -2702,11 +2639,10 @@
       await savePromoCodesStore();
       renderPromoUI();
       updateOrderPrice();
-      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        filterAndRenderActiveAccs(currentCatPage);
+        renderAccPage(currentCatPage);
       }
     }
 
@@ -2727,7 +2663,6 @@
           statusEl.textContent = `Mã "${code}" không tồn tại.`;
         }
         updateOrderPrice();
-        renderGrindCart();
         return;
       }
 
@@ -2739,7 +2674,6 @@
           statusEl.textContent = `Mã "${code}" đã hết hiệu lực (${new Date(found.expiresAt).toLocaleString("vi-VN")}).`;
         }
         updateOrderPrice();
-        renderGrindCart();
         return;
       }
 
@@ -2749,11 +2683,10 @@
       }
       renderPromoUI();
       updateOrderPrice();
-      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        filterAndRenderActiveAccs(currentCatPage);
+        renderAccPage(currentCatPage);
       }
       showTrSuccess(`Áp dụng mã ${found.code} (${getPromoScopeLabel(found.scope)}, giảm ${found.percent}%) thành công!`);
     }
@@ -2764,11 +2697,10 @@
       if (statusEl) delete statusEl.dataset.customMsg;
       renderPromoUI();
       updateOrderPrice();
-      renderGrindCart();
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        filterAndRenderActiveAccs(currentCatPage);
+        renderAccPage(currentCatPage);
       }
     }
 
@@ -2782,9 +2714,7 @@
 
       const allowed = payload.targetKind === "account"
         ? isCategoryPromoAllowed(payload.targetId)
-        : (Array.isArray(payload.targetIds)
-            ? payload.targetIds.some((id) => isServicePromoAllowed(id))
-            : isServicePromoAllowed(payload.targetId));
+        : isServicePromoAllowed(payload.targetId);
 
       if (!allowed) {
         if (inputArea) inputArea.classList.add("hidden");
@@ -2816,33 +2746,6 @@
 
     function refreshCheckoutModalSummary() {
       if (!pendingCheckout) return;
-      const labelEl = document.getElementById("checkoutItemLabel");
-      const origEl = document.getElementById("checkoutOrigPrice");
-      const finalEl = document.getElementById("checkoutFinalPrice");
-
-      if (pendingCheckout.type === "grind_cart" && Array.isArray(pendingCheckout.items)) {
-        const promo = pendingCheckout.activePromo || null;
-        let origSum = 0;
-        let finalSum = 0;
-        pendingCheckout.items.forEach((it) => {
-          const lineBase = Number(it.unitPrice || 0) * Number(it.qty || 1);
-          const calc = computePriceForTarget(Number(it.unitPrice || 0), "grind", it.serviceId, promo);
-          origSum += lineBase;
-          finalSum += calc.finalPrice * Number(it.qty || 1);
-        });
-        pendingCheckout.basePrice = origSum;
-        pendingCheckout.finalPrice = finalSum;
-        pendingCheckout.appliedPromoUsed = promo && finalSum < origSum ? promo : null;
-        if (labelEl) labelEl.textContent = pendingCheckout.itemLabel || "-";
-        if (origEl) origEl.textContent = formatVND(origSum);
-        if (finalEl) {
-          finalEl.textContent = finalSum < origSum
-            ? `${formatVND(finalSum)} (Giảm ${promo.percent}%)`
-            : formatVND(origSum);
-        }
-        return;
-      }
-
       const calc = computePriceForTarget(
         pendingCheckout.basePrice,
         pendingCheckout.targetKind,
@@ -2851,6 +2754,10 @@
       );
       pendingCheckout.finalPrice = calc.finalPrice;
       pendingCheckout.appliedPromoUsed = calc.discounted ? pendingCheckout.activePromo : null;
+
+      const labelEl = document.getElementById("checkoutItemLabel");
+      const origEl = document.getElementById("checkoutOrigPrice");
+      const finalEl = document.getElementById("checkoutFinalPrice");
 
       if (labelEl) labelEl.textContent = pendingCheckout.itemLabel || "-";
       if (origEl) origEl.textContent = formatVND(pendingCheckout.basePrice);
@@ -2912,7 +2819,6 @@
       appliedPromo = found;
       renderPromoUI();
       updateOrderPrice();
-      renderGrindCart();
       if (statusEl) {
         statusEl.style.color = "#15803d";
         statusEl.textContent = `Đã áp dụng mã ${found.code} (giảm ${found.percent}%)!`;
@@ -2933,8 +2839,6 @@
 
       if (job.type === "grind") {
         await executeGrindOrderPayment(job);
-      } else if (job.type === "grind_cart") {
-        await executeGrindCartPayment(job);
       } else if (job.type === "account") {
         await executeAccountPurchasePayment(job);
       }
@@ -3356,21 +3260,15 @@
     const FALLBACK_CATEGORIES = [
       {
         id: "acc_tuchon",
-        name: "Acc tự chọn : 20k",
+        name: "tài khoản tự chọn",
         price: 20000,
-        image: "https://placehold.co/600x600/dbeafe/0047b3?text=Acc+Tu+Chon+20k"
+        image: "https://placehold.co/600x600/dbeafe/0047b3?text=Acc+Tu+Chon"
       },
       {
-        id: "acc_bf",
-        name: "Mua acc blox fruit : 45k",
+        id: "acc_max",
+        name: "tài khoản lever max",
         price: 45000,
-        image: "https://placehold.co/600x600/dbeafe/0047b3?text=Acc+Blox+Fruit+45k"
-      },
-      {
-        id: "acc_v4",
-        name: "Acc tộc V4 full gear : 90k",
-        price: 90000,
-        image: "https://placehold.co/600x600/dbeafe/0047b3?text=Acc+Toc+V4+90k"
+        image: "https://placehold.co/600x600/dbeafe/0047b3?text=Level+Max"
       }
     ];
 
@@ -3384,7 +3282,6 @@
     let accountsCache = [];
     let activeCategory = null;
     let activeCatAccounts = [];
-    let filteredActiveAccs = [];
     let currentCatPage = 1;
     let cardHistoryCache = [];
     let staffOrdersCache = [];
@@ -3515,7 +3412,14 @@
       const svcSel = document.getElementById("serviceSelect");
       svcSel.innerHTML = FALLBACK_SERVICES.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
       onServiceChange();
-      loadGrindCart();
+      onGrindToggleChange();
+    }
+
+    function onGrindToggleChange() {
+      const checked = Boolean(document.getElementById("grindServiceToggle")?.checked);
+      const panel = document.getElementById("grindServicePanel");
+      if (panel) panel.classList.toggle("hidden", !checked);
+      updateOrderPrice();
     }
 
     function onServiceChange() {
@@ -3527,217 +3431,26 @@
     }
 
     function updateOrderPrice() {
+      const checked = Boolean(document.getElementById("grindServiceToggle")?.checked);
+      const priceEl = document.getElementById("orderTotalPrice");
+      if (!priceEl) return;
+
+      if (!checked) {
+        priceEl.textContent = "0đ";
+        return;
+      }
+
       const svcId = document.getElementById("serviceSelect").value;
       const pkgSel = document.getElementById("packageSelect");
       const opt = pkgSel.options[pkgSel.selectedIndex];
       const basePrice = opt ? Number(opt.getAttribute("data-price") || 0) : 0;
       const calc = computePriceForTarget(basePrice, "grind", svcId);
-      const priceEl = document.getElementById("orderTotalPrice");
-      if (!priceEl) return;
+
       if (calc.discounted && calc.finalPrice !== basePrice) {
         priceEl.innerHTML = `<span style="font-size:12px; color:#64748b; text-decoration:line-through; margin-right:6px;">${formatVND(basePrice)}</span>${formatVND(calc.finalPrice)}`;
       } else {
         priceEl.textContent = formatVND(basePrice);
       }
-    }
-
-    function loadGrindCart() {
-      try {
-        const raw = localStorage.getItem(GRIND_CART_STORAGE_KEY);
-        grindCartCache = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(grindCartCache)) grindCartCache = [];
-      } catch (_) {
-        grindCartCache = [];
-      }
-      renderGrindCart();
-    }
-
-    function saveGrindCart() {
-      try {
-        localStorage.setItem(GRIND_CART_STORAGE_KEY, JSON.stringify(grindCartCache));
-      } catch (_) {}
-    }
-
-    function addCurrentPackageToGrindCart() {
-      const svcSel = document.getElementById("serviceSelect");
-      const pkgSel = document.getElementById("packageSelect");
-      const serviceId = svcSel?.value || "";
-      const serviceName = svcSel?.options[svcSel.selectedIndex]?.textContent || "";
-      const pkgOpt = pkgSel?.options[pkgSel.selectedIndex];
-      const packageId = pkgOpt?.value || "";
-      const packageLabel = pkgOpt?.textContent || "";
-      const unitPrice = Number(pkgOpt?.getAttribute("data-price") || 0);
-
-      if (!serviceId || !packageId) return;
-      const key = `${serviceId}::${packageId}`;
-      const existing = grindCartCache.find((x) => x.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        grindCartCache.push({
-          key,
-          serviceId,
-          serviceName,
-          packageId,
-          packageLabel,
-          unitPrice,
-          qty: 1
-        });
-      }
-      saveGrindCart();
-      renderGrindCart();
-      showToast(`Đã thêm "${serviceName}" vào giỏ`);
-    }
-
-    function stepGrindCartQty(key, delta) {
-      const idx = grindCartCache.findIndex((x) => x.key === key);
-      if (idx === -1) return;
-      const nextQty = Number(grindCartCache[idx].qty || 1) + delta;
-      if (nextQty <= 0) {
-        grindCartCache.splice(idx, 1);
-      } else {
-        grindCartCache[idx].qty = nextQty;
-      }
-      saveGrindCart();
-      renderGrindCart();
-    }
-
-    function clearGrindCart() {
-      grindCartCache = [];
-      saveGrindCart();
-      renderGrindCart();
-      showToast("Đã xóa giỏ gói cày thuê");
-    }
-
-    function renderGrindCart() {
-      const box = document.getElementById("grindCartBox");
-      const titleEl = document.getElementById("grindCartTitle");
-      const itemsEl = document.getElementById("grindCartItems");
-      const totalEl = document.getElementById("grindCartTotal");
-      if (!box || !titleEl || !itemsEl || !totalEl) return;
-
-      if (!grindCartCache.length) {
-        box.classList.add("hidden");
-        return;
-      }
-
-      box.classList.remove("hidden");
-      const totalCount = grindCartCache.reduce((s, x) => s + Number(x.qty || 1), 0);
-      titleEl.textContent = `Giỏ gói cày thuê (${totalCount})`;
-
-      let sum = 0;
-      itemsEl.innerHTML = grindCartCache.map((it) => {
-        const calc = computePriceForTarget(it.unitPrice, "grind", it.serviceId);
-        const lineTotal = calc.finalPrice * Number(it.qty || 1);
-        sum += lineTotal;
-        const safeKey = String(it.key).replace(/'/g, "\\'");
-        return `
-          <div class="grind-cart-row">
-            <div style="min-width:0; flex:1;">
-              <div style="font-weight:800; color:#0f172a;">${escapeHtml(it.serviceName)}</div>
-              <div style="color:#475569; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(it.packageLabel)}</div>
-              <div style="color:#0066ff; font-weight:700; margin-top:2px;">Thành tiền: ${formatVND(lineTotal)}</div>
-            </div>
-            <div class="qty-stepper">
-              <button type="button" class="qty-step-btn" onclick="stepGrindCartQty('${safeKey}', -1)">−</button>
-              <span style="min-width:18px; text-align:center; font-weight:800;">${Number(it.qty || 1)}</span>
-              <button type="button" class="qty-step-btn" onclick="stepGrindCartQty('${safeKey}', 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      totalEl.textContent = formatVND(sum);
-    }
-
-    async function submitGrindCartOrder() {
-      if (!grindCartCache.length) {
-        alert("Giỏ gói cày thuê đang trống!");
-        return;
-      }
-      if (!currentUser) {
-        switchTab("account");
-        alert("Vui lòng đăng nhập tài khoản shop trước khi đặt đơn!");
-        return;
-      }
-
-      const robloxUser = document.getElementById("robloxUser").value.trim();
-      const robloxPass = document.getElementById("robloxPass").value.trim();
-      const note = document.getElementById("orderNote").value.trim();
-
-      if (!robloxUser || !robloxPass) {
-        alert("Vui lòng nhập đầy đủ Tài khoản / Tên nhân vật Roblox và Mật khẩu Roblox!");
-        return;
-      }
-
-      let origSum = 0;
-      grindCartCache.forEach((it) => {
-        origSum += Number(it.unitPrice || 0) * Number(it.qty || 1);
-      });
-
-      const summaryNames = grindCartCache
-        .map((it) => `${it.serviceName} (${it.packageLabel.split(" : ")[0]}) x${it.qty}`)
-        .join(", ");
-
-      openCheckoutPromoModal({
-        type: "grind_cart",
-        targetKind: "grind",
-        targetId: grindCartCache[0].serviceId,
-        targetIds: grindCartCache.map((it) => it.serviceId),
-        itemLabel: `${grindCartCache.length} gói cày thuê: ${summaryNames}`,
-        basePrice: origSum,
-        items: grindCartCache.map((x) => ({ ...x })),
-        robloxUser,
-        robloxPass,
-        note
-      });
-    }
-
-    async function executeGrindCartPayment(job) {
-      const price = Number(job.finalPrice ?? job.basePrice ?? 0);
-      if (userBalance < price) {
-        alert("Số dư không đủ (" + formatVND(userBalance) + "). Vui lòng nạp thêm tiền!");
-        switchTab("topup");
-        return;
-      }
-
-      const promoUsed = job.appliedPromoUsed;
-      const promoSuffix = promoUsed ? ` [Mã ${promoUsed.code} -${promoUsed.percent}%]` : "";
-      const fullNote = job.note ? `${job.note}${promoSuffix} | Pass: ${job.robloxPass}` : `Pass: ${job.robloxPass}`;
-      const listSummary = (job.items || [])
-        .map((it) => `${it.serviceName} - ${it.packageLabel} (x${it.qty})`)
-        .join(" | ");
-
-      const { error } = await sb.from("orders").insert({
-        user_id: currentUser.id,
-        service_name: `Combo ${(job.items || []).length} gói: ${listSummary.slice(0, 140)}${promoSuffix}`,
-        roblox_user: job.robloxUser,
-        price,
-        status: "Chờ xử lý",
-        admin_note: `${listSummary} || ${fullNote}`
-      });
-
-      if (error) {
-        alert("Lỗi đặt đơn combo: " + error.message);
-        return;
-      }
-
-      userBalance -= price;
-      await sb.from("profiles").update({ balance: userBalance }).eq("id", currentUser.id);
-      await sb.from("transactions").insert({
-        user_id: currentUser.id,
-        transaction_type: "order_spend",
-        amount: -price,
-        note: `Đặt combo ${(job.items || []).length} gói cày thuê (${job.robloxUser})${promoSuffix}`
-      });
-
-      grindCartCache = [];
-      saveGrindCart();
-      renderGrindCart();
-      updateUserUI();
-      document.getElementById("robloxPass").value = "";
-      document.getElementById("orderNote").value = "";
-      showTrSuccess("Đặt đơn combo cày thuê thành công! Shop sẽ xử lý đơn của bạn ngay.");
     }
 
     function getLocalCategories() {
@@ -3852,44 +3565,9 @@
       const grid = document.getElementById("trCategoryGrid");
       if (!grid) return;
 
-      const kw = String(document.getElementById("catSearchInput")?.value || "").trim().toLowerCase();
-      const sortMode = String(document.getElementById("catSortSelect")?.value || "default");
-
-      let list = categoriesCache.map((cat) => {
-        const availAccs = getAvailableAccsByCat(cat.id);
-        const minAccPrice = availAccs.length
-          ? Math.min(...availAccs.map((a) => Number(a.price ?? cat.price ?? 0)))
-          : Number(cat.price ?? 0);
-        return {
-          cat,
-          count: availAccs.length,
-          priceSort: minAccPrice,
-          hasMatchingAcc: kw ? availAccs.some((a) => String(a.title || "").toLowerCase().includes(kw)) : false
-        };
-      });
-
-      if (kw) {
-        list = list.filter((row) => {
-          const nameMatch = String(row.cat.name || "").toLowerCase().includes(kw);
-          return nameMatch || row.hasMatchingAcc;
-        });
-      }
-
-      if (sortMode === "price-asc") {
-        list.sort((a, b) => a.priceSort - b.priceSort);
-      } else if (sortMode === "price-desc") {
-        list.sort((a, b) => b.priceSort - a.priceSort);
-      } else if (sortMode === "stock-desc") {
-        list.sort((a, b) => b.count - a.count);
-      }
-
-      if (!list.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:12px 0;">Không tìm thấy danh mục phù hợp.</p>`;
-        return;
-      }
-
       const fallbackSrc = "https://placehold.co/600x600/dbeafe/0047b3?text=TRIỀU+ROBLOX";
-      grid.innerHTML = list.map(({ cat, count }) => {
+      grid.innerHTML = categoriesCache.map((cat) => {
+        const count = getAvailableAccsByCat(cat.id).length;
         const imgSrc = cat.image || cat.image_url || fallbackSrc;
         const safeId = String(cat.id).replace(/'/g, "\\'");
         const delBtn = isMainAdmin()
@@ -3920,11 +3598,6 @@
       activeCatAccounts = getAvailableAccsByCat(cat.id);
       currentCatPage = 1;
 
-      const sInp = document.getElementById("accDetailSearchInput");
-      const oSel = document.getElementById("accDetailSortSelect");
-      if (sInp) sInp.value = "";
-      if (oSel) oSel.value = "default";
-
       syncServicesViewMode();
       document.getElementById("trCategoryGrid").classList.add("hidden");
       document.getElementById("trCategoryDetailSection").classList.remove("hidden");
@@ -3939,36 +3612,12 @@
         }
       }
 
-      filterAndRenderActiveAccs(1);
-    }
-
-    function filterAndRenderActiveAccs(page = 1) {
-      const kw = String(document.getElementById("accDetailSearchInput")?.value || "").trim().toLowerCase();
-      const sortMode = String(document.getElementById("accDetailSortSelect")?.value || "default");
-
-      let list = [...activeCatAccounts];
-      if (kw) {
-        list = list.filter((acc) => {
-          const title = String(acc.title || activeCategory?.name || "").toLowerCase();
-          const p = String(acc.price ?? activeCategory?.price ?? "");
-          return title.includes(kw) || p.includes(kw);
-        });
-      }
-
-      if (sortMode === "price-asc") {
-        list.sort((a, b) => Number(a.price ?? activeCategory?.price ?? 0) - Number(b.price ?? activeCategory?.price ?? 0));
-      } else if (sortMode === "price-desc") {
-        list.sort((a, b) => Number(b.price ?? activeCategory?.price ?? 0) - Number(a.price ?? activeCategory?.price ?? 0));
-      }
-
-      filteredActiveAccs = list;
-      renderAccPage(page);
+      renderAccPage(1);
     }
 
     function backToCategories() {
       activeCategory = null;
       activeCatAccounts = [];
-      filteredActiveAccs = [];
       document.getElementById("trCategoryDetailSection").classList.add("hidden");
       document.getElementById("trCategoryGrid").classList.remove("hidden");
       syncServicesViewMode();
@@ -4019,7 +3668,7 @@
       urlInput.value = nextImg;
       fileInput.value = "";
       renderCategoryGrid();
-      filterAndRenderActiveAccs(currentCatPage);
+      renderAccPage(currentCatPage);
       showTrSuccess("Đã cập nhật media cho danh mục " + activeCategory.name);
     }
 
@@ -4051,19 +3700,19 @@
     }
 
     function renderAccPage(page) {
-      const total = filteredActiveAccs.length;
+      const total = activeCatAccounts.length;
       const totalPages = Math.max(1, Math.ceil(total / ACC_PER_PAGE));
       currentCatPage = Math.min(Math.max(1, page), totalPages);
 
       const start = (currentCatPage - 1) * ACC_PER_PAGE;
-      const items = filteredActiveAccs.slice(start, start + ACC_PER_PAGE);
+      const items = activeCatAccounts.slice(start, start + ACC_PER_PAGE);
 
       document.getElementById("trSelectedCatCount").textContent =
         `Trang ${currentCatPage}/${totalPages} (${total} acc)`;
 
       const grid = document.getElementById("trAccListGrid");
       if (items.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:14px 0;">Hiện chưa có acc nào phù hợp.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; font-size:13px; padding:14px 0;">Hiện chưa có acc nào trong mục này.</p>`;
       } else {
         const fallbackThumb = activeCategory?.image || "https://placehold.co/600x600/dbeafe/0047b3?text=ACC+ROBLOX";
         grid.innerHTML = items.map((acc, idx) => {
@@ -4174,7 +3823,7 @@
           saveLocalAccounts(accountsCache);
           if (activeCategory) {
             activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-            filterAndRenderActiveAccs(currentCatPage);
+            renderAccPage(currentCatPage);
           }
           alert("Rất tiếc, acc này vừa có người khác mua!");
           return;
@@ -4226,7 +3875,7 @@
       renderCategoryGrid();
       if (activeCategory) {
         activeCatAccounts = getAvailableAccsByCat(activeCategory.id);
-        filterAndRenderActiveAccs(currentCatPage);
+        renderAccPage(currentCatPage);
       }
       showTrSuccess(`Mua acc thành công! Thông tin acc: ${credText}`);
     }
@@ -4474,13 +4123,17 @@
       renderCategoryGrid();
       if (activeCategory && String(activeCategory.id) === String(catId)) {
         activeCatAccounts = getAvailableAccsByCat(catId);
-        filterAndRenderActiveAccs(currentCatPage);
+        renderAccPage(currentCatPage);
       }
 
       showTrSuccess(`Đã cộng thêm ${newRows.length} acc thành công!`);
     }
 
     async function submitServiceOrder() {
+      if (!document.getElementById("grindServiceToggle")?.checked) {
+        alert("Vui lòng bật tick chọn mục Dịch vụ cày thuê!");
+        return;
+      }
       if (!currentUser) {
         switchTab("account");
         alert("Vui lòng đăng nhập tài khoản shop trước khi đặt đơn!");
@@ -4832,15 +4485,14 @@
 
       return `
         <div class="order-item">
-          <div>
-            <div class="order-top">
-              <strong style="font-size:13.5px; line-height:1.35;">${escapeHtml(o.service_name || "Đơn khách hàng")}</strong>
-              <span class="badge-status ${badgeCls}">${escapeHtml(curCat)}</span>
-            </div>
-            <div style="font-size:12.5px; color:#475569;">Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
+          <div class="order-top">
+            <strong style="font-size:13.5px; line-height:1.35;">${escapeHtml(o.service_name || "Đơn khách hàng")}</strong>
+            <span class="badge-status ${badgeCls}">${escapeHtml(curCat)}</span>
+          </div>
+          <div class="order-meta-line">
+            <div>Roblox / TT: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Giá: <strong style="color:#0066ff;">${formatVND(o.price)}</strong></div>
             ${passBlock}
-            ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:4px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
-            <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:5px;">Giá : ${formatVND(o.price)}</div>
+            ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:3px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
           </div>
           <div class="status-cat-picker">
             ${statusButtonsHtml}
@@ -4962,14 +4614,15 @@
         return `
           <div class="order-item">
             <div class="order-top">
-              <strong style="font-size:14px;">${escapeHtml(o.service_name || "Dịch vụ cày thuê")}</strong>
+              <strong style="font-size:13.5px; line-height:1.35;">${escapeHtml(o.service_name || "Dịch vụ cày thuê")}</strong>
               <span class="badge-status ${badgeCls}">
                 ${escapeHtml(curCat)}
               </span>
             </div>
-            <div style="font-size:13px; color:#475569;">Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong></div>
-            ${noteText ? `<div style="font-size:12.5px; color:#0369a1; margin-top:4px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
-            <div style="font-size:13px; color:#0066ff; font-weight:800; margin-top:4px;">Giá : ${formatVND(o.price)}</div>
+            <div class="order-meta-line">
+              <div>Roblox: <strong>${escapeHtml(o.roblox_user || "-")}</strong> • Giá: <strong style="color:#0066ff;">${formatVND(o.price)}</strong></div>
+              ${noteText ? `<div style="font-size:12px; color:#0369a1; margin-top:3px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ""}
+            </div>
           </div>
         `;
       }).join("");
